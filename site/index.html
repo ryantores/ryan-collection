@@ -348,7 +348,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="games" class="band" data-page="games">
   <div class="wrap">
-    <div class="head"><div><h2>Board games</h2><p class="mute">My BoardGameGeek collection, sorted by plays. Bars show the BGG weight, from light to heavy.</p></div><a class="src" id="bgg-link" href="#">BGG collection</a></div>
+    <div class="head"><div><h2>Board Games</h2><p class="mute">My BoardGameGeek collection, sorted by plays. Bars show the BGG weight, from light to heavy.</p></div><a class="src" id="bgg-link" href="#">BGG collection</a></div>
     <div class="games" id="gamebox"></div>
   </div>
 </section>
@@ -521,7 +521,7 @@ function render(M, A) {
 
   try {
     // nav
-    $("navlinks").innerHTML = [["running","Activity"],["been","Travel"],["music","Music"],["films","Media"],["coasters","Coasters"],["books","Books"],["lived","Homes"],["games","Board games"]]
+    $("navlinks").innerHTML = [["running","Activity"],["been","Travel"],["music","Music"],["films","Media"],["coasters","Coasters"],["books","Books"],["lived","Homes"],["games","Board Games"]]
       .map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
     $("navlinks").insertAdjacentHTML("afterbegin", `<a href="#home">Home</a>`);
   } catch (e) { console.error("nav section:", e); }
@@ -771,7 +771,7 @@ function render(M, A) {
       ["coasters", "Coasters", "🎢", [`${n(C.count)} coasters ridden`]],
       ["books", "Books", "📚", [`${n(thisYear.length)} books this year`]],
       ["lived", "Homes", "🏠", [places ? `${places} places since ${String((M.homes || {}).born || "").slice(0, 4)}` : ""]],
-      ["games", "Board games", "🎲", [gamesN ? `${n(gamesN)} games` : ""]],
+      ["games", "Board Games", "🎲", [gamesN ? `${n(gamesN)} games` : ""]],
     ];
     $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines]) => `<a href="#${id}"><span class="pgicon" aria-hidden="true">${icon}</span><span class="pgname">${name}<span class="arrow" aria-hidden="true">→</span></span><span class="pgstat">${lines.filter(Boolean).join(" · ")}</span></a>`).join("");
   } catch (e) { console.error("headline section:", e); }
