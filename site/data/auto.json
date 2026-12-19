@@ -389,5 +389,63 @@
   ],
   "allTimeKm": 415,
   "synced": "2026-12-19T19:45:30+00:00"
+ },
+ "coasters": {
+  "count": 70,
+  "rides": 169,
+  "top": [
+   [
+    "Fast & Furious: Hollywood Drift",
+    "Universal Studios Hollywood",
+    5.0
+   ],
+   [
+    "Twisted Colossus",
+    "Six Flags Magic Mountain",
+    5.0
+   ],
+   [
+    "Guardians of the Galaxy: Cosmic Rewind",
+    "EPCOT",
+    null
+   ],
+   [
+    "Guardians of the Galaxy - Mission: Breakout!",
+    "Disney California Adventure",
+    null
+   ],
+   [
+    "X2",
+    "Six Flags Magic Mountain",
+    null
+   ]
+  ],
+  "parks": {
+   "United States": [
+    "Disney California Adventure",
+    "Disney's Animal Kingdom",
+    "Disney's Hollywood Studios",
+    "Disney's Magic Kingdom",
+    "Disneyland Park",
+    "Dorney Park",
+    "EPCOT",
+    "Hersheypark",
+    "Knott's Berry Farm",
+    "Legoland California",
+    "SeaWorld San Diego",
+    "Six Flags Great Adventure",
+    "Six Flags Magic Mountain",
+    "Six Flags New England",
+    "Six Flags Over Georgia",
+    "Universal Islands of Adventure",
+    "Universal Studios Florida",
+    "Universal Studios Hollywood"
+   ],
+   "France": [
+    "Disney Adventure World",
+    "Disneyland Paris"
+   ]
+  },
+  "synced": "2026-12-19T20:13:13+00:00"
  }
 }

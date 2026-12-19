@@ -23,6 +23,7 @@ imports/letterboxd/      optional: drop your Letterboxd diary.csv here
 | Board games | BoardGameGeek XML API | your username + a free BGG app token (step 6) |
 | Running | Strava API (turn on Garmin → Strava auto-upload) | a Strava app + 3 secrets |
 | Music | Spotify API | a Spotify app + 3 secrets |
+| Rollercoasters | LoopLog public rider passport | your LoopLog username in `looplog` |
 
 Travel (Been and frequent spots), rollercoasters, homes, cards, plays, film favourites and the reading goal have no public API. They live in `manual.json`. Edit that file on GitHub (pencil icon → Commit) and the site redeploys in about a minute.
 

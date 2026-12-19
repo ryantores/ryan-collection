@@ -41,7 +41,7 @@ def warn(msg):
 def http(url, data=None, headers=None, tries=4):
     """GET (or POST when data is given), retrying on rate limits and BGG's 'queued' replies."""
     hdrs = {"User-Agent": UA, **(headers or {})}
-    body = urllib.parse.urlencode(data).encode() if data is not None else None
+    body = data if isinstance(data, bytes) else urllib.parse.urlencode(data).encode() if data is not None else None
     for i in range(tries):
         try:
             with urllib.request.urlopen(urllib.request.Request(url, data=body, headers=hdrs), timeout=30) as r:
@@ -311,6 +311,40 @@ def bgg(user, old):
     return {"list": sorted(games, key=lambda g: -g["plays"])}
 
 
+# ---------- LoopLog: the public views behind your rider passport page ----------
+def looplog_connection(user):
+    """Find LoopLog's database address and public (publishable) key in its own web app,
+    so nothing is stored here and a key change on their side doesn't break the sync."""
+    page = http(f"https://app.looplog.club/u/{urllib.parse.quote(user)}").decode("utf-8", "replace")
+    chunks = list(dict.fromkeys(re.findall(r'/_next/static/chunks/[^"\']+\.js', page)))
+    url = key = None
+    for path in chunks[:60]:
+        js = http("https://app.looplog.club" + path).decode("utf-8", "replace")
+        url = url or (re.search(r"https://[a-z0-9]+\.supabase\.co", js) or [None])[0]
+        key = key or (re.search(r"sb_publishable_[A-Za-z0-9_-]+", js) or [None])[0]
+        if url and key:
+            return url, key
+    raise RuntimeError("couldn't find LoopLog's public data address in its web app")
+
+
+def looplog(user, old):
+    # passport_preview is what LoopLog itself serves to logged-out visitors of /u/<username>.
+    base, key = looplog_connection(user)
+    d = getjson(f"{base}/rest/v1/rpc/passport_preview", data=json.dumps({"p_username": user}).encode(),
+                headers={"apikey": key, "Content-Type": "application/json", "Accept": "application/json"})
+    if not d:
+        raise RuntimeError(f"no public LoopLog passport for '{user}'")
+    grouped = {}
+    for p in d.get("parks") or []:
+        grouped.setdefault(p.get("country") or "Other", []).append(p["name"])
+    return {
+        "count": d.get("credits") or 0,
+        "rides": d.get("rides") or 0,
+        "top": [[t["name"], t.get("park_name") or "", t.get("rating")] for t in d.get("top_rides") or [] if t.get("name")],
+        "parks": {k: sorted(v) for k, v in sorted(grouped.items(), key=lambda kv: -len(kv[1]))},
+    }
+
+
 def main():
     manual = json.loads(MANUAL.read_text(encoding="utf-8"))
     acc = manual.get("accounts", {})
@@ -324,6 +358,7 @@ def main():
         "activity": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),
         "spotify": (env("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"), spotify),
         "games": (acc.get("bgg"), lambda old: bgg(acc["bgg"].strip(), old)),
+        "coasters": (acc.get("looplog"), lambda old: looplog(acc["looplog"].strip(), old)),
     }
     auto.pop("running", None)  # replaced by "activity" (all Strava sports)
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
@@ -340,7 +375,7 @@ def main():
         changed = {k: v for k, v in old.items() if k != "synced"} != new
         # Only stamp when something changed, so the repo isn't committed to on every run.
         auto[name] = {**new, "synced": now if changed or "synced" not in old else old["synced"]}
-        size = len(new.get("history") or new.get("list") or new.get("artists") or new.get("recent") or [])
+        size = len(new.get("history") or new.get("list") or new.get("artists") or new.get("recent") or new.get("top") or [])
         print(f"{name}: ok ({size} items{', changed' if changed else ', no change'})")
 
     if DRY:

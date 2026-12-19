@@ -216,7 +216,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="coasters" class="band alt">
   <div class="wrap">
-    <div class="head"><div><h2>Rollercoasters</h2><p class="mute">My rider passport from LoopLog: every credit, every park stamp.</p></div><a class="src" id="ll-link" href="#">LoopLog passport</a></div>
+    <div class="head"><div><h2>Rollercoasters</h2><p class="mute">Synced from my LoopLog rider passport: every credit, my top rides and every park stamp.</p></div><a class="src" id="ll-link" href="#">LoopLog passport</a></div>
     <div class="cols">
       <div><div class="figs" id="coasterfigs" style="margin-top:0"></div><p id="coasterbadge" style="margin:18px 0 0"></p>
         <div id="toprides"><h3 style="margin:28px 0 4px">Top rides</h3><ol class="rank" id="coasterlist"></ol></div></div>
@@ -367,7 +367,8 @@ function render(M, A) {
   else $("prblock").remove();
 
   // coasters (LoopLog)
-  const C = M.coasters || {};
+  // Synced LoopLog data wins; manual.json keeps the profile link and rider rank.
+  const C = {...(M.coasters || {}), ...(A.coasters?.synced ? A.coasters : {})};
   link("ll-link", C.profile);
   const parkGroups = Array.isArray(C.parks) ? {"": C.parks} : (C.parks || {});
   const parkCount = Object.values(parkGroups).flat().length;
@@ -375,7 +376,7 @@ function render(M, A) {
     .filter(f => f && f[0] !== "").map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
   if (C.badge) $("coasterbadge").innerHTML = `<span class="tag" style="margin:0">${esc(C.badge)}</span> <span class="mute small">LoopLog rider rank</span>`; else $("coasterbadge").remove();
   const tops = C.top || [];
-  if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p],i) => `<li><span class="n">${i+1}</span><span><b>${esc(n)}</b><br><span class="small mute">${esc(p)}</span></span><span></span></li>`).join("");
+  if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p,r],i) => `<li><span class="n">${i+1}</span><span><b>${esc(n)}</b><br><span class="small mute">${esc(p)}</span></span><span class="stars">${r ? stars(Number(r)) : ""}</span></li>`).join("");
   else $("toprides").remove();
   $("parks").innerHTML = Object.entries(parkGroups).map(([k,v]) => `${k ? `<h3 style="margin-top:18px;font-size:17px">${esc(k)} <span class="mute small">${v.length}</span></h3>` : ""}<div class="chips">${v.map(p => `<span>${esc(p)}</span>`).join("")}</div>`).join("");
 
