@@ -561,5 +561,102 @@
    ]
   },
   "synced": "2026-12-19T21:01:47+00:00"
+ },
+ "tv": {
+  "scripted": [
+   {
+    "n": "BoJack Horseman",
+    "y": "2014",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/405/1012627.jpg",
+    "url": "https://www.tvmaze.com/shows/184/bojack-horseman"
+   },
+   {
+    "n": "Twin Peaks",
+    "y": "1990",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/397/992910.jpg",
+    "url": "https://www.tvmaze.com/shows/156/twin-peaks"
+   },
+   {
+    "n": "A Series of Unfortunate Events",
+    "y": "2017",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/177/444262.jpg",
+    "url": "https://www.tvmaze.com/shows/3949/a-series-of-unfortunate-events"
+   },
+   {
+    "n": "Better Call Saul",
+    "y": "2015",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253515.jpg",
+    "url": "https://www.tvmaze.com/shows/618/better-call-saul"
+   },
+   {
+    "n": "Arrested Development",
+    "y": "2003",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/338/846049.jpg",
+    "url": "https://www.tvmaze.com/shows/321/arrested-development"
+   },
+   {
+    "n": "Breaking Bad",
+    "y": "2008",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/501/1253519.jpg",
+    "url": "https://www.tvmaze.com/shows/169/breaking-bad"
+   },
+   {
+    "n": "Game of Thrones",
+    "y": "2011",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/498/1245274.jpg",
+    "url": "https://www.tvmaze.com/shows/82/game-of-thrones"
+   },
+   {
+    "n": "Long Story Short",
+    "y": "2025",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/577/1444561.jpg",
+    "url": "https://www.tvmaze.com/shows/81766/long-story-short"
+   },
+   {
+    "n": "Freaks and Geeks",
+    "y": "1999",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/495/1239324.jpg",
+    "url": "https://www.tvmaze.com/shows/755/freaks-and-geeks"
+   },
+   {
+    "n": "Phineas and Ferb",
+    "y": "2007",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/595/1489325.jpg",
+    "url": "https://www.tvmaze.com/shows/672/phineas-and-ferb"
+   }
+  ],
+  "unscripted": [
+   {
+    "n": "The Rehearsal",
+    "y": "2022",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/564/1410775.jpg",
+    "url": "https://www.tvmaze.com/shows/56116/the-rehearsal"
+   },
+   {
+    "n": "Jeopardy!",
+    "y": "1984",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/533/1333939.jpg",
+    "url": "https://www.tvmaze.com/shows/2193/jeopardy"
+   },
+   {
+    "n": "Nathan For You",
+    "y": "2013",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/326/816434.jpg",
+    "url": "https://www.tvmaze.com/shows/3136/nathan-for-you"
+   },
+   {
+    "n": "Big Brother",
+    "y": "2000",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/631/1578029.jpg",
+    "url": "https://www.tvmaze.com/shows/1453/big-brother"
+   },
+   {
+    "n": "Impractical Jokers",
+    "y": "2011",
+    "img": "https://static.tvmaze.com/uploads/images/medium_portrait/633/1583027.jpg",
+    "url": "https://www.tvmaze.com/shows/1139/impractical-jokers"
+   }
+  ],
+  "synced": "2026-12-19T21:54:45+00:00"
  }
 }
