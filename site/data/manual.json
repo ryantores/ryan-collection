@@ -34,6 +34,14 @@
 
   "spotify": { "minutes": 48210, "minutesNote": "from Spotify Wrapped" },
 
+  "videogames": [
+    {"type": "Mobile", "name": "Brawl Stars", "icon": "brawlstars", "tag": ""},
+    {"type": "Mobile", "name": "Clash Royale", "icon": "clashroyale", "tag": ""},
+    {"type": "Mobile", "name": "Pokémon GO", "icon": "pokemongo", "url": "", "stats": []},
+    {"type": "Computer", "name": "Poptropica", "icon": "poptropica", "url": "", "stats": [["Islands beaten", ""]]},
+    {"type": "Xbox", "name": "Fortnite", "icon": "fortnite", "epic": ""}
+  ],
+
   "records": {"hideFolders": ["Mia"]},
 
   "tv": {

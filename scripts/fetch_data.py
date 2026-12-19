@@ -442,6 +442,42 @@ def discogs(user, old, hide_folders=()):
     }
 
 
+# ---------- Video games: Brawl Stars, Clash Royale (Supercell APIs via RoyaleAPI's proxy), Fortnite ----------
+# Supercell keys only work from listed IP addresses; RoyaleAPI's proxy has a fixed one (45.79.218.79) to list.
+SUPERCELL = {"Brawl Stars": ("https://bsproxy.royaleapi.dev/v1/players/", "BRAWLSTARS_TOKEN"),
+             "Clash Royale": ("https://proxy.royaleapi.dev/v1/players/", "CLASHROYALE_TOKEN")}
+
+
+def videogames(games, old):
+    out = {}
+    for g in games:
+        name = g.get("name", "")
+        try:
+            if name in SUPERCELL and g.get("tag") and os.environ.get(SUPERCELL[name][1]):
+                base, key = SUPERCELL[name]
+                tag = "#" + g["tag"].strip().lstrip("#").upper()
+                p = getjson(base + urllib.parse.quote(tag), headers={"Authorization": f"Bearer {os.environ[key]}"})
+                if name == "Brawl Stars":
+                    stats = [["Trophies", p.get("trophies")], ["Best", p.get("highestTrophies")],
+                             ["3v3 wins", p.get("3vs3Victories")], ["Brawlers", len(p.get("brawlers", []))]]
+                else:
+                    stats = [["Trophies", p.get("trophies")], ["Best", p.get("bestTrophies")],
+                             ["Wins", p.get("wins")], ["Arena", (p.get("arena") or {}).get("name")]]
+                out[name] = {"player": p.get("name", ""), "stats": [s for s in stats if s[1] not in (None, "")]}
+            elif name == "Fortnite" and g.get("epic") and os.environ.get("FORTNITE_API_KEY"):
+                d = getjson("https://fortnite-api.com/v2/stats/br/v2?name=" + urllib.parse.quote(g["epic"].strip()),
+                            headers={"Authorization": os.environ["FORTNITE_API_KEY"]}).get("data", {})
+                o = ((d.get("stats") or {}).get("all") or {}).get("overall") or {}
+                stats = [["Wins", o.get("wins")], ["Win rate", f'{o["winRate"]:.1f}%' if o.get("winRate") is not None else None],
+                         ["Kills", o.get("kills")], ["Matches", o.get("matches")]]
+                out[name] = {"player": (d.get("account") or {}).get("name", ""), "stats": [s for s in stats if s[1] not in (None, "")]}
+        except Exception as e:
+            print(f"::warning::videogames: {name}: {e} (keeping previous data)")
+            if name in old:
+                out[name] = old[name]
+    return out
+
+
 # ---------- BoardGameGeek: XML API ----------
 def bgg(user, old):
     token = os.environ.get("BGG_TOKEN")
@@ -530,6 +566,7 @@ def main():
         "spotify": (env("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"), spotify),
         "tv": (manual.get("tv"), lambda old: tv(manual["tv"], old)),
         "records": (acc.get("discogs") and env("DISCOGS_TOKEN"), lambda old: discogs(acc["discogs"].strip(), old, (manual.get("records") or {}).get("hideFolders") or [])),
+        "videogames": (manual.get("videogames"), lambda old: videogames(manual["videogames"], old)),
         "games": (acc.get("bgg"), lambda old: bgg(acc["bgg"].strip(), old)),
         "coasters": (acc.get("looplog"), lambda old: looplog(acc["looplog"].strip(), old)),
     }

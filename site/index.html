@@ -198,6 +198,15 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .crates span.small{display:block}
 .more{margin-top:24px;background:none;border:2px solid var(--line);color:inherit;border-radius:999px;padding:10px 20px;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;min-height:44px}
 .more:hover{border-color:var(--coral)}
+.vgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.vgame{background:var(--soft);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.vtop{display:flex;align-items:center;gap:14px}
+.vtop img{width:52px;height:52px;border-radius:13px;flex:none}
+.vtop b{display:block;font:800 21px/1.15 Fraunces,Georgia,serif}
+.vgame dl{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px;margin:0;width:100%}
+.vgame dt{font-size:12.5px;color:var(--mute)}
+.vgame dd{margin:0;font:800 20px/1.2 Fraunces,Georgia,serif;color:var(--coral)}
+.vgame .src.app{padding:5px 12px;margin-top:auto}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips span{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:14px}
 
@@ -365,6 +374,12 @@ footer{background:var(--coral);color:#22142e}
   <div class="wrap">
     <div class="head"><div><h2>Board Games</h2><p class="mute">My BoardGameGeek collection, sorted by plays. Bars show the BGG weight, from light to heavy.</p></div><a class="src app" id="bgg-link" href="#"><img src="img/apps/bgg.png" alt="" width="22" height="22">BGG collection<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="games" id="gamebox"></div>
+  </div>
+</section>
+<section id="videogames" class="band" data-page="games">
+  <div class="wrap">
+    <div class="head"><div><h2>Favourite Games</h2></div></div>
+    <div id="vgroups"></div>
   </div>
 </section>
 
@@ -559,7 +574,7 @@ function render(M, A) {
 
   try {
     // nav
-    $("navlinks").innerHTML = [["running","Activity"],["been","Travel"],["music","Music"],["films","Media"],["coasters","Coasters"],["books","Books"],["lived","Homes"],["games","Board Games"]]
+    $("navlinks").innerHTML = [["running","Activity"],["been","Travel"],["music","Music"],["films","Media"],["coasters","Coasters"],["books","Books"],["lived","Homes"],["games","Games"]]
       .map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
     $("navlinks").insertAdjacentHTML("afterbegin", `<a href="#home">Home</a>`);
   } catch (e) { console.error("nav section:", e); }
@@ -768,6 +783,24 @@ function render(M, A) {
   } catch (e) { console.error("books section:", e); }
 
   try {
+    // video games: list and order from manual.json; live stats from the sync where a game has them
+    const VG = M.videogames || [], VGA = A.videogames || {};
+    const PROFILE = {
+      "Brawl Stars": g => g.tag && `https://brawlify.com/stats/profile/${encodeURIComponent(g.tag.replace(/^#/, "").toUpperCase())}`,
+      "Clash Royale": g => g.tag && `https://royaleapi.com/player/${encodeURIComponent(g.tag.replace(/^#/, "").toUpperCase())}`,
+      "Fortnite": g => g.epic && `https://fortnitetracker.com/profile/all/${encodeURIComponent(g.epic)}`,
+    };
+    if (!VG.length) $("videogames").remove();
+    else {
+      const types = [...new Set(VG.map(g => g.type || "Other"))];
+      $("vgroups").innerHTML = types.map(t => `<h4 class="continent">${esc(t)}</h4><div class="vgames">${VG.filter(g => (g.type || "Other") === t).map(g => {
+        const live = VGA[g.name] || {}, stats = (live.stats || g.stats || []).filter(([, v]) => v !== "" && v != null);
+        const url = safeUrl(g.url) || safeUrl((PROFILE[g.name] || (() => ""))(g));
+        return `<div class="vgame"><div class="vtop">${g.icon ? `<img src="img/apps/${esc(g.icon)}.png" alt="" width="52" height="52">` : ""}<span><b>${esc(g.name)}</b>${live.player ? `<span class="small mute">${esc(live.player)}</span>` : ""}</span></div>
+          ${stats.length ? `<dl>${stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${typeof v === "number" ? fmt(v) : esc(v)}</dd></div>`).join("")}</dl>` : ""}
+          ${url ? `<a class="src app" href="${url}">Profile<span class="ext" aria-hidden="true">↗</span></a>` : ""}</div>`;
+      }).join("")}</div>`).join("");
+    }
     // records (Discogs)
     const REC = (A.records && A.records.records) ? A.records : null;
     if (!REC) { $("records").remove(); }
@@ -809,7 +842,7 @@ function render(M, A) {
       ["coasters", "Coasters", '<path d="M2 20c4 0 5-13 9.5-13S15 14 18 14c2 0 3-3 4-5"/><path d="M7.5 20v-6M12 20V8M17.5 20v-6"/>', [`${n(C.count)} coasters ridden`]],
       ["books", "Books", '<path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/>', [`${n(thisYear.length)} books this year`]],
       ["lived", "Homes", '<path d="m3 11 9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>', [places ? `${places} places since ${String((M.homes || {}).born || "").slice(0, 4)}` : ""]],
-      ["games", "Board Games", '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>', [gamesN ? `${n(gamesN)} games` : ""]],
+      ["games", "Games", '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>', [gamesN ? `${n(gamesN)} games` : ""]],
     ];
     $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines]) => `<a href="#${id}"><span class="pgicon" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></span><span class="pgname">${name}<span class="arrow" aria-hidden="true">→</span></span><span class="pgstat">${lines.filter(Boolean).join(" · ")}</span></a>`).join("");
   } catch (e) { console.error("headline section:", e); }

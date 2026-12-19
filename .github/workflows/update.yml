@@ -41,6 +41,9 @@ jobs:
           SPOTIFY_REFRESH_TOKEN: ${{ secrets.SPOTIFY_REFRESH_TOKEN }}
           BGG_TOKEN: ${{ secrets.BGG_TOKEN }}
           DISCOGS_TOKEN: ${{ secrets.DISCOGS_TOKEN }}
+          BRAWLSTARS_TOKEN: ${{ secrets.BRAWLSTARS_TOKEN }}
+          CLASHROYALE_TOKEN: ${{ secrets.CLASHROYALE_TOKEN }}
+          FORTNITE_API_KEY: ${{ secrets.FORTNITE_API_KEY }}
         run: python scripts/fetch_data.py
 
       - name: Save any refreshed login tokens
