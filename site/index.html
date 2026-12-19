@@ -395,10 +395,8 @@ function render(M, A) {
     ["Disney", /disney|epcot|magic kingdom|animal kingdom|hollywood studios/i, "light-dark(#d9411f,#ff6b4a)"],
     ["Universal", /universal|islands of adventure|epic universe|volcano bay/i, "light-dark(#1f6fd1,#6cb4ff)"],
     ["Six Flags", /six flags|knott|dorney|cedar point|kings island|kings dominion|carowinds|wonderland|valleyfair|worlds of fun|michigan.s adventure|great america|schlitterbahn/i, "light-dark(#a36a00,#ffd23f)"],
-    ["SeaWorld & Busch Gardens", /seaworld|busch gardens|sesame place|aquatica/i, "light-dark(#0f8a7a,#4fd8c4)"],
-    ["Merlin", /legoland|alton towers|thorpe park|chessington|gardaland|heide park|peppa pig/i, "light-dark(#c2266e,#ff7ab5)"],
   ];
-  const OTHER = ["Independent", null, "light-dark(#6f45c9,#c3a2ff)"];
+  const OTHER = ["Other", null, "light-dark(#6f45c9,#c3a2ff)"];
   const groups = new Map();
   for (const park of parkList) {
     const op = OPERATORS.find(([, re]) => re.test(park)) || OTHER;
@@ -408,9 +406,9 @@ function render(M, A) {
   const tilt = [-3, 2, -1.5, 3, -2.5, 1.5, 0, -2];
   const coasterIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18c3-9 6-12 9-12s4 6 6 6 2-2 3-3"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>`;
   let k = 0;
-  $("parks").innerHTML = [...groups].sort((a, b) => b[1].length - a[1].length).map(([[name, , colour], parks]) => `
+  $("parks").innerHTML = [...groups].sort((a, b) => (a[0] === OTHER) - (b[0] === OTHER) || b[1].length - a[1].length).map(([[name, , colour], parks]) => `
     <div class="stampgroup" style="--c:${colour}"><h4>${esc(name)} <span>${parks.length}</span></h4><div class="stamps">${
-      parks.sort().map(p => `<div class="stamp${k % 3 === 1 ? " round" : ""}" style="--r:${tilt[k++ % tilt.length]}deg"><div>${coasterIcon}<b>${esc(p)}</b><small>${esc(name === "Independent" ? "Visited" : name)}</small></div></div>`).join("")
+      parks.sort().map(p => `<div class="stamp${k % 3 === 1 ? " round" : ""}" style="--r:${tilt[k++ % tilt.length]}deg"><div>${coasterIcon}<b>${esc(p)}</b><small>${esc(name === "Other" ? "Visited" : name)}</small></div></div>`).join("")
     }</div></div>`).join("");
 
   // been
