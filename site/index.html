@@ -290,7 +290,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="films" class="band" data-page="films">
   <div class="wrap">
-    <div class="head"><div><h2>Films</h2><p class="mute">From my Letterboxd: everything I’ve watched, my all-time top 10 and my favourite directors.</p></div><a class="src" id="lb-link" href="#">Letterboxd profile</a></div>
+    <div class="head"><div><h2>Screen &amp; Stage</h2><p class="mute">Movies, TV and live theatre. Films come from my Letterboxd: everything I’ve watched, my all-time top 10 and my favourite directors.</p></div><a class="src" id="lb-link" href="#">Letterboxd profile</a></div>
     <div class="figs" id="filmfigs" style="margin-top:0"></div>
     <p class="mute small" id="lbnote" style="margin:10px 0 0"></p>
     <h3 id="favhead" style="margin-top:36px">Four favourites</h3>
@@ -372,6 +372,13 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </section>
 
+<section id="tv" class="band" data-page="films">
+  <div class="wrap">
+    <div class="head"><div><h2>TV</h2><p class="mute">My all-time favourite shows.</p></div></div>
+    <div id="tvscriptedblock"><h3 style="margin:0 0 16px">Top 10 scripted</h3><ol class="top10" id="tvscripted"></ol></div>
+    <div id="tvunscriptedblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Top 5 unscripted</h3><ol class="top10" id="tvunscripted"></ol></div>
+  </div>
+</section>
 <section id="plays" class="band" data-page="films">
   <div class="wrap">
     <div class="head"><div><h2>Plays and musicals</h2><p class="mute">Every show I’ve seen live.</p></div></div>
@@ -407,7 +414,7 @@ footer{background:var(--coral);color:#22142e}
 <footer class="band">
   <div class="wrap">
     <p style="margin:0" id="updated"></p>
-    <p class="small" style="margin:8px 0 0;opacity:.7">Posters from Letterboxd, record sleeves from Discogs; director, ride and flag pictures from Wikipedia, Wikimedia Commons and flagcdn.com.</p>
+    <p class="small" style="margin:8px 0 0;opacity:.7">Posters from Letterboxd and TVmaze, record sleeves from Discogs; director, ride and flag pictures from Wikipedia, Wikimedia Commons and flagcdn.com.</p>
   </div>
 </footer>
 
@@ -522,7 +529,7 @@ function render(M, A) {
   try {
     // nav
     if (!showCards) $("cards").remove();
-    $("navlinks").innerHTML = [["films","Films"],["running","Activity"],["coasters","Coasters"],["been","Travel"],["lived","Homes"],["games","Board games"],["cards","Cards"],["books","Books"],["music","Music"]]
+    $("navlinks").innerHTML = [["films","Screen & Stage"],["running","Activity"],["coasters","Coasters"],["been","Travel"],["lived","Homes"],["games","Board games"],["cards","Cards"],["books","Books"],["music","Music"]]
       .filter(s => s[0] !== "cards" || showCards).map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
     $("navlinks").insertAdjacentHTML("afterbegin", `<a href="#home">Home</a>`);
   } catch (e) { console.error("nav section:", e); }
@@ -557,6 +564,18 @@ function render(M, A) {
       return `<li>${safeUrl(f.url) ? `<a href="${safeUrl(f.url)}">${inner}</a>` : inner}</li>`;
     }).join("");
     else $("filmtopblock").remove();
+    // TV: names and order from manual.json; posters, years and links from the sync (TVmaze).
+    const TV = M.tv || {}, tvInfo = Object.fromEntries(["scripted", "unscripted"].flatMap(g => ((A.tv || {})[g] || []).map(e => [e.n, e])));
+    for (const g of ["scripted", "unscripted"]) {
+      const names = TV[g] || [];
+      if (!names.length) { $(`tv${g}block`).remove(); continue; }
+      $(`tv${g}`).innerHTML = names.map((n, i) => {
+        const e = tvInfo[n] || {};
+        const inner = `<span class="rankbadge">${i+1}</span>${poster(n, e.y, e.img)}<b>${esc(n)}</b><span class="small mute">${esc(e.y || "")}</span>`;
+        return `<li>${safeUrl(e.url) ? `<a href="${safeUrl(e.url)}">${inner}</a>` : inner}</li>`;
+      }).join("");
+    }
+    if (!(TV.scripted || []).length && !(TV.unscripted || []).length) $("tv").remove();
     // Names come from manual.json; photos and links from the sync (Wikipedia), when it has them.
     const dirInfo = Object.fromEntries((F.directors || []).map(d => [d.n, d]));
     const dirs = M.films?.directors || [];

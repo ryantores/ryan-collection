@@ -122,6 +122,21 @@ def wiki_picture(name, hint="", must=""):
     return {}
 
 
+def tv(lists, old):
+    """Posters, years and links for my top TV lists, from TVmaze (free, no key). Looked up once per show."""
+    known = {e["n"]: e for group in ("scripted", "unscripted") for e in old.get(group, []) if e.get("img")}
+    def show(name):
+        if name in known:
+            return known[name]
+        hits = getjson("https://api.tvmaze.com/search/shows?q=" + urllib.parse.quote(name))
+        time.sleep(0.6)  # TVmaze allows about 20 requests every 10 seconds
+        if not hits:
+            return {"n": name}
+        s = hits[0]["show"]
+        return {"n": name, "y": (s.get("premiered") or "")[:4], "img": (s.get("image") or {}).get("medium", ""), "url": s.get("url", "")}
+    return {group: [show(n) for n in lists.get(group, [])] for group in ("scripted", "unscripted")}
+
+
 def lb_poster(uri):
     """Poster from a film's Letterboxd page (its structured data names the official poster)."""
     try:
@@ -506,6 +521,7 @@ def main():
                   lambda old: goodreads(acc["goodreads_rss"].strip(), old) if acc.get("goodreads_rss") else goodreads_csv(old)),
         "activity": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),
         "spotify": (env("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"), spotify),
+        "tv": (manual.get("tv"), lambda old: tv(manual["tv"], old)),
         "records": (acc.get("discogs") and env("DISCOGS_TOKEN"), lambda old: discogs(acc["discogs"].strip(), old)),
         "games": (acc.get("bgg"), lambda old: bgg(acc["bgg"].strip(), old)),
         "coasters": (acc.get("looplog"), lambda old: looplog(acc["looplog"].strip(), old)),

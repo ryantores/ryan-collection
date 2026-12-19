@@ -29,6 +29,10 @@
 
   "spotify": { "minutes": 48210, "minutesNote": "from Spotify Wrapped" },
 
+  "tv": {
+    "scripted": ["BoJack Horseman", "Twin Peaks", "A Series of Unfortunate Events", "Better Call Saul", "Arrested Development", "Breaking Bad", "Game of Thrones", "Long Story Short", "Freaks and Geeks", "Phineas and Ferb"],
+    "unscripted": ["The Rehearsal", "Jeopardy!", "Nathan For You", "Big Brother", "Impractical Jokers"]
+  },
   "coasters": {
     "profile": "https://app.looplog.club/u/ryan",
     "count": 70,
