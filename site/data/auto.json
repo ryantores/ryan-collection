@@ -247,7 +247,7 @@
   "ytdKm": 193,
   "sports": [
    [
-    "High intensity interval training",
+    "HIIT",
     83,
     79.3,
     0
@@ -331,7 +331,7 @@
     1
    ],
    [
-    "Stand up paddling",
+    "Paddleboarding",
     1,
     0.3,
     1
@@ -348,7 +348,7 @@
    },
    {
     "name": "Evening HIIT",
-    "type": "High intensity interval training",
+    "type": "HIIT",
     "d": "2026-12-16",
     "km": 0.0,
     "time": "59 min",
@@ -372,7 +372,7 @@
    },
    {
     "name": "Afternoon HIIT",
-    "type": "High intensity interval training",
+    "type": "HIIT",
     "d": "2026-12-11",
     "km": 0.0,
     "time": "52 min",
@@ -380,7 +380,7 @@
    },
    {
     "name": "Evening HIIT",
-    "type": "High intensity interval training",
+    "type": "HIIT",
     "d": "2026-12-07",
     "km": 0.0,
     "time": "56 min",
@@ -388,6 +388,6 @@
    }
   ],
   "allTimeKm": 415,
-  "synced": "2026-12-19T19:43:02+00:00"
+  "synced": "2026-12-19T19:45:30+00:00"
  }
 }
