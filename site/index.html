@@ -96,6 +96,18 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .tiles div{position:relative}
 .tiles div.spot-dot::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 1.5px var(--plum)}
 .tiles div.home.spot-dot::after{background:var(--coral);box-shadow:none}
+.stampgroup{margin-top:22px}
+.stampgroup h4{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:700 15px/1.2 "Instrument Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
+.stampgroup h4::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
+.stampgroup h4 span{color:var(--mute);font-weight:500;letter-spacing:0}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
+.stamp{--r:0deg;color:var(--c);border:2.5px solid currentColor;border-radius:14px;padding:5px;transform:rotate(var(--r));transition:transform .2s}
+.stamp:hover{transform:rotate(0) scale(1.04)}
+.stamp.round{border-radius:999px}
+.stamp>div{border:1.5px dashed currentColor;border-radius:inherit;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 12px;text-align:center}
+.stamp small{font:700 9.5px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.stamp b{font:800 14px/1.15 Fraunces,Georgia,serif;color:var(--ink)}
+.stamp svg{width:16px;height:16px}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips span{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:14px}
 
@@ -216,12 +228,13 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="coasters" class="band alt">
   <div class="wrap">
-    <div class="head"><div><h2>Rollercoasters</h2><p class="mute">Synced from my LoopLog rider passport: every credit, my top rides and every park stamp.</p></div><a class="src" id="ll-link" href="#">LoopLog passport</a></div>
+    <div class="head"><div><h2>Rollercoasters</h2><p class="mute">Synced from my LoopLog rider passport: every credit, my top 5 and every park I’ve stamped.</p></div><a class="src" id="ll-link" href="#">LoopLog passport</a></div>
     <div class="cols">
-      <div><div class="figs" id="coasterfigs" style="margin-top:0"></div><p id="coasterbadge" style="margin:18px 0 0"></p>
-        <div id="toprides"><h3 style="margin:28px 0 4px">Top rides</h3><ol class="rank" id="coasterlist"></ol></div></div>
-      <div><h3 style="margin-bottom:4px">Park stamps</h3><div id="parks"></div></div>
+      <div><div class="figs" id="coasterfigs" style="margin-top:0"></div><p id="coasterbadge" style="margin:18px 0 0"></p></div>
+      <div id="toprides"><h3 style="margin:0 0 4px">Top 5</h3><ol class="rank" id="coasterlist"></ol></div>
     </div>
+    <h3 style="margin:44px 0 4px">Park stamps</h3><p class="mute" style="margin:0 0 8px">Grouped by who runs the park.</p>
+    <div id="parks"></div>
   </div>
 </section>
 
@@ -370,15 +383,35 @@ function render(M, A) {
   // Synced LoopLog data wins; manual.json keeps the profile link and rider rank.
   const C = {...(M.coasters || {}), ...(A.coasters?.synced ? A.coasters : {})};
   link("ll-link", C.profile);
-  const parkGroups = Array.isArray(C.parks) ? {"": C.parks} : (C.parks || {});
-  const parkCount = Object.values(parkGroups).flat().length;
-  $("coasterfigs").innerHTML = [[fmt(C.count), "coaster credits"], C.rides ? [fmt(C.rides), "total rides"] : null, [parkCount, "parks"], [Object.keys(parkGroups).filter(Boolean).length || "", "countries"]]
-    .filter(f => f && f[0] !== "").map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
+  const parkList = Array.isArray(C.parks) ? C.parks : Object.values(C.parks || {}).flat();
+  $("coasterfigs").innerHTML = [[fmt(C.count), "coaster credits"], C.rides ? [fmt(C.rides), "total rides"] : null, [parkList.length, "parks"]]
+    .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
   if (C.badge) $("coasterbadge").innerHTML = `<span class="tag" style="margin:0">${esc(C.badge)}</span> <span class="mute small">LoopLog rider rank</span>`; else $("coasterbadge").remove();
-  const tops = C.top || [];
-  if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p,r],i) => `<li><span class="n">${i+1}</span><span><b>${esc(n)}</b><br><span class="small mute">${esc(p)}</span></span><span class="stars">${r ? stars(Number(r)) : ""}</span></li>`).join("");
+  const tops = (C.top || []).slice(0, 5);
+  if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p],i) => `<li><span class="n">${i+1}</span><span><b>${esc(n)}</b><br><span class="small mute">${esc(p)}</span></span><span></span></li>`).join("");
   else $("toprides").remove();
-  $("parks").innerHTML = Object.entries(parkGroups).map(([k,v]) => `${k ? `<h3 style="margin-top:18px;font-size:17px">${esc(k)} <span class="mute small">${v.length}</span></h3>` : ""}<div class="chips">${v.map(p => `<span>${esc(p)}</span>`).join("")}</div>`).join("");
+  // Park stamps, grouped by operator. Six Flags includes the former Cedar Fair parks (merged in 2024).
+  const OPERATORS = [
+    ["Disney", /disney|epcot|magic kingdom|animal kingdom|hollywood studios/i, "light-dark(#d9411f,#ff6b4a)"],
+    ["Universal", /universal|islands of adventure|epic universe|volcano bay/i, "light-dark(#1f6fd1,#6cb4ff)"],
+    ["Six Flags", /six flags|knott|dorney|cedar point|kings island|kings dominion|carowinds|wonderland|valleyfair|worlds of fun|michigan.s adventure|great america|schlitterbahn/i, "light-dark(#a36a00,#ffd23f)"],
+    ["SeaWorld & Busch Gardens", /seaworld|busch gardens|sesame place|aquatica/i, "light-dark(#0f8a7a,#4fd8c4)"],
+    ["Merlin", /legoland|alton towers|thorpe park|chessington|gardaland|heide park|peppa pig/i, "light-dark(#c2266e,#ff7ab5)"],
+  ];
+  const OTHER = ["Independent", null, "light-dark(#6f45c9,#c3a2ff)"];
+  const groups = new Map();
+  for (const park of parkList) {
+    const op = OPERATORS.find(([, re]) => re.test(park)) || OTHER;
+    if (!groups.has(op)) groups.set(op, []);
+    groups.get(op).push(park);
+  }
+  const tilt = [-3, 2, -1.5, 3, -2.5, 1.5, 0, -2];
+  const coasterIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18c3-9 6-12 9-12s4 6 6 6 2-2 3-3"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>`;
+  let k = 0;
+  $("parks").innerHTML = [...groups].sort((a, b) => b[1].length - a[1].length).map(([[name, , colour], parks]) => `
+    <div class="stampgroup" style="--c:${colour}"><h4>${esc(name)} <span>${parks.length}</span></h4><div class="stamps">${
+      parks.sort().map(p => `<div class="stamp${k % 3 === 1 ? " round" : ""}" style="--r:${tilt[k++ % tilt.length]}deg"><div>${coasterIcon}<b>${esc(p)}</b><small>${esc(name === "Independent" ? "Visited" : name)}</small></div></div>`).join("")
+    }</div></div>`).join("");
 
   // been
   const V = M.been || {}, been = new Set(V.states || []);
