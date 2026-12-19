@@ -83,16 +83,6 @@
     ]
   },
 
-  "cards": {
-    "show": true,
-    "list": [
-      ["Chase", "Sapphire Preferred", 2019, "linear-gradient(135deg,#1d3b6b,#0f1d36)"],
-      ["American Express", "Gold Card", 2021, "linear-gradient(135deg,#c9a44c,#8a6b23)"],
-      ["Capital One", "Venture X", 2022, "linear-gradient(135deg,#2b2f36,#0e0f12)"],
-      ["Citi", "Double Cash", 2018, "linear-gradient(135deg,#3a7bd5,#2556a0)"]
-    ]
-  },
-
   "plays": [
     ["Hamilton", "Hollywood Pantages Theatre", "Los Angeles"],
     ["Waitress", "Landmark Theatre", "Syracuse"],

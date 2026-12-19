@@ -25,7 +25,7 @@ imports/letterboxd/      optional: drop your Letterboxd diary.csv here
 | Music | Spotify API | a Spotify app + 3 secrets |
 | Rollercoasters | LoopLog public rider passport | your LoopLog username in `looplog` |
 
-Travel (Been and frequent spots), rollercoasters, homes, cards, plays, film favourites and the reading goal have no public API. They live in `manual.json`. Edit that file on GitHub (pencil icon → Commit) and the site redeploys in about a minute.
+Travel (Been and frequent spots), rollercoasters, homes, plays, film favourites and the reading goal have no public API. They live in `manual.json`. Edit that file on GitHub (pencil icon → Commit) and the site redeploys in about a minute.
 
 Until a service is connected, its section shows the sample data from `manual.json` → `samples`, with a "Sample data" tag.
 

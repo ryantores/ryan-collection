@@ -207,12 +207,6 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .box .w{display:flex;gap:3px}.box .w i{width:16px;height:6px;border-radius:3px;background:var(--line)}.box .w i.on{background:var(--plum)}
 @media(prefers-color-scheme:dark){.box .w i.on{background:var(--butter)}}
 
-.wallet{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
-.cc{aspect-ratio:1.586;border-radius:14px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px rgba(0,0,0,.18);position:relative;overflow:hidden}
-.cc::after{content:"";position:absolute;right:-20%;top:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12)}
-.cc .chip{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,#f3d98b,#b8913a)}
-.cc b{font:700 18px/1.15 Fraunces,Georgia,serif;position:relative}
-.cc small{font-size:13px;opacity:.85;position:relative}
 
 .progress{height:22px;background:var(--line);border-radius:11px;overflow:hidden;margin:14px 0 6px}
 .progress i{display:block;height:100%;background:var(--coral)}
@@ -290,7 +284,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="films" class="band" data-page="films">
   <div class="wrap">
-    <div class="head"><div><h2>Screen &amp; Stage</h2><p class="mute">Movies, TV and live theatre. Films come from my Letterboxd: everything I’ve watched, my all-time top 10 and my favourite directors.</p></div><a class="src" id="lb-link" href="#">Letterboxd profile</a></div>
+    <div class="head"><div><h2>Media</h2><p class="mute">Movies, TV and live theatre. Films come from my Letterboxd: everything I’ve watched, my all-time top 10 and my favourite directors.</p></div><a class="src" id="lb-link" href="#">Letterboxd profile</a></div>
     <div class="figs" id="filmfigs" style="margin-top:0"></div>
     <p class="mute small" id="lbnote" style="margin:10px 0 0"></p>
     <h3 id="favhead" style="margin-top:36px">Four favourites</h3>
@@ -354,12 +348,6 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </section>
 
-<section id="cards" class="band" data-page="cards">
-  <div class="wrap">
-    <div class="head"><div><h2>Card collection</h2><p class="mute">The wallet, by year opened. Names only, no numbers.</p></div></div>
-    <div class="wallet" id="wallet"></div>
-  </div>
-</section>
 
 <section id="books" class="band" data-page="books">
   <div class="wrap">
@@ -523,14 +511,12 @@ function render(M, A) {
   };
   const acc = M.accounts || {};
   // Shared with the headline numbers; each section below runs on its own so one problem can't blank the rest.
-  const showCards = M.cards?.show !== false;
   let per = {}, R = {}, C = {}, V = {}, states = 0, countries = 0, thisYear = [];
 
   try {
     // nav
-    if (!showCards) $("cards").remove();
-    $("navlinks").innerHTML = [["films","Screen & Stage"],["running","Activity"],["coasters","Coasters"],["been","Travel"],["lived","Homes"],["games","Board games"],["cards","Cards"],["books","Books"],["music","Music"]]
-      .filter(s => s[0] !== "cards" || showCards).map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
+    $("navlinks").innerHTML = [["running","Activity"],["been","Travel"],["music","Music"],["films","Media"],["coasters","Coasters"],["books","Books"],["lived","Homes"],["games","Board games"]]
+      .map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
     $("navlinks").insertAdjacentHTML("afterbegin", `<a href="#home">Home</a>`);
   } catch (e) { console.error("nav section:", e); }
 
@@ -721,10 +707,6 @@ function render(M, A) {
     $("gamebox").innerHTML = (G.list || []).slice(0, 24).map(g => `<div class="box"><b style="font:700 19px/1.15 Fraunces,Georgia,serif">${esc(g.n)}</b><span class="small mute">${esc(g.y || "")}${g.w ? ` · weight ${esc(g.w)}` : ""}</span>${g.w ? `<div class="w" aria-label="Weight ${esc(g.w)} of 5">${[1,2,3,4,5].map(k => `<i class="${g.w >= k-.5 ? "on" : ""}"></i>`).join("")}</div>` : ""}<span><b>${fmt(g.plays)}</b> plays</span>${safeUrl(g.img) ? `<img class="thumb" src="${safeUrl(g.img)}" alt="" loading="lazy">` : ""}</div>`).join("");
   } catch (e) { console.error("games section:", e); }
 
-  try {
-    // cards
-    if (showCards) $("wallet").innerHTML = [...(M.cards?.list || [])].sort((a,b) => a[2]-b[2]).map(([iss,n,y,bgc]) => `<div class="cc" style="background:${esc(bgc)}"><small>${esc(iss)}</small><div class="chip"></div><div><b>${esc(n)}</b><br><small>Since ${esc(y)}</small></div></div>`).join("");
-  } catch (e) { console.error("cards section:", e); }
 
   try {
     // books
@@ -777,8 +759,8 @@ function render(M, A) {
   try {
     // headline numbers
     $("statgrid").innerHTML = [
-      [per[YEAR] || 0, "films this year"], [fmt(R.count), "workouts this year"],     [fmt(C.count), "coasters ridden"], [(V.frequent || []).length, "frequent spots"], [countries, "countries"], [states, "states"],
-      [thisYear.length, "books this year"], [(M.plays || []).length, "shows seen"]
+      [fmt(R.count), "workouts this year"], [countries, "countries"], [states, "states"], [(V.frequent || []).length, "frequent spots"],
+      [per[YEAR] || 0, "films this year"], [(M.plays || []).length, "shows seen"], [fmt(C.count), "coasters ridden"], [thisYear.length, "books this year"]
     ].map(([n,l]) => `<a href="#${STAT_PAGES[l] || "home"}"><b>${n}</b><span>${l}</span></a>`).join("");
   } catch (e) { console.error("headline section:", e); }
 
