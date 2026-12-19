@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My logbook</title>
+<meta name="description" content="Films, runs, restaurants, rollercoasters, travel, board games, books, plays and music: everything I log, in one place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a1024);--ink:light-dark(#22142e,#f6eefa);--mute:light-dark(#6d5d78,#b9a8c6);
+--soft:light-dark(#fff0e8,#261734);--line:light-dark(#efdcd2,#3a2748);
+--coral:#ff6b4a;--plum:#2a1838;--butter:#ffd23f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+h1{font-size:clamp(40px,6.5vw,64px);font-weight:800}
+h2{font-size:clamp(32px,4.5vw,48px);font-weight:800}
+h3{font-size:20px;font-weight:600}
+a{color:inherit}
+img{max-width:100%}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.tag{display:inline-block;font:600 13px/1 "Instrument Sans",sans-serif;background:var(--butter);color:#22142e;padding:6px 10px;border-radius:999px;vertical-align:middle;margin-left:10px}
+
+#hero{background:var(--coral);color:#22142e;padding-bottom:0}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,4vw,48px);align-items:end}
+#hero p{font-size:clamp(17px,2vw,20px);max-width:34ch;margin:18px 0 0}
+#hero .note{font-size:14px;margin:14px 0 clamp(24px,4vw,56px);opacity:.8}
+#hero svg{display:block;width:100%;height:auto}
+@media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#hero .note{margin-bottom:8px}}
+
+nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
+nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+nav a{flex:none;text-decoration:none;padding:12px;min-height:44px;font-weight:600;font-size:15px}
+nav a:hover,nav a:focus-visible{background:var(--coral);color:#22142e;outline:none}
+
+#stats{background:var(--plum);color:#fff;padding-top:8px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px 20px}
+.stats b{display:block;font:800 clamp(34px,4.5vw,46px)/1 Fraunces,Georgia,serif;color:var(--butter)}
+.stats span{font-size:15px;opacity:.85}
+
+section.alt{background:var(--soft)}
+.head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:28px}
+.head p{margin:8px 0 0;max-width:60ch}
+.src{font-size:14px;color:var(--mute);text-decoration:none;border-bottom:1px solid currentColor}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
+.big{font:800 clamp(44px,6vw,64px)/1 Fraunces,Georgia,serif;color:var(--coral)}
+.figs{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:20px}
+.figs b{display:block;font:800 32px/1 Fraunces,Georgia,serif;color:var(--coral)}
+
+.bars{display:grid;gap:10px}
+.bar{display:grid;grid-template-columns:7.5em minmax(0,1fr) 3.5em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:14px;background:var(--coral);border-radius:0 7px 7px 0}
+.bar em{font-style:normal;text-align:end;font-variant-numeric:tabular-nums;color:var(--mute)}
+.vbars{display:flex;align-items:end;gap:6px;height:180px;border-bottom:2px solid var(--line)}
+.vbars div{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;font-size:13px;color:var(--mute)}
+.vbars i{display:block;width:100%;background:var(--coral);border-radius:4px 4px 0 0}
+.vbars i.hi{background:var(--butter)}
+.vbars div span{margin-top:4px}
+
+ol.rank,ul.plain{list-style:none;margin:0;padding:0}
+.rank li,.plain li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
+.rank .n{font:800 22px/1 Fraunces,Georgia,serif;width:1.6em;color:var(--mute)}
+.score{font:800 20px/1 Fraunces,Georgia,serif;background:var(--plum);color:#fff;padding:8px 10px;border-radius:999px;min-width:3.2em;text-align:center}
+.score.g{background:#1f9d6b}.score.y{background:#e0a800;color:#22142e}
+.stars{color:var(--coral);letter-spacing:1px;white-space:nowrap}
+.thumb{width:44px;height:44px;border-radius:6px;object-fit:cover;background:var(--line);display:block}
+
+.posters{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:16px}
+.poster{aspect-ratio:2/3;border-radius:6px;padding:12px;display:flex;flex-direction:column;justify-content:end;color:#fff;box-shadow:0 6px 0 rgba(0,0,0,.12);position:relative;overflow:hidden}
+.poster::before{content:"";position:absolute;inset:auto -30% 45% auto;width:90%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.16)}
+.poster img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1}
+.poster b{font:700 17px/1.1 Fraunces,Georgia,serif;position:relative}
+.poster small{position:relative;opacity:.85;font-size:13px}
+.cap{font-size:14px;margin-top:6px;line-height:1.3}
+.cap a{text-decoration:none}
+
+.tiles{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:4px;max-width:620px}
+.tiles div{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(10px,1.6vw,13px);font-weight:700;border-radius:4px;background:var(--line);color:var(--mute)}
+.tiles div.on{background:var(--coral);color:#22142e}
+.tiles div.home{background:var(--plum);color:var(--butter)}
+@media(prefers-color-scheme:dark){.tiles div.home{background:var(--butter);color:var(--plum)}}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.chips span{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:14px}
+
+.timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.stop{padding:20px 20px 20px 0;border-top:6px solid var(--coral);position:relative}
+.stop::before{content:"";position:absolute;top:-13px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--coral)}
+.stop.now{border-top-color:var(--butter)}.stop.now::before{border-color:var(--butter)}
+.stop b{display:block;font:800 26px/1.1 Fraunces,Georgia,serif;margin-top:8px}
+
+.games{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px}
+.box{border-radius:8px;padding:16px;background:var(--bg);border:2px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-content:start}
+.box > *{grid-column:1}.box .thumb{grid-column:2;grid-row:1/span 3;width:64px;height:64px}
+.box .w{display:flex;gap:3px}.box .w i{width:16px;height:6px;border-radius:3px;background:var(--line)}.box .w i.on{background:var(--plum)}
+@media(prefers-color-scheme:dark){.box .w i.on{background:var(--butter)}}
+
+.wallet{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px}
+.cc{aspect-ratio:1.586;border-radius:14px;padding:18px;color:#fff;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 10px 24px rgba(0,0,0,.18);position:relative;overflow:hidden}
+.cc::after{content:"";position:absolute;right:-20%;top:-40%;width:70%;aspect-ratio:1;border-radius:50%;background:rgba(255,255,255,.12)}
+.cc .chip{width:40px;height:30px;border-radius:6px;background:linear-gradient(135deg,#f3d98b,#b8913a)}
+.cc b{font:700 18px/1.15 Fraunces,Georgia,serif;position:relative}
+.cc small{font-size:13px;opacity:.85;position:relative}
+
+.progress{height:22px;background:var(--line);border-radius:11px;overflow:hidden;margin:14px 0 6px}
+.progress i{display:block;height:100%;background:var(--coral)}
+.covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
+.covers .poster{padding:8px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.covers .poster b{font-size:13px}
+
+.bills{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
+.bill{background:#fff;color:#22142e;border:1px solid #d9d2c6;border-radius:4px;overflow:hidden}
+.bill .top{background:#f4c20d;color:#111;font-weight:800;font-size:14px;padding:6px 10px}
+.bill .body{padding:12px 10px 14px}
+.bill b{display:block;font:800 19px/1.1 Fraunces,Georgia,serif}
+
+#music{background:var(--plum);color:#fff}
+#music .mute,#music .src{color:#cbb9d8}
+#music .bar i{background:var(--butter)}
+#music .bar em{color:#cbb9d8}
+#music .plain li,#music .rank li{border-color:#47305a}
+#music .big{color:var(--butter)}
+.artists{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px}
+.artists a,.artists div{text-decoration:none;font-size:14px;font-weight:600;text-align:center;line-height:1.25}
+.artists .pic{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#47305a;display:grid;place-items:center;margin-bottom:6px;font:800 28px Fraunces,Georgia,serif;color:var(--butter)}
+
+footer{background:var(--coral);color:#22142e}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#train{display:none}}
+</style>
+</head>
+<body>
+
+<header id="hero" class="band">
+  <div class="wrap">
+    <div>
+      <h1>Everything I’ve been logging</h1>
+      <p>Films, miles, meals, coasters, countries, books, shows and songs: the running tally of what I love, kept in one place.</p>
+      <p class="note" id="note"></p>
+    </div>
+    <svg viewBox="0 0 640 420" role="img" aria-label="Illustration of a rollercoaster loop over hills at sunset">
+      <defs>
+        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
+        <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2d5f"/><stop offset="1" stop-color="#2a1838"/></linearGradient>
+      </defs>
+      <rect width="640" height="420" fill="url(#sky)"/>
+      <circle cx="470" cy="150" r="70" fill="#fff3c4"/>
+      <circle cx="470" cy="150" r="96" fill="#fff3c4" opacity=".25"/>
+      <path d="M0 290 Q120 220 240 270 T480 250 T640 240 V420 H0Z" fill="#f08a6e"/>
+      <g fill="#c4566a">
+        <rect x="40" y="236" width="26" height="70"/><rect x="70" y="214" width="20" height="92"/><rect x="94" y="246" width="30" height="60"/>
+        <path d="M128 306 V236 L146 220 L164 236 V306Z"/><rect x="560" y="226" width="22" height="80"/><rect x="586" y="246" width="34" height="60"/>
+      </g>
+      <path d="M0 330 Q160 270 320 320 T640 300 V420 H0Z" fill="#a0436a"/>
+      <g stroke="#2a1838" stroke-width="4">
+        <line x1="210" y1="200" x2="210" y2="350"/><line x1="290" y1="270" x2="290" y2="350"/>
+        <line x1="420" y1="230" x2="420" y2="350"/><line x1="500" y1="160" x2="500" y2="350"/>
+        <line x1="130" y1="140" x2="130" y2="350"/><line x1="560" y1="250" x2="560" y2="350"/>
+      </g>
+      <path id="track" d="M20 300 C70 300 90 110 130 110 C175 110 180 230 240 250 C300 270 330 260 360 230 C400 180 430 120 380 110 C330 100 330 190 380 210 C440 235 470 140 500 130 C540 120 560 250 640 260" fill="none" stroke="#2a1838" stroke-width="9" stroke-linecap="round"/>
+      <path d="M20 300 C70 300 90 110 130 110 C175 110 180 230 240 250 C300 270 330 260 360 230 C400 180 430 120 380 110 C330 100 330 190 380 210 C440 235 470 140 500 130 C540 120 560 250 640 260" fill="none" stroke="#ffd23f" stroke-width="2" stroke-dasharray="2 10"/>
+      <g id="train">
+        <rect x="-26" y="-14" width="22" height="14" rx="4" fill="#ff6b4a" stroke="#2a1838" stroke-width="3"/>
+        <rect x="0" y="-14" width="22" height="14" rx="4" fill="#ff6b4a" stroke="#2a1838" stroke-width="3"/>
+        <animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#track"/></animateMotion>
+      </g>
+      <path d="M0 370 Q200 330 400 365 T640 350 V420 H0Z" fill="url(#hill)"/>
+      <path d="M560 352 v-46" stroke="#2a1838" stroke-width="3"/><path d="M561 306 l28 9 -28 9Z" fill="#ffd23f"/>
+      <text x="572" y="300" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700" fill="#2a1838" text-anchor="middle">next stop</text>
+    </svg>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="scroll" id="navlinks"></div></nav>
+
+<section id="stats" class="band"><div class="wrap stats" id="statgrid"></div></section>
+
+<section id="films" class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>Films</h2><p class="mute">From my Letterboxd diary. Four favourites, then the latest watches.</p></div><a class="src" id="lb-link" href="#">Letterboxd profile</a></div>
+    <h3>Four favourites</h3>
+    <div class="posters" id="fav4" style="margin:14px 0 36px"></div>
+    <div class="cols">
+      <div><h3 style="margin-bottom:14px">Recently watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))"></div></div>
+      <div><h3 style="margin-bottom:12px">Films logged per year</h3><div class="vbars" id="filmyears"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="running" class="band alt">
+  <div class="wrap">
+    <div class="head"><div><h2>Running</h2><p class="mute">Synced from Strava (my Garmin uploads there): kilometres each month this year.</p></div><a class="src" id="strava-link" href="#">Strava profile</a></div>
+    <div class="cols">
+      <div><div class="vbars" id="runmonths"></div><p class="small mute">Kilometres per month, best month in yellow</p><div class="figs" id="runfigs"></div></div>
+      <div><h3 style="margin-bottom:4px">Personal bests</h3><ul class="plain" id="prs"></ul>
+        <h3 style="margin:28px 0 4px">Latest runs</h3><ul class="plain" id="recentruns"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="food" class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>Restaurants</h2><p class="mute">Ranked in Beli. Scores out of 10, set by head-to-head comparisons.</p></div></div>
+    <div class="cols">
+      <div><h3 style="margin-bottom:4px">Top of the list</h3><ol class="rank" id="beli"></ol></div>
+      <div><h3 style="margin-bottom:12px">Cuisines ranked most</h3><div class="bars" id="cuisines"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="coasters" class="band alt">
+  <div class="wrap">
+    <div class="head"><div><h2>Rollercoasters</h2><p class="mute">My top ten, with how tall each one is.</p></div></div>
+    <div class="cols">
+      <div><ol class="rank" id="coasterlist"></ol></div>
+      <div><h3 style="margin-bottom:12px">Height in feet</h3><div class="bars" id="coasterh"></div>
+        <h3 style="margin:28px 0 4px">Parks visited</h3><div class="chips" id="parks"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="been" class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>Places I’ve been</h2><p class="mute">From the Been app: states in coral, home state in plum.</p></div></div>
+    <div class="cols">
+      <div><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><p class="small mute" id="statecount"></p></div>
+      <div><p><span class="big" id="countrycount"></span> <span class="mute">countries</span></p><div id="continents"></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="lived" class="band alt">
+  <div class="wrap">
+    <div class="head"><div><h2>Where I’ve lived</h2><p class="mute">Every place I’ve called home, in order.</p></div></div>
+    <div class="timeline" id="homes"></div>
+  </div>
+</section>
+
+<section id="games" class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>Board games</h2><p class="mute">My BoardGameGeek collection, sorted by plays. Bars show the BGG weight, from light to heavy.</p></div><a class="src" id="bgg-link" href="#">BGG collection</a></div>
+    <div class="games" id="gamebox"></div>
+  </div>
+</section>
+
+<section id="cards" class="band alt">
+  <div class="wrap">
+    <div class="head"><div><h2>Card collection</h2><p class="mute">The wallet, by year opened. Names only, no numbers.</p></div></div>
+    <div class="wallet" id="wallet"></div>
+  </div>
+</section>
+
+<section id="books" class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>Books</h2><p class="mute">From Goodreads: this year’s reading challenge and the shelf so far.</p></div><a class="src" id="gr-link" href="#">Goodreads profile</a></div>
+    <div class="cols">
+      <div><p><span class="big" id="bookdone"></span> <span class="mute" id="booksof"></span></p><div class="progress"><i id="bookbar"></i></div><p class="small mute" id="bookpace"></p>
+        <h3 style="margin:24px 0 4px">Currently reading</h3><ul class="plain" id="reading"></ul></div>
+      <div><h3 style="margin-bottom:12px" id="covershead">Read this year</h3><div class="covers" id="covers"></div><ul class="plain" id="booklist" style="margin-top:12px"></ul></div>
+    </div>
+  </div>
+</section>
+
+<section id="plays" class="band alt">
+  <div class="wrap">
+    <div class="head"><div><h2>Plays and musicals</h2><p class="mute">Every show I’ve seen live, newest first.</p></div></div>
+    <div class="bills" id="bills"></div>
+  </div>
+</section>
+
+<section id="music" class="band">
+  <div class="wrap">
+    <div class="head"><div><h2>On repeat</h2><p class="mute">From Spotify: my most-played artists and songs over the last six months.</p></div><a class="src" id="sp-link" href="#">Spotify profile</a></div>
+    <div class="artists" id="artists" style="margin-bottom:36px"></div>
+    <div class="cols">
+      <div><h3 style="margin-bottom:4px">Top songs</h3><ol class="rank" id="tracks"></ol></div>
+      <div><p id="minutesline"><span class="big" id="minutes"></span> <span class="mute" id="minuteslabel">minutes listened</span></p>
+        <h3 style="margin:24px 0 12px">Genres I keep coming back to</h3><div class="bars" id="genres"></div></div>
+    </div>
+  </div>
+</section>
+
+<footer class="band">
+  <div class="wrap">
+    <h3>Thanks for stopping by</h3>
+    <p style="margin:8px 0 0" id="updated"></p>
+  </div>
+</footer>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const safeUrl = u => /^https:\/\//.test(u || "") ? esc(u) : "";
+const fmt = n => Number(n || 0).toLocaleString("en-US");
+const stars = r => r ? "★".repeat(Math.floor(r)) + (r % 1 ? "½" : "") : "";
+const PAL = ["#c2563f","#3d7ea6","#c9577a","#3c5a3a","#b3762b","#6a3d6a","#2b6d8f","#5a4a3a"];
+const col = s => PAL[[...String(s)].reduce((a,c) => a + c.charCodeAt(0), 0) % PAL.length];
+const day = s => { const [y,m,d] = String(s).split("-").map(Number); return y && m && d ? new Date(y, m-1, d).toLocaleDateString("en-US", {month:"short", day:"numeric"}) : ""; };
+const YEAR = new Date().getFullYear();
+
+const bars = (rows, unit = "") => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.map(([l,v]) => `<div class="bar"><span>${esc(l)}</span><i style="width:${v/m*100}%"></i><em>${fmt(v)}${unit}</em></div>`).join(""); };
+const vbars = rows => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.map(([l,v]) => `<div title="${esc(l)}: ${fmt(v)}"><small>${v ? fmt(Math.round(v)) : ""}</small><i class="${v && v===m ? "hi" : ""}" style="height:${v/m*80}%"></i><span>${esc(l)}</span></div>`).join(""); };
+const poster = (title, sub, img) => `<div class="poster" style="background:${col(title)}">${safeUrl(img) ? `<img src="${safeUrl(img)}" alt="${esc(title)}" loading="lazy">` : ""}<b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
+const link = (id, url) => { const a = $(id); if (safeUrl(url)) a.href = url; else a.remove(); };
+
+const load = p => fetch(p, {cache: "no-store"}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+
+function render(M, A) {
+  const S = M.samples || {}, samples = [];
+  // Use synced data when that service is connected, otherwise the sample block.
+  const pick = (key, section) => {
+    if (A[key] && A[key].synced) return A[key];
+    samples.push(section);
+    const h = document.querySelector(`#${section} h2`);
+    if (h) h.insertAdjacentHTML("beforeend", `<span class="tag">Sample data</span>`);
+    return S[key] || {};
+  };
+  const acc = M.accounts || {};
+
+  // nav
+  const showCards = M.cards?.show !== false;
+  if (!showCards) $("cards").remove();
+  $("navlinks").innerHTML = [["films","Films"],["running","Running"],["food","Restaurants"],["coasters","Coasters"],["been","Travel"],["lived","Homes"],["games","Board games"],["cards","Cards"],["books","Books"],["plays","Plays"],["music","Music"]]
+    .filter(s => s[0] !== "cards" || showCards).map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
+
+  // links
+  const lb = acc.letterboxd && `https://letterboxd.com/${encodeURIComponent(acc.letterboxd)}/`;
+  const bg = acc.bgg && `https://boardgamegeek.com/collection/user/${encodeURIComponent(acc.bgg)}`;
+  link("lb-link", lb); link("gr-link", acc.goodreads_profile); link("bgg-link", bg); link("strava-link", acc.strava_profile); link("sp-link", acc.spotify_profile);
+
+  // films
+  const F = pick("films", "films"), hist = F.history || [];
+  const per = {};
+  hist.forEach(e => { const y = +String(e.d).slice(0,4); if (y) per[y] = (per[y] || 0) + 1; });
+  Object.entries(M.films?.perYear || {}).forEach(([y,n]) => per[y] = Math.max(per[y] || 0, n));
+  const posterOf = t => (hist.find(e => e.t === t && e.poster) || {}).poster;
+  $("fav4").innerHTML = (M.films?.favourites || []).map(([t,y]) => poster(t, y, posterOf(t))).join("");
+  $("diary").innerHTML = hist.slice(0, 8).map(e => `<div>${poster(e.t, e.y, e.poster)}<div class="cap"><span class="stars">${stars(e.r)}</span><br><span class="mute">${day(e.d)}</span></div></div>`).join("");
+  $("filmyears").innerHTML = vbars(Array.from({length: 6}, (_, i) => YEAR - 5 + i).map(y => [y, per[y] || 0]));
+
+  // running
+  const R = pick("running", "running"), mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  $("runmonths").innerHTML = vbars((R.months || []).map((v,i) => [mon[i], v]));
+  $("runfigs").innerHTML = [[fmt(R.ytdKm), "km this year"], [fmt(R.runs), "runs this year"], R.allTimeKm ? [fmt(R.allTimeKm), "km all time"] : null]
+    .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
+  $("prs").innerHTML = (M.running?.prs || []).map(([d,t]) => `<li><span></span><span>${esc(d)}</span><b style="font:800 22px/1 Fraunces,Georgia,serif">${esc(t)}</b></li>`).join("");
+  $("recentruns").innerHTML = (R.recent || []).map(r => `<li><span class="mute small">${day(r.d)}</span><span>${esc(r.name)}</span><span><b>${esc(r.km)} km</b> <span class="mute small">${esc(r.pace)}</span></span></li>`).join("");
+
+  // beli
+  const B = M.beli || {}, sc = s => s >= 9 ? "g" : s >= 7 ? "y" : "";
+  $("beli").innerHTML = (B.top || []).map(([n,d,s],i) => `<li><span class="n">${i+1}</span><span><b>${esc(n)}</b><br><span class="small mute">${esc(d)}</span></span><span class="score ${sc(s)}">${Number(s).toFixed(1)}</span></li>`).join("");
+  $("cuisines").innerHTML = bars(B.cuisines || []);
+
+  // coasters
+  const C = M.coasters || {};
+  $("coasterlist").innerHTML = (C.top || []).map(([n,p],i) => `<li><span class="n">${i+1}</span><span><b>${esc(n)}</b><br><span class="small mute">${esc(p)}</span></span><span></span></li>`).join("");
+  $("coasterh").innerHTML = bars((C.top || []).map(([n,,h]) => [n,h]), " ft");
+  $("parks").innerHTML = (C.parks || []).map(p => `<span>${esc(p)}</span>`).join("");
+
+  // been
+  const V = M.been || {}, been = new Set(V.states || []);
+  const grid = "AK0,0 ME11,0 WI6,1 VT10,1 NH11,1 WA1,2 ID2,2 MT3,2 ND4,2 MN5,2 IL6,2 MI7,2 NY9,2 MA10,2 OR1,3 NV2,3 WY3,3 SD4,3 IA5,3 IN6,3 OH7,3 PA8,3 NJ9,3 CT10,3 RI11,3 CA1,4 UT2,4 CO3,4 NE4,4 MO5,4 KY6,4 WV7,4 VA8,4 MD9,4 DE10,4 AZ2,5 NM3,5 KS4,5 AR5,5 TN6,5 NC7,5 SC8,5 DC9,5 OK4,6 LA5,6 MS6,6 AL7,6 GA8,6 HI0,7 TX4,7 FL9,7".split(" ");
+  $("usmap").innerHTML = grid.map(g => { const s = g.slice(0,2), [c,r] = g.slice(2).split(",").map(Number); const cls = s === V.home ? "home" : been.has(s) ? "on" : ""; return `<div class="${cls}" style="grid-column:${c+1};grid-row:${r+1}" title="${s}">${s}</div>`; }).join("");
+  const states = [...been].filter(s => s !== "DC").length;
+  $("statecount").textContent = `${states} of 50 states${been.has("DC") ? ", plus DC" : ""}`;
+  const countries = Object.values(V.countries || {}).flat().length;
+  $("countrycount").textContent = countries;
+  $("continents").innerHTML = Object.entries(V.countries || {}).map(([k,v]) => `<h3 style="margin-top:18px">${esc(k)} <span class="mute small">${v.length}</span></h3><div class="chips">${v.map(c => `<span>${esc(c)}</span>`).join("")}</div>`).join("");
+
+  // homes
+  $("homes").innerHTML = (M.homes || []).map(([y,p,n],i,a) => `<div class="stop ${i === a.length-1 ? "now" : ""}"><span class="small mute">${esc(y)}</span><b>${esc(p)}</b><span>${esc(n)}</span></div>`).join("");
+
+  // games
+  const G = pick("games", "games");
+  $("gamebox").innerHTML = (G.list || []).slice(0, 24).map(g => `<div class="box"><b style="font:700 19px/1.15 Fraunces,Georgia,serif">${esc(g.n)}</b><span class="small mute">${esc(g.y || "")}${g.w ? ` · weight ${esc(g.w)}` : ""}</span>${g.w ? `<div class="w" aria-label="Weight ${esc(g.w)} of 5">${[1,2,3,4,5].map(k => `<i class="${g.w >= k-.5 ? "on" : ""}"></i>`).join("")}</div>` : ""}<span><b>${fmt(g.plays)}</b> plays</span>${safeUrl(g.img) ? `<img class="thumb" src="${safeUrl(g.img)}" alt="" loading="lazy">` : ""}</div>`).join("");
+
+  // cards
+  if (showCards) $("wallet").innerHTML = [...(M.cards?.list || [])].sort((a,b) => a[2]-b[2]).map(([iss,n,y,bgc]) => `<div class="cc" style="background:${esc(bgc)}"><small>${esc(iss)}</small><div class="chip"></div><div><b>${esc(n)}</b><br><small>Since ${esc(y)}</small></div></div>`).join("");
+
+  // books
+  const K = pick("books", "books"), kh = K.history || [];
+  const thisYear = kh.filter(e => String(e.d).startsWith(String(YEAR)));
+  const goal = M.books?.goal || 0, pct = goal ? Math.min(100, thisYear.length / goal * 100) : 0;
+  $("bookdone").textContent = thisYear.length;
+  $("booksof").textContent = goal ? `of ${goal} books this year` : "books this year";
+  $("bookbar").style.width = pct + "%";
+  $("bookpace").textContent = goal ? `${Math.round(pct)}% of the reading challenge` : "";
+  const bookRow = e => `<li>${safeUrl(e.cover) ? `<img class="thumb" src="${safeUrl(e.cover)}" alt="" loading="lazy">` : "<span></span>"}<span><b>${esc(e.t)}</b><br><span class="small mute">${esc(e.a)}</span></span><span class="stars">${stars(e.r)}</span></li>`;
+  $("reading").innerHTML = (K.current || []).map(bookRow).join("") || `<li><span></span><span class="mute">Between books</span><span></span></li>`;
+  const shelf = thisYear.length ? thisYear : kh.slice(0, 12);
+  if (!thisYear.length) $("covershead").textContent = "Recently read";
+  $("covers").innerHTML = shelf.slice(0, 12).map(e => poster(e.t, "", e.cover)).join("");
+  $("booklist").innerHTML = shelf.slice(0, 5).map(bookRow).join("");
+
+  // plays
+  $("bills").innerHTML = (M.plays || []).map(([t,v,d]) => `<div class="bill"><div class="top">PLAYBILL</div><div class="body"><b>${esc(t)}</b><span style="font-size:14px">${esc(v)}</span><br><span style="font-size:14px;color:#6d5d78">${esc(d)}</span></div></div>`).join("");
+
+  // music
+  const P = pick("spotify", "music");
+  $("artists").innerHTML = (P.artists || []).slice(0, 12).map((a,i) => { const pic = safeUrl(a.img) ? `<img class="pic" src="${safeUrl(a.img)}" alt="" loading="lazy">` : `<span class="pic">${i+1}</span>`; return safeUrl(a.url) ? `<a href="${safeUrl(a.url)}">${pic}${esc(a.n)}</a>` : `<div>${pic}${esc(a.n)}</div>`; }).join("");
+  $("tracks").innerHTML = (P.tracks || []).map((t,i) => `<li><span class="n">${i+1}</span><span><b>${esc(t.n)}</b><br><span class="small mute">${esc(t.a)}</span></span>${safeUrl(t.img) ? `<img class="thumb" src="${safeUrl(t.img)}" alt="" loading="lazy">` : "<span></span>"}</li>`).join("");
+  $("genres").innerHTML = bars(P.genres || []);
+  if (M.spotify?.minutes) { $("minutes").textContent = fmt(M.spotify.minutes); $("minuteslabel").textContent = `minutes listened${M.spotify.minutesNote ? `, ${M.spotify.minutesNote}` : ""}`; }
+  else $("minutesline").remove();
+
+  // headline numbers
+  $("statgrid").innerHTML = [
+    [per[YEAR] || 0, "films this year"], [fmt(R.ytdKm), "km run this year"], [fmt(B.total), "restaurants ranked"],
+    [fmt(C.count), "coasters ridden"], [countries, "countries"], [states, "states"],
+    [thisYear.length, "books this year"], [(M.plays || []).length, "shows seen"]
+  ].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+
+  // notes
+  $("note").textContent = M.sample ? "Some entries are still samples while I fill in my real logs." :
+    samples.length ? "Sections marked “sample data” aren’t connected yet." : "";
+  const synced = Object.values(A).map(s => s && s.synced).filter(Boolean).sort().pop();
+  $("updated").textContent = synced ? `Last synced ${new Date(synced).toLocaleString("en-US", {month:"long", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit"})}.` : (M.updated ? `Updated ${M.updated}.` : "");
+}
+
+Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => render(M, A)).catch(e => {
+  console.error(e);
+  $("note").textContent = "Something went wrong loading my logs. Try refreshing.";
+});
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,292 @@
+#!/usr/bin/env python3
+"""Pull the latest data from each connected service into site/data/auto.json.
+
+Runs on a schedule in GitHub Actions. You can also run it yourself:
+    python3 scripts/fetch_data.py            # update site/data/auto.json
+    python3 scripts/fetch_data.py --dry-run  # just print what it found
+
+Usernames come from "accounts" in site/data/manual.json.
+Keys for Strava, Spotify and BGG come from environment variables (GitHub secrets).
+A section that isn't set up, or that fails, keeps its previous data.
+Uses only the Python standard library, so there is nothing to install.
+"""
+import base64
+import csv
+import datetime as dt
+import json
+import os
+import re
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+from email.utils import parsedate_to_datetime
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parent.parent
+MANUAL = ROOT / "site/data/manual.json"
+AUTO = ROOT / "site/data/auto.json"
+IMPORTS = ROOT / "imports"
+UA = "personal-logbook-sync/1.0"
+YEAR = dt.date.today().year
+DRY = "--dry-run" in sys.argv
+
+
+def warn(msg):
+    print(f"::warning::{msg}" if os.environ.get("GITHUB_ACTIONS") else f"warning: {msg}")
+
+
+def http(url, data=None, headers=None, tries=4):
+    """GET (or POST when data is given), retrying on rate limits and BGG's 'queued' replies."""
+    hdrs = {"User-Agent": UA, **(headers or {})}
+    body = urllib.parse.urlencode(data).encode() if data is not None else None
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, data=body, headers=hdrs), timeout=30) as r:
+                if r.status == 202:  # BGG: "your request is queued, try again shortly"
+                    time.sleep(5 * (i + 1))
+                    continue
+                return r.read()
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and i < tries - 1:
+                time.sleep(5 * (i + 1))
+                continue
+            raise RuntimeError(f"HTTP {e.code} from {url.split('?')[0]}") from None
+    raise RuntimeError(f"no answer from {url.split('?')[0]} after {tries} tries")
+
+
+def getjson(url, **kw):
+    return json.loads(http(url, **kw))
+
+
+def save_rotated(name, value):
+    """Strava and Spotify may hand back a new refresh token. Save it so the workflow can store it."""
+    if not value or value == os.environ.get(name):
+        return
+    folder = Path(os.environ.get("RUNNER_TEMP") or ROOT / ".tokens") / "rotated"
+    folder.mkdir(parents=True, exist_ok=True)
+    (folder / name).write_text(value)
+    if os.environ.get("HAS_PAT") != "true":
+        warn(f"{name} changed. Add a GH_PAT secret (see README) so it is saved automatically, "
+             f"or run scripts/get_token.py again if this sync starts failing.")
+
+
+def num(s, kind=float):
+    try:
+        return kind(s)
+    except (TypeError, ValueError):
+        return None
+
+
+# ---------- Letterboxd: public RSS feed (last ~50 diary entries) + optional one-time export ----------
+LB = {"lb": "https://letterboxd.com"}
+
+
+def letterboxd(user, old):
+    key = lambda e: f'{e["t"]}|{e.get("y")}|{e.get("d")}'
+    hist = {key(e): e for e in old.get("history", [])}
+
+    export = IMPORTS / "letterboxd" / "diary.csv"
+    if export.exists():
+        with export.open(encoding="utf-8") as f:
+            for row in csv.DictReader(f):
+                e = {"t": row.get("Name", ""), "y": num(row.get("Year"), int),
+                     "d": row.get("Watched Date") or row.get("Date") or "",
+                     "r": num(row.get("Rating")), "url": row.get("Letterboxd URI", "")}
+                if e["t"]:
+                    hist.setdefault(key(e), e)
+
+    root = ET.fromstring(http(f"https://letterboxd.com/{urllib.parse.quote(user)}/rss/"))
+    for it in root.iter("item"):
+        title = it.findtext("lb:filmTitle", namespaces=LB)
+        if not title:  # lists and other non-diary items
+            continue
+        poster = re.search(r'<img src="([^"]+)"', it.findtext("description") or "")
+        e = {"t": title, "y": num(it.findtext("lb:filmYear", namespaces=LB), int),
+             "d": it.findtext("lb:watchedDate", namespaces=LB) or "",
+             "r": num(it.findtext("lb:memberRating", namespaces=LB)),
+             "url": it.findtext("link") or "", "poster": poster.group(1) if poster else ""}
+        prev = hist.get(key(e), {})
+        hist[key(e)] = {**prev, **{k: v for k, v in e.items() if v not in (None, "")}}
+
+    return {"history": sorted(hist.values(), key=lambda e: e.get("d") or "", reverse=True)}
+
+
+# ---------- Goodreads: shelf RSS feeds (the link carries a personal key) ----------
+def goodreads(feed, old):
+    """feed is the RSS link copied from your Goodreads "My Books" page."""
+    parts = urllib.parse.urlparse(feed)
+    if "list_rss" not in parts.path:
+        raise RuntimeError("goodreads_rss should be the RSS link from your My Books page (it contains list_rss)")
+    query = {k: v for k, v in urllib.parse.parse_qsl(parts.query) if k != "shelf"}
+
+    def shelf(name):
+        url = parts._replace(query=urllib.parse.urlencode({**query, "shelf": name})).geturl()
+        root = ET.fromstring(http(url))
+        for it in root.iter("item"):
+            read_at = (it.findtext("user_read_at") or "").strip()
+            try:
+                d = parsedate_to_datetime(read_at).date().isoformat() if read_at else ""
+            except (TypeError, ValueError):
+                d = ""
+            yield {"t": (it.findtext("title") or "").strip(), "a": (it.findtext("author_name") or "").strip(),
+                   "r": num(it.findtext("user_rating"), int) or None, "d": d,
+                   "cover": it.findtext("book_large_image_url") or it.findtext("book_image_url") or "",
+                   "url": it.findtext("link") or ""}
+
+    key = lambda e: f'{e["t"]}|{e["a"]}'
+    hist = {key(e): e for e in old.get("history", [])}
+    for e in shelf("read"):
+        hist[key(e)] = e
+    return {"history": sorted(hist.values(), key=lambda e: e.get("d") or "", reverse=True),
+            "current": list(shelf("currently-reading"))}
+
+
+# ---------- Strava: official API ----------
+RUN_TYPES = {"Run", "TrailRun", "VirtualRun"}
+
+
+def strava(old):
+    cid, secret, refresh = (os.environ.get(k) for k in ("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"))
+    tok = getjson("https://www.strava.com/oauth/token", data={
+        "client_id": cid, "client_secret": secret, "grant_type": "refresh_token", "refresh_token": refresh})
+    save_rotated("STRAVA_REFRESH_TOKEN", tok.get("refresh_token"))
+    auth = {"Authorization": f"Bearer {tok['access_token']}"}
+    api = "https://www.strava.com/api/v3"
+
+    after = int(dt.datetime(YEAR, 1, 1, tzinfo=dt.timezone.utc).timestamp()) - 14 * 3600
+    acts, page = [], 1
+    while True:
+        batch = getjson(f"{api}/athlete/activities?after={after}&per_page=200&page={page}", headers=auth)
+        acts += batch
+        if len(batch) < 200:
+            break
+        page += 1
+
+    runs = [a for a in acts if (a.get("sport_type") or a.get("type")) in RUN_TYPES
+            and a.get("start_date_local", "").startswith(str(YEAR))]
+    months = [0.0] * 12
+    for a in runs:
+        months[int(a["start_date_local"][5:7]) - 1] += a["distance"] / 1000
+
+    def pace(a):
+        km = a["distance"] / 1000
+        if not km:
+            return ""
+        s = a["moving_time"] / km
+        return f"{int(s // 60)}:{int(s % 60):02d}/km"
+
+    out = {"year": YEAR, "months": [round(m, 1) for m in months], "ytdKm": round(sum(months)), "runs": len(runs),
+           "recent": [{"name": a.get("name", "Run"), "d": a["start_date_local"][:10],
+                       "km": round(a["distance"] / 1000, 1), "pace": pace(a)}
+                      for a in sorted(runs, key=lambda a: a["start_date_local"], reverse=True)[:5]]}
+    try:
+        me = getjson(f"{api}/athlete", headers=auth)
+        stats = getjson(f"{api}/athletes/{me['id']}/stats", headers=auth)
+        out["allTimeKm"] = round(stats["all_run_totals"]["distance"] / 1000)
+    except Exception as e:  # all-time total is a nice-to-have
+        warn(f"strava all-time total: {e}")
+        if "allTimeKm" in old:
+            out["allTimeKm"] = old["allTimeKm"]
+    return out
+
+
+# ---------- Spotify: official API ----------
+def spotify(old):
+    cid, secret, refresh = (os.environ.get(k) for k in ("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"))
+    basic = base64.b64encode(f"{cid}:{secret}".encode()).decode()
+    tok = getjson("https://accounts.spotify.com/api/token",
+                  data={"grant_type": "refresh_token", "refresh_token": refresh},
+                  headers={"Authorization": f"Basic {basic}"})
+    save_rotated("SPOTIFY_REFRESH_TOKEN", tok.get("refresh_token"))
+    auth = {"Authorization": f"Bearer {tok['access_token']}"}
+    get = lambda path: getjson(f"https://api.spotify.com/v1/{path}", headers=auth)
+    pic = lambda imgs: (imgs[1] if len(imgs) > 1 else imgs[0])["url"] if imgs else ""
+
+    artists = get("me/top/artists?time_range=medium_term&limit=20").get("items", [])
+    tracks = get("me/top/tracks?time_range=medium_term&limit=10").get("items", [])
+    genres = {}
+    for a in artists:
+        for g in a.get("genres", []):
+            genres[g] = genres.get(g, 0) + 1
+    return {
+        "artists": [{"n": a["name"], "img": pic(a.get("images", [])), "url": a.get("external_urls", {}).get("spotify", "")}
+                    for a in artists[:12]],
+        "genres": sorted(genres.items(), key=lambda kv: -kv[1])[:6],
+        "tracks": [{"n": t["name"], "a": ", ".join(x["name"] for x in t.get("artists", [])),
+                    "img": pic(t.get("album", {}).get("images", [])), "url": t.get("external_urls", {}).get("spotify", "")}
+                   for t in tracks],
+    }
+
+
+# ---------- BoardGameGeek: XML API ----------
+def bgg(user, old):
+    token = os.environ.get("BGG_TOKEN")
+    auth = {"Authorization": f"Bearer {token}"} if token else {}
+    base = "https://boardgamegeek.com/xmlapi2"
+    root = ET.fromstring(http(f"{base}/collection?username={urllib.parse.quote(user)}&own=1&stats=1"
+                              f"&excludesubtype=boardgameexpansion", headers=auth, tries=8))
+    if root.tag == "errors" or root.find("error") is not None:
+        raise RuntimeError("BGG says: " + " ".join(e.text or "" for e in root.iter("message")) or "error")
+
+    games = []
+    for it in root.iter("item"):
+        rating = it.find("stats/rating")
+        games.append({"id": it.get("objectid"), "n": it.findtext("name") or "",
+                      "y": num(it.findtext("yearpublished"), int), "plays": num(it.findtext("numplays"), int) or 0,
+                      "rating": num(rating.get("value")) if rating is not None else None,
+                      "img": it.findtext("thumbnail") or ""})
+
+    weights, ids = {}, [g["id"] for g in games]
+    for i in range(0, len(ids), 20):
+        things = ET.fromstring(http(f"{base}/thing?id={','.join(ids[i:i + 20])}&stats=1", headers=auth))
+        for it in things.iter("item"):
+            w = it.find("statistics/ratings/averageweight")
+            if w is not None and num(w.get("value")):
+                weights[it.get("id")] = round(float(w.get("value")), 1)
+        time.sleep(2)  # be polite: BGG rate-limits
+    for g in games:
+        g["w"] = weights.get(g["id"])
+    return {"list": sorted(games, key=lambda g: -g["plays"])}
+
+
+def main():
+    manual = json.loads(MANUAL.read_text(encoding="utf-8"))
+    acc = manual.get("accounts", {})
+    auto = json.loads(AUTO.read_text(encoding="utf-8")) if AUTO.exists() else {}
+    env = lambda *keys: all(os.environ.get(k) for k in keys)
+
+    jobs = {
+        "films": (acc.get("letterboxd"), lambda old: letterboxd(acc["letterboxd"].strip(), old)),
+        "books": (acc.get("goodreads_rss"), lambda old: goodreads(acc["goodreads_rss"].strip(), old)),
+        "running": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),
+        "spotify": (env("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"), spotify),
+        "games": (acc.get("bgg"), lambda old: bgg(acc["bgg"].strip(), old)),
+    }
+    now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    for name, (ready, fetch) in jobs.items():
+        if not ready:
+            print(f"{name}: not set up yet, skipping")
+            continue
+        old = auto.get(name, {})
+        try:
+            new = fetch(old)
+        except Exception as e:
+            warn(f"{name}: {e} (keeping previous data)")
+            continue
+        changed = {k: v for k, v in old.items() if k != "synced"} != new
+        # Only stamp when something changed, so the repo isn't committed to on every run.
+        auto[name] = {**new, "synced": now if changed or "synced" not in old else old["synced"]}
+        size = len(new.get("history") or new.get("list") or new.get("artists") or new.get("months") or [])
+        print(f"{name}: ok ({size} items{', changed' if changed else ', no change'})")
+
+    if DRY:
+        print(json.dumps(auto, ensure_ascii=False, indent=1)[:3000])
+    else:
+        AUTO.write_text(json.dumps(auto, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
+
+if __name__ == "__main__":
+    main()

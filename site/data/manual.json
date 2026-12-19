@@ -1,0 +1,136 @@
+{
+  "sample": true,
+  "updated": "December 2026",
+
+  "accounts": {
+    "letterboxd": "",
+    "goodreads_rss": "",
+    "goodreads_profile": "",
+    "bgg": "",
+    "strava_profile": "",
+    "spotify_profile": ""
+  },
+
+  "films": {
+    "favourites": [["Before Sunrise", 1995], ["Spirited Away", 2001], ["The Grand Budapest Hotel", 2014], ["Parasite", 2019]],
+    "perYear": {"2021": 88, "2022": 104, "2023": 131, "2024": 142, "2025": 156, "2026": 163}
+  },
+
+  "running": {
+    "prs": [["5K", "21:48"], ["10K", "45:12"], ["Half marathon", "1:41:30"], ["Marathon", "3:44:05"]]
+  },
+
+  "books": { "goal": 40 },
+
+  "spotify": { "minutes": 48210, "minutesNote": "from Spotify Wrapped" },
+
+  "beli": {
+    "total": 214,
+    "top": [
+      ["Lilia", "Italian · Brooklyn", 9.8],
+      ["Superiority Burger", "Vegetarian · East Village", 9.6],
+      ["Kismet", "Middle Eastern · Los Angeles", 9.4],
+      ["Joe’s Pizza", "Pizza · Greenwich Village", 9.1],
+      ["Xi’an Famous Foods", "Chinese · Chinatown", 8.8],
+      ["Tatiana", "Caribbean · Lincoln Center", 8.5],
+      ["Sweetgreen", "Salads · everywhere", 6.4]
+    ],
+    "cuisines": [["Italian", 24], ["Japanese", 19], ["Mexican", 17], ["Chinese", 14], ["Thai", 9], ["Indian", 8]]
+  },
+
+  "coasters": {
+    "count": 87,
+    "top": [
+      ["Steel Vengeance", "Cedar Point", 205], ["Fury 325", "Carowinds", 325], ["Maverick", "Cedar Point", 105],
+      ["Iron Gwazi", "Busch Gardens Tampa", 206], ["Millennium Force", "Cedar Point", 310], ["VelociCoaster", "Islands of Adventure", 155],
+      ["Lightning Rod", "Dollywood", 165], ["Twisted Colossus", "Six Flags Magic Mountain", 121], ["Skyrush", "Hersheypark", 200],
+      ["Intimidator 305", "Kings Dominion", 305]
+    ],
+    "parks": ["Cedar Point", "Carowinds", "Busch Gardens Tampa", "Islands of Adventure", "Dollywood", "Six Flags Magic Mountain", "Hersheypark", "Kings Dominion", "Kings Island", "Six Flags Great Adventure", "Knott’s Berry Farm", "Europa-Park"]
+  },
+
+  "been": {
+    "home": "NY",
+    "states": ["NY","NJ","CT","MA","PA","FL","CA","IL","OH","NC","VA","DC","MD","TX","CO","WA","OR","NV","AZ","GA","TN","MI","VT","ME","RI","LA","HI","UT","SC","DE"],
+    "countries": {
+      "North America": ["United States", "Canada", "Mexico", "Costa Rica"],
+      "Europe": ["United Kingdom", "France", "Italy", "Spain", "Portugal", "Germany", "Netherlands", "Iceland", "Greece"],
+      "Asia": ["Japan", "South Korea", "Thailand", "Vietnam"],
+      "South America": ["Peru", "Colombia"],
+      "Oceania": ["Australia"]
+    }
+  },
+
+  "homes": [
+    ["1998–2016", "Hometown", "Where it started"],
+    ["2016–2020", "College town", "Four years of school"],
+    ["2020–2022", "Chicago", "First job"],
+    ["2022–now", "New York", "Home for now"]
+  ],
+
+  "cards": {
+    "show": true,
+    "list": [
+      ["Chase", "Sapphire Preferred", 2019, "linear-gradient(135deg,#1d3b6b,#0f1d36)"],
+      ["American Express", "Gold Card", 2021, "linear-gradient(135deg,#c9a44c,#8a6b23)"],
+      ["Capital One", "Venture X", 2022, "linear-gradient(135deg,#2b2f36,#0e0f12)"],
+      ["Citi", "Double Cash", 2018, "linear-gradient(135deg,#3a7bd5,#2556a0)"]
+    ]
+  },
+
+  "plays": [
+    ["Hamilton", "Richard Rodgers Theatre", "Mar 2026"],
+    ["Oh, Mary!", "Lyceum Theatre", "Jan 2026"],
+    ["Stereophonic", "John Golden Theatre", "Sep 2025"],
+    ["Hadestown", "Walter Kerr Theatre", "May 2025"],
+    ["Merrily We Roll Along", "Hudson Theatre", "Jan 2024"],
+    ["Sweeney Todd", "Lunt-Fontanne Theatre", "Jul 2023"]
+  ],
+
+  "samples": {
+    "films": { "history": [
+      {"t": "Perfect Days", "y": 2023, "d": "2026-12-14", "r": 5},
+      {"t": "Challengers", "y": 2024, "d": "2026-12-10", "r": 4},
+      {"t": "The Holdovers", "y": 2023, "d": "2026-12-06", "r": 4.5},
+      {"t": "Anora", "y": 2024, "d": "2026-11-29", "r": 4},
+      {"t": "Dune: Part Two", "y": 2024, "d": "2026-11-22", "r": 4.5},
+      {"t": "Past Lives", "y": 2023, "d": "2026-11-15", "r": 5}
+    ]},
+    "running": {
+      "months": [62, 58, 81, 96, 110, 104, 88, 92, 120, 134, 76, 48],
+      "ytdKm": 1069, "runs": 142, "allTimeKm": 5310,
+      "recent": [
+        {"name": "Morning run", "d": "2026-12-18", "km": 8.2, "pace": "5:21/km"},
+        {"name": "Long run", "d": "2026-12-14", "km": 18.0, "pace": "5:48/km"},
+        {"name": "Tempo", "d": "2026-12-11", "km": 10.0, "pace": "4:39/km"}
+      ]
+    },
+    "books": {
+      "current": [{"t": "Intermezzo", "a": "Sally Rooney"}],
+      "history": [
+        {"t": "Tomorrow, and Tomorrow, and Tomorrow", "a": "Gabrielle Zevin", "r": 5, "d": "2026-11-30"},
+        {"t": "Project Hail Mary", "a": "Andy Weir", "r": 5, "d": "2026-11-12"},
+        {"t": "James", "a": "Percival Everett", "r": 4, "d": "2026-10-20"},
+        {"t": "The Covenant of Water", "a": "Abraham Verghese", "r": 4, "d": "2026-09-28"},
+        {"t": "Demon Copperhead", "a": "Barbara Kingsolver", "r": 4, "d": "2026-08-15"},
+        {"t": "Piranesi", "a": "Susanna Clarke", "r": 5, "d": "2026-07-02"},
+        {"t": "Lessons in Chemistry", "a": "Bonnie Garmus", "r": 3, "d": "2026-05-19"},
+        {"t": "Educated", "a": "Tara Westover", "r": 4, "d": "2026-03-08"}
+      ]
+    },
+    "spotify": {
+      "artists": [{"n": "Phoebe Bridgers"}, {"n": "Bon Iver"}, {"n": "Kendrick Lamar"}, {"n": "Fleetwood Mac"}, {"n": "Mitski"}, {"n": "Vampire Weekend"}],
+      "genres": [["indie folk", 9], ["indie rock", 7], ["hip hop", 4], ["soft rock", 3], ["art pop", 3]],
+      "tracks": [
+        {"n": "Motion Sickness", "a": "Phoebe Bridgers"}, {"n": "Holocene", "a": "Bon Iver"}, {"n": "Not Like Us", "a": "Kendrick Lamar"},
+        {"n": "Dreams", "a": "Fleetwood Mac"}, {"n": "Harmlessness", "a": "Vampire Weekend"}
+      ]
+    },
+    "games": { "list": [
+      {"n": "Wingspan", "y": 2019, "w": 2.5, "plays": 41}, {"n": "Cascadia", "y": 2021, "w": 1.9, "plays": 36},
+      {"n": "Terraforming Mars", "y": 2016, "w": 3.3, "plays": 28}, {"n": "Codenames", "y": 2015, "w": 1.3, "plays": 25},
+      {"n": "Ark Nova", "y": 2021, "w": 3.7, "plays": 19}, {"n": "Azul", "y": 2017, "w": 1.8, "plays": 17},
+      {"n": "Spirit Island", "y": 2017, "w": 4.1, "plays": 12}, {"n": "Sushi Go!", "y": 2013, "w": 1.2, "plays": 10}
+    ]}
+  }
+}
