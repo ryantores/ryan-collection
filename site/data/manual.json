@@ -18,6 +18,11 @@
     "favourites": [],
     "directors": ["Robert Altman", "Joel & Ethan Coen", "David Lynch", "Stanley Kubrick"],
     "wikipedia": {"Joel & Ethan Coen": "Coen brothers"},
+    "photos": {
+      "Joel & Ethan Coen": {"img": "https://upload.wikimedia.org/wikipedia/commons/b/be/COEN_Brothers_%28cannesPH%29.jpg", "focus": "38% 35%"},
+      "David Lynch": {"focus": "52% 44%", "zoom": 1.35},
+      "Stanley Kubrick": {"focus": "48% 44%", "zoom": 1.3}
+    },
     "top10": ["Nashville", "A Serious Man", "Brewster McCloud", "Eyes Wide Shut", "Parasite", "Mulholland Drive", "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb", "Do the Right Thing", "When Harry Met Sally...", "Planes, Trains and Automobiles"]
   },
 

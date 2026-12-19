@@ -144,6 +144,11 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .ridepic .rail{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
 .ridepic .tie{fill:none;stroke:var(--bg);stroke-width:1.5;stroke-dasharray:1 5}
 .ridecards a:hover .ridepic svg{transform:translateY(-4px)}
+.ridepic .twin{opacity:.45;transform:translate(3px,6px)}
+.ridepic .bldg{fill:color-mix(in srgb,var(--c) 10%,transparent);stroke:var(--line);stroke-width:2;stroke-linejoin:round}
+.ridepic .mark{fill:none;stroke:var(--mute);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.ridepic .car{fill:var(--c)}
+.ridecards .feat{color:var(--c,var(--coral));margin-top:2px}
 .ridecards b{font:700 15px/1.2 "Instrument Sans",system-ui,sans-serif}
 .stamp svg{width:16px;height:16px}
 .top10{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
@@ -497,6 +502,29 @@ function trackOutline(name) {
   const legs = supports.map(([sx, sy]) => `<line x1="${sx.toFixed(1)}" y1="${(sy + 4).toFixed(1)}" x2="${sx.toFixed(1)}" y2="${G}"/>`).join("");
   return `<svg viewBox="0 0 210 120" aria-hidden="true"><line class="ground" x1="0" y1="${G}" x2="210" y2="${G}"/><g class="legs">${legs}</g><path class="rail" d="${d}"/><path class="tie" d="${d}"/></svg>`;
 }
+// Hand-drawn profiles of specific rides (210x120, ground at y=104), with a one-line note on what makes each one distinctive.
+const G0 = `<line class="ground" x1="0" y1="104" x2="210" y2="104"/>`;
+const legs = pts => `<g class="legs">${pts.map(([x, y]) => `<line x1="${x}" y1="${y + 4}" x2="${x}" y2="104"/>`).join("")}</g>`;
+const railOf = d => `<path class="rail" d="${d}"/><path class="tie" d="${d}"/>`;
+const RIDE_SKETCHES = [
+  [/hollywood drift/i, "Launched, with cars that drift and spin",
+    G0 + legs([[100, 18], [150, 52], [192, 62]]) + `<path class="mark" d="M14 92l6 4-6 4M28 92l6 4-6 4M42 92l6 4-6 4"/><path class="mark" d="M165 30a8 8 0 1 1-8-8M157 18l0 4 4 0"/>` +
+    railOf("M4 100L60 100C80 100 82 20 100 18C116 16 118 60 126 70C134 80 140 50 150 52C160 54 160 84 170 84C180 84 182 60 192 62C200 64 202 92 208 96")],
+  [/twisted colossus/i, "Racing hybrid on two intertwined tracks",
+    G0 + legs([[50, 14], [98, 69], [138, 54], [176, 76]]) + `<g class="twin">${railOf("M4 104L14 104L50 14C56 8 62 10 66 22L84 98Q98 40 112 98C118 104 122 80 130 62C134 52 142 52 146 62C150 72 156 98 164 98Q176 54 188 98L208 98")}</g>` +
+    railOf("M4 104L14 104L50 14C56 8 62 10 66 22L84 98Q98 40 112 98C118 104 122 80 130 62C134 52 142 52 146 62C150 72 156 98 164 98Q176 54 188 98L208 98")],
+  [/cosmic rewind/i, "Indoor, with rotating cars and a reverse launch",
+    G0 + `<path class="bldg" d="M18 104V42Q105 4 192 42V104"/><path class="mark" d="M64 88L40 88M46 84L40 88L46 92"/>` +
+    railOf("M30 96L72 96C110 96 122 62 102 52C82 42 70 72 94 78C122 86 150 70 150 50C150 32 124 28 118 44C112 60 150 66 170 60L182 96")],
+  [/mission:? ?breakout/i, "A drop tower inside the Collector’s fortress",
+    G0 + `<path class="bldg" d="M84 104V18H126V104"/><line class="ground" x1="105" y1="18" x2="105" y2="6"/><path class="mark" d="M150 30V80M144 72L150 80L156 72M60 80V30M54 38L60 30L66 38"/>` +
+    `<line class="rail" x1="105" y1="24" x2="105" y2="100"/><rect class="car" x="94" y="38" width="22" height="16" rx="3"/>`],
+  [/^x2$/i, "4th dimension: the seats flip as you ride",
+    G0 + legs([[56, 12], [112, 46], [166, 56]]) + `<path class="mark" d="M70 6a6 6 0 1 1-6-6M64 -4l0 4 4 0" transform="translate(0 8)"/>` +
+    railOf("M4 104L14 104L56 12C60 6 66 6 68 14L68 98C70 104 92 104 100 86C110 64 96 46 112 46C128 46 130 66 118 70C106 74 110 98 130 98C150 98 150 56 166 56C182 56 184 80 172 82C160 84 168 98 186 98L208 98")],
+];
+const rideSketch = name => RIDE_SKETCHES.find(([re]) => re.test(name));
+
 const TRACK_COLOURS = ["#ff6b4a", "#ffd23f", "#4fd8c4", "#6cb4ff", "#ff7ab5", "#c3a2ff"];
 const link = (id, url) => { const a = $(id); if (safeUrl(url)) a.href = url; else a.remove(); };
 
@@ -572,8 +600,8 @@ function render(M, A) {
     const dirInfo = Object.fromEntries((F.directors || []).map(d => [d.n, d]));
     const dirs = M.films?.directors || [];
     if (dirs.length) $("directors").innerHTML = dirs.map(d => {
-      const info = dirInfo[d] || {}, initials = d.split(" ").filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join("").slice(0, 3);
-      const face = safeUrl(info.img) ? `<img src="${safeUrl(info.img)}" alt="">` : `<span aria-hidden="true">${esc(initials)}</span>`;
+      const info = {...(dirInfo[d] || {}), ...(M.films?.photos?.[d] || {})}, initials = d.split(" ").filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join("").slice(0, 3);
+      const face = safeUrl(info.img) ? `<img src="${safeUrl(info.img)}" alt="" style="${info.focus ? `object-position:${esc(info.focus)};transform-origin:${esc(info.focus)};` : ""}${info.zoom ? `transform:scale(${+info.zoom || 1});` : ""}">` : `<span aria-hidden="true">${esc(initials)}</span>`;
       const body = `<div class="face" style="--c:${col(d)}">${face}</div><b>${esc(d)}</b>`;
       return safeUrl(info.url) ? `<a href="${safeUrl(info.url)}">${body}</a>` : `<div>${body}</div>`;
     }).join("");
@@ -613,8 +641,8 @@ function render(M, A) {
     // A stylised track outline per ride (drawn from its name, so it never changes); links go to Wikipedia when the sync found the ride there.
     if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p],i) => {
       const pic = (C.pics || {})[n] || {};
-      const inner = `<div class="ridepic" style="--c:${TRACK_COLOURS[i % TRACK_COLOURS.length]}">${trackOutline(n)}<span class="rankbadge">${i+1}</span></div><b>${esc(n)}</b><span class="small mute">${esc(p)}</span>`;
-      return `<li>${safeUrl(pic.url) ? `<a href="${safeUrl(pic.url)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+      const inner = `<div class="ridepic">${(() => { const k = rideSketch(n); return k ? `<svg viewBox="0 0 210 120" aria-hidden="true">${k[2]}</svg>` : trackOutline(n); })()}<span class="rankbadge">${i+1}</span></div><b>${esc(n)}</b><span class="small mute">${esc(p)}</span>${rideSketch(n) ? `<span class="small feat">${esc(rideSketch(n)[1])}</span>` : ""}`;
+      return `<li style="--c:${TRACK_COLOURS[i % TRACK_COLOURS.length]}">${safeUrl(pic.url) ? `<a href="${safeUrl(pic.url)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
     }).join("");
     else $("toprides").remove();
     // Park stamps, grouped by operator. Six Flags includes the former Cedar Fair parks (merged in 2024).
