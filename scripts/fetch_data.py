@@ -337,11 +337,11 @@ def strava(old):
         return f"{h}h {m:02d}m" if h else f"{m} min"
 
     def pace(a):
-        km_ = a.get("distance", 0) / 1000
-        if not km_ or (a.get("sport_type") or a.get("type")) not in ("Run", "TrailRun", "VirtualRun", "Walk", "Hike"):
+        miles = a.get("distance", 0) / 1609.344
+        if not miles or (a.get("sport_type") or a.get("type")) not in ("Run", "TrailRun", "VirtualRun", "Walk", "Hike"):
             return ""
-        s = a["moving_time"] / km_
-        return f"{int(s // 60)}:{int(s % 60):02d}/km"
+        s = a["moving_time"] / miles
+        return f"{int(s // 60)}:{int(s % 60):02d}/mi"
 
     # Latest activities, even from last year if this year is quiet so far.
     latest = sorted(acts, key=lambda a: a["start_date_local"], reverse=True)[:6]
@@ -400,8 +400,13 @@ def spotify(old):
 
 
 # ---------- Discogs: record collection (needs a personal access token) ----------
-def discogs(user, old):
+def discogs(user, old, hide_folders=()):
     auth = {"Authorization": f"Discogs token={os.environ['DISCOGS_TOKEN']}"}
+    hidden = set()
+    if hide_folders:  # leave out records filed in these Discogs folders (by name, any case)
+        want = {f.strip().lower() for f in hide_folders}
+        folders = getjson(f"https://api.discogs.com/users/{urllib.parse.quote(user)}/collection/folders", headers=auth).get("folders", [])
+        hidden = {f["id"] for f in folders if f.get("name", "").strip().lower() in want}
     base = f"https://api.discogs.com/users/{urllib.parse.quote(user)}/collection/folders/0/releases"
     records, page = [], 1
     while True:
@@ -414,6 +419,8 @@ def discogs(user, old):
     artist_name = lambda a: re.sub(r" \(\d+\)$", "", a["name"])  # "Prince (2)" -> "Prince"
     out, artists, formats, decades = [], {}, {}, {}
     for r in records:
+        if r.get("folder_id") in hidden:
+            continue
         b = r.get("basic_information", {})
         names = [artist_name(a) for a in b.get("artists", [])]
         fmt = (b.get("formats") or [{}])[0].get("name", "")
@@ -522,7 +529,7 @@ def main():
         "activity": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),
         "spotify": (env("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"), spotify),
         "tv": (manual.get("tv"), lambda old: tv(manual["tv"], old)),
-        "records": (acc.get("discogs") and env("DISCOGS_TOKEN"), lambda old: discogs(acc["discogs"].strip(), old)),
+        "records": (acc.get("discogs") and env("DISCOGS_TOKEN"), lambda old: discogs(acc["discogs"].strip(), old, (manual.get("records") or {}).get("hideFolders") or [])),
         "games": (acc.get("bgg"), lambda old: bgg(acc["bgg"].strip(), old)),
         "coasters": (acc.get("looplog"), lambda old: looplog(acc["looplog"].strip(), old)),
     }

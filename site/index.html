@@ -43,14 +43,20 @@ nav a:hover,nav a:focus-visible{background:var(--coral);color:#22142e;outline:no
 nav a[aria-current]{box-shadow:inset 0 -3px var(--butter);color:var(--butter)}
 nav a[aria-current]:hover{color:#22142e}
 [data-page][hidden]{display:none!important}
-.stats a{text-decoration:none;color:inherit;border-radius:12px;padding:8px;margin:-8px}
-.stats a:hover,.stats a:focus-visible{background:rgba(255,255,255,.08);outline:none}
 section[data-page]:not([data-page=home]){min-height:calc(100vh - 160px)}
 
-#stats{background:var(--plum);color:#fff;padding-top:8px}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px 20px}
-.stats b{display:block;font:800 clamp(34px,4.5vw,46px)/1 Fraunces,Georgia,serif;color:var(--butter)}
-.stats span{font-size:15px;opacity:.85}
+#stats{background:var(--plum);color:#fff;padding-top:28px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.pagegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:820px){.pagegrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
+.pagegrid a{display:flex;flex-direction:column;gap:6px;padding:20px 20px 22px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:inherit;text-decoration:none;transition:transform .18s,background .18s,border-color .18s;min-height:150px}
+.pagegrid a:hover,.pagegrid a:focus-visible{transform:translateY(-4px);background:rgba(255,255,255,.1);border-color:var(--coral);outline:none}
+.pgicon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--coral) 22%,transparent);margin-bottom:8px}
+.pgname{font:800 clamp(21px,2.2vw,26px)/1.1 Fraunces,Georgia,serif;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.pgname .arrow{color:var(--butter);font:700 20px/1 "Instrument Sans",system-ui,sans-serif;transition:transform .18s}
+.pagegrid a:hover .arrow{transform:translateX(4px)}
+.pgstat{font-size:14.5px;line-height:1.35;color:var(--butter)}
+@media(max-width:480px){.pagegrid a{padding:16px;min-height:132px}.pgicon{width:40px;height:40px;font-size:22px}}
 
 section.alt{background:var(--soft)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:28px}
@@ -68,7 +74,6 @@ section.alt{background:var(--soft)}
 .vbars{display:flex;align-items:end;gap:6px;height:180px;border-bottom:2px solid var(--line)}
 .vbars div{flex:1;display:flex;flex-direction:column;justify-content:end;align-items:center;height:100%;font-size:13px;color:var(--mute)}
 .vbars i{display:block;width:100%;background:var(--coral);border-radius:4px 4px 0 0}
-.vbars i.hi{background:var(--butter)}
 .vbars div span{margin-top:4px}
 
 ol.rank,ul.plain{list-style:none;margin:0;padding:0}
@@ -126,7 +131,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .flags img,.flags .noflag{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .flags .noflag{display:grid;place-items:center;font-size:34px;background:var(--soft)}
 .flags b{font:600 14.5px/1.2 "Instrument Sans",system-ui,sans-serif}
-.flags.next div{border:2px dashed var(--butter);background:color-mix(in srgb,var(--butter) 8%,transparent)}
+.flags div.next{border:2px dashed var(--butter);background:color-mix(in srgb,var(--butter) 8%,transparent)}
 .flags .when{font-size:13px;font-weight:700;color:var(--butter);margin-top:-6px}
 .ridecards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
 @media(min-width:760px){.ridecards{grid-template-columns:repeat(5,minmax(0,1fr))}}
@@ -280,7 +285,7 @@ footer{background:var(--coral);color:#22142e}
 
 <nav aria-label="Sections"><div class="navbar"><div class="scroll" id="navlinks"></div></div></nav>
 
-<section id="stats" class="band" data-page="home"><div class="wrap stats" id="statgrid"></div></section>
+<section id="stats" class="band" data-page="home"><div class="wrap"><h2 class="sr">Pages</h2><div class="pagegrid" id="statgrid"></div></div></section>
 
 <section id="films" class="band" data-page="films">
   <div class="wrap">
@@ -299,7 +304,7 @@ footer{background:var(--coral);color:#22142e}
   <div class="wrap">
     <div class="head"><div><h2>Activity</h2><p class="mute">Every workout synced from Strava (my Garmin uploads there): hours moving each month this year, and what I spent them on.</p></div><a class="src" id="strava-link" href="#">Strava profile</a></div>
     <div class="cols">
-      <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month, busiest month in yellow</p><div class="figs" id="runfigs"></div></div>
+      <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours moving per month</p><div class="figs" id="runfigs"></div></div>
       <div><h3 style="margin-bottom:4px">Latest activities</h3><ul class="plain" id="recentruns"></ul>
         <div id="prblock"><h3 style="margin:28px 0 4px">Running personal bests</h3><ul class="plain" id="prs"></ul></div></div>
     </div>
@@ -311,7 +316,7 @@ footer{background:var(--coral);color:#22142e}
   <div class="wrap">
     <div class="head"><div><h2>Rollercoasters</h2><p class="mute">Synced from my LoopLog rider passport: every credit, my top 5 and every park I’ve stamped.</p></div><a class="src" id="ll-link" href="#">LoopLog passport</a></div>
     <div class="figs" id="coasterfigs" style="margin-top:0"></div><p id="coasterbadge" style="margin:18px 0 0"></p>
-    <div id="toprides" style="margin-top:36px"><h3 style="margin:0 0 16px">Top 5</h3><ol class="ridecards" id="coasterlist"></ol></div>
+    <div id="toprides" style="margin-top:36px"><h3 style="margin:0 0 16px">Top 5 Rides</h3><ol class="ridecards" id="coasterlist"></ol></div>
     <h3 style="margin:44px 0 4px">Park stamps</h3><p class="mute" style="margin:0 0 8px">Grouped by who runs the park.</p>
     <div id="parks"></div>
   </div>
@@ -374,18 +379,6 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </section>
 
-<section id="music" class="band" data-page="music">
-  <div class="wrap">
-    <div class="head"><div><h2>On repeat</h2><p class="mute">From Spotify: my most-played artists and songs over the last six months.</p></div><a class="src" id="sp-link" href="#">Spotify profile</a></div>
-    <h3 style="margin:0 0 18px">Top artists right now</h3>
-    <div class="artists" id="artists" style="margin-bottom:44px"></div>
-    <h3 style="margin-bottom:2px">Top songs right now</h3><p class="mute small" style="margin:0 0 6px">My most-played songs at the moment (the last six months), updated every few hours.</p>
-    <ol class="rank twocol" id="tracks"></ol>
-    <p id="minutesline" style="margin-top:36px"><span class="big" id="minutes"></span> <span class="mute" id="minuteslabel">minutes listened</span></p>
-    <div id="genreblock"><h3 style="margin:24px 0 12px">Genres I keep coming back to</h3><div class="bars" id="genres"></div></div>
-  </div>
-</section>
-
 <section id="records" class="band" data-page="music">
   <div class="wrap">
     <div class="head"><div><h2>Record collection</h2><p class="mute" id="recdesc">From Discogs: every record on my shelf, newest additions first.</p></div><a class="src" id="discogs-link" href="#">Discogs profile</a></div>
@@ -398,6 +391,19 @@ footer{background:var(--coral);color:#22142e}
     </div>
   </div>
 </section>
+
+<section id="music" class="band" data-page="music">
+  <div class="wrap">
+    <div class="head"><div><h2>On repeat</h2><p class="mute">From Spotify: my most-played artists and songs over the last six months.</p></div><a class="src" id="sp-link" href="#">Spotify profile</a></div>
+    <h3 style="margin:0 0 18px">Top artists right now</h3>
+    <div class="artists" id="artists" style="margin-bottom:44px"></div>
+    <h3 style="margin-bottom:2px">Top songs right now</h3><p class="mute small" style="margin:0 0 6px">My most-played songs at the moment (the last six months), updated every few hours.</p>
+    <ol class="rank twocol" id="tracks"></ol>
+    <p id="minutesline" style="margin-top:36px"><span class="big" id="minutes"></span> <span class="mute" id="minuteslabel">minutes listened</span></p>
+    <div id="genreblock"><h3 style="margin:24px 0 12px">Genres I keep coming back to</h3><div class="bars" id="genres"></div></div>
+  </div>
+</section>
+
 
 <footer class="band">
   <div class="wrap">
@@ -419,7 +425,7 @@ const day = s => { const [y,m,d] = String(s).split("-").map(Number); return y &&
 const YEAR = new Date().getFullYear();
 
 const bars = (rows, unit = "") => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.map(([l,v]) => `<div class="bar"><span>${esc(l)}</span><i style="width:${v/m*100}%"></i><em>${fmt(v)}${unit}</em></div>`).join(""); };
-const vbars = rows => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.map(([l,v]) => `<div title="${esc(l)}: ${fmt(v)}"><small>${v ? fmt(Math.round(v)) : ""}</small><i class="${v && v===m ? "hi" : ""}" style="height:${v/m*72}%"></i><span>${esc(l)}</span></div>`).join(""); };
+const vbars = rows => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.map(([l,v]) => `<div title="${esc(l)}: ${fmt(v)}"><small>${v ? fmt(Math.round(v)) : ""}</small><i style="height:${v/m*72}%"></i><span>${esc(l)}</span></div>`).join(""); };
 const poster = (title, sub, img) => `<div class="poster" style="background:${col(title)}">${safeUrl(img) ? `<img src="${safeUrl(img)}" alt="${esc(title)}" loading="lazy">` : ""}<b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
 // Sport icons: simple line drawings, matched on the Strava activity name.
 const SPORT_ICONS = [
@@ -511,7 +517,7 @@ function render(M, A) {
   };
   const acc = M.accounts || {};
   // Shared with the headline numbers; each section below runs on its own so one problem can't blank the rest.
-  let per = {}, R = {}, C = {}, V = {}, states = 0, countries = 0, thisYear = [];
+  let per = {}, R = {}, C = {}, V = {}, states = 0, countries = 0, thisYear = [], gamesN = 0;
 
   try {
     // nav
@@ -577,18 +583,18 @@ function render(M, A) {
 
   try {
     // activity (all Strava sports)
-    R = pick("activity", "running"); const mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    R = pick("activity", "running"); const mi = km => Math.round(km * 0.621371), mi1 = km => Math.round(km * 6.21371) / 10; const mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
     $("runmonths").innerHTML = vbars((R.months || []).map((v,i) => [mon[i], v]));
-    $("runfigs").innerHTML = [[fmt(R.count), "activities this year"], [fmt(R.hours), "hours this year"], [fmt(R.ytdKm), "km this year"], R.allTimeKm ? [fmt(R.allTimeKm), "km all time"] : null]
+    $("runfigs").innerHTML = [[fmt(R.count), "activities this year"], [fmt(R.hours), "hours this year"], [fmt(mi(R.ytdKm || 0)), "miles this year"], R.allTimeKm ? [fmt(mi(R.allTimeKm)), "miles all time"] : null]
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     const sports = R.sports || [];
     $("sports").innerHTML = sports.slice(0, 8).map(([name, n, h, km]) => `
       <div class="sport" style="--c:${sportColour(name)}">${sportIcon(name)}<b>${esc(name)}</b><strong>${fmt(h)}<small>hours</small></strong>
-        <span class="mute small">${fmt(n)} session${n === 1 ? "" : "s"}${km ? ` · ${fmt(km)} km` : ""}</span></div>`).join("");
+        <span class="mute small">${fmt(n)} session${n === 1 ? "" : "s"}${km ? ` · ${fmt(mi(km))} mi` : ""}</span></div>`).join("");
     const rest = sports.slice(8);
     if (rest.length) $("sportsmore").textContent = "Also: " + rest.map(([name, , h]) => `${name} (${fmt(h)} h)`).join(", ") + ".";
     else $("sportsmore").remove();
-    $("recentruns").innerHTML = (R.recent || []).map(r => `<li style="--c:${sportColour(r.type)}">${sportIcon(r.type, "ico")}<span>${esc(r.name)}<br><span class="small mute">${day(r.d)} · ${esc(r.type)}</span></span><span style="text-align:end">${r.km ? `<b>${esc(r.km)} km</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc(r.pace || r.time) : ""}</span></span></li>`).join("");
+    $("recentruns").innerHTML = (R.recent || []).map(r => `<li style="--c:${sportColour(r.type)}">${sportIcon(r.type, "ico")}<span>${esc(r.name)}<br><span class="small mute">${day(r.d)} · ${esc(r.type)}</span></span><span style="text-align:end">${r.km ? `<b>${mi1(r.km)} mi</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc((r.pace || "").replace(/^(\d+):(\d\d)\/km$/, (_, m, sec) => { const t = (+m * 60 + +sec) * 1.609344; return `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}/mi`; }) || r.time) : ""}</span></span></li>`).join("");
     const prs = M.running?.prs || [];
     if (prs.length) $("prs").innerHTML = prs.map(([d,t]) => `<li><span></span><span>${esc(d)}</span><b style="font:800 22px/1 Fraunces,Georgia,serif">${esc(t)}</b></li>`).join("");
     else $("prblock").remove();
@@ -653,20 +659,18 @@ function render(M, A) {
     const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
     states = [...been].filter(s => !(s in extraNames)).length;
     const extras = Object.keys(extraNames).filter(k => been.has(k)).map(k => extraNames[k]);
-    $("statecount").textContent = `${states} of 50 states` + (extras.length ? `, plus ${extras.length > 1 ? extras.slice(0,-1).join(", ") + " and " + extras.at(-1) : extras[0]}` : "");
+    $("statecount").textContent = `${states} of 50 states`;
     $("beendesc").textContent = `From the Been app: places I’ve been in coral${V.home ? ", home state highlighted" : ""}${freq.length ? ", dots on my frequent spots" : ""}.`;
     countries = Object.values(V.countries || {}).flat().length;
     $("countrycount").textContent = countries;
-    $("continents").innerHTML = Object.entries(V.countries || {}).map(([k,v]) => `<h4 class="continent">${esc(k)} <span class="mute">${v.length}</span></h4><div class="flags">${v.map(c => {
-      const code = FLAG_CODES[c.toLowerCase()];
-      return `<div>${code ? `<img src="https://flagcdn.com/w160/${code}.png" alt="" loading="lazy">` : `<span class="noflag">🌍</span>`}<b>${esc(c)}</b></div>`;
-    }).join("")}</div>`).join("");
-    // Trips coming up: shown on their own, not counted in the total.
-    const next = V.next || [];
-    if (next.length) $("continents").insertAdjacentHTML("afterbegin", `<h4 class="continent">Visiting next</h4><div class="flags next">${next.map(([c, , when]) => {
-      const code = FLAG_CODES[String(c).toLowerCase()];
-      return `<div>${code ? `<img src="https://flagcdn.com/w160/${code}.png" alt="" loading="lazy">` : `<span class="noflag">🌍</span>`}<b>${esc(c)}</b><span class="when">✈ ${esc(when)}</span></div>`;
-    }).join("")}</div>`);
+    const flag = c => { const code = FLAG_CODES[String(c).toLowerCase()]; return code ? `<img src="https://flagcdn.com/w160/${code}.png" alt="" loading="lazy">` : `<span class="noflag">🌍</span>`; };
+    const upcoming = V.next || [], groups = {...(V.countries || {})};
+    upcoming.forEach(([, cont]) => { if (cont && !groups[cont]) groups[cont] = []; });
+    $("continents").innerHTML = Object.entries(groups).map(([k,v]) => {
+      const soon = upcoming.filter(([, cont]) => cont === k);
+      return `<h4 class="continent">${esc(k)} <span class="mute">${v.length}</span></h4><div class="flags">${soon.map(([c, , when]) => `<div class="next">${flag(c)}<b>${esc(c)}</b><span class="when">✈ Visiting ${esc(when)}</span></div>`).join("")}${v.map(c => `<div>${flag(c)}<b>${esc(c)}</b></div>`).join("")}</div>`;
+    }).join("");
+    // Trips coming up sit at the front of their continent, dashed, and aren't counted.
   } catch (e) { console.error("been section:", e); }
 
   try {
@@ -703,7 +707,7 @@ function render(M, A) {
 
   try {
     // games
-    const G = pick("games", "games");
+    const G = pick("games", "games"); gamesN = (G.list || []).length;
     $("gamebox").innerHTML = (G.list || []).slice(0, 24).map(g => `<div class="box"><b style="font:700 19px/1.15 Fraunces,Georgia,serif">${esc(g.n)}</b><span class="small mute">${esc(g.y || "")}${g.w ? ` · weight ${esc(g.w)}` : ""}</span>${g.w ? `<div class="w" aria-label="Weight ${esc(g.w)} of 5">${[1,2,3,4,5].map(k => `<i class="${g.w >= k-.5 ? "on" : ""}"></i>`).join("")}</div>` : ""}<span><b>${fmt(g.plays)}</b> plays</span>${safeUrl(g.img) ? `<img class="thumb" src="${safeUrl(g.img)}" alt="" loading="lazy">` : ""}</div>`).join("");
   } catch (e) { console.error("games section:", e); }
 
@@ -758,10 +762,18 @@ function render(M, A) {
 
   try {
     // headline numbers
-    $("statgrid").innerHTML = [
-      [fmt(R.count), "workouts this year"], [countries, "countries"], [states, "states"], [(V.frequent || []).length, "frequent spots"],
-      [per[YEAR] || 0, "films this year"], [(M.plays || []).length, "shows seen"], [fmt(C.count), "coasters ridden"], [thisYear.length, "books this year"]
-    ].map(([n,l]) => `<a href="#${STAT_PAGES[l] || "home"}"><b>${n}</b><span>${l}</span></a>`).join("");
+    const n = v => fmt(v || 0), places = Object.keys((M.homes || {}).colours || {}).length, recs = (A.records || {}).count;
+    const PAGES = [
+      ["running", "Activity", "🏃", [`${n(R.count)} workouts this year`]],
+      ["been", "Travel", "✈️", [`${n(countries)} countries`, `${n(states)} states`]],
+      ["music", "Music", "🎧", [recs ? `${n(recs)} records` : "", (A.spotify?.artists?.[0]?.n) ? `on repeat: ${A.spotify.artists[0].n}` : ""]],
+      ["films", "Media", "🎬", [`${n(per[YEAR])} films this year`, `${n((M.plays || []).length)} shows seen`]],
+      ["coasters", "Coasters", "🎢", [`${n(C.count)} coasters ridden`]],
+      ["books", "Books", "📚", [`${n(thisYear.length)} books this year`]],
+      ["lived", "Homes", "🏠", [places ? `${places} places since ${String((M.homes || {}).born || "").slice(0, 4)}` : ""]],
+      ["games", "Board games", "🎲", [gamesN ? `${n(gamesN)} games` : ""]],
+    ];
+    $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines]) => `<a href="#${id}"><span class="pgicon" aria-hidden="true">${icon}</span><span class="pgname">${name}<span class="arrow" aria-hidden="true">→</span></span><span class="pgstat">${lines.filter(Boolean).join(" · ")}</span></a>`).join("");
   } catch (e) { console.error("headline section:", e); }
 
   try {
@@ -775,8 +787,6 @@ function render(M, A) {
 }
 
 // One page at a time: Home (banner + headline numbers) or a single section, picked from the menu.
-const STAT_PAGES = {"films this year": "films", "workouts this year": "running", "coasters ridden": "coasters", "frequent spots": "been",
-  "countries": "been", "states": "been", "books this year": "books", "shows seen": "films"};
 function showPage() {
   const pages = [...document.querySelectorAll("[data-page]")];
   const want = location.hash.slice(1);
@@ -784,7 +794,7 @@ function showPage() {
   pages.forEach(el => el.hidden = el.dataset.page !== page);
   document.querySelectorAll("#navlinks a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + page));
   document.querySelector("#navlinks a[aria-current]")?.scrollIntoView({block: "nearest", inline: "nearest"});
-  document.title = page === "home" ? "My logbook" : `${document.querySelector(`[data-page="${page}"] h2`)?.firstChild?.textContent || ""} · My logbook`;
+  document.title = page === "home" ? "My logbook" : `${document.querySelector(`#navlinks a[href="#${page}"]`)?.textContent || ""} · My logbook`;
   scrollTo({top: 0, behavior: "instant"});
 }
 addEventListener("hashchange", showPage);
