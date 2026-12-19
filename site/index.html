@@ -51,12 +51,13 @@ section[data-page]:not([data-page=home]){min-height:calc(100vh - 160px)}
 @media(min-width:820px){.pagegrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
 .pagegrid a{display:flex;flex-direction:column;gap:6px;padding:20px 20px 22px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:inherit;text-decoration:none;transition:transform .18s,background .18s,border-color .18s;min-height:150px}
 .pagegrid a:hover,.pagegrid a:focus-visible{transform:translateY(-4px);background:rgba(255,255,255,.1);border-color:var(--coral);outline:none}
-.pgicon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;font-size:26px;background:color-mix(in srgb,var(--coral) 22%,transparent);margin-bottom:8px}
+.pgicon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--coral) 18%,transparent);color:var(--coral);margin-bottom:8px}
+.pgicon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .pgname{font:800 clamp(21px,2.2vw,26px)/1.1 Fraunces,Georgia,serif;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
 .pgname .arrow{color:var(--butter);font:700 20px/1 "Instrument Sans",system-ui,sans-serif;transition:transform .18s}
 .pagegrid a:hover .arrow{transform:translateX(4px)}
 .pgstat{font-size:14.5px;line-height:1.35;color:var(--butter)}
-@media(max-width:480px){.pagegrid a{padding:16px;min-height:132px}.pgicon{width:40px;height:40px;font-size:22px}}
+@media(max-width:480px){.pagegrid a{padding:16px;min-height:132px}.pgicon{width:40px;height:40px}.pgicon svg{width:22px;height:22px}}
 
 section.alt{background:var(--soft)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:28px}
@@ -372,14 +373,14 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="tv" class="band" data-page="films">
   <div class="wrap">
-    <div class="head"><div><h2>TV</h2><p class="mute">My all-time favourite shows.</p></div></div>
-    <div id="tvscriptedblock"><h3 style="margin:0 0 16px">Top 10 scripted</h3><ol class="top10" id="tvscripted"></ol></div>
-    <div id="tvunscriptedblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Top 5 unscripted</h3><ol class="top10" id="tvunscripted"></ol></div>
+    <div class="head"><div><h2>TV</h2></div></div>
+    <div id="tvscriptedblock"><h3 style="margin:0 0 16px">Top 10 Scripted</h3><ol class="top10" id="tvscripted"></ol></div>
+    <div id="tvunscriptedblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Top 5 Unscripted</h3><ol class="top10" id="tvunscripted"></ol></div>
   </div>
 </section>
 <section id="plays" class="band" data-page="films">
   <div class="wrap">
-    <div class="head"><div><h2>Plays and musicals</h2><p class="mute">Every show I’ve seen live.</p></div></div>
+    <div class="head"><div><h2>Plays</h2></div></div>
     <div class="bills" id="bills"></div>
   </div>
 </section>
@@ -792,16 +793,16 @@ function render(M, A) {
     // headline numbers
     const n = v => fmt(v || 0), places = Object.keys((M.homes || {}).colours || {}).length, recs = (A.records || {}).count;
     const PAGES = [
-      ["running", "Activity", "🏃", [`${n(R.count)} workouts this year`]],
-      ["been", "Travel", "✈️", [`${n(countries)} countries`, `${n(states)} states`]],
-      ["music", "Music", "🎧", [recs ? `${n(recs)} records` : "", (A.spotify?.artists?.[0]?.n) ? `on repeat: ${A.spotify.artists[0].n}` : ""]],
-      ["films", "Media", "🎬", [`${n(per[YEAR])} films this year`, `${n((M.plays || []).length)} shows seen`]],
-      ["coasters", "Coasters", "🎢", [`${n(C.count)} coasters ridden`]],
-      ["books", "Books", "📚", [`${n(thisYear.length)} books this year`]],
-      ["lived", "Homes", "🏠", [places ? `${places} places since ${String((M.homes || {}).born || "").slice(0, 4)}` : ""]],
-      ["games", "Board Games", "🎲", [gamesN ? `${n(gamesN)} games` : ""]],
+      ["running", "Activity", '<path d="M2 12h4l3-8 5 16 3-8h5"/>', [`${n(R.count)} workouts this year`]],
+      ["been", "Travel", '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>', [`${n(countries)} countries`, `${n(states)} states`]],
+      ["music", "Music", '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5"/>', [recs ? `${n(recs)} records` : "", (A.spotify?.artists?.[0]?.n) ? `on repeat: ${A.spotify.artists[0].n}` : ""]],
+      ["films", "Media", '<rect x="2" y="6" width="20" height="14" rx="2.5"/><path d="m8 2 4 4 4-4"/>', [`${n(per[YEAR])} films this year`, `${n((M.plays || []).length)} shows seen`]],
+      ["coasters", "Coasters", '<path d="M2 20c4 0 5-13 9.5-13S15 14 18 14c2 0 3-3 4-5"/><path d="M7.5 20v-6M12 20V8M17.5 20v-6"/>', [`${n(C.count)} coasters ridden`]],
+      ["books", "Books", '<path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/>', [`${n(thisYear.length)} books this year`]],
+      ["lived", "Homes", '<path d="m3 11 9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>', [places ? `${places} places since ${String((M.homes || {}).born || "").slice(0, 4)}` : ""]],
+      ["games", "Board Games", '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>', [gamesN ? `${n(gamesN)} games` : ""]],
     ];
-    $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines]) => `<a href="#${id}"><span class="pgicon" aria-hidden="true">${icon}</span><span class="pgname">${name}<span class="arrow" aria-hidden="true">→</span></span><span class="pgstat">${lines.filter(Boolean).join(" · ")}</span></a>`).join("");
+    $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines]) => `<a href="#${id}"><span class="pgicon" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></span><span class="pgname">${name}<span class="arrow" aria-hidden="true">→</span></span><span class="pgstat">${lines.filter(Boolean).join(" · ")}</span></a>`).join("");
   } catch (e) { console.error("headline section:", e); }
 
   try {
