@@ -53,7 +53,14 @@ def http(url, data=None, headers=None, tries=4):
             if e.code in (429, 500, 502, 503, 504) and i < tries - 1:
                 time.sleep(5 * (i + 1))
                 continue
-            raise RuntimeError(f"HTTP {e.code} from {url.split('?')[0]}") from None
+            # Login endpoints explain refusals (e.g. "invalid_grant"); show that, never the request.
+            reason = ""
+            try:
+                body = json.loads(e.read() or b"{}")
+                reason = " ".join(str(body.get(k, "")) for k in ("error", "error_description", "message")).strip()
+            except Exception:
+                pass
+            raise RuntimeError(f"HTTP {e.code} from {url.split('?')[0]}" + (f": {reason[:200]}" if reason else "")) from None
     raise RuntimeError(f"no answer from {url.split('?')[0]} after {tries} tries")
 
 
