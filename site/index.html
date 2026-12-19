@@ -194,11 +194,12 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="running" class="band alt">
   <div class="wrap">
-    <div class="head"><div><h2>Running</h2><p class="mute">Synced from Strava (my Garmin uploads there): kilometres each month this year.</p></div><a class="src" id="strava-link" href="#">Strava profile</a></div>
+    <div class="head"><div><h2>Activity</h2><p class="mute">Every workout synced from Strava (my Garmin uploads there): hours moving each month this year, and what I spent them on.</p></div><a class="src" id="strava-link" href="#">Strava profile</a></div>
     <div class="cols">
-      <div><div class="vbars" id="runmonths"></div><p class="small mute">Kilometres per month, best month in yellow</p><div class="figs" id="runfigs"></div></div>
-      <div><h3 style="margin-bottom:4px">Personal bests</h3><ul class="plain" id="prs"></ul>
-        <h3 style="margin:28px 0 4px">Latest runs</h3><ul class="plain" id="recentruns"></ul></div>
+      <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month, busiest month in yellow</p><div class="figs" id="runfigs"></div>
+        <h3 style="margin:28px 0 12px">By sport, in hours</h3><div class="bars" id="sports"></div></div>
+      <div><h3 style="margin-bottom:4px">Latest activities</h3><ul class="plain" id="recentruns"></ul>
+        <div id="prblock"><h3 style="margin:28px 0 4px">Running personal bests</h3><ul class="plain" id="prs"></ul></div></div>
     </div>
   </div>
 </section>
@@ -305,7 +306,7 @@ const day = s => { const [y,m,d] = String(s).split("-").map(Number); return y &&
 const YEAR = new Date().getFullYear();
 
 const bars = (rows, unit = "") => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.map(([l,v]) => `<div class="bar"><span>${esc(l)}</span><i style="width:${v/m*100}%"></i><em>${fmt(v)}${unit}</em></div>`).join(""); };
-const vbars = rows => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.map(([l,v]) => `<div title="${esc(l)}: ${fmt(v)}"><small>${v ? fmt(Math.round(v)) : ""}</small><i class="${v && v===m ? "hi" : ""}" style="height:${v/m*80}%"></i><span>${esc(l)}</span></div>`).join(""); };
+const vbars = rows => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.map(([l,v]) => `<div title="${esc(l)}: ${fmt(v)}"><small>${v ? fmt(Math.round(v)) : ""}</small><i class="${v && v===m ? "hi" : ""}" style="height:${v/m*72}%"></i><span>${esc(l)}</span></div>`).join(""); };
 const poster = (title, sub, img) => `<div class="poster" style="background:${col(title)}">${safeUrl(img) ? `<img src="${safeUrl(img)}" alt="${esc(title)}" loading="lazy">` : ""}<b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
 const link = (id, url) => { const a = $(id); if (safeUrl(url)) a.href = url; else a.remove(); };
 
@@ -329,7 +330,7 @@ function render(M, A) {
   // nav
   const showCards = M.cards?.show !== false;
   if (!showCards) $("cards").remove();
-  $("navlinks").innerHTML = [["films","Films"],["running","Running"],["food","Restaurants"],["coasters","Coasters"],["been","Travel"],["lived","Homes"],["games","Board games"],["cards","Cards"],["books","Books"],["plays","Plays"],["music","Music"]]
+  $("navlinks").innerHTML = [["films","Films"],["running","Activity"],["food","Restaurants"],["coasters","Coasters"],["been","Travel"],["lived","Homes"],["games","Board games"],["cards","Cards"],["books","Books"],["plays","Plays"],["music","Music"]]
     .filter(s => s[0] !== "cards" || showCards).map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
 
   // links
@@ -349,13 +350,16 @@ function render(M, A) {
   $("diary").innerHTML = hist.slice(0, 8).map(e => `<div>${poster(e.t, e.y, e.poster)}<div class="cap"><span class="stars">${stars(e.r)}</span><br><span class="mute">${day(e.d)}</span></div></div>`).join("");
   $("filmyears").innerHTML = vbars(Array.from({length: 6}, (_, i) => YEAR - 5 + i).map(y => [y, per[y] || 0]));
 
-  // running
-  const R = pick("running", "running"), mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  // activity (all Strava sports)
+  const R = pick("activity", "running"), mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
   $("runmonths").innerHTML = vbars((R.months || []).map((v,i) => [mon[i], v]));
-  $("runfigs").innerHTML = [[fmt(R.ytdKm), "km this year"], [fmt(R.runs), "runs this year"], R.allTimeKm ? [fmt(R.allTimeKm), "km all time"] : null]
+  $("runfigs").innerHTML = [[fmt(R.count), "activities this year"], [fmt(R.hours), "hours this year"], [fmt(R.ytdKm), "km this year"], R.allTimeKm ? [fmt(R.allTimeKm), "km all time"] : null]
     .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
-  $("prs").innerHTML = (M.running?.prs || []).map(([d,t]) => `<li><span></span><span>${esc(d)}</span><b style="font:800 22px/1 Fraunces,Georgia,serif">${esc(t)}</b></li>`).join("");
-  $("recentruns").innerHTML = (R.recent || []).map(r => `<li><span class="mute small">${day(r.d)}</span><span>${esc(r.name)}</span><span><b>${esc(r.km)} km</b> <span class="mute small">${esc(r.pace)}</span></span></li>`).join("");
+  $("sports").innerHTML = bars((R.sports || []).slice(0, 6).map(([s,,h]) => [s, h]), " h");
+  $("recentruns").innerHTML = (R.recent || []).map(r => `<li><span class="mute small">${day(r.d)}</span><span>${esc(r.name)}<br><span class="small mute">${esc(r.type)}</span></span><span style="text-align:end">${r.km ? `<b>${esc(r.km)} km</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc(r.pace || r.time) : ""}</span></span></li>`).join("");
+  const prs = M.running?.prs || [];
+  if (prs.length) $("prs").innerHTML = prs.map(([d,t]) => `<li><span></span><span>${esc(d)}</span><b style="font:800 22px/1 Fraunces,Georgia,serif">${esc(t)}</b></li>`).join("");
+  else $("prblock").remove();
 
   // beli
   const B = M.beli || {}, sc = s => s >= 9 ? "g" : s >= 7 ? "y" : "";
@@ -416,7 +420,7 @@ function render(M, A) {
 
   // headline numbers
   $("statgrid").innerHTML = [
-    [per[YEAR] || 0, "films this year"], [fmt(R.ytdKm), "km run this year"], [fmt(B.total), "restaurants ranked"],
+    [per[YEAR] || 0, "films this year"], [fmt(R.count), "workouts this year"], [fmt(B.total), "restaurants ranked"],
     [fmt(C.count), "coasters ridden"], [countries, "countries"], [states, "states"],
     [thisYear.length, "books this year"], [(M.plays || []).length, "shows seen"]
   ].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");

@@ -173,8 +173,12 @@ def goodreads_csv(old):
     return {"history": sorted(hist, key=lambda e: e["d"], reverse=True), "current": current}
 
 
-# ---------- Strava: official API ----------
-RUN_TYPES = {"Run", "TrailRun", "VirtualRun"}
+# ---------- Strava: official API (every activity type) ----------
+def sport_label(t):
+    """'TrailRun' -> 'Trail run', 'WeightTraining' -> 'Weight training', 'EBikeRide' -> 'E-bike ride'."""
+    words = re.findall(r"[A-Z][a-z]*|[a-z]+|\d+", t.replace("EBike", "Ebike")) or [t]
+    text = " ".join(w.lower() for w in words)
+    return (text[:1].upper() + text[1:]).replace("Ebike", "E-bike").replace("ebike", "e-bike")
 
 
 def strava(old):
@@ -193,28 +197,49 @@ def strava(old):
         if len(batch) < 200:
             break
         page += 1
+    year = [a for a in acts if a.get("start_date_local", "").startswith(str(YEAR))]
 
-    runs = [a for a in acts if (a.get("sport_type") or a.get("type")) in RUN_TYPES
-            and a.get("start_date_local", "").startswith(str(YEAR))]
-    months = [0.0] * 12
-    for a in runs:
-        months[int(a["start_date_local"][5:7]) - 1] += a["distance"] / 1000
+    hours, km, sports = [0.0] * 12, [0.0] * 12, {}
+    for a in year:
+        m = int(a["start_date_local"][5:7]) - 1
+        h, d = a.get("moving_time", 0) / 3600, a.get("distance", 0) / 1000
+        hours[m] += h
+        km[m] += d
+        s = sports.setdefault(sport_label(a.get("sport_type") or a.get("type") or "Workout"), {"n": 0, "h": 0.0, "km": 0.0})
+        s["n"] += 1; s["h"] += h; s["km"] += d
+
+    def duration(sec):
+        h, m = divmod(round(sec / 60), 60)
+        return f"{h}h {m:02d}m" if h else f"{m} min"
 
     def pace(a):
-        km = a["distance"] / 1000
-        if not km:
+        km_ = a.get("distance", 0) / 1000
+        if not km_ or (a.get("sport_type") or a.get("type")) not in ("Run", "TrailRun", "VirtualRun", "Walk", "Hike"):
             return ""
-        s = a["moving_time"] / km
+        s = a["moving_time"] / km_
         return f"{int(s // 60)}:{int(s % 60):02d}/km"
 
-    out = {"year": YEAR, "months": [round(m, 1) for m in months], "ytdKm": round(sum(months)), "runs": len(runs),
-           "recent": [{"name": a.get("name", "Run"), "d": a["start_date_local"][:10],
-                       "km": round(a["distance"] / 1000, 1), "pace": pace(a)}
-                      for a in sorted(runs, key=lambda a: a["start_date_local"], reverse=True)[:5]]}
+    # Latest activities, even from last year if this year is quiet so far.
+    latest = sorted(acts, key=lambda a: a["start_date_local"], reverse=True)[:6]
+    if len(latest) < 6:
+        latest = getjson(f"{api}/athlete/activities?per_page=6", headers=auth)
+
+    out = {
+        "year": YEAR,
+        "months": [round(h, 1) for h in hours],
+        "monthsKm": [round(k, 1) for k in km],
+        "count": len(year),
+        "hours": round(sum(hours)),
+        "ytdKm": round(sum(km)),
+        "sports": sorted(([k, v["n"], round(v["h"], 1), round(v["km"])] for k, v in sports.items()), key=lambda r: -r[2]),
+        "recent": [{"name": a.get("name", "Activity"), "type": sport_label(a.get("sport_type") or a.get("type") or ""),
+                    "d": a["start_date_local"][:10], "km": round(a.get("distance", 0) / 1000, 1),
+                    "time": duration(a.get("moving_time", 0)), "pace": pace(a)} for a in latest],
+    }
     try:
         me = getjson(f"{api}/athlete", headers=auth)
         stats = getjson(f"{api}/athletes/{me['id']}/stats", headers=auth)
-        out["allTimeKm"] = round(stats["all_run_totals"]["distance"] / 1000)
+        out["allTimeKm"] = round(sum(stats.get(k, {}).get("distance", 0) for k in ("all_run_totals", "all_ride_totals", "all_swim_totals")) / 1000)
     except Exception as e:  # all-time total is a nice-to-have
         warn(f"strava all-time total: {e}")
         if "allTimeKm" in old:
@@ -291,10 +316,11 @@ def main():
         "films": (acc.get("letterboxd"), lambda old: letterboxd(acc["letterboxd"].strip(), old)),
         "books": (acc.get("goodreads_rss") or GOODREADS_CSV.exists(),
                   lambda old: goodreads(acc["goodreads_rss"].strip(), old) if acc.get("goodreads_rss") else goodreads_csv(old)),
-        "running": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),
+        "activity": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),
         "spotify": (env("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"), spotify),
         "games": (acc.get("bgg"), lambda old: bgg(acc["bgg"].strip(), old)),
     }
+    auto.pop("running", None)  # replaced by "activity" (all Strava sports)
     now = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     for name, (ready, fetch) in jobs.items():
         if not ready:
@@ -309,7 +335,7 @@ def main():
         changed = {k: v for k, v in old.items() if k != "synced"} != new
         # Only stamp when something changed, so the repo isn't committed to on every run.
         auto[name] = {**new, "synced": now if changed or "synced" not in old else old["synced"]}
-        size = len(new.get("history") or new.get("list") or new.get("artists") or new.get("months") or [])
+        size = len(new.get("history") or new.get("list") or new.get("artists") or new.get("recent") or [])
         print(f"{name}: ok ({size} items{', changed' if changed else ', no change'})")
 
     if DRY:
