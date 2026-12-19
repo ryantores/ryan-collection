@@ -1,12 +1,182 @@
 {
  "films": {
-  "history": [
+  "export": false,
+  "total": 10,
+  "thisYear": 10,
+  "perYear": {
+   "2026": 10
+  },
+  "top": [
+   {
+    "t": "Planes, Trains and Automobiles",
+    "y": 1987,
+    "dir": [
+     "John Hughes"
+    ],
+    "url": "https://letterboxd.com/film/planes-trains-and-automobiles/",
+    "r": 5.0
+   },
+   {
+    "t": "Twin Peaks: Fire Walk with Me",
+    "y": 1992,
+    "dir": [
+     "David Lynch"
+    ],
+    "url": "https://letterboxd.com/film/twin-peaks-fire-walk-with-me/",
+    "r": 4.5
+   },
+   {
+    "t": "A Few Good Men",
+    "y": 1992,
+    "dir": [
+     "Rob Reiner"
+    ],
+    "url": "https://letterboxd.com/film/a-few-good-men/",
+    "r": 4.0
+   },
+   {
+    "t": "The Hunger Games: Catching Fire",
+    "y": 2013,
+    "dir": [
+     "Francis Lawrence"
+    ],
+    "url": "https://letterboxd.com/film/the-hunger-games-catching-fire/",
+    "r": 3.5
+   },
+   {
+    "t": "The Hunger Games",
+    "y": 2012,
+    "dir": [
+     "Gary Ross"
+    ],
+    "url": "https://letterboxd.com/film/the-hunger-games/",
+    "r": 3.5
+   },
+   {
+    "t": "Trading Places",
+    "y": 1983,
+    "dir": [
+     "John Landis"
+    ],
+    "url": "https://letterboxd.com/film/trading-places/",
+    "r": 3.0
+   },
+   {
+    "t": "The Hunger Games: Sunrise on the Reaping",
+    "y": 2026,
+    "dir": [
+     "Francis Lawrence"
+    ],
+    "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/",
+    "r": 3.0
+   },
+   {
+    "t": "Me, Myself & Irene",
+    "y": 2000,
+    "dir": [
+     "Bobby Farrelly",
+     "Peter Farrelly"
+    ],
+    "url": "https://letterboxd.com/film/me-myself-irene/",
+    "r": 2.0
+   },
+   {
+    "t": "Avengers: Doomsday",
+    "y": 2026,
+    "dir": [
+     "Anthony Russo",
+     "Joe Russo"
+    ],
+    "url": "https://letterboxd.com/film/avengers-doomsday/",
+    "r": 1.5
+   },
+   {
+    "t": "The Trials of Karen Read",
+    "y": 2026,
+    "dir": [],
+    "url": "https://letterboxd.com/film/the-trials-of-karen-read/",
+    "r": 1.0
+   }
+  ],
+  "directors": [
+   [
+    "Francis Lawrence",
+    2,
+    [
+     "The Hunger Games: Catching Fire",
+     "The Hunger Games: Sunrise on the Reaping"
+    ]
+   ],
+   [
+    "Anthony Russo",
+    1,
+    [
+     "Avengers: Doomsday"
+    ]
+   ],
+   [
+    "Bobby Farrelly",
+    1,
+    [
+     "Me, Myself & Irene"
+    ]
+   ],
+   [
+    "David Lynch",
+    1,
+    [
+     "Twin Peaks: Fire Walk with Me"
+    ]
+   ],
+   [
+    "Gary Ross",
+    1,
+    [
+     "The Hunger Games"
+    ]
+   ],
+   [
+    "Joe Russo",
+    1,
+    [
+     "Avengers: Doomsday"
+    ]
+   ],
+   [
+    "John Hughes",
+    1,
+    [
+     "Planes, Trains and Automobiles"
+    ]
+   ],
+   [
+    "John Landis",
+    1,
+    [
+     "Trading Places"
+    ]
+   ],
+   [
+    "Peter Farrelly",
+    1,
+    [
+     "Me, Myself & Irene"
+    ]
+   ],
+   [
+    "Rob Reiner",
+    1,
+    [
+     "A Few Good Men"
+    ]
+   ]
+  ],
+  "recent": [
    {
     "t": "Avengers: Doomsday",
     "y": 2026,
     "d": "2026-12-17",
     "r": 1.5,
-    "url": "https://letterboxd.com/yarnstore/film/avengers-doomsday/",
     "poster": "https://a.ltrbxd.com/resized/film-poster/9/0/3/8/8/9/903889-avengers-doomsday-0-600-0-900-crop.jpg?v=200498b411"
    },
    {
@@ -14,7 +184,6 @@
     "y": 2000,
     "d": "2026-12-11",
     "r": 2.0,
-    "url": "https://letterboxd.com/yarnstore/film/me-myself-irene/",
     "poster": "https://a.ltrbxd.com/resized/sm/upload/az/sw/1h/jc/zbPNk5nR6kgG4hvW8j1pwyjiYPY-0-600-0-900-crop.jpg?v=9e8e854329"
    },
    {
@@ -22,7 +191,6 @@
     "y": 2026,
     "d": "2026-12-02",
     "r": 1.0,
-    "url": "https://letterboxd.com/yarnstore/film/the-trials-of-karen-read/",
     "poster": "https://a.ltrbxd.com/resized/film-poster/1/6/8/6/7/3/2/1686732-the-trials-of-karen-read-2026-0-600-0-900-crop.jpg?v=aeac76e381"
    },
    {
@@ -30,7 +198,6 @@
     "y": 1992,
     "d": "2026-12-01",
     "r": 4.0,
-    "url": "https://letterboxd.com/yarnstore/film/a-few-good-men/",
     "poster": "https://a.ltrbxd.com/resized/sm/upload/dw/l7/qy/bb/WgWLwk55YaXFZdlMnPJTKlxGcz-0-600-0-900-crop.jpg?v=60ddf4aa47"
    },
    {
@@ -38,7 +205,6 @@
     "y": 2013,
     "d": "2026-11-28",
     "r": 3.5,
-    "url": "https://letterboxd.com/yarnstore/film/the-hunger-games-catching-fire/2/",
     "poster": "https://a.ltrbxd.com/resized/sm/upload/0a/6m/bl/rt/esWEsDI83IYqUBGSN69hb4A1Vfu-0-600-0-900-crop.jpg?v=a9ecd05d8f"
    },
    {
@@ -46,7 +212,6 @@
     "y": 2012,
     "d": "2026-11-28",
     "r": 3.5,
-    "url": "https://letterboxd.com/yarnstore/film/the-hunger-games/1/",
     "poster": "https://a.ltrbxd.com/resized/sm/upload/x3/tw/wu/z4/vAkjFEm76Lu5hSevquxPgQ91OtI-0-600-0-900-crop.jpg?v=f4bfaf16df"
    },
    {
@@ -54,7 +219,6 @@
     "y": 1983,
     "d": "2026-11-28",
     "r": 3.0,
-    "url": "https://letterboxd.com/yarnstore/film/trading-places/",
     "poster": "https://a.ltrbxd.com/resized/sm/upload/qa/o0/ac/wd/jaYll3wckw6HrvTq6s2Q0a4WTGV-0-600-0-900-crop.jpg?v=5eeb418746"
    },
    {
@@ -62,27 +226,10 @@
     "y": 1987,
     "d": "2026-11-26",
     "r": 5.0,
-    "url": "https://letterboxd.com/yarnstore/film/planes-trains-and-automobiles/9/",
     "poster": "https://a.ltrbxd.com/resized/film-poster/5/0/1/9/3/50193-planes-trains-and-automobiles-0-600-0-900-crop.jpg?v=f36141cb58"
-   },
-   {
-    "t": "The Hunger Games: Sunrise on the Reaping",
-    "y": 2026,
-    "d": "2026-11-24",
-    "r": 3.0,
-    "url": "https://letterboxd.com/yarnstore/film/the-hunger-games-sunrise-on-the-reaping/",
-    "poster": "https://a.ltrbxd.com/resized/film-poster/1/1/8/2/6/9/2/1182692-the-hunger-games-sunrise-on-the-reaping-0-600-0-900-crop.jpg?v=91001efc76"
-   },
-   {
-    "t": "Twin Peaks: Fire Walk with Me",
-    "y": 1992,
-    "d": "2026-11-22",
-    "r": 4.5,
-    "url": "https://letterboxd.com/yarnstore/film/twin-peaks-fire-walk-with-me/3/",
-    "poster": "https://a.ltrbxd.com/resized/sm/upload/xb/qg/78/zd/tOQekTHJmVCgfUYXTb6dLAu6l8W-0-600-0-900-crop.jpg?v=647348df81"
    }
   ],
-  "synced": "2026-12-19T18:38:18+00:00"
+  "synced": "2026-12-19T20:35:31+00:00"
  },
  "spotify": {
   "artists": [
