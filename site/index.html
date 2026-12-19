@@ -6,18 +6,7 @@
 <title>My logbook</title>
 <meta name="description" content="Films, runs, restaurants, rollercoasters, travel, board games, books, plays and music: everything I log, in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="retro.css">
-<script>
-// Theme: ?theme=90s or ?theme=modern picks one and remembers it on this device.
-(() => {
-  const asked = new URLSearchParams(location.search).get("theme");
-  if (asked) { try { localStorage.setItem("theme", asked); } catch (e) {} }
-  let theme = asked;
-  if (!theme) { try { theme = localStorage.getItem("theme"); } catch (e) {} }
-  if (theme === "90s") document.documentElement.classList.add("retro");
-})();
-</script>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#1a1024);--ink:light-dark(#22142e,#f6eefa);--mute:light-dark(#6d5d78,#b9a8c6);
@@ -49,13 +38,6 @@ img{max-width:100%}
 nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 .navbar{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 nav .scroll{display:flex;gap:4px;flex:1;min-width:0}
-.themetoggle .lbl{font-size:20px;line-height:1}
-.themetoggle{flex:none;display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;padding:8px 0;min-height:44px}
-.themetoggle .track{width:38px;height:22px;border-radius:11px;background:rgba(255,255,255,.25);position:relative;transition:background .2s}
-.themetoggle .knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
-.themetoggle[aria-checked=true] .track{background:var(--butter)}
-.themetoggle[aria-checked=true] .knob{transform:translateX(16px);background:var(--plum)}
-.themetoggle:focus-visible{outline:2px solid var(--butter);outline-offset:2px}
 nav a{flex:none;text-decoration:none;padding:12px;min-height:44px;font-weight:600;font-size:15px}
 nav a:hover,nav a:focus-visible{background:var(--coral);color:#22142e;outline:none}
 nav a[aria-current]{box-shadow:inset 0 -3px var(--butter);color:var(--butter)}
@@ -289,7 +271,7 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </header>
 
-<nav aria-label="Sections"><div class="navbar"><div class="scroll" id="navlinks"></div><button type="button" class="themetoggle" id="themetoggle" role="switch" aria-checked="false" aria-label="90s look" title="90s look"><span class="track"><span class="knob"></span></span><span class="lbl" aria-hidden="true">🖥️</span></button></div></nav>
+<nav aria-label="Sections"><div class="navbar"><div class="scroll" id="navlinks"></div></div></nav>
 
 <section id="stats" class="band" data-page="home"><div class="wrap stats" id="statgrid"></div></section>
 
@@ -302,7 +284,7 @@ footer{background:var(--coral);color:#22142e}
     <div class="posters" id="fav4" style="margin:14px 0 0"></div>
     <div id="filmtopblock" style="margin-top:40px"><h3 style="margin:0 0 16px">Top 10 movies</h3><ol class="top10" id="filmtop"></ol></div>
     <div id="dirblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Favourite directors</h3><div class="directors" id="directors"></div></div>
-    <h3 style="margin:44px 0 14px">Recently watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))"></div>
+    <h3 style="margin:44px 0 14px">Recently watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(4,minmax(0,1fr));max-width:560px"></div>
   </div>
 </section>
 
@@ -399,8 +381,6 @@ footer{background:var(--coral);color:#22142e}
 <footer class="band">
   <div class="wrap">
     <p style="margin:0" id="updated"></p>
-    <p class="hitcounter">Things logged on this site: <b id="hits">000000</b></p>
-    <div class="badges88" aria-hidden="true"><span style="background:#000080;color:#fff">Best viewed<br>in any browser</span><span style="background:#ffd400;color:#000">Made with<br>Notepad ♥</span><span style="background:#e0287d;color:#fff">Updated<br>every 6 hrs</span><span style="background:#000;color:#39ff14">100%<br>handmade</span></div>
     <p class="small" style="margin:8px 0 0;opacity:.7">Posters from Letterboxd; director, ride and flag pictures from Wikipedia, Wikimedia Commons and flagcdn.com.</p>
   </div>
 </footer>
@@ -760,31 +740,8 @@ function showPage() {
 }
 addEventListener("hashchange", showPage);
 
-// 90s theme extras: window title bars, a scrolling welcome banner, a "hit counter" and the switch.
-const WINDOW_NAMES = {home: "welcome.htm", films: "films.htm", running: "activity.exe", coasters: "coasters.htm", been: "travel_map.htm",
-  lived: "homes.txt", games: "games.htm", cards: "cards.htm", books: "bookshelf.htm", music: "jukebox.exe"};
-function retroExtras() {
-  document.querySelectorAll(".band > .wrap").forEach(w => {
-    if (w.querySelector(":scope > .titlebar")) return;
-    const band = w.parentElement, page = band.dataset.page;
-    const name = band.id === "stats" ? "hit_counter.exe" : band.id === "plays" ? "playbill.htm" : band.tagName === "FOOTER" ? "guestbook.htm" : WINDOW_NAMES[page] || "page.htm";
-    w.insertAdjacentHTML("afterbegin", `<div class="titlebar" aria-hidden="true"><span>📁 ${name}</span><span class="btns"><i>_</i><i>□</i><i>×</i></span></div>`);
-  });
-  const stats = [...document.querySelectorAll("#statgrid a")].map(a => `${a.querySelector("b").textContent} ${a.querySelector("span").textContent}`);
-  const heroBar = document.querySelector("#hero .titlebar");
-  if (heroBar && !document.querySelector(".marquee")) heroBar.insertAdjacentHTML("afterend", `<div class="marquee"><span>★ Welcome to my logbook! ★ ${stats.map(esc).join(" ★ ")} ★ Thanks for visiting ★</span></div>`);
-  const total = [...document.querySelectorAll("#statgrid b")].reduce((t, b) => t + (parseInt(b.textContent.replace(/,/g, "")) || 0), 0);
-  $("hits").textContent = String(total).padStart(6, "0");
-  $("themetoggle").setAttribute("aria-checked", document.documentElement.classList.contains("retro"));
-}
-document.addEventListener("click", e => {
-  if (!e.target.closest("#themetoggle")) return;
-  const retro = document.documentElement.classList.toggle("retro");
-  try { localStorage.setItem("theme", retro ? "90s" : "modern"); } catch (err) {}
-  retroExtras();
-});
 
-Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => { render(M, A); retroExtras(); showPage(); }).catch(e => {
+Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => { render(M, A); showPage(); }).catch(e => {
   console.error(e);
   $("note").textContent = "Something went wrong loading my logs. Try refreshing.";
 });
