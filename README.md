@@ -1,6 +1,6 @@
 # My logbook
 
-A personal site that collects everything I log: Letterboxd, Strava/Garmin, Beli, rollercoasters, Been, homes, BoardGameGeek, cards, Goodreads, plays and Spotify.
+A personal site that collects everything I log: Letterboxd, Strava/Garmin, favourite restaurants, rollercoasters, Been, homes, BoardGameGeek, cards, Goodreads, plays and Spotify.
 
 It's hosted free on **GitHub Pages**. A **GitHub Actions** job runs every 6 hours, pulls fresh data from the connected services into `site/data/auto.json`, and redeploys the site.
 
@@ -24,7 +24,7 @@ imports/letterboxd/      optional: drop your Letterboxd diary.csv here
 | Running | Strava API (turn on Garmin → Strava auto-upload) | a Strava app + 3 secrets |
 | Music | Spotify API | a Spotify app + 3 secrets |
 
-Beli, Been, rollercoasters, homes, cards, plays, film favourites, running PRs and the reading goal have no public API. They live in `manual.json`. Edit that file on GitHub (pencil icon → Commit) and the site redeploys in about a minute.
+Travel (Been and frequent spots), rollercoasters, homes, cards, plays, film favourites and the reading goal have no public API. They live in `manual.json`. Edit that file on GitHub (pencil icon → Commit) and the site redeploys in about a minute.
 
 Until a service is connected, its section shows the sample data from `manual.json` → `samples`, with a "Sample data" tag.
 

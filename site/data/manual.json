@@ -24,20 +24,6 @@
 
   "spotify": { "minutes": 48210, "minutesNote": "from Spotify Wrapped" },
 
-  "beli": {
-    "total": 214,
-    "top": [
-      ["Lilia", "Italian · Brooklyn", 9.8],
-      ["Superiority Burger", "Vegetarian · East Village", 9.6],
-      ["Kismet", "Middle Eastern · Los Angeles", 9.4],
-      ["Joe’s Pizza", "Pizza · Greenwich Village", 9.1],
-      ["Xi’an Famous Foods", "Chinese · Chinatown", 8.8],
-      ["Tatiana", "Caribbean · Lincoln Center", 8.5],
-      ["Sweetgreen", "Salads · everywhere", 6.4]
-    ],
-    "cuisines": [["Italian", 24], ["Japanese", 19], ["Mexican", 17], ["Chinese", 14], ["Thai", 9], ["Indian", 8]]
-  },
-
   "coasters": {
     "count": 87,
     "top": [
@@ -51,6 +37,14 @@
 
   "been": {
     "home": "NY",
+    "frequent": [
+      ["Thousand Oaks", "CA", "The Melting Pot"],
+      ["Tucson", "AZ", "Sweet Tomatoes"],
+      ["Syracuse", "NY", "Dinosaur Bar-B-Que"],
+      ["Stamford", "CT", "Kawa Ni"],
+      ["New York", "NY", "Ruby’s Cafe"],
+      ["Irvine", "CA", "Stonefire Grill"]
+    ],
     "states": ["NY","NJ","CT","MA","PA","FL","CA","IL","OH","NC","VA","DC","MD","TX","CO","WA","OR","NV","AZ","GA","TN","MI","VT","ME","RI","LA","HI","UT","SC","DE"],
     "countries": {
       "North America": ["United States", "Canada", "Mexico", "Costa Rica"],
