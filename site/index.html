@@ -226,7 +226,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="been" class="band">
   <div class="wrap">
-    <div class="head"><div><h2>Places I’ve been</h2><p class="mute">From the Been app: states in coral, home state in plum, dots on my frequent spots.</p></div></div>
+    <div class="head"><div><h2>Places I’ve been</h2><p class="mute" id="beendesc">From the Been app.</p></div></div>
     <div class="cols">
       <div><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><p class="small mute" id="statecount"></p></div>
       <div><p><span class="big" id="countrycount"></span> <span class="mute">countries</span></p><div id="continents"></div></div>
@@ -373,15 +373,18 @@ function render(M, A) {
 
   // been
   const V = M.been || {}, been = new Set(V.states || []);
-  const grid = "AK0,0 ME11,0 WI6,1 VT10,1 NH11,1 WA1,2 ID2,2 MT3,2 ND4,2 MN5,2 IL6,2 MI7,2 NY9,2 MA10,2 OR1,3 NV2,3 WY3,3 SD4,3 IA5,3 IN6,3 OH7,3 PA8,3 NJ9,3 CT10,3 RI11,3 CA1,4 UT2,4 CO3,4 NE4,4 MO5,4 KY6,4 WV7,4 VA8,4 MD9,4 DE10,4 AZ2,5 NM3,5 KS4,5 AR5,5 TN6,5 NC7,5 SC8,5 DC9,5 OK4,6 LA5,6 MS6,6 AL7,6 GA8,6 HI0,7 TX4,7 FL9,7".split(" ");
+  const grid = "AK0,0 ME11,0 WI6,1 VT10,1 NH11,1 WA1,2 ID2,2 MT3,2 ND4,2 MN5,2 IL6,2 MI7,2 NY9,2 MA10,2 OR1,3 NV2,3 WY3,3 SD4,3 IA5,3 IN6,3 OH7,3 PA8,3 NJ9,3 CT10,3 RI11,3 CA1,4 UT2,4 CO3,4 NE4,4 MO5,4 KY6,4 WV7,4 VA8,4 MD9,4 DE10,4 AZ2,5 NM3,5 KS4,5 AR5,5 TN6,5 NC7,5 SC8,5 DC9,5 OK4,6 LA5,6 MS6,6 AL7,6 GA8,6 HI0,7 TX4,7 FL9,7 PR10,7 VI11,7".split(" ");
   $("usmap").innerHTML = grid.map(g => { const s = g.slice(0,2), [c,r] = g.slice(2).split(",").map(Number); const cls = s === V.home ? "home" : been.has(s) ? "on" : ""; return `<div class="${cls}" style="grid-column:${c+1};grid-row:${r+1}" title="${s}">${s}</div>`; }).join("");
   const freq = V.frequent || [], freqStates = new Set(freq.map(f => f[1]));
   document.querySelectorAll("#usmap div").forEach(t => { if (freqStates.has(t.title)) t.classList.add("spot-dot"); });
   const pin = `<svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 41C17 41 32 25 32 15A15 15 0 0 0 2 15C2 25 17 41 17 41Z" fill="var(--coral)"/><circle cx="17" cy="15" r="6" fill="var(--butter)"/></svg>`;
   if (freq.length) $("spots").innerHTML = freq.map(([city, st, food]) => `<div class="spot">${pin}<b>${esc(city)}</b><span class="st">${esc(st)}</span><div class="eat"><span class="mute small">Go-to restaurant</span><strong>${esc(food)}</strong></div></div>`).join("");
   else $("frequentblock").remove();
-  const states = [...been].filter(s => s !== "DC").length;
-  $("statecount").textContent = `${states} of 50 states${been.has("DC") ? ", plus DC" : ""}`;
+  const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
+  const states = [...been].filter(s => !(s in extraNames)).length;
+  const extras = Object.keys(extraNames).filter(k => been.has(k)).map(k => extraNames[k]);
+  $("statecount").textContent = `${states} of 50 states` + (extras.length ? `, plus ${extras.length > 1 ? extras.slice(0,-1).join(", ") + " and " + extras.at(-1) : extras[0]}` : "");
+  $("beendesc").textContent = `From the Been app: places I’ve been in coral${V.home ? ", home state in plum" : ""}${freq.length ? ", dots on my frequent spots" : ""}.`;
   const countries = Object.values(V.countries || {}).flat().length;
   $("countrycount").textContent = countries;
   $("continents").innerHTML = Object.entries(V.countries || {}).map(([k,v]) => `<h3 style="margin-top:18px">${esc(k)} <span class="mute small">${v.length}</span></h3><div class="chips">${v.map(c => `<span>${esc(c)}</span>`).join("")}</div>`).join("");

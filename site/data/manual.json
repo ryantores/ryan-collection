@@ -36,7 +36,7 @@
   },
 
   "been": {
-    "home": "NY",
+    "home": "",
     "frequent": [
       ["Thousand Oaks", "CA", "The Melting Pot"],
       ["Tucson", "AZ", "Sweet Tomatoes"],
@@ -45,12 +45,12 @@
       ["New York", "NY", "Ruby’s Cafe"],
       ["Irvine", "CA", "Stonefire Grill"]
     ],
-    "states": ["NY","NJ","CT","MA","PA","FL","CA","IL","OH","NC","VA","DC","MD","TX","CO","WA","OR","NV","AZ","GA","TN","MI","VT","ME","RI","LA","HI","UT","SC","DE"],
+    "states": ["AZ","CA","CT","DE","FL","GA","HI","IL","MD","MA","MO","NV","NH","NJ","NY","NC","OR","PA","RI","SC","TN","TX","UT","VT","VA","WA","WI","DC","PR","VI"],
     "countries": {
-      "North America": ["United States", "Canada", "Mexico", "Costa Rica"],
-      "Europe": ["United Kingdom", "France", "Italy", "Spain", "Portugal", "Germany", "Netherlands", "Iceland", "Greece"],
-      "Asia": ["Japan", "South Korea", "Thailand", "Vietnam"],
-      "South America": ["Peru", "Colombia"],
+      "North America": ["United States", "Canada", "Mexico"],
+      "Caribbean": ["Bahamas", "Dominican Republic", "Puerto Rico"],
+      "Europe": ["Belgium", "England", "France", "Iceland", "Italy", "Netherlands", "Norway", "Spain", "Switzerland", "United Kingdom", "Vatican City"],
+      "Asia": ["Israel"],
       "Oceania": ["Australia"]
     }
   },
