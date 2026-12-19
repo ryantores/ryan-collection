@@ -15,6 +15,7 @@
   "films": {
     "favourites": [],
     "directors": ["Robert Altman", "Joel & Ethan Coen", "David Lynch", "Stanley Kubrick"],
+    "wikipedia": {"Joel & Ethan Coen": "Coen brothers"},
     "top10": ["Nashville", "A Serious Man", "Brewster McCloud", "Eyes Wide Shut", "Parasite", "Mulholland Drive", "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb", "Do the Right Thing", "When Harry Met Sally...", "Planes, Trains and Automobiles"]
   },
 

@@ -39,6 +39,12 @@ nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 nav a{flex:none;text-decoration:none;padding:12px;min-height:44px;font-weight:600;font-size:15px}
 nav a:hover,nav a:focus-visible{background:var(--coral);color:#22142e;outline:none}
+nav a[aria-current]{box-shadow:inset 0 -3px var(--butter);color:var(--butter)}
+nav a[aria-current]:hover{color:#22142e}
+[data-page][hidden]{display:none!important}
+.stats a{text-decoration:none;color:inherit;border-radius:12px;padding:8px;margin:-8px}
+.stats a:hover,.stats a:focus-visible{background:rgba(255,255,255,.08);outline:none}
+section[data-page]:not([data-page=home]){min-height:calc(100vh - 160px)}
 
 #stats{background:var(--plum);color:#fff;padding-top:8px}
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:24px 20px}
@@ -106,12 +112,40 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .stamp.round{border-radius:999px}
 .stamp>div{border:1.5px dashed currentColor;border-radius:inherit;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 12px;text-align:center}
 .stamp small{font:700 9.5px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
-.stamp b{font:800 14px/1.15 Fraunces,Georgia,serif;color:var(--ink)}
+.stamp b{font:800 14px/1.15 Fraunces,Georgia,serif;color:var(--ink);overflow-wrap:anywhere;hyphens:auto}
+.stamp.long b{font-size:12.5px}
+.stamp.round>div{padding-inline:18px}
+.travelh{font-size:28px;margin:0 0 18px;display:flex;align-items:baseline;gap:12px}
+.travelh .big{font-size:48px}
+.continent{margin:34px 0 14px;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.continent span{letter-spacing:0;margin-left:6px}
+.flags{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
+.flags div{display:flex;flex-direction:column;gap:10px;padding:12px;border:1px solid var(--line);border-radius:14px}
+.flags img,.flags .noflag{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
+.flags .noflag{display:grid;place-items:center;font-size:34px;background:var(--soft)}
+.flags b{font:600 14.5px/1.2 "Instrument Sans",system-ui,sans-serif}
+.ridecards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
+@media(min-width:760px){.ridecards{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.ridecards li>*{display:flex;flex-direction:column;gap:3px;color:inherit;text-decoration:none}
+.ridepic{position:relative;aspect-ratio:4/3;border-radius:14px;margin-bottom:8px;overflow:visible}
+.ridepic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;transition:transform .2s}
+.ridecards a:hover .ridepic img{transform:translateY(-4px)}
+.ridecards b{font:700 15px/1.2 "Instrument Sans",system-ui,sans-serif}
 .stamp svg{width:16px;height:16px}
-.directors{display:grid;gap:12px}
-.directors div{display:flex;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:16px}
-.directors span{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:800 17px/1 Fraunces,Georgia,serif}
-.directors b{font:800 22px/1.15 Fraunces,Georgia,serif}
+.top10{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
+@media(min-width:760px){.top10{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.top10 li>*{display:flex;flex-direction:column;gap:3px;color:inherit;text-decoration:none;position:relative}
+.top10 .poster{margin-bottom:8px;transition:transform .2s}
+.top10 a:hover .poster{transform:translateY(-4px)}
+.top10 b{font:700 15px/1.2 "Instrument Sans",system-ui,sans-serif}
+.rankbadge{position:absolute;z-index:2;top:-10px;left:-10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--butter);color:var(--plum);font:800 16px/1 Fraunces,Georgia,serif;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+.directors{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px}
+.directors>*{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:inherit;text-decoration:none}
+.directors .face{width:100%;max-width:170px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--c);display:grid;place-items:center;transition:transform .2s}
+.directors a:hover .face{transform:scale(1.04)}
+.directors img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
+.directors span{color:#fff;font:800 40px/1 Fraunces,Georgia,serif}
+.directors b{font:800 21px/1.15 Fraunces,Georgia,serif}
 .ico{flex:none;display:grid;place-items:center;border-radius:12px;background:var(--c);color:#fff}
 .ico svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sports{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
@@ -120,9 +154,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .sport b{font:600 15px/1.2 "Instrument Sans",system-ui,sans-serif}
 .sport strong{font:800 26px/1 Fraunces,Georgia,serif}
 .sport strong small{font:500 13px/1 "Instrument Sans",system-ui,sans-serif;color:var(--mute);margin-left:3px}
-.sport .meter{grid-column:1/-1;height:5px;border-radius:3px;background:var(--line);margin-top:12px;overflow:hidden}
-.sport .meter i{display:block;height:100%;background:var(--c);border-radius:3px}
-.sport .mute{grid-column:1/-1;margin-top:6px}
+.sport .mute{grid-column:1/-1;margin-top:12px}
 #recentruns li{grid-template-columns:40px minmax(0,1fr) auto}
 #recentruns .ico{width:40px;height:40px;border-radius:50%}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
@@ -165,7 +197,9 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 #music .bar em{color:#cbb9d8}
 #music .plain li,#music .rank li{border-color:#47305a}
 #music .big{color:var(--butter)}
-.artists{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:16px}
+.artists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
+.artists .pic{max-width:140px;margin-inline:auto}
+@media(min-width:700px){.artists{grid-template-columns:repeat(7,minmax(0,1fr))}}
 .artists a,.artists div{text-decoration:none;font-size:14px;font-weight:600;text-align:center;line-height:1.25}
 .artists .pic{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#47305a;display:grid;place-items:center;margin-bottom:6px;font:800 28px Fraunces,Georgia,serif;color:var(--butter)}
 
@@ -175,7 +209,7 @@ footer{background:var(--coral);color:#22142e}
 </head>
 <body>
 
-<header id="hero" class="band">
+<header id="hero" class="band" data-page="home">
   <div class="wrap">
     <div>
       <h1>Everything I’ve been logging</h1>
@@ -217,24 +251,22 @@ footer{background:var(--coral);color:#22142e}
 
 <nav aria-label="Sections"><div class="scroll" id="navlinks"></div></nav>
 
-<section id="stats" class="band"><div class="wrap stats" id="statgrid"></div></section>
+<section id="stats" class="band" data-page="home"><div class="wrap stats" id="statgrid"></div></section>
 
-<section id="films" class="band">
+<section id="films" class="band" data-page="films">
   <div class="wrap">
     <div class="head"><div><h2>Films</h2><p class="mute">From my Letterboxd: everything I’ve watched, my all-time top 10 and my favourite directors.</p></div><a class="src" id="lb-link" href="#">Letterboxd profile</a></div>
     <div class="figs" id="filmfigs" style="margin-top:0"></div>
     <p class="mute small" id="lbnote" style="margin:10px 0 0"></p>
     <h3 id="favhead" style="margin-top:36px">Four favourites</h3>
     <div class="posters" id="fav4" style="margin:14px 0 0"></div>
-    <div class="cols" style="margin-top:40px">
-      <div id="filmtopblock"><h3 style="margin:0 0 4px">Top 10 movies</h3><ol class="rank" id="filmtop"></ol></div>
-      <div id="dirblock"><h3 style="margin:0 0 14px">Favourite directors</h3><div class="directors" id="directors"></div></div>
-    </div>
+    <div id="filmtopblock" style="margin-top:40px"><h3 style="margin:0 0 16px">Top 10 movies</h3><ol class="top10" id="filmtop"></ol></div>
+    <div id="dirblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Favourite directors</h3><div class="directors" id="directors"></div></div>
     <h3 style="margin:44px 0 14px">Recently watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))"></div>
   </div>
 </section>
 
-<section id="running" class="band alt">
+<section id="running" class="band" data-page="running">
   <div class="wrap">
     <div class="head"><div><h2>Activity</h2><p class="mute">Every workout synced from Strava (my Garmin uploads there): hours moving each month this year, and what I spent them on.</p></div><a class="src" id="strava-link" href="#">Strava profile</a></div>
     <div class="cols">
@@ -246,25 +278,24 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </section>
 
-<section id="coasters" class="band alt">
+<section id="coasters" class="band" data-page="coasters">
   <div class="wrap">
     <div class="head"><div><h2>Rollercoasters</h2><p class="mute">Synced from my LoopLog rider passport: every credit, my top 5 and every park I’ve stamped.</p></div><a class="src" id="ll-link" href="#">LoopLog passport</a></div>
-    <div class="cols">
-      <div><div class="figs" id="coasterfigs" style="margin-top:0"></div><p id="coasterbadge" style="margin:18px 0 0"></p></div>
-      <div id="toprides"><h3 style="margin:0 0 4px">Top 5</h3><ol class="rank" id="coasterlist"></ol></div>
-    </div>
+    <div class="figs" id="coasterfigs" style="margin-top:0"></div><p id="coasterbadge" style="margin:18px 0 0"></p>
+    <div id="toprides" style="margin-top:36px"><h3 style="margin:0 0 16px">Top 5</h3><ol class="ridecards" id="coasterlist"></ol></div>
     <h3 style="margin:44px 0 4px">Park stamps</h3><p class="mute" style="margin:0 0 8px">Grouped by who runs the park.</p>
     <div id="parks"></div>
   </div>
 </section>
 
-<section id="been" class="band">
+<section id="been" class="band" data-page="been">
   <div class="wrap">
     <div class="head"><div><h2>Places I’ve been</h2><p class="mute" id="beendesc">From the Been app.</p></div></div>
-    <div class="cols">
-      <div><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><p class="small mute" id="statecount"></p></div>
-      <div><p><span class="big" id="countrycount"></span> <span class="mute">countries</span></p><div id="continents"></div></div>
+    <div class="travelrow">
+      <div><h3 class="travelh">US states</h3><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><p class="small mute" id="statecount"></p></div>
     </div>
+    <h3 class="travelh" style="margin-top:56px"><span class="big" id="countrycount"></span> countries</h3>
+    <div id="continents"></div>
     <div id="frequentblock">
       <h3 style="margin:48px 0 6px;font-size:28px">Frequent spots</h3>
       <p class="mute" style="margin:0 0 20px">Places I keep coming back to, and the table I always try to get.</p>
@@ -273,28 +304,28 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </section>
 
-<section id="lived" class="band alt">
+<section id="lived" class="band" data-page="lived">
   <div class="wrap">
     <div class="head"><div><h2>Where I’ve lived</h2><p class="mute">Every place I’ve called home, in order.</p></div></div>
     <div class="timeline" id="homes"></div>
   </div>
 </section>
 
-<section id="games" class="band">
+<section id="games" class="band" data-page="games">
   <div class="wrap">
     <div class="head"><div><h2>Board games</h2><p class="mute">My BoardGameGeek collection, sorted by plays. Bars show the BGG weight, from light to heavy.</p></div><a class="src" id="bgg-link" href="#">BGG collection</a></div>
     <div class="games" id="gamebox"></div>
   </div>
 </section>
 
-<section id="cards" class="band alt">
+<section id="cards" class="band" data-page="cards">
   <div class="wrap">
     <div class="head"><div><h2>Card collection</h2><p class="mute">The wallet, by year opened. Names only, no numbers.</p></div></div>
     <div class="wallet" id="wallet"></div>
   </div>
 </section>
 
-<section id="books" class="band">
+<section id="books" class="band" data-page="books">
   <div class="wrap">
     <div class="head"><div><h2>Books</h2><p class="mute">From my Goodreads library: this year’s reading challenge and the shelf so far.</p></div><a class="src" id="gr-link" href="#">Goodreads profile</a></div>
     <div class="cols">
@@ -305,19 +336,20 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </section>
 
-<section id="plays" class="band alt">
+<section id="plays" class="band" data-page="plays">
   <div class="wrap">
     <div class="head"><div><h2>Plays and musicals</h2><p class="mute">Every show I’ve seen live, newest first.</p></div></div>
     <div class="bills" id="bills"></div>
   </div>
 </section>
 
-<section id="music" class="band">
+<section id="music" class="band" data-page="music">
   <div class="wrap">
     <div class="head"><div><h2>On repeat</h2><p class="mute">From Spotify: my most-played artists and songs over the last six months.</p></div><a class="src" id="sp-link" href="#">Spotify profile</a></div>
-    <div class="artists" id="artists" style="margin-bottom:36px"></div>
+    <h3 style="margin:0 0 18px">Top artists right now</h3>
+    <div class="artists" id="artists" style="margin-bottom:44px"></div>
     <div class="cols">
-      <div><h3 style="margin-bottom:4px">Top songs</h3><ol class="rank" id="tracks"></ol></div>
+      <div><h3 style="margin-bottom:2px">Top songs right now</h3><p class="mute small" style="margin:0 0 6px">My most-played songs at the moment (the last six months), updated every few hours.</p><ol class="rank" id="tracks"></ol></div>
       <div><p id="minutesline"><span class="big" id="minutes"></span> <span class="mute" id="minuteslabel">minutes listened</span></p>
         <div id="genreblock"><h3 style="margin:24px 0 12px">Genres I keep coming back to</h3><div class="bars" id="genres"></div></div></div>
     </div>
@@ -328,6 +360,7 @@ footer{background:var(--coral);color:#22142e}
   <div class="wrap">
     <h3>Thanks for stopping by</h3>
     <p style="margin:8px 0 0" id="updated"></p>
+    <p class="small" style="margin:8px 0 0;opacity:.7">Posters from Letterboxd; director, ride and flag pictures from Wikipedia, Wikimedia Commons and flagcdn.com.</p>
   </div>
 </footer>
 
@@ -364,6 +397,19 @@ const SPORT_ICONS = [
   [/stair|step/i, '<path d="M3 20h5v-5h5v-5h5V5h3"/>', "#8a5a9e"],
   [/elliptical/i, '<ellipse cx="12" cy="16" rx="8" ry="3.5"/><path d="M12 12.5V4M9 4h6M8 9l4 3.5 4-3.5"/>', "#5a6fd0"],
 ];
+// Country name → flagcdn.com code (England, Scotland and Wales have their own flags).
+const FLAG_CODES = Object.fromEntries(Object.entries({
+  "united states": "us", "usa": "us", "united states of america": "us", "canada": "ca", "mexico": "mx", "bahamas": "bs", "dominican republic": "do",
+  "puerto rico": "pr", "jamaica": "jm", "cuba": "cu", "aruba": "aw", "barbados": "bb", "bermuda": "bm", "cayman islands": "ky", "costa rica": "cr",
+  "belize": "bz", "panama": "pa", "guatemala": "gt", "us virgin islands": "vi", "british virgin islands": "vg", "turks and caicos": "tc",
+  "united kingdom": "gb", "england": "gb-eng", "scotland": "gb-sct", "wales": "gb-wls", "northern ireland": "gb-nir", "ireland": "ie",
+  "france": "fr", "belgium": "be", "netherlands": "nl", "germany": "de", "switzerland": "ch", "austria": "at", "italy": "it", "vatican city": "va", "vatican": "va",
+  "spain": "es", "portugal": "pt", "iceland": "is", "norway": "no", "sweden": "se", "denmark": "dk", "finland": "fi", "greece": "gr", "croatia": "hr",
+  "czech republic": "cz", "czechia": "cz", "poland": "pl", "hungary": "hu", "monaco": "mc", "luxembourg": "lu", "malta": "mt", "turkey": "tr",
+  "israel": "il", "japan": "jp", "south korea": "kr", "china": "cn", "thailand": "th", "vietnam": "vn", "singapore": "sg", "india": "in", "united arab emirates": "ae",
+  "australia": "au", "new zealand": "nz", "fiji": "fj", "brazil": "br", "argentina": "ar", "chile": "cl", "peru": "pe", "colombia": "co",
+  "egypt": "eg", "morocco": "ma", "south africa": "za", "kenya": "ke",
+}).map(([k, v]) => [k, v]));
 const sportEntry = name => SPORT_ICONS.find(([re]) => re.test(name || "")) || [null, '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', "#6d5d78"];
 const sportColour = name => sportEntry(name)[2];
 const sportIcon = name => `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${sportEntry(name)[1]}</svg></span>`;
@@ -394,6 +440,7 @@ function render(M, A) {
     if (!showCards) $("cards").remove();
     $("navlinks").innerHTML = [["films","Films"],["running","Activity"],["coasters","Coasters"],["been","Travel"],["lived","Homes"],["games","Board games"],["cards","Cards"],["books","Books"],["plays","Plays"],["music","Music"]]
       .filter(s => s[0] !== "cards" || showCards).map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
+    $("navlinks").insertAdjacentHTML("afterbegin", `<a href="#home">Home</a>`);
   } catch (e) { console.error("nav section:", e); }
 
   try {
@@ -422,12 +469,19 @@ function render(M, A) {
     else { $("favhead").remove(); $("fav4").remove(); }
     const top = F.top || [];
     if (top.length) $("filmtop").innerHTML = top.slice(0, 10).map((f, i) => {
-      const title = safeUrl(f.url) ? `<a href="${safeUrl(f.url)}" style="color:inherit;text-decoration:none">${esc(f.t)}</a>` : esc(f.t);
-      return `<li><span class="n">${i+1}</span><span><b>${title}</b><br><span class="small mute">${esc(f.y || "")}</span></span><span></span></li>`;
+      const inner = `<span class="rankbadge">${i+1}</span>${poster(f.t, f.y, f.poster || posterOf(f.t))}<b>${esc(f.t)}</b><span class="small mute">${esc(f.y || "")}</span>`;
+      return `<li>${safeUrl(f.url) ? `<a href="${safeUrl(f.url)}">${inner}</a>` : inner}</li>`;
     }).join("");
     else $("filmtopblock").remove();
+    // Names come from manual.json; photos and links from the sync (Wikipedia), when it has them.
+    const dirInfo = Object.fromEntries((F.directors || []).map(d => [d.n, d]));
     const dirs = M.films?.directors || [];
-    if (dirs.length) $("directors").innerHTML = dirs.map(d => `<div style="--c:${col(d)}"><span aria-hidden="true">${esc(d.split(" ").filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join("").slice(0, 3))}</span><b>${esc(d)}</b></div>`).join("");
+    if (dirs.length) $("directors").innerHTML = dirs.map(d => {
+      const info = dirInfo[d] || {}, initials = d.split(" ").filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join("").slice(0, 3);
+      const face = safeUrl(info.img) ? `<img src="${safeUrl(info.img)}" alt="">` : `<span aria-hidden="true">${esc(initials)}</span>`;
+      const body = `<div class="face" style="--c:${col(d)}">${face}</div><b>${esc(d)}</b>`;
+      return safeUrl(info.url) ? `<a href="${safeUrl(info.url)}">${body}</a>` : `<div>${body}</div>`;
+    }).join("");
     else $("dirblock").remove();
     $("diary").innerHTML = recent.map(e => `<div>${poster(e.t, e.y, e.poster)}<div class="cap"><span class="stars">${stars(e.r)}</span><br><span class="mute">${day(e.d)}</span></div></div>`).join("");
   } catch (e) { console.error("films section:", e); }
@@ -438,10 +492,9 @@ function render(M, A) {
     $("runmonths").innerHTML = vbars((R.months || []).map((v,i) => [mon[i], v]));
     $("runfigs").innerHTML = [[fmt(R.count), "activities this year"], [fmt(R.hours), "hours this year"], [fmt(R.ytdKm), "km this year"], R.allTimeKm ? [fmt(R.allTimeKm), "km all time"] : null]
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
-    const sports = R.sports || [], maxH = Math.max(1, ...sports.map(x => x[2]));
+    const sports = R.sports || [];
     $("sports").innerHTML = sports.slice(0, 8).map(([name, n, h, km]) => `
       <div class="sport" style="--c:${sportColour(name)}">${sportIcon(name)}<b>${esc(name)}</b><strong>${fmt(h)}<small>hours</small></strong>
-        <div class="meter"><i style="width:${h / maxH * 100}%"></i></div>
         <span class="mute small">${fmt(n)} session${n === 1 ? "" : "s"}${km ? ` · ${fmt(km)} km` : ""}</span></div>`).join("");
     const rest = sports.slice(8);
     if (rest.length) $("sportsmore").textContent = "Also: " + rest.map(([name, , h]) => `${name} (${fmt(h)} h)`).join(", ") + ".";
@@ -462,7 +515,13 @@ function render(M, A) {
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     if (C.badge) $("coasterbadge").innerHTML = `<span class="tag" style="margin:0">${esc(C.badge)}</span> <span class="mute small">LoopLog rider rank</span>`; else $("coasterbadge").remove();
     const tops = (C.top || []).slice(0, 5);
-    if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p],i) => `<li><span class="n">${i+1}</span><span><b>${esc(n)}</b><br><span class="small mute">${esc(p)}</span></span><span></span></li>`).join("");
+    // Pictures and links come from Wikipedia (looked up by the sync); otherwise a coloured card.
+    if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p],i) => {
+      const pic = (C.pics || {})[n] || {};
+      const img = safeUrl(pic.img) ? `<img src="${safeUrl(pic.img)}" alt="" loading="lazy">` : "";
+      const inner = `<div class="ridepic" style="background:${col(n)}">${img}<span class="rankbadge">${i+1}</span></div><b>${esc(n)}</b><span class="small mute">${esc(p)}</span>`;
+      return `<li>${safeUrl(pic.url) ? `<a href="${safeUrl(pic.url)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
+    }).join("");
     else $("toprides").remove();
     // Park stamps, grouped by operator. Six Flags includes the former Cedar Fair parks (merged in 2024).
     const OPERATORS = [
@@ -471,6 +530,10 @@ function render(M, A) {
       ["Six Flags", /six flags|knott|dorney|cedar point|kings island|kings dominion|carowinds|wonderland|valleyfair|worlds of fun|michigan.s adventure|great america|schlitterbahn/i, "light-dark(#a36a00,#ffd23f)"],
     ];
     const OTHER = ["Other", null, "light-dark(#6f45c9,#c3a2ff)"];
+    // Owners shown on stamps in the Other group.
+    const OWNERS = [[/legoland|alton towers|thorpe park|chessington|gardaland|heide park|peppa pig/i, "Merlin"], [/seaworld|busch gardens|sesame place|aquatica/i, "United Parks"],
+      [/hershey/i, "Hershey"], [/dollywood|silver dollar city/i, "Herschend"], [/europa/i, "Mack"], [/efteling/i, "Efteling"], [/kennywood|idlewild|lake compounce|story land/i, "Palace"]];
+    const ownerOf = park => (OWNERS.find(([re]) => re.test(park)) || [null, "Independent"])[1];
     const groups = new Map();
     for (const park of parkList) {
       const op = OPERATORS.find(([, re]) => re.test(park)) || OTHER;
@@ -482,7 +545,7 @@ function render(M, A) {
     let k = 0;
     $("parks").innerHTML = [...groups].sort((a, b) => (a[0] === OTHER) - (b[0] === OTHER) || b[1].length - a[1].length).map(([[name, , colour], parks]) => `
       <div class="stampgroup" style="--c:${colour}"><h4>${esc(name)} <span>${parks.length}</span></h4><div class="stamps">${
-        parks.sort().map(p => `<div class="stamp${k % 3 === 1 ? " round" : ""}" style="--r:${tilt[k++ % tilt.length]}deg"><div>${coasterIcon}<b>${esc(p)}</b><small>${esc(name === "Other" ? "Visited" : name)}</small></div></div>`).join("")
+        parks.sort().map(p => `<div class="stamp${k % 3 === 1 && p.length <= 18 ? " round" : ""}${p.length > 22 ? " long" : ""}" style="--r:${tilt[k++ % tilt.length]}deg"><div>${coasterIcon}<b>${esc(p)}</b><small>${esc(name === "Other" ? ownerOf(p) : name)}</small></div></div>`).join("")
       }</div></div>`).join("");
   } catch (e) { console.error("coasters section:", e); }
 
@@ -503,7 +566,10 @@ function render(M, A) {
     $("beendesc").textContent = `From the Been app: places I’ve been in coral${V.home ? ", home state highlighted" : ""}${freq.length ? ", dots on my frequent spots" : ""}.`;
     countries = Object.values(V.countries || {}).flat().length;
     $("countrycount").textContent = countries;
-    $("continents").innerHTML = Object.entries(V.countries || {}).map(([k,v]) => `<h3 style="margin-top:18px">${esc(k)} <span class="mute small">${v.length}</span></h3><div class="chips">${v.map(c => `<span>${esc(c)}</span>`).join("")}</div>`).join("");
+    $("continents").innerHTML = Object.entries(V.countries || {}).map(([k,v]) => `<h4 class="continent">${esc(k)} <span class="mute">${v.length}</span></h4><div class="flags">${v.map(c => {
+      const code = FLAG_CODES[c.toLowerCase()];
+      return `<div>${code ? `<img src="https://flagcdn.com/w160/${code}.png" alt="" loading="lazy">` : `<span class="noflag">🌍</span>`}<b>${esc(c)}</b></div>`;
+    }).join("")}</div>`).join("");
   } catch (e) { console.error("been section:", e); }
 
   try {
@@ -547,7 +613,7 @@ function render(M, A) {
   try {
     // music
     const P = pick("spotify", "music");
-    $("artists").innerHTML = (P.artists || []).slice(0, 12).map((a,i) => { const pic = safeUrl(a.img) ? `<img class="pic" src="${safeUrl(a.img)}" alt="" loading="lazy">` : `<span class="pic">${i+1}</span>`; return safeUrl(a.url) ? `<a href="${safeUrl(a.url)}">${pic}${esc(a.n)}</a>` : `<div>${pic}${esc(a.n)}</div>`; }).join("");
+    $("artists").innerHTML = (P.artists || []).slice(0, 14).map((a,i) => { const pic = safeUrl(a.img) ? `<img class="pic" src="${safeUrl(a.img)}" alt="" loading="lazy">` : `<span class="pic">${i+1}</span>`; return safeUrl(a.url) ? `<a href="${safeUrl(a.url)}">${pic}${esc(a.n)}</a>` : `<div>${pic}${esc(a.n)}</div>`; }).join("");
     $("tracks").innerHTML = (P.tracks || []).map((t,i) => `<li><span class="n">${i+1}</span><span><b>${esc(t.n)}</b><br><span class="small mute">${esc(t.a)}</span></span>${safeUrl(t.img) ? `<img class="thumb" src="${safeUrl(t.img)}" alt="" loading="lazy">` : "<span></span>"}</li>`).join("");
     if ((P.genres || []).length) $("genres").innerHTML = bars(P.genres); else $("genreblock").remove();
     if (M.spotify?.minutes) { $("minutes").textContent = fmt(M.spotify.minutes); $("minuteslabel").textContent = `minutes listened${M.spotify.minutesNote ? `, ${M.spotify.minutesNote}` : ""}`; }
@@ -559,7 +625,7 @@ function render(M, A) {
     $("statgrid").innerHTML = [
       [per[YEAR] || 0, "films this year"], [fmt(R.count), "workouts this year"],     [fmt(C.count), "coasters ridden"], [(V.frequent || []).length, "frequent spots"], [countries, "countries"], [states, "states"],
       [thisYear.length, "books this year"], [(M.plays || []).length, "shows seen"]
-    ].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+    ].map(([n,l]) => `<a href="#${STAT_PAGES[l] || "home"}"><b>${n}</b><span>${l}</span></a>`).join("");
   } catch (e) { console.error("headline section:", e); }
 
   try {
@@ -572,7 +638,22 @@ function render(M, A) {
 
 }
 
-Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => render(M, A)).catch(e => {
+// One page at a time: Home (banner + headline numbers) or a single section, picked from the menu.
+const STAT_PAGES = {"films this year": "films", "workouts this year": "running", "coasters ridden": "coasters", "frequent spots": "been",
+  "countries": "been", "states": "been", "books this year": "books", "shows seen": "plays"};
+function showPage() {
+  const pages = [...document.querySelectorAll("[data-page]")];
+  const want = location.hash.slice(1);
+  const page = pages.some(el => el.dataset.page === want) ? want : "home";
+  pages.forEach(el => el.hidden = el.dataset.page !== page);
+  document.querySelectorAll("#navlinks a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + page));
+  document.querySelector("#navlinks a[aria-current]")?.scrollIntoView({block: "nearest", inline: "nearest"});
+  document.title = page === "home" ? "My logbook" : `${document.querySelector(`[data-page="${page}"] h2`)?.firstChild?.textContent || ""} · My logbook`;
+  scrollTo({top: 0, behavior: "instant"});
+}
+addEventListener("hashchange", showPage);
+
+Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => { render(M, A); showPage(); }).catch(e => {
   console.error(e);
   $("note").textContent = "Something went wrong loading my logs. Try refreshing.";
 });

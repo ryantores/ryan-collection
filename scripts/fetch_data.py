@@ -95,6 +95,43 @@ LB_DIR = IMPORTS / "letterboxd"
 LB_CACHE = ROOT / "cache" / "letterboxd.json"   # diary entries seen in the feed, kept between runs
 
 
+def wiki_picture(name, hint="", must=""):
+    """English Wikipedia article for `name` (exact title first, else the closest-titled search hit
+    for "name hint"): its lead picture and link. `must` (lowercase) has to appear in the article's
+    description or summary (a regex), to avoid wrong matches."""
+    import difflib
+    def summary(title):
+        try:
+            d = getjson("https://en.wikipedia.org/api/rest_v1/page/summary/" + urllib.parse.quote(title.replace(" ", "_"), safe=""))
+        except RuntimeError:
+            return None
+        text = f'{d.get("description", "")} {d.get("extract", "")}'.lower()
+        if d.get("type") == "disambiguation" or (must and not re.search(must, text)):
+            return None
+        return {"img": (d.get("thumbnail") or {}).get("source", ""), "url": d.get("content_urls", {}).get("desktop", {}).get("page", "")}
+    found = summary(name)
+    if found:
+        return found
+    api = "https://en.wikipedia.org/w/api.php?action=query&list=search&format=json&srlimit=5&srsearch="
+    hits = [h["title"] for h in getjson(api + urllib.parse.quote(f"{name} {hint}".strip())).get("query", {}).get("search", [])]
+    norm = lambda x: re.sub(r"[^a-z0-9 ]", "", x.lower())
+    for title in sorted(hits, key=lambda t: -difflib.SequenceMatcher(None, norm(name), norm(t)).ratio()):
+        found = summary(title)
+        if found:
+            return found
+    return {}
+
+
+def lb_poster(uri):
+    """Poster from a film's Letterboxd page (its structured data names the official poster)."""
+    try:
+        page = http(uri).decode("utf-8", "replace")   # boxd.it short links redirect to the film page
+    except Exception:
+        return ""
+    m = re.search(r'"image":"(https://a\.ltrbxd\.com/resized/[^"]+)"', page)
+    return m.group(1) if m else ""
+
+
 def lb_csv(name):
     f = LB_DIR / name
     if not f.exists():
@@ -103,7 +140,7 @@ def lb_csv(name):
         return [r for r in csv.DictReader(fh) if r.get("Name")]
 
 
-def letterboxd(user, old, pinned_top=()):
+def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None):
     fkey = lambda t, y: f"{t}|{y or ''}"
     cache = json.loads(LB_CACHE.read_text(encoding="utf-8")) if LB_CACHE.exists() else {}
     diary = cache.get("diary") or {f'{fkey(e["t"], e.get("y"))}|{e.get("d")}': e for e in old.get("history", [])}
@@ -159,16 +196,31 @@ def letterboxd(user, old, pinned_top=()):
     # The export's boxd.it short links open each film's Letterboxd page.
     film_out = lambda k: {"t": films[k]["t"], "y": films[k]["y"], "url": films[k]["uri"] if films[k]["uri"].startswith("https://") else ""}
 
+    # Posters for the top 10 and photos of favourite directors: looked up once, then kept.
+    posters, people = cache.get("posters", {}), cache.get("people", {})
+    for k in top_keys:
+        uri = films[k]["uri"]
+        if uri.startswith("https://") and not posters.get(uri):
+            posters[uri] = lb_poster(uri)   # an empty result is retried on the next run
+            time.sleep(3)
+    for name in fav_directors:
+        if name not in people:
+            try:
+                people[name] = wiki_picture((wiki_titles or {}).get(name, name), "film director", must="film")
+            except Exception as e:
+                warn(f"films: no photo for {name} yet ({e})")
+
     if not DRY:
         LB_CACHE.parent.mkdir(exist_ok=True)
-        LB_CACHE.write_text(json.dumps({"diary": diary},
+        LB_CACHE.write_text(json.dumps({"diary": diary, "posters": posters, "people": people},
                                        ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     return {
         "export": bool(lb_csv("watched.csv")),
         "total": len(films),
         "thisYear": len(this_year),
         "perYear": per_year,
-        "top": [{**film_out(k), "r": ratings.get(k, (None,))[0]} for k in top_keys],
+        "top": [{**film_out(k), "r": ratings.get(k, (None,))[0], "poster": posters.get(films[k]["uri"], "")} for k in top_keys],
+        "directors": [{"n": n, **people.get(n, {})} for n in fav_directors],
         "recent": [{"t": e["t"], "y": e.get("y"), "d": e.get("d"), "r": e.get("r"), "poster": e.get("poster", "")} for e in entries[:8]],
     }
 
@@ -324,7 +376,7 @@ def spotify(old):
             genres[g] = genres.get(g, 0) + 1
     return {
         "artists": [{"n": a["name"], "img": pic(a.get("images", [])), "url": a.get("external_urls", {}).get("spotify", "")}
-                    for a in artists[:12]],
+                    for a in artists[:14]],
         "genres": sorted(genres.items(), key=lambda kv: -kv[1])[:6],
         "tracks": [{"n": t["name"], "a": ", ".join(x["name"] for x in t.get("artists", [])),
                     "img": pic(t.get("album", {}).get("images", [])), "url": t.get("external_urls", {}).get("spotify", "")}
@@ -386,6 +438,14 @@ def looplog(user, old):
                 headers={"apikey": key, "Content-Type": "application/json", "Accept": "application/json"})
     if not d:
         raise RuntimeError(f"no public LoopLog passport for '{user}'")
+    pics = dict(old.get("pics") or {})
+    for t in d.get("top_rides") or []:
+        name = t.get("name")
+        if name and name not in pics:
+            try:
+                pics[name] = wiki_picture(name, f'{t.get("park_name") or ""} roller coaster', must="coaster|ride|attraction")
+            except Exception as e:
+                warn(f"coasters: no picture for {name} yet ({e})")
     grouped = {}
     for p in d.get("parks") or []:
         grouped.setdefault(p.get("country") or "Other", []).append(p["name"])
@@ -393,6 +453,7 @@ def looplog(user, old):
         "count": d.get("credits") or 0,
         "rides": d.get("rides") or 0,
         "top": [[t["name"], t.get("park_name") or "", t.get("rating")] for t in d.get("top_rides") or [] if t.get("name")],
+        "pics": {t["name"]: pics.get(t["name"], {}) for t in d.get("top_rides") or [] if t.get("name")},
         "parks": {k: sorted(v) for k, v in sorted(grouped.items(), key=lambda kv: -len(kv[1]))},
     }
 
@@ -404,7 +465,7 @@ def main():
     env = lambda *keys: all(os.environ.get(k) for k in keys)
 
     jobs = {
-        "films": (acc.get("letterboxd"), lambda old: letterboxd(acc["letterboxd"].strip(), old, (manual.get("films") or {}).get("top10") or [])),
+        "films": (acc.get("letterboxd"), lambda old: letterboxd(acc["letterboxd"].strip(), old, (manual.get("films") or {}).get("top10") or [], (manual.get("films") or {}).get("directors") or [], (manual.get("films") or {}).get("wikipedia") or {})),
         "books": (acc.get("goodreads_rss") or GOODREADS_CSV.exists(),
                   lambda old: goodreads(acc["goodreads_rss"].strip(), old) if acc.get("goodreads_rss") else goodreads_csv(old)),
         "activity": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),
