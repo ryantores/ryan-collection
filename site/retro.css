@@ -1,0 +1,178 @@
+/* 90s homepage theme: a modern take on a late-90s personal site.
+   Everything is scoped to html.retro, so the normal design is untouched until the theme is switched on. */
+
+html.retro {
+  color-scheme: light;
+  --bg: #fffdf4;          /* window body */
+  --ink: #111;
+  --mute: #555;
+  --soft: #f1ecdb;
+  --line: #c9c2ad;
+  --coral: #e0287d;       /* hot pink accent */
+  --butter: #ffd400;
+  --plum: #000080;        /* classic navy */
+  --face: #c3c3c3;        /* window-chrome grey */
+  --wp: clamp(14px, 3vw, 30px);
+  scroll-padding-top: 70px;
+}
+
+/* The "desktop": a starfield on deep navy */
+html.retro body {
+  background-color: #070735;
+  background-image:
+    radial-gradient(circle, #fff 0 1px, transparent 1.6px),
+    radial-gradient(circle, rgba(255, 255, 255, .55) 0 1px, transparent 1.5px),
+    radial-gradient(circle, rgba(130, 200, 255, .5) 0 1px, transparent 1.5px);
+  background-size: 97px 97px, 151px 151px, 211px 211px;
+  background-position: 0 0, 40px 70px, 120px 30px;
+  background-attachment: fixed;
+  color: var(--ink);
+  font-family: Verdana, Tahoma, Geneva, "Instrument Sans", sans-serif;
+  font-size: 15px;
+}
+
+/* Every page is a window */
+html.retro .band { background: none; color: var(--ink); padding-block: 26px; }
+html.retro .band > .wrap {
+  background: var(--bg);
+  padding: 0 var(--wp) 28px;
+  border: 2px solid;
+  border-color: #fff #404040 #404040 #fff;
+  box-shadow: inset -1px -1px #808080, inset 1px 1px #dfdfdf, 8px 8px 0 rgba(0, 0, 0, .45);
+}
+html.retro .titlebar {
+  grid-column: 1 / -1;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px;
+  margin: 0 calc(var(--wp) * -1) 22px;
+  padding: 5px 6px 5px 10px;
+  background: linear-gradient(90deg, #000080, #1084d0);
+  color: #fff;
+  font: bold 13px/1.2 Tahoma, Verdana, sans-serif;
+  letter-spacing: .02em;
+}
+html.retro .titlebar .btns { display: flex; gap: 3px; }
+html.retro .titlebar i {
+  font-style: normal; width: 18px; height: 16px; display: grid; place-items: center;
+  background: var(--face); color: #000; font: bold 11px/1 Tahoma, sans-serif;
+  border: 1px solid; border-color: #fff #404040 #404040 #fff;
+}
+html:not(.retro) .titlebar, html:not(.retro) .marquee, html:not(.retro) .badges88, html:not(.retro) .hitcounter { display: none; }
+
+/* Taskbar-style menu with chunky buttons */
+html.retro nav {
+  background: var(--face); color: #000;
+  border-top: 2px solid #fff; border-bottom: 2px solid #404040;
+  box-shadow: 0 4px 0 rgba(0, 0, 0, .35);
+}
+html.retro nav .scroll { padding: 4px 6px; gap: 4px; }
+html.retro nav a {
+  min-height: auto; padding: 5px 12px; margin: 2px 0;
+  font: bold 13px/1.4 Tahoma, Verdana, sans-serif; color: #000; background: var(--face);
+  border: 2px solid; border-color: #fff #404040 #404040 #fff;
+}
+html.retro nav a:first-child::before { content: "🏠 "; }
+html.retro nav a:hover, html.retro nav a:focus-visible { background: #d6d6d6; color: #000; }
+html.retro nav a[aria-current] {
+  border-color: #404040 #fff #fff #404040; color: #000; box-shadow: none;
+  background: repeating-conic-gradient(#d0d0d0 0 25%, #e8e8e8 0 50%) 0 0 / 4px 4px;
+}
+
+/* WordArt-ish headings */
+html.retro h1, html.retro h2 {
+  font-family: "Times New Roman", Times, serif; font-style: italic; font-weight: 900; letter-spacing: -.01em;
+  background: linear-gradient(90deg, #d4007f, #ff6a00 45%, #1b3fd6);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+  filter: drop-shadow(2px 2px 0 rgba(0, 0, 0, .18));
+  padding-right: .1em;
+}
+html.retro h3 { font-family: Verdana, Tahoma, sans-serif; font-weight: bold; color: #000080; font-size: 19px; }
+html.retro h3::before { content: "★ "; color: var(--coral); }
+html.retro .travelh::before { content: none; }
+html.retro .travelh { font-size: 24px; }
+
+/* "Sample data" becomes an under-construction sign */
+html.retro .tag {
+  -webkit-text-fill-color: #000; color: #000; background: var(--butter); border: 2px dashed #000; border-radius: 0;
+  font: bold 12px/1 Verdana, sans-serif; font-style: normal; filter: none;
+}
+html.retro h2 .tag::before { content: "🚧 "; }
+
+/* Numbers as glowing LCD counters */
+html.retro .figs b, html.retro .stats b, html.retro .big, html.retro .sport strong {
+  display: inline-block; width: auto;
+  font-family: "VT323", "Courier New", monospace; font-weight: 400; font-style: normal;
+  color: #39ff14; background: #000; padding: 2px 10px 0; line-height: 1;
+  border: 2px solid; border-color: #404040 #fff #fff #404040;
+  text-shadow: 0 0 6px rgba(57, 255, 20, .7);
+}
+html.retro .figs b, html.retro .stats b { font-size: 40px; margin-bottom: 6px; }
+html.retro .big, html.retro .travelh .big { font-size: 46px; }
+html.retro .sport strong { font-size: 26px; }
+html.retro .sport strong small { color: #39ff14; opacity: .8; font-family: inherit; font-size: 15px; }
+html.retro .stats span { color: #111; opacity: 1; font-weight: bold; }
+html.retro .stats a:hover, html.retro .stats a:focus-visible { background: #fff6b0; }
+
+/* Links look like links */
+html.retro .src, html.retro .head a.src { color: #0000ee; text-decoration: underline; border: 0; font-weight: bold; }
+html.retro .src:visited { color: #551a8b; }
+html.retro .src::before { content: "→ "; text-decoration: none; display: inline-block; }
+
+/* Section colour overrides from the normal theme */
+html.retro #hero, html.retro #stats, html.retro #music, html.retro footer { background: none; color: var(--ink); }
+html.retro #music .mute, html.retro #music .src { color: var(--mute); }
+html.retro #music .src { color: #0000ee; }
+html.retro #music .big { color: #39ff14; }
+html.retro #music .plain li, html.retro #music .rank li { border-color: var(--line); }
+html.retro #hero p { color: #222; }
+html.retro #hero .wrap { align-items: center; }
+html.retro #hero svg { border: 2px solid; border-color: #404040 #fff #fff #404040; margin-bottom: 0; }
+
+/* Cards get bevels instead of soft rounded corners */
+html.retro .sport, html.retro .flags div, html.retro .spot, html.retro .stop {
+  background: var(--soft); border-radius: 0;
+  border: 2px solid; border-color: #fff #808080 #808080 #fff;
+}
+html.retro .flags img { border-radius: 0; }
+html.retro .ico { border-radius: 0; }
+html.retro #recentruns .ico { border-radius: 0; }
+html.retro .poster { border-radius: 0; box-shadow: 4px 4px 0 rgba(0, 0, 0, .3); }
+html.retro .ridepic, html.retro .ridepic img { border-radius: 0; }
+html.retro .rankbadge {
+  border-radius: 0; background: var(--butter); color: #000;
+  border: 2px solid; border-color: #fff #404040 #404040 #fff;
+  font-family: "VT323", monospace; font-size: 22px; box-shadow: none;
+}
+html.retro .rank .n { font-family: "VT323", monospace; font-size: 30px; color: var(--coral); }
+html.retro .rank li, html.retro .plain li { border-bottom: 1px dotted #9a927c; }
+html.retro .tiles div { border-radius: 0; }
+
+/* Scrolling welcome banner on the home page */
+html.retro .marquee {
+  grid-column: 1 / -1; overflow: hidden; white-space: nowrap; margin: 0 0 18px;
+  background: #000; color: var(--butter); font: 20px/1.6 "VT323", monospace;
+  border: 2px solid; border-color: #404040 #fff #fff #404040;
+}
+html.retro .marquee span { display: inline-block; padding-left: 100%; animation: retro-scroll 32s linear infinite; }
+@keyframes retro-scroll { to { transform: translateX(-100%); } }
+@media (prefers-reduced-motion: reduce) {
+  html.retro .marquee span { animation: none; padding-left: 12px; white-space: normal; }
+}
+
+/* Footer: hit counter and little 88×31 buttons */
+html.retro .hitcounter { margin: 14px 0 0; font-weight: bold; }
+html.retro .hitcounter b {
+  font: 26px/1 "VT323", monospace; color: #39ff14; background: #000; padding: 2px 8px 0; letter-spacing: .15em;
+  border: 2px solid; border-color: #404040 #fff #fff #404040;
+}
+html.retro .badges88 { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+html.retro .badges88 span {
+  width: 88px; height: 31px; display: grid; place-items: center; text-align: center;
+  font: bold 9px/1.1 Verdana, sans-serif; text-transform: uppercase; letter-spacing: .02em;
+  border: 1px solid #000; box-shadow: inset 1px 1px rgba(255, 255, 255, .6), inset -1px -1px rgba(0, 0, 0, .4);
+}
+html.retro .themeswitch { color: #0000ee; font-weight: bold; }
+
+/* Fixes: title text stays white everywhere; counters sit above their labels */
+html.retro .titlebar span { color: #fff; opacity: 1; font: inherit; }
+html.retro .titlebar .btns i { color: #000; }
+html.retro .figs b, html.retro .stats b { display: block; width: fit-content; }

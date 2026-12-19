@@ -6,7 +6,18 @@
 <title>My logbook</title>
 <meta name="description" content="Films, runs, restaurants, rollercoasters, travel, board games, books, plays and music: everything I log, in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;600;700&family=VT323&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="retro.css">
+<script>
+// Theme: ?theme=90s or ?theme=modern picks one and remembers it on this device.
+(() => {
+  const asked = new URLSearchParams(location.search).get("theme");
+  if (asked) { try { localStorage.setItem("theme", asked); } catch (e) {} }
+  let theme = asked;
+  if (!theme) { try { theme = localStorage.getItem("theme"); } catch (e) {} }
+  if (theme === "90s") document.documentElement.classList.add("retro");
+})();
+</script>
 <style>
 :root{color-scheme:light dark;
 --bg:light-dark(#ffffff,#1a1024);--ink:light-dark(#22142e,#f6eefa);--mute:light-dark(#6d5d78,#b9a8c6);
@@ -360,6 +371,9 @@ footer{background:var(--coral);color:#22142e}
   <div class="wrap">
     <h3>Thanks for stopping by</h3>
     <p style="margin:8px 0 0" id="updated"></p>
+    <p class="hitcounter">Things logged on this site: <b id="hits">000000</b></p>
+    <div class="badges88" aria-hidden="true"><span style="background:#000080;color:#fff">Best viewed<br>in any browser</span><span style="background:#ffd400;color:#000">Made with<br>Notepad ♥</span><span style="background:#e0287d;color:#fff">Updated<br>every 6 hrs</span><span style="background:#000;color:#39ff14">100%<br>handmade</span></div>
+    <p style="margin:14px 0 0"><a href="#" class="themeswitch" id="themeswitch"></a></p>
     <p class="small" style="margin:8px 0 0;opacity:.7">Posters from Letterboxd; director, ride and flag pictures from Wikipedia, Wikimedia Commons and flagcdn.com.</p>
   </div>
 </footer>
@@ -653,7 +667,33 @@ function showPage() {
 }
 addEventListener("hashchange", showPage);
 
-Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => { render(M, A); showPage(); }).catch(e => {
+// 90s theme extras: window title bars, a scrolling welcome banner, a "hit counter" and the switch.
+const WINDOW_NAMES = {home: "welcome.htm", films: "films.htm", running: "activity.exe", coasters: "coasters.htm", been: "travel_map.htm",
+  lived: "homes.txt", games: "games.htm", cards: "cards.htm", books: "bookshelf.htm", plays: "playbill.htm", music: "jukebox.exe"};
+function retroExtras() {
+  document.querySelectorAll(".band > .wrap").forEach(w => {
+    if (w.querySelector(":scope > .titlebar")) return;
+    const band = w.parentElement, page = band.dataset.page;
+    const name = band.id === "stats" ? "hit_counter.exe" : band.tagName === "FOOTER" ? "guestbook.htm" : WINDOW_NAMES[page] || "page.htm";
+    w.insertAdjacentHTML("afterbegin", `<div class="titlebar" aria-hidden="true"><span>📁 ${name}</span><span class="btns"><i>_</i><i>□</i><i>×</i></span></div>`);
+  });
+  const stats = [...document.querySelectorAll("#statgrid a")].map(a => `${a.querySelector("b").textContent} ${a.querySelector("span").textContent}`);
+  const heroBar = document.querySelector("#hero .titlebar");
+  if (heroBar && !document.querySelector(".marquee")) heroBar.insertAdjacentHTML("afterend", `<div class="marquee"><span>★ Welcome to my logbook! ★ ${stats.map(esc).join(" ★ ")} ★ Thanks for visiting ★</span></div>`);
+  const total = [...document.querySelectorAll("#statgrid b")].reduce((t, b) => t + (parseInt(b.textContent.replace(/,/g, "")) || 0), 0);
+  $("hits").textContent = String(total).padStart(6, "0");
+  const retro = document.documentElement.classList.contains("retro");
+  $("themeswitch").textContent = retro ? "← Back to the modern look" : "★ Try the 90s version of this site ★";
+}
+document.addEventListener("click", e => {
+  if (e.target.id !== "themeswitch") return;
+  e.preventDefault();
+  const retro = document.documentElement.classList.toggle("retro");
+  try { localStorage.setItem("theme", retro ? "90s" : "modern"); } catch (err) {}
+  retroExtras();
+});
+
+Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => { render(M, A); retroExtras(); showPage(); }).catch(e => {
   console.error(e);
   $("note").textContent = "Something went wrong loading my logs. Try refreshing.";
 });
