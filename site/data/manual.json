@@ -5,9 +5,10 @@
   "accounts": {
     "letterboxd": "YarnStore",
     "goodreads_rss": "",
-    "goodreads_profile": "",
+    "goodreads_profile": "https://www.goodreads.com/user/show/158336804",
     "bgg": "Ryno224",
     "looplog": "ryan",
+    "discogs": "ryno224",
     "beli_profile": "https://beliapp.co/app/ryan10",
     "strava_profile": "https://strava.app.link/GyUJzkBu08b",
     "spotify_profile": ""
@@ -42,6 +43,7 @@
 
   "been": {
     "home": "CT",
+    "next": [["Japan", "Asia", "May 2027"]],
     "frequent": [
       ["Thousand Oaks", "CA", "The Melting Pot", "https://beliapp.co/4FENRyvtcRb"],
       ["Syracuse", "NY", "Dinosaur Bar-B-Que", "https://beliapp.co/GhiKJjVDNEb"],

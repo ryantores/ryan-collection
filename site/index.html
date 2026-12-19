@@ -126,6 +126,8 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .flags img,.flags .noflag{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .flags .noflag{display:grid;place-items:center;font-size:34px;background:var(--soft)}
 .flags b{font:600 14.5px/1.2 "Instrument Sans",system-ui,sans-serif}
+.flags.next div{border:2px dashed var(--butter);background:color-mix(in srgb,var(--butter) 8%,transparent)}
+.flags .when{font-size:13px;font-weight:700;color:var(--butter);margin-top:-6px}
 .ridecards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
 @media(min-width:760px){.ridecards{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .ridecards li>*{display:flex;flex-direction:column;gap:3px;color:inherit;text-decoration:none}
@@ -165,6 +167,17 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 #recentruns li{grid-template-columns:40px minmax(0,1fr) auto}
 #recentruns .ico{width:40px;height:40px;border-radius:50%}
 @media(min-width:760px){.rank.twocol{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:48px}}
+.crates{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 16px;margin-top:22px}
+.crates a{text-decoration:none;color:inherit;display:block}
+.crates .sleeve{position:relative;aspect-ratio:1;margin-right:14px}
+.crates .sleeve::before{content:"";position:absolute;inset:4%;left:auto;width:92%;right:-14px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,rgba(255,255,255,.07) 3px 4px),radial-gradient(circle,var(--coral) 0 15%,#0d0d0d 16% 18%,#222 19% 100%);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.4);transition:right .25s}
+.crates a:hover .sleeve::before{right:-30px}
+.crates img,.crates .nosleeve{position:relative;width:100%;height:100%;object-fit:cover;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.35);display:grid;place-items:center;text-align:center;padding:0;background:var(--soft);font:700 13px/1.2 Fraunces,Georgia,serif}
+.crates .nosleeve{padding:10px}
+.crates b{display:block;font-size:14px;line-height:1.25;margin-top:10px}
+.crates span.small{display:block}
+.more{margin-top:24px;background:none;border:2px solid var(--line);color:inherit;border-radius:999px;padding:10px 20px;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;min-height:44px}
+.more:hover{border-color:var(--coral)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips span{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:14px}
 
@@ -378,10 +391,23 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </section>
 
+<section id="records" class="band" data-page="music">
+  <div class="wrap">
+    <div class="head"><div><h2>Record collection</h2><p class="mute" id="recdesc">From Discogs: every record on my shelf, newest additions first.</p></div><a class="src" id="discogs-link" href="#">Discogs profile</a></div>
+    <div class="figs" id="recfigs"></div>
+    <div class="crates" id="crates"></div>
+    <button type="button" class="more" id="recmore" hidden>Show all records</button>
+    <div class="cols" id="recstats" style="margin-top:40px">
+      <div><h3 style="margin:0 0 12px">Most collected artists</h3><div class="bars" id="recartists"></div></div>
+      <div><h3 style="margin:0 0 12px">By decade</h3><div class="bars" id="recdecades"></div></div>
+    </div>
+  </div>
+</section>
+
 <footer class="band">
   <div class="wrap">
     <p style="margin:0" id="updated"></p>
-    <p class="small" style="margin:8px 0 0;opacity:.7">Posters from Letterboxd; director, ride and flag pictures from Wikipedia, Wikimedia Commons and flagcdn.com.</p>
+    <p class="small" style="margin:8px 0 0;opacity:.7">Posters from Letterboxd, record sleeves from Discogs; director, ride and flag pictures from Wikipedia, Wikimedia Commons and flagcdn.com.</p>
   </div>
 </footer>
 
@@ -505,7 +531,7 @@ function render(M, A) {
     // links
     const lb = acc.letterboxd && `https://letterboxd.com/${encodeURIComponent(acc.letterboxd)}/`;
     const bg = acc.bgg && `https://boardgamegeek.com/collection/user/${encodeURIComponent(acc.bgg)}`;
-    link("lb-link", lb); link("beli-link", acc.beli_profile); link("gr-link", acc.goodreads_profile); link("bgg-link", bg); link("strava-link", acc.strava_profile); link("sp-link", acc.spotify_profile);
+    link("lb-link", lb); link("discogs-link", acc.discogs ? `https://www.discogs.com/user/${encodeURIComponent(acc.discogs)}/collection` : ""); link("beli-link", acc.beli_profile); link("gr-link", acc.goodreads_profile); link("bgg-link", bg); link("strava-link", acc.strava_profile); link("sp-link", acc.spotify_profile);
   } catch (e) { console.error("links section:", e); }
 
   try {
@@ -630,6 +656,12 @@ function render(M, A) {
       const code = FLAG_CODES[c.toLowerCase()];
       return `<div>${code ? `<img src="https://flagcdn.com/w160/${code}.png" alt="" loading="lazy">` : `<span class="noflag">🌍</span>`}<b>${esc(c)}</b></div>`;
     }).join("")}</div>`).join("");
+    // Trips coming up: shown on their own, not counted in the total.
+    const next = V.next || [];
+    if (next.length) $("continents").insertAdjacentHTML("afterbegin", `<h4 class="continent">Visiting next</h4><div class="flags next">${next.map(([c, , when]) => {
+      const code = FLAG_CODES[String(c).toLowerCase()];
+      return `<div>${code ? `<img src="https://flagcdn.com/w160/${code}.png" alt="" loading="lazy">` : `<span class="noflag">🌍</span>`}<b>${esc(c)}</b><span class="when">✈ ${esc(when)}</span></div>`;
+    }).join("")}</div>`);
   } catch (e) { console.error("been section:", e); }
 
   try {
@@ -693,6 +725,22 @@ function render(M, A) {
   } catch (e) { console.error("books section:", e); }
 
   try {
+    // records (Discogs)
+    const REC = (A.records && A.records.records) ? A.records : null;
+    if (!REC) { $("records").remove(); }
+    else {
+      const recs = REC.records, shown = 12;
+      const sleeve = r => `<a href="${safeUrl(r.url) || "#"}"><div class="sleeve">${safeUrl(r.img) ? `<img src="${safeUrl(r.img)}" alt="" loading="lazy">` : `<span class="nosleeve">${esc(r.t)}</span>`}</div><b>${esc(r.t)}</b><span class="small mute">${esc(r.a)}${r.y ? ` · ${r.y}` : ""}</span></a>`;
+      const draw = all => $("crates").innerHTML = (all ? recs : recs.slice(0, shown)).map(sleeve).join("");
+      draw(false);
+      if (recs.length > shown) { $("recmore").hidden = false; $("recmore").textContent = `Show all ${fmt(recs.length)} records`; $("recmore").onclick = () => { draw(true); $("recmore").hidden = true; }; }
+      const vinyl = (REC.formats || []).find(([f]) => /vinyl/i.test(f));
+      $("recfigs").innerHTML = [[REC.count, "records"], [new Set(recs.flatMap(r => r.a.split(", "))).size, "artists"], ...(vinyl && vinyl[1] !== REC.count ? [[vinyl[1], "on vinyl"]] : [])]
+        .map(([n, l]) => `<div><b>${fmt(n)}</b><span class="mute">${l}</span></div>`).join("");
+      if ((REC.artists || []).length && REC.artists[0][1] > 1) $("recartists").innerHTML = bars(REC.artists.filter(a => a[1] > 1).slice(0, 6)); else $("recartists").parentElement.remove();
+      if ((REC.decades || []).length > 1) $("recdecades").innerHTML = bars(REC.decades); else $("recdecades").parentElement.remove();
+      if (!$("recartists") && !$("recdecades")) $("recstats").remove();
+    }
     // plays
     $("bills").innerHTML = (M.plays || []).map(([t,v,d = ""]) => `<div class="bill"><div class="top">PLAYBILL</div><div class="body"><b>${esc(t)}</b><span style="font-size:14px">${esc(v)}</span><br><span style="font-size:14px;color:#6d5d78">${esc(d)}</span></div></div>`).join("");
   } catch (e) { console.error("plays section:", e); }

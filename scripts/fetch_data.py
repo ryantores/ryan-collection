@@ -384,6 +384,42 @@ def spotify(old):
     }
 
 
+# ---------- Discogs: record collection (needs a personal access token) ----------
+def discogs(user, old):
+    auth = {"Authorization": f"Discogs token={os.environ['DISCOGS_TOKEN']}"}
+    base = f"https://api.discogs.com/users/{urllib.parse.quote(user)}/collection/folders/0/releases"
+    records, page = [], 1
+    while True:
+        d = getjson(f"{base}?per_page=100&page={page}&sort=added&sort_order=desc", headers=auth)
+        records += d.get("releases", [])
+        if page >= d.get("pagination", {}).get("pages", 1):
+            break
+        page += 1
+        time.sleep(1.1)  # Discogs allows 60 requests a minute
+    artist_name = lambda a: re.sub(r" \(\d+\)$", "", a["name"])  # "Prince (2)" -> "Prince"
+    out, artists, formats, decades = [], {}, {}, {}
+    for r in records:
+        b = r.get("basic_information", {})
+        names = [artist_name(a) for a in b.get("artists", [])]
+        fmt = (b.get("formats") or [{}])[0].get("name", "")
+        year = b.get("year") or None
+        for n in names:
+            artists[n] = artists.get(n, 0) + 1
+        if fmt:
+            formats[fmt] = formats.get(fmt, 0) + 1
+        if year:
+            decades[f"{year // 10 * 10}s"] = decades.get(f"{year // 10 * 10}s", 0) + 1
+        out.append({"t": b.get("title", ""), "a": ", ".join(names), "y": year, "f": fmt, "added": (r.get("date_added") or "")[:10],
+                    "img": b.get("cover_image") or b.get("thumb") or "", "url": f"https://www.discogs.com/release/{b.get('id')}" if b.get("id") else ""})
+    return {
+        "count": len(out),
+        "records": out,
+        "artists": sorted(artists.items(), key=lambda kv: (-kv[1], kv[0]))[:8],
+        "formats": sorted(formats.items(), key=lambda kv: -kv[1]),
+        "decades": sorted(decades.items()),
+    }
+
+
 # ---------- BoardGameGeek: XML API ----------
 def bgg(user, old):
     token = os.environ.get("BGG_TOKEN")
@@ -470,6 +506,7 @@ def main():
                   lambda old: goodreads(acc["goodreads_rss"].strip(), old) if acc.get("goodreads_rss") else goodreads_csv(old)),
         "activity": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),
         "spotify": (env("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"), spotify),
+        "records": (acc.get("discogs") and env("DISCOGS_TOKEN"), lambda old: discogs(acc["discogs"].strip(), old)),
         "games": (acc.get("bgg"), lambda old: bgg(acc["bgg"].strip(), old)),
         "coasters": (acc.get("looplog"), lambda old: looplog(acc["looplog"].strip(), old)),
     }
