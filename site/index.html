@@ -344,138 +344,169 @@ function render(M, A) {
     return S[key] || {};
   };
   const acc = M.accounts || {};
-
-  // nav
+  // Shared with the headline numbers; each section below runs on its own so one problem can't blank the rest.
   const showCards = M.cards?.show !== false;
-  if (!showCards) $("cards").remove();
-  $("navlinks").innerHTML = [["films","Films"],["running","Activity"],["coasters","Coasters"],["been","Travel"],["lived","Homes"],["games","Board games"],["cards","Cards"],["books","Books"],["plays","Plays"],["music","Music"]]
-    .filter(s => s[0] !== "cards" || showCards).map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
+  let per = {}, R = {}, C = {}, V = {}, states = 0, countries = 0, thisYear = [];
 
-  // links
-  const lb = acc.letterboxd && `https://letterboxd.com/${encodeURIComponent(acc.letterboxd)}/`;
-  const bg = acc.bgg && `https://boardgamegeek.com/collection/user/${encodeURIComponent(acc.bgg)}`;
-  link("lb-link", lb); link("gr-link", acc.goodreads_profile); link("bgg-link", bg); link("strava-link", acc.strava_profile); link("sp-link", acc.spotify_profile);
+  try {
+    // nav
+    if (!showCards) $("cards").remove();
+    $("navlinks").innerHTML = [["films","Films"],["running","Activity"],["coasters","Coasters"],["been","Travel"],["lived","Homes"],["games","Board games"],["cards","Cards"],["books","Books"],["plays","Plays"],["music","Music"]]
+      .filter(s => s[0] !== "cards" || showCards).map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
+  } catch (e) { console.error("nav section:", e); }
 
-  // films
-  const F = pick("films", "films"), hist = F.history || [];
-  const per = {};
-  hist.forEach(e => { const y = +String(e.d).slice(0,4); if (y) per[y] = (per[y] || 0) + 1; });
-  Object.entries(M.films?.perYear || {}).forEach(([y,n]) => per[y] = Math.max(per[y] || 0, n));
-  const posterOf = t => (hist.find(e => e.t === t && e.poster) || {}).poster;
-  const favs = M.films?.favourites || [];
-  if (favs.length) $("fav4").innerHTML = favs.map(([t,y]) => poster(t, y, posterOf(t))).join("");
-  else { $("favhead").remove(); $("fav4").remove(); }
-  $("diary").innerHTML = hist.slice(0, 8).map(e => `<div>${poster(e.t, e.y, e.poster)}<div class="cap"><span class="stars">${stars(e.r)}</span><br><span class="mute">${day(e.d)}</span></div></div>`).join("");
-  $("filmyears").innerHTML = vbars(Array.from({length: 6}, (_, i) => YEAR - 5 + i).map(y => [y, per[y] || 0]));
+  try {
+    // links
+    const lb = acc.letterboxd && `https://letterboxd.com/${encodeURIComponent(acc.letterboxd)}/`;
+    const bg = acc.bgg && `https://boardgamegeek.com/collection/user/${encodeURIComponent(acc.bgg)}`;
+    link("lb-link", lb); link("gr-link", acc.goodreads_profile); link("bgg-link", bg); link("strava-link", acc.strava_profile); link("sp-link", acc.spotify_profile);
+  } catch (e) { console.error("links section:", e); }
 
-  // activity (all Strava sports)
-  const R = pick("activity", "running"), mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-  $("runmonths").innerHTML = vbars((R.months || []).map((v,i) => [mon[i], v]));
-  $("runfigs").innerHTML = [[fmt(R.count), "activities this year"], [fmt(R.hours), "hours this year"], [fmt(R.ytdKm), "km this year"], R.allTimeKm ? [fmt(R.allTimeKm), "km all time"] : null]
-    .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
-  $("sports").innerHTML = bars((R.sports || []).slice(0, 6).map(([s,,h]) => [s, h]), " h");
-  $("recentruns").innerHTML = (R.recent || []).map(r => `<li><span class="mute small">${day(r.d)}</span><span>${esc(r.name)}<br><span class="small mute">${esc(r.type)}</span></span><span style="text-align:end">${r.km ? `<b>${esc(r.km)} km</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc(r.pace || r.time) : ""}</span></span></li>`).join("");
-  const prs = M.running?.prs || [];
-  if (prs.length) $("prs").innerHTML = prs.map(([d,t]) => `<li><span></span><span>${esc(d)}</span><b style="font:800 22px/1 Fraunces,Georgia,serif">${esc(t)}</b></li>`).join("");
-  else $("prblock").remove();
+  try {
+    // films
+    const F = pick("films", "films"), hist = F.history || [];
+    per = {};
+    hist.forEach(e => { const y = +String(e.d).slice(0,4); if (y) per[y] = (per[y] || 0) + 1; });
+    Object.entries(M.films?.perYear || {}).forEach(([y,n]) => per[y] = Math.max(per[y] || 0, n));
+    const posterOf = t => (hist.find(e => e.t === t && e.poster) || {}).poster;
+    const favs = M.films?.favourites || [];
+    if (favs.length) $("fav4").innerHTML = favs.map(([t,y]) => poster(t, y, posterOf(t))).join("");
+    else { $("favhead").remove(); $("fav4").remove(); }
+    $("diary").innerHTML = hist.slice(0, 8).map(e => `<div>${poster(e.t, e.y, e.poster)}<div class="cap"><span class="stars">${stars(e.r)}</span><br><span class="mute">${day(e.d)}</span></div></div>`).join("");
+    $("filmyears").innerHTML = vbars(Array.from({length: 6}, (_, i) => YEAR - 5 + i).map(y => [y, per[y] || 0]));
+  } catch (e) { console.error("films section:", e); }
 
-  // coasters (LoopLog)
-  // Synced LoopLog data wins; manual.json keeps the profile link and rider rank.
-  const C = {...(M.coasters || {}), ...(A.coasters?.synced ? A.coasters : {})};
-  link("ll-link", C.profile);
-  const parkList = Array.isArray(C.parks) ? C.parks : Object.values(C.parks || {}).flat();
-  $("coasterfigs").innerHTML = [[fmt(C.count), "coaster credits"], C.rides ? [fmt(C.rides), "total rides"] : null, [parkList.length, "parks"]]
-    .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
-  if (C.badge) $("coasterbadge").innerHTML = `<span class="tag" style="margin:0">${esc(C.badge)}</span> <span class="mute small">LoopLog rider rank</span>`; else $("coasterbadge").remove();
-  const tops = (C.top || []).slice(0, 5);
-  if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p],i) => `<li><span class="n">${i+1}</span><span><b>${esc(n)}</b><br><span class="small mute">${esc(p)}</span></span><span></span></li>`).join("");
-  else $("toprides").remove();
-  // Park stamps, grouped by operator. Six Flags includes the former Cedar Fair parks (merged in 2024).
-  const OPERATORS = [
-    ["Disney", /disney|epcot|magic kingdom|animal kingdom|hollywood studios/i, "light-dark(#d9411f,#ff6b4a)"],
-    ["Universal", /universal|islands of adventure|epic universe|volcano bay/i, "light-dark(#1f6fd1,#6cb4ff)"],
-    ["Six Flags", /six flags|knott|dorney|cedar point|kings island|kings dominion|carowinds|wonderland|valleyfair|worlds of fun|michigan.s adventure|great america|schlitterbahn/i, "light-dark(#a36a00,#ffd23f)"],
-  ];
-  const OTHER = ["Other", null, "light-dark(#6f45c9,#c3a2ff)"];
-  const groups = new Map();
-  for (const park of parkList) {
-    const op = OPERATORS.find(([, re]) => re.test(park)) || OTHER;
-    if (!groups.has(op)) groups.set(op, []);
-    groups.get(op).push(park);
-  }
-  const tilt = [-3, 2, -1.5, 3, -2.5, 1.5, 0, -2];
-  const coasterIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18c3-9 6-12 9-12s4 6 6 6 2-2 3-3"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>`;
-  let k = 0;
-  $("parks").innerHTML = [...groups].sort((a, b) => (a[0] === OTHER) - (b[0] === OTHER) || b[1].length - a[1].length).map(([[name, , colour], parks]) => `
-    <div class="stampgroup" style="--c:${colour}"><h4>${esc(name)} <span>${parks.length}</span></h4><div class="stamps">${
-      parks.sort().map(p => `<div class="stamp${k % 3 === 1 ? " round" : ""}" style="--r:${tilt[k++ % tilt.length]}deg"><div>${coasterIcon}<b>${esc(p)}</b><small>${esc(name === "Other" ? "Visited" : name)}</small></div></div>`).join("")
-    }</div></div>`).join("");
+  try {
+    // activity (all Strava sports)
+    R = pick("activity", "running"); const mon = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+    $("runmonths").innerHTML = vbars((R.months || []).map((v,i) => [mon[i], v]));
+    $("runfigs").innerHTML = [[fmt(R.count), "activities this year"], [fmt(R.hours), "hours this year"], [fmt(R.ytdKm), "km this year"], R.allTimeKm ? [fmt(R.allTimeKm), "km all time"] : null]
+      .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
+    $("sports").innerHTML = bars((R.sports || []).slice(0, 6).map(([s,,h]) => [s, h]), " h");
+    $("recentruns").innerHTML = (R.recent || []).map(r => `<li><span class="mute small">${day(r.d)}</span><span>${esc(r.name)}<br><span class="small mute">${esc(r.type)}</span></span><span style="text-align:end">${r.km ? `<b>${esc(r.km)} km</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc(r.pace || r.time) : ""}</span></span></li>`).join("");
+    const prs = M.running?.prs || [];
+    if (prs.length) $("prs").innerHTML = prs.map(([d,t]) => `<li><span></span><span>${esc(d)}</span><b style="font:800 22px/1 Fraunces,Georgia,serif">${esc(t)}</b></li>`).join("");
+    else $("prblock").remove();
+  } catch (e) { console.error("activity section:", e); }
 
-  // been
-  const V = M.been || {}, been = new Set(V.states || []);
-  const grid = "AK0,0 ME11,0 WI6,1 VT10,1 NH11,1 WA1,2 ID2,2 MT3,2 ND4,2 MN5,2 IL6,2 MI7,2 NY9,2 MA10,2 OR1,3 NV2,3 WY3,3 SD4,3 IA5,3 IN6,3 OH7,3 PA8,3 NJ9,3 CT10,3 RI11,3 CA1,4 UT2,4 CO3,4 NE4,4 MO5,4 KY6,4 WV7,4 VA8,4 MD9,4 DE10,4 AZ2,5 NM3,5 KS4,5 AR5,5 TN6,5 NC7,5 SC8,5 DC9,5 OK4,6 LA5,6 MS6,6 AL7,6 GA8,6 HI0,7 TX4,7 FL9,7 PR10,7 VI11,7".split(" ");
-  $("usmap").innerHTML = grid.map(g => { const s = g.slice(0,2), [c,r] = g.slice(2).split(",").map(Number); const cls = s === V.home ? "home" : been.has(s) ? "on" : ""; return `<div class="${cls}" style="grid-column:${c+1};grid-row:${r+1}" title="${s}">${s}</div>`; }).join("");
-  const freq = V.frequent || [], freqStates = new Set(freq.map(f => f[1]));
-  document.querySelectorAll("#usmap div").forEach(t => { if (freqStates.has(t.title)) t.classList.add("spot-dot"); });
-  const pin = `<svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 41C17 41 32 25 32 15A15 15 0 0 0 2 15C2 25 17 41 17 41Z" fill="var(--coral)"/><circle cx="17" cy="15" r="6" fill="var(--butter)"/></svg>`;
-  if (freq.length) $("spots").innerHTML = freq.map(([city, st, food]) => `<div class="spot">${pin}<b>${esc(city)}</b><span class="st">${esc(st)}</span><div class="eat"><span class="mute small">Go-to restaurant</span><strong>${esc(food)}</strong></div></div>`).join("");
-  else $("frequentblock").remove();
-  const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
-  const states = [...been].filter(s => !(s in extraNames)).length;
-  const extras = Object.keys(extraNames).filter(k => been.has(k)).map(k => extraNames[k]);
-  $("statecount").textContent = `${states} of 50 states` + (extras.length ? `, plus ${extras.length > 1 ? extras.slice(0,-1).join(", ") + " and " + extras.at(-1) : extras[0]}` : "");
-  $("beendesc").textContent = `From the Been app: places I’ve been in coral${V.home ? ", home state highlighted" : ""}${freq.length ? ", dots on my frequent spots" : ""}.`;
-  const countries = Object.values(V.countries || {}).flat().length;
-  $("countrycount").textContent = countries;
-  $("continents").innerHTML = Object.entries(V.countries || {}).map(([k,v]) => `<h3 style="margin-top:18px">${esc(k)} <span class="mute small">${v.length}</span></h3><div class="chips">${v.map(c => `<span>${esc(c)}</span>`).join("")}</div>`).join("");
+  try {
+    // coasters (LoopLog)
+    // Synced LoopLog data wins; manual.json keeps the profile link and rider rank.
+    C = {...(M.coasters || {}), ...(A.coasters?.synced ? A.coasters : {})};
+    link("ll-link", C.profile);
+    const parkList = Array.isArray(C.parks) ? C.parks : Object.values(C.parks || {}).flat();
+    $("coasterfigs").innerHTML = [[fmt(C.count), "coaster credits"], C.rides ? [fmt(C.rides), "total rides"] : null, [parkList.length, "parks"]]
+      .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
+    if (C.badge) $("coasterbadge").innerHTML = `<span class="tag" style="margin:0">${esc(C.badge)}</span> <span class="mute small">LoopLog rider rank</span>`; else $("coasterbadge").remove();
+    const tops = (C.top || []).slice(0, 5);
+    if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p],i) => `<li><span class="n">${i+1}</span><span><b>${esc(n)}</b><br><span class="small mute">${esc(p)}</span></span><span></span></li>`).join("");
+    else $("toprides").remove();
+    // Park stamps, grouped by operator. Six Flags includes the former Cedar Fair parks (merged in 2024).
+    const OPERATORS = [
+      ["Disney", /disney|epcot|magic kingdom|animal kingdom|hollywood studios/i, "light-dark(#d9411f,#ff6b4a)"],
+      ["Universal", /universal|islands of adventure|epic universe|volcano bay/i, "light-dark(#1f6fd1,#6cb4ff)"],
+      ["Six Flags", /six flags|knott|dorney|cedar point|kings island|kings dominion|carowinds|wonderland|valleyfair|worlds of fun|michigan.s adventure|great america|schlitterbahn/i, "light-dark(#a36a00,#ffd23f)"],
+    ];
+    const OTHER = ["Other", null, "light-dark(#6f45c9,#c3a2ff)"];
+    const groups = new Map();
+    for (const park of parkList) {
+      const op = OPERATORS.find(([, re]) => re.test(park)) || OTHER;
+      if (!groups.has(op)) groups.set(op, []);
+      groups.get(op).push(park);
+    }
+    const tilt = [-3, 2, -1.5, 3, -2.5, 1.5, 0, -2];
+    const coasterIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18c3-9 6-12 9-12s4 6 6 6 2-2 3-3"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>`;
+    let k = 0;
+    $("parks").innerHTML = [...groups].sort((a, b) => (a[0] === OTHER) - (b[0] === OTHER) || b[1].length - a[1].length).map(([[name, , colour], parks]) => `
+      <div class="stampgroup" style="--c:${colour}"><h4>${esc(name)} <span>${parks.length}</span></h4><div class="stamps">${
+        parks.sort().map(p => `<div class="stamp${k % 3 === 1 ? " round" : ""}" style="--r:${tilt[k++ % tilt.length]}deg"><div>${coasterIcon}<b>${esc(p)}</b><small>${esc(name === "Other" ? "Visited" : name)}</small></div></div>`).join("")
+      }</div></div>`).join("");
+  } catch (e) { console.error("coasters section:", e); }
 
-  // homes
-  $("homes").innerHTML = (M.homes || []).map(([y,p,n],i,a) => `<div class="stop ${i === a.length-1 ? "now" : ""}"><span class="small mute">${esc(y)}</span><b>${esc(p)}</b><span>${esc(n)}</span></div>`).join("");
+  try {
+    // been
+    V = M.been || {}; const been = new Set(V.states || []);
+    const grid = "AK0,0 ME11,0 WI6,1 VT10,1 NH11,1 WA1,2 ID2,2 MT3,2 ND4,2 MN5,2 IL6,2 MI7,2 NY9,2 MA10,2 OR1,3 NV2,3 WY3,3 SD4,3 IA5,3 IN6,3 OH7,3 PA8,3 NJ9,3 CT10,3 RI11,3 CA1,4 UT2,4 CO3,4 NE4,4 MO5,4 KY6,4 WV7,4 VA8,4 MD9,4 DE10,4 AZ2,5 NM3,5 KS4,5 AR5,5 TN6,5 NC7,5 SC8,5 DC9,5 OK4,6 LA5,6 MS6,6 AL7,6 GA8,6 HI0,7 TX4,7 FL9,7 PR10,7 VI11,7".split(" ");
+    $("usmap").innerHTML = grid.map(g => { const s = g.slice(0,2), [c,r] = g.slice(2).split(",").map(Number); const cls = s === V.home ? "home" : been.has(s) ? "on" : ""; return `<div class="${cls}" style="grid-column:${c+1};grid-row:${r+1}" title="${s}">${s}</div>`; }).join("");
+    const freq = V.frequent || [], freqStates = new Set(freq.map(f => f[1]));
+    document.querySelectorAll("#usmap div").forEach(t => { if (freqStates.has(t.title)) t.classList.add("spot-dot"); });
+    const pin = `<svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 41C17 41 32 25 32 15A15 15 0 0 0 2 15C2 25 17 41 17 41Z" fill="var(--coral)"/><circle cx="17" cy="15" r="6" fill="var(--butter)"/></svg>`;
+    if (freq.length) $("spots").innerHTML = freq.map(([city, st, food]) => `<div class="spot">${pin}<b>${esc(city)}</b><span class="st">${esc(st)}</span><div class="eat"><span class="mute small">Go-to restaurant</span><strong>${esc(food)}</strong></div></div>`).join("");
+    else $("frequentblock").remove();
+    const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
+    states = [...been].filter(s => !(s in extraNames)).length;
+    const extras = Object.keys(extraNames).filter(k => been.has(k)).map(k => extraNames[k]);
+    $("statecount").textContent = `${states} of 50 states` + (extras.length ? `, plus ${extras.length > 1 ? extras.slice(0,-1).join(", ") + " and " + extras.at(-1) : extras[0]}` : "");
+    $("beendesc").textContent = `From the Been app: places I’ve been in coral${V.home ? ", home state highlighted" : ""}${freq.length ? ", dots on my frequent spots" : ""}.`;
+    countries = Object.values(V.countries || {}).flat().length;
+    $("countrycount").textContent = countries;
+    $("continents").innerHTML = Object.entries(V.countries || {}).map(([k,v]) => `<h3 style="margin-top:18px">${esc(k)} <span class="mute small">${v.length}</span></h3><div class="chips">${v.map(c => `<span>${esc(c)}</span>`).join("")}</div>`).join("");
+  } catch (e) { console.error("been section:", e); }
 
-  // games
-  const G = pick("games", "games");
-  $("gamebox").innerHTML = (G.list || []).slice(0, 24).map(g => `<div class="box"><b style="font:700 19px/1.15 Fraunces,Georgia,serif">${esc(g.n)}</b><span class="small mute">${esc(g.y || "")}${g.w ? ` · weight ${esc(g.w)}` : ""}</span>${g.w ? `<div class="w" aria-label="Weight ${esc(g.w)} of 5">${[1,2,3,4,5].map(k => `<i class="${g.w >= k-.5 ? "on" : ""}"></i>`).join("")}</div>` : ""}<span><b>${fmt(g.plays)}</b> plays</span>${safeUrl(g.img) ? `<img class="thumb" src="${safeUrl(g.img)}" alt="" loading="lazy">` : ""}</div>`).join("");
+  try {
+    // homes
+    $("homes").innerHTML = (M.homes || []).map(([y,p,n],i,a) => `<div class="stop ${i === a.length-1 ? "now" : ""}"><span class="small mute">${esc(y)}</span><b>${esc(p)}</b><span>${esc(n)}</span></div>`).join("");
+  } catch (e) { console.error("homes section:", e); }
 
-  // cards
-  if (showCards) $("wallet").innerHTML = [...(M.cards?.list || [])].sort((a,b) => a[2]-b[2]).map(([iss,n,y,bgc]) => `<div class="cc" style="background:${esc(bgc)}"><small>${esc(iss)}</small><div class="chip"></div><div><b>${esc(n)}</b><br><small>Since ${esc(y)}</small></div></div>`).join("");
+  try {
+    // games
+    const G = pick("games", "games");
+    $("gamebox").innerHTML = (G.list || []).slice(0, 24).map(g => `<div class="box"><b style="font:700 19px/1.15 Fraunces,Georgia,serif">${esc(g.n)}</b><span class="small mute">${esc(g.y || "")}${g.w ? ` · weight ${esc(g.w)}` : ""}</span>${g.w ? `<div class="w" aria-label="Weight ${esc(g.w)} of 5">${[1,2,3,4,5].map(k => `<i class="${g.w >= k-.5 ? "on" : ""}"></i>`).join("")}</div>` : ""}<span><b>${fmt(g.plays)}</b> plays</span>${safeUrl(g.img) ? `<img class="thumb" src="${safeUrl(g.img)}" alt="" loading="lazy">` : ""}</div>`).join("");
+  } catch (e) { console.error("games section:", e); }
 
-  // books
-  const K = pick("books", "books"), kh = K.history || [];
-  const thisYear = kh.filter(e => String(e.d).startsWith(String(YEAR)));
-  const goal = M.books?.goal || 0, pct = goal ? Math.min(100, thisYear.length / goal * 100) : 0;
-  $("bookdone").textContent = thisYear.length;
-  $("booksof").textContent = goal ? `of ${goal} books this year` : "books this year";
-  $("bookbar").style.width = pct + "%";
-  $("bookpace").textContent = goal ? `${Math.round(pct)}% of the reading challenge` : "";
-  const bookRow = e => `<li>${safeUrl(e.cover) ? `<img class="thumb" src="${safeUrl(e.cover)}" alt="" loading="lazy">` : "<span></span>"}<span><b>${esc(e.t)}</b><br><span class="small mute">${esc(e.a)}</span></span><span class="stars">${stars(e.r)}</span></li>`;
-  $("reading").innerHTML = (K.current || []).map(bookRow).join("") || `<li><span></span><span class="mute">Between books</span><span></span></li>`;
-  const shelf = thisYear.length ? thisYear : kh.slice(0, 12);
-  if (!thisYear.length) $("covershead").textContent = "Recently read";
-  $("covers").innerHTML = shelf.slice(0, 12).map(e => poster(e.t, "", e.cover)).join("");
-  $("booklist").innerHTML = shelf.slice(0, 5).map(bookRow).join("");
+  try {
+    // cards
+    if (showCards) $("wallet").innerHTML = [...(M.cards?.list || [])].sort((a,b) => a[2]-b[2]).map(([iss,n,y,bgc]) => `<div class="cc" style="background:${esc(bgc)}"><small>${esc(iss)}</small><div class="chip"></div><div><b>${esc(n)}</b><br><small>Since ${esc(y)}</small></div></div>`).join("");
+  } catch (e) { console.error("cards section:", e); }
 
-  // plays
-  $("bills").innerHTML = (M.plays || []).map(([t,v,d]) => `<div class="bill"><div class="top">PLAYBILL</div><div class="body"><b>${esc(t)}</b><span style="font-size:14px">${esc(v)}</span><br><span style="font-size:14px;color:#6d5d78">${esc(d)}</span></div></div>`).join("");
+  try {
+    // books
+    const K = pick("books", "books"), kh = K.history || [];
+    thisYear = kh.filter(e => String(e.d).startsWith(String(YEAR)));
+    const goal = M.books?.goal || 0, pct = goal ? Math.min(100, thisYear.length / goal * 100) : 0;
+    $("bookdone").textContent = thisYear.length;
+    $("booksof").textContent = goal ? `of ${goal} books this year` : "books this year";
+    $("bookbar").style.width = pct + "%";
+    $("bookpace").textContent = goal ? `${Math.round(pct)}% of the reading challenge` : "";
+    const bookRow = e => `<li>${safeUrl(e.cover) ? `<img class="thumb" src="${safeUrl(e.cover)}" alt="" loading="lazy">` : "<span></span>"}<span><b>${esc(e.t)}</b><br><span class="small mute">${esc(e.a)}</span></span><span class="stars">${stars(e.r)}</span></li>`;
+    $("reading").innerHTML = (K.current || []).map(bookRow).join("") || `<li><span></span><span class="mute">Between books</span><span></span></li>`;
+    const shelf = thisYear.length ? thisYear : kh.slice(0, 12);
+    if (!thisYear.length) $("covershead").textContent = "Recently read";
+    $("covers").innerHTML = shelf.slice(0, 12).map(e => poster(e.t, "", e.cover)).join("");
+    $("booklist").innerHTML = shelf.slice(0, 5).map(bookRow).join("");
+  } catch (e) { console.error("books section:", e); }
 
-  // music
-  const P = pick("spotify", "music");
-  $("artists").innerHTML = (P.artists || []).slice(0, 12).map((a,i) => { const pic = safeUrl(a.img) ? `<img class="pic" src="${safeUrl(a.img)}" alt="" loading="lazy">` : `<span class="pic">${i+1}</span>`; return safeUrl(a.url) ? `<a href="${safeUrl(a.url)}">${pic}${esc(a.n)}</a>` : `<div>${pic}${esc(a.n)}</div>`; }).join("");
-  $("tracks").innerHTML = (P.tracks || []).map((t,i) => `<li><span class="n">${i+1}</span><span><b>${esc(t.n)}</b><br><span class="small mute">${esc(t.a)}</span></span>${safeUrl(t.img) ? `<img class="thumb" src="${safeUrl(t.img)}" alt="" loading="lazy">` : "<span></span>"}</li>`).join("");
-  if ((P.genres || []).length) $("genres").innerHTML = bars(P.genres); else $("genreblock").remove();
-  if (M.spotify?.minutes) { $("minutes").textContent = fmt(M.spotify.minutes); $("minuteslabel").textContent = `minutes listened${M.spotify.minutesNote ? `, ${M.spotify.minutesNote}` : ""}`; }
-  else $("minutesline").remove();
+  try {
+    // plays
+    $("bills").innerHTML = (M.plays || []).map(([t,v,d]) => `<div class="bill"><div class="top">PLAYBILL</div><div class="body"><b>${esc(t)}</b><span style="font-size:14px">${esc(v)}</span><br><span style="font-size:14px;color:#6d5d78">${esc(d)}</span></div></div>`).join("");
+  } catch (e) { console.error("plays section:", e); }
 
-  // headline numbers
-  $("statgrid").innerHTML = [
-    [per[YEAR] || 0, "films this year"], [fmt(R.count), "workouts this year"],     [fmt(C.count), "coasters ridden"], [(V.frequent || []).length, "frequent spots"], [countries, "countries"], [states, "states"],
-    [thisYear.length, "books this year"], [(M.plays || []).length, "shows seen"]
-  ].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+  try {
+    // music
+    const P = pick("spotify", "music");
+    $("artists").innerHTML = (P.artists || []).slice(0, 12).map((a,i) => { const pic = safeUrl(a.img) ? `<img class="pic" src="${safeUrl(a.img)}" alt="" loading="lazy">` : `<span class="pic">${i+1}</span>`; return safeUrl(a.url) ? `<a href="${safeUrl(a.url)}">${pic}${esc(a.n)}</a>` : `<div>${pic}${esc(a.n)}</div>`; }).join("");
+    $("tracks").innerHTML = (P.tracks || []).map((t,i) => `<li><span class="n">${i+1}</span><span><b>${esc(t.n)}</b><br><span class="small mute">${esc(t.a)}</span></span>${safeUrl(t.img) ? `<img class="thumb" src="${safeUrl(t.img)}" alt="" loading="lazy">` : "<span></span>"}</li>`).join("");
+    if ((P.genres || []).length) $("genres").innerHTML = bars(P.genres); else $("genreblock").remove();
+    if (M.spotify?.minutes) { $("minutes").textContent = fmt(M.spotify.minutes); $("minuteslabel").textContent = `minutes listened${M.spotify.minutesNote ? `, ${M.spotify.minutesNote}` : ""}`; }
+    else $("minutesline").remove();
+  } catch (e) { console.error("music section:", e); }
 
-  // notes
-  $("note").textContent = M.sample ? "Some entries are still samples while I fill in my real logs." :
-    samples.length ? "Sections marked “sample data” aren’t connected yet." : "";
-  const synced = Object.values(A).map(s => s && s.synced).filter(Boolean).sort().pop();
-  $("updated").textContent = synced ? `Last synced ${new Date(synced).toLocaleString("en-US", {month:"long", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit"})}.` : (M.updated ? `Updated ${M.updated}.` : "");
+  try {
+    // headline numbers
+    $("statgrid").innerHTML = [
+      [per[YEAR] || 0, "films this year"], [fmt(R.count), "workouts this year"],     [fmt(C.count), "coasters ridden"], [(V.frequent || []).length, "frequent spots"], [countries, "countries"], [states, "states"],
+      [thisYear.length, "books this year"], [(M.plays || []).length, "shows seen"]
+    ].map(([n,l]) => `<div><b>${n}</b><span>${l}</span></div>`).join("");
+  } catch (e) { console.error("headline section:", e); }
+
+  try {
+    // notes
+    $("note").textContent = M.sample ? "Some entries are still samples while I fill in my real logs." :
+      samples.length ? "Sections marked “sample data” aren’t connected yet." : "";
+    const synced = Object.values(A).map(s => s && s.synced).filter(Boolean).sort().pop();
+    $("updated").textContent = synced ? `Last synced ${new Date(synced).toLocaleString("en-US", {month:"long", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit"})}.` : (M.updated ? `Updated ${M.updated}.` : "");
+  } catch (e) { console.error("notes section:", e); }
+
 }
 
 Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => render(M, A)).catch(e => {
