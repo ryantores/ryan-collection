@@ -25,14 +25,15 @@
   "spotify": { "minutes": 48210, "minutesNote": "from Spotify Wrapped" },
 
   "coasters": {
-    "count": 87,
-    "top": [
-      ["Steel Vengeance", "Cedar Point", 205], ["Fury 325", "Carowinds", 325], ["Maverick", "Cedar Point", 105],
-      ["Iron Gwazi", "Busch Gardens Tampa", 206], ["Millennium Force", "Cedar Point", 310], ["VelociCoaster", "Islands of Adventure", 155],
-      ["Lightning Rod", "Dollywood", 165], ["Twisted Colossus", "Six Flags Magic Mountain", 121], ["Skyrush", "Hersheypark", 200],
-      ["Intimidator 305", "Kings Dominion", 305]
-    ],
-    "parks": ["Cedar Point", "Carowinds", "Busch Gardens Tampa", "Islands of Adventure", "Dollywood", "Six Flags Magic Mountain", "Hersheypark", "Kings Dominion", "Kings Island", "Six Flags Great Adventure", "Knott’s Berry Farm", "Europa-Park"]
+    "profile": "https://app.looplog.club/u/ryan",
+    "count": 70,
+    "rides": 169,
+    "badge": "Thrill Seeker",
+    "top": [],
+    "parks": {
+      "United States": ["Disney California Adventure", "Disney's Animal Kingdom", "Disney's Hollywood Studios", "Disney's Magic Kingdom", "Disneyland Park", "Dorney Park", "EPCOT", "Hersheypark", "Knott's Berry Farm", "Legoland California", "SeaWorld San Diego", "Six Flags Great Adventure", "Six Flags Magic Mountain", "Six Flags New England", "Six Flags Over Georgia", "Universal Islands of Adventure", "Universal Studios Florida", "Universal Studios Hollywood"],
+      "France": ["Disney Adventure World", "Disneyland Paris"]
+    }
   },
 
   "been": {
