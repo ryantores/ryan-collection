@@ -174,8 +174,13 @@ def goodreads_csv(old):
 
 
 # ---------- Strava: official API (every activity type) ----------
+SHORT_NAMES = {"HighIntensityIntervalTraining": "HIIT", "StandUpPaddling": "Paddleboarding"}
+
+
 def sport_label(t):
     """'TrailRun' -> 'Trail run', 'WeightTraining' -> 'Weight training', 'EBikeRide' -> 'E-bike ride'."""
+    if t in SHORT_NAMES:
+        return SHORT_NAMES[t]
     words = re.findall(r"[A-Z][a-z]*|[a-z]+|\d+", t.replace("EBike", "Ebike")) or [t]
     text = " ".join(w.lower() for w in words)
     return (text[:1].upper() + text[1:]).replace("Ebike", "E-bike").replace("ebike", "e-bike")
