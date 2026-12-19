@@ -17,61 +17,93 @@
     "t": "Nashville",
     "y": 1975,
     "url": "https://boxd.it/25GE",
-    "r": 5.0
+    "r": 5.0,
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/9/8/5/2/49852-nashville-0-600-0-900-crop.jpg?v=339e3726c5"
    },
    {
     "t": "A Serious Man",
     "y": 2009,
     "url": "https://boxd.it/1RFW",
-    "r": 5.0
+    "r": 5.0,
+    "poster": "https://a.ltrbxd.com/resized/sm/upload/2u/48/o1/04/kCl9WXR7LOqDTEU3XUX8ssUETQR-0-600-0-900-crop.jpg?v=c73ded0855"
    },
    {
     "t": "Brewster McCloud",
     "y": 1970,
     "url": "https://boxd.it/1tIi",
-    "r": 5.0
+    "r": 5.0,
+    "poster": "https://a.ltrbxd.com/resized/film-poster/3/5/2/5/5/35255-brewster-mccloud-0-600-0-900-crop.jpg?v=d0d0febfce"
    },
    {
     "t": "Eyes Wide Shut",
     "y": 1999,
     "url": "https://boxd.it/2axs",
-    "r": 5.0
+    "r": 5.0,
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/7/1/7/51717-eyes-wide-shut-0-600-0-900-crop.jpg?v=7010402aeb"
    },
    {
     "t": "Parasite",
     "y": 2019,
     "url": "https://boxd.it/hTha",
-    "r": 5.0
+    "r": 5.0,
+    "poster": "https://a.ltrbxd.com/resized/film-poster/4/2/6/4/0/6/426406-parasite-0-600-0-900-crop.jpg?v=8f5653f710"
    },
    {
     "t": "Mulholland Drive",
     "y": 2001,
     "url": "https://boxd.it/297o",
-    "r": 5.0
+    "r": 5.0,
+    "poster": "https://a.ltrbxd.com/resized/sm/upload/kv/7n/p8/tv/fMC8JBWx2VjsJ53JopAcFjqmlYv-0-600-0-900-crop.jpg?v=3d69c00608"
    },
    {
     "t": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
     "y": 1964,
     "url": "https://boxd.it/29eY",
-    "r": 5.0
+    "r": 5.0,
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/2/1/8/51218-dr-strangelove-or-how-i-learned-to-stop-worrying-and-love--0-600-0-900-crop.jpg?v=c814dfbae0"
    },
    {
     "t": "Do the Right Thing",
     "y": 1989,
     "url": "https://boxd.it/29gA",
-    "r": 5.0
+    "r": 5.0,
+    "poster": "https://a.ltrbxd.com/resized/sm/upload/zm/fz/vn/ie/obNQLtdeJy3IiKnExWoWBJH8V67-0-600-0-900-crop.jpg?v=b4926532f8"
    },
    {
     "t": "When Harry Met Sally...",
     "y": 1989,
     "url": "https://boxd.it/29W2",
-    "r": 5.0
+    "r": 5.0,
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/1/4/8/5/51485-when-harry-met-sally--0-600-0-900-crop.jpg?v=2f277e2fe7"
    },
    {
     "t": "Planes, Trains and Automobiles",
     "y": 1987,
     "url": "https://boxd.it/26zE",
-    "r": 5.0
+    "r": 5.0,
+    "poster": "https://a.ltrbxd.com/resized/film-poster/5/0/1/9/3/50193-planes-trains-and-automobiles-0-600-0-900-crop.jpg?v=f36141cb58"
+   }
+  ],
+  "directors": [
+   {
+    "n": "Robert Altman",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Robert_Altman_-_1983.jpg/330px-Robert_Altman_-_1983.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/Robert_Altman"
+   },
+   {
+    "n": "Joel & Ethan Coen",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Coen_brothers_Cannes_2015_2_%28CROPPED%29.jpg/330px-Coen_brothers_Cannes_2015_2_%28CROPPED%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/Coen_brothers"
+   },
+   {
+    "n": "David Lynch",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/David_Lynch_%281990%29.jpg/330px-David_Lynch_%281990%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/David_Lynch"
+   },
+   {
+    "n": "Stanley Kubrick",
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Stanley_Kubrick_in_Dr._Strangelove_Trailer_%284%29_Cropped.jpg/330px-Stanley_Kubrick_in_Dr._Strangelove_Trailer_%284%29_Cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/Stanley_Kubrick"
    }
   ],
   "recent": [
@@ -132,7 +164,7 @@
     "poster": "https://a.ltrbxd.com/resized/film-poster/5/0/1/9/3/50193-planes-trains-and-automobiles-0-600-0-900-crop.jpg?v=f36141cb58"
    }
   ],
-  "synced": "2026-12-19T20:47:47+00:00"
+  "synced": "2026-12-19T21:01:47+00:00"
  },
  "spotify": {
   "artists": [
@@ -195,6 +227,16 @@
     "n": "Nick Shoulders",
     "img": "https://i.scdn.co/image/ab67616100005174fa8c2bf534adc9238a03c1b0",
     "url": "https://open.spotify.com/artist/4Vydw38lzh6aKIGqzZdwRS"
+   },
+   {
+    "n": "Bob Dylan",
+    "img": "https://i.scdn.co/image/ab67616100005174791742524609864273747ef5",
+    "url": "https://open.spotify.com/artist/74ASZWbe4lXaubB36ztrGX"
+   },
+   {
+    "n": "Simon & Garfunkel",
+    "img": "https://i.scdn.co/image/3bffe5e67788e9e64a4f8368f1010f20c269d518",
+    "url": "https://open.spotify.com/artist/70cRZdQywnSFp9pnc2WTCE"
    }
   ],
   "genres": [],
@@ -260,7 +302,7 @@
     "url": "https://open.spotify.com/track/1Eb51Zwyuf5tITT9dRziI3"
    }
   ],
-  "synced": "2026-12-19T19:34:58+00:00"
+  "synced": "2026-12-19T21:01:47+00:00"
  },
  "activity": {
   "year": 2026,
@@ -470,6 +512,28 @@
     null
    ]
   ],
+  "pics": {
+   "Fast & Furious: Hollywood Drift": {
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Fast_and_Furious_Hollywood_Drift_poster.jpg/330px-Fast_and_Furious_Hollywood_Drift_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/Fast_%26_Furious%3A_Hollywood_Drift"
+   },
+   "Twisted Colossus": {
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/SFMM-_Twisted_Colossus.jpg/330px-SFMM-_Twisted_Colossus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/Twisted_Colossus"
+   },
+   "Guardians of the Galaxy: Cosmic Rewind": {
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Guardians_of_the_Galaxy_Cosmic_Rewind-Cast_Preview_%2852030963400%29_%28cropped%29.jpg/330px-Guardians_of_the_Galaxy_Cosmic_Rewind-Cast_Preview_%2852030963400%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy%3A_Cosmic_Rewind"
+   },
+   "Guardians of the Galaxy - Mission: Breakout!": {
+    "img": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/10/Guardians_of_the_Galaxy_%E2%80%93_Mission_Breakout%21_Logo.jpg/330px-Guardians_of_the_Galaxy_%E2%80%93_Mission_Breakout%21_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_%E2%80%93_Mission%3A_Breakout!"
+   },
+   "X2": {
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/X2-firstdrop.jpg/330px-X2-firstdrop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/X2_(roller_coaster)"
+   }
+  },
   "parks": {
    "United States": [
     "Disney California Adventure",
@@ -496,6 +560,6 @@
     "Disneyland Paris"
    ]
   },
-  "synced": "2026-12-19T20:13:13+00:00"
+  "synced": "2026-12-19T21:01:47+00:00"
  }
 }

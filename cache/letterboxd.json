@@ -6772,5 +6772,35 @@
 "t": "tick, tick... BOOM!",
 "y": 2021
 }
+},
+"people": {
+"David Lynch": {
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/David_Lynch_%281990%29.jpg/330px-David_Lynch_%281990%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"url": "https://en.wikipedia.org/wiki/David_Lynch"
+},
+"Joel & Ethan Coen": {
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e2/Coen_brothers_Cannes_2015_2_%28CROPPED%29.jpg/330px-Coen_brothers_Cannes_2015_2_%28CROPPED%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"url": "https://en.wikipedia.org/wiki/Coen_brothers"
+},
+"Robert Altman": {
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1f/Robert_Altman_-_1983.jpg/330px-Robert_Altman_-_1983.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"url": "https://en.wikipedia.org/wiki/Robert_Altman"
+},
+"Stanley Kubrick": {
+"img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/59/Stanley_Kubrick_in_Dr._Strangelove_Trailer_%284%29_Cropped.jpg/330px-Stanley_Kubrick_in_Dr._Strangelove_Trailer_%284%29_Cropped.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+"url": "https://en.wikipedia.org/wiki/Stanley_Kubrick"
+}
+},
+"posters": {
+"https://boxd.it/1RFW": "https://a.ltrbxd.com/resized/sm/upload/2u/48/o1/04/kCl9WXR7LOqDTEU3XUX8ssUETQR-0-600-0-900-crop.jpg?v=c73ded0855",
+"https://boxd.it/1tIi": "https://a.ltrbxd.com/resized/film-poster/3/5/2/5/5/35255-brewster-mccloud-0-600-0-900-crop.jpg?v=d0d0febfce",
+"https://boxd.it/25GE": "https://a.ltrbxd.com/resized/film-poster/4/9/8/5/2/49852-nashville-0-600-0-900-crop.jpg?v=339e3726c5",
+"https://boxd.it/26zE": "https://a.ltrbxd.com/resized/film-poster/5/0/1/9/3/50193-planes-trains-and-automobiles-0-600-0-900-crop.jpg?v=f36141cb58",
+"https://boxd.it/297o": "https://a.ltrbxd.com/resized/sm/upload/kv/7n/p8/tv/fMC8JBWx2VjsJ53JopAcFjqmlYv-0-600-0-900-crop.jpg?v=3d69c00608",
+"https://boxd.it/29W2": "https://a.ltrbxd.com/resized/film-poster/5/1/4/8/5/51485-when-harry-met-sally--0-600-0-900-crop.jpg?v=2f277e2fe7",
+"https://boxd.it/29eY": "https://a.ltrbxd.com/resized/film-poster/5/1/2/1/8/51218-dr-strangelove-or-how-i-learned-to-stop-worrying-and-love--0-600-0-900-crop.jpg?v=c814dfbae0",
+"https://boxd.it/29gA": "https://a.ltrbxd.com/resized/sm/upload/zm/fz/vn/ie/obNQLtdeJy3IiKnExWoWBJH8V67-0-600-0-900-crop.jpg?v=b4926532f8",
+"https://boxd.it/2axs": "https://a.ltrbxd.com/resized/film-poster/5/1/7/1/7/51717-eyes-wide-shut-0-600-0-900-crop.jpg?v=7010402aeb",
+"https://boxd.it/hTha": "https://a.ltrbxd.com/resized/film-poster/4/2/6/4/0/6/426406-parasite-0-600-0-900-crop.jpg?v=8f5653f710"
 }
 }
