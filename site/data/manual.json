@@ -14,7 +14,7 @@
 
   "films": {
     "favourites": [],
-    "perYear": {}
+    "top10": []
   },
 
   "running": {
