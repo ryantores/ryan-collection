@@ -8,7 +8,7 @@
     "goodreads_profile": "",
     "bgg": "Ryno224",
     "looplog": "ryan",
-    "beli_profile": "",
+    "beli_profile": "https://beliapp.co/app/ryan10",
     "strava_profile": "",
     "spotify_profile": ""
   },
@@ -43,12 +43,12 @@
   "been": {
     "home": "CT",
     "frequent": [
-      ["Thousand Oaks", "CA", "The Melting Pot", ""],
-      ["Syracuse", "NY", "Dinosaur Bar-B-Que", ""],
-      ["Stamford", "CT", "Kawa Ni", ""],
-      ["Irvine", "CA", "Stonefire Grill", ""],
-      ["Tucson", "AZ", "Sweet Tomatoes", ""],
-      ["New York City", "NY", "Ruby’s Cafe", ""]
+      ["Thousand Oaks", "CA", "The Melting Pot", "https://beliapp.co/4FENRyvtcRb"],
+      ["Syracuse", "NY", "Dinosaur Bar-B-Que", "https://beliapp.co/GhiKJjVDNEb"],
+      ["Stamford", "CT", "Kawa Ni", "https://beliapp.co/4K1SMzE3vKb"],
+      ["Irvine", "CA", "Stonefire Grill", "https://beliapp.co/H35Z1xbroTb"],
+      ["Tucson", "AZ", "Sweet Tomatoes", "https://beliapp.co/G4CRHDJQLPb"],
+      ["New York City", "NY", "Ruby’s Cafe", "https://beliapp.co/LJOhwaCngDb"]
     ],
     "states": ["AZ","CA","CT","DE","FL","GA","HI","IL","MD","MA","MO","NV","NH","NJ","NY","NC","OR","PA","RI","SC","TN","TX","UT","VT","VA","WA","WI","DC","PR","VI"],
     "countries": {

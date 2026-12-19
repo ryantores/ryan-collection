@@ -49,6 +49,7 @@ img{max-width:100%}
 nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 .navbar{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 nav .scroll{display:flex;gap:4px;flex:1;min-width:0}
+.themetoggle .lbl{font-size:20px;line-height:1}
 .themetoggle{flex:none;display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;padding:8px 0;min-height:44px}
 .themetoggle .track{width:38px;height:22px;border-radius:11px;background:rgba(255,255,255,.25);position:relative;transition:background .2s}
 .themetoggle .knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
@@ -189,14 +190,16 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .legend>div{display:flex;align-items:center;gap:10px}
 .legend i{width:22px;height:22px;border-radius:5px;flex:none}
 .legend b{display:block;font-size:15px}
-.weeks{display:grid;grid-template-columns:2.2em repeat(52,minmax(0,1fr));gap:3px;max-width:900px}
-.weeks i{aspect-ratio:1;border-radius:2px;display:block}
+.weeks{display:grid;grid-template-columns:3em repeat(12,minmax(0,1fr));gap:4px;max-width:560px}
+.weeks .mon{font-size:11px;font-weight:700;color:var(--mute);text-align:center}
+.weeks i.blank{visibility:hidden}
+.weeks i{aspect-ratio:2/1;border-radius:3px;display:block}
 .weeks i.future{background:none;outline:1px dashed var(--line);outline-offset:-1px;opacity:.6}
 .weeks i.now{outline:2px solid var(--ink);outline-offset:1px;animation:nowpulse 1.6s ease-in-out infinite}
 @keyframes nowpulse{50%{opacity:.35}}
 @media(prefers-reduced-motion:reduce){.weeks i.now{animation:none}}
 .weeks .age{font-size:11px;color:var(--mute);line-height:1;align-self:center}
-@media(max-width:600px){.weeks{gap:1.5px}.weeks i{border-radius:1px}}
+@media(max-width:600px){.weeks{gap:3px}}
 .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .stop{padding:20px 20px 20px 0;border-top:6px solid var(--coral);position:relative}
 .stop::before{content:"";position:absolute;top:-13px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--coral)}
@@ -286,7 +289,7 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </header>
 
-<nav aria-label="Sections"><div class="navbar"><div class="scroll" id="navlinks"></div><button type="button" class="themetoggle" id="themetoggle" role="switch" aria-checked="false"><span class="track"><span class="knob"></span></span><span class="lbl">90s</span></button></div></nav>
+<nav aria-label="Sections"><div class="navbar"><div class="scroll" id="navlinks"></div><button type="button" class="themetoggle" id="themetoggle" role="switch" aria-checked="false" aria-label="90s look" title="90s look"><span class="track"><span class="knob"></span></span><span class="lbl" aria-hidden="true">🖥️</span></button></div></nav>
 
 <section id="stats" class="band" data-page="home"><div class="wrap stats" id="statgrid"></div></section>
 
@@ -343,7 +346,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="lived" class="band" data-page="lived">
   <div class="wrap">
-    <div class="head"><div><h2>Where I’ve lived</h2><p class="mute" id="weeksdesc">Every week of my life, coloured by where I was living.</p></div></div>
+    <div class="head"><div><h2>Where I’ve lived</h2><p class="mute" id="weeksdesc">Every month of my life, coloured by where I was living.</p></div></div>
     <div class="legend" id="homelegend"></div>
     <div class="weeks" id="homes" role="img"></div>
   </div>
@@ -422,7 +425,7 @@ const SPORT_ICONS = [
   [/hiit|interval|treadmill|crossfit/i, '<path d="M2 19h14l5-11"/><path d="M19 8h3"/><circle cx="4" cy="19" r="1.4"/><circle cx="14" cy="19" r="1.4"/><circle cx="9.5" cy="3.8" r="1.7"/><path d="M9.3 6.2 8 11l2.6 2.2-.6 3.3M8 11l-2.8 2.4M9.6 7.6l3.2 1.6"/>', "#e4572e"],
   [/weight|strength|lift/i, '<path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/>', "#7a4fd0"],
   [/yoga|pilates|stretch/i, '<circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6M4.5 9.5 12 11l7.5-1.5M7 21l5-8 5 8M9 18h6"/>', "#2f9e8f"],
-  [/climb|boulder/i, '<path d="M8 3h5a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V6"/><path d="M7 9l4-3"/><path d="M17 11h-3"/>', "#b5651d"],
+  [/climb|boulder/i, '<path d="M3 21l6-13 4 6 3-4 5 11z"/><circle cx="15" cy="4" r="1.6"/><path d="M15 6v4l-2 2"/><path d="M15 8l2.5-1.5"/>', "#b5651d"],
   [/hike/i, '<path d="M2 20 9 8l4 6 3-4 6 10z"/><path d="M7.6 10.4 9 12l1.5-1.6"/>', "#4f8a3c"],
   [/walk/i, '<circle cx="13" cy="4" r="1.8"/><path d="m13 6.5-2 6 3 3 1 5.5M11 12.5l-2.5 8M12.2 8.4 8.5 10.5v3M13 8l2.8 3.2H19"/>', "#3d7ea6"],
   [/run/i, '<circle cx="15.5" cy="4" r="1.8"/><path d="m14.5 6.8-4.5 3 2.5 4-3 7M12.5 13.8l4 1.7 1 5.5M10 9.8H6M14.5 6.8l2.5 4H21"/>', "#ff6b4a"],
@@ -651,31 +654,32 @@ function render(M, A) {
 
   try {
     // homes
-    // One square per week since birth, one row per year of age, coloured by the place lived in that month.
+    // One square per month, one row per calendar year, coloured by the place lived in that month.
     const H = M.homes || {}, periods = H.periods || [], colours = H.colours || {};
     const [by, bm] = String(H.born || "").split("-").map(Number);
     if (by && periods.length) {
-      const born = new Date(by, bm - 1, 1), now = new Date();
-      const monthKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
-      const placeOn = d => { const k = monthKey(d); return (periods.find(([a, b]) => k >= a && (!b || k < b)) || [])[2]; };
-      const weeks = Math.floor((now - born) / 6048e5) + 1, rows = Math.ceil(weeks / 52), counts = {};
-      let html = "";
-      for (let r = 0; r < rows; r++) {
-        html += `<span class="age">${r % 5 === 0 ? r : ""}</span>`;
-        for (let c = 0; c < 52; c++) {
-          const i = r * 52 + c;
-          if (i >= weeks) { html += `<i class="future"></i>`; continue; }
-          const d = new Date(born.getTime() + i * 6048e5), place = placeOn(d) || "";
-          counts[place] = (counts[place] || 0) + 1;
-          html += `<i style="background:${colours[place] || "var(--line)"}"${i === weeks - 1 ? ' class="now"' : ""} title="${esc(place)} · ${d.toLocaleDateString("en-US", {month: "short", year: "numeric"})}"></i>`;
+      const now = new Date(), ny = now.getFullYear(), nm = now.getMonth() + 1;
+      const placeOn = k => (periods.find(([a, b]) => k >= a && (!b || k < b)) || [])[2];
+      const counts = {};
+      let months = 0, html = `<span></span>` + "JFMAMJJASOND".split("").map(m => `<span class="mon">${m}</span>`).join("");
+      for (let y = by; y <= ny; y++) {
+        html += `<span class="age">${y}</span>`;
+        for (let m = 1; m <= 12; m++) {
+          const k = `${y}-${String(m).padStart(2, "0")}`;
+          if (y === by && m < bm) { html += `<i class="blank"></i>`; continue; }
+          if (y === ny && m > nm) { html += `<i class="future"></i>`; continue; }
+          const place = placeOn(k) || "", label = new Date(y, m - 1, 1).toLocaleDateString("en-US", {month: "short", year: "numeric"});
+          counts[place] = (counts[place] || 0) + 1; months++;
+          html += `<i style="background:${colours[place] || "var(--line)"}"${y === ny && m === nm ? ' class="now"' : ""} title="${esc(place)} · ${label}"></i>`;
         }
       }
       $("homes").innerHTML = html;
-      $("homes").setAttribute("aria-label", `${fmt(weeks)} weeks: ` + Object.entries(counts).map(([p, n]) => `${p} ${n} weeks`).join(", "));
-      $("weeksdesc").textContent = `Every week of my life so far (${fmt(weeks)} of them), one row per year, coloured by where I was living.`;
+      $("homes").setAttribute("aria-label", `${fmt(months)} months: ` + Object.entries(counts).map(([p, n]) => `${p} ${n} months`).join(", "));
+      $("weeksdesc").textContent = `Every month of my life so far (${fmt(months)} of them), one row per year, coloured by where I was living.`;
       $("homelegend").innerHTML = Object.keys(colours).filter(p => counts[p]).map(p => {
-        const yrs = counts[p] / 52;
-        return `<div><i style="background:${colours[p]}"></i><span><b>${esc(p)}</b><span class="small mute">${fmt(counts[p])} weeks · ${yrs >= 1 ? `${yrs.toFixed(1)} years` : `${Math.round(counts[p] / 4.35)} months`}</span></span></div>`;
+        const n = counts[p], yrs = Math.floor(n / 12), mo = n % 12;
+        const span = [yrs && `${yrs} year${yrs > 1 ? "s" : ""}`, mo && `${mo} month${mo > 1 ? "s" : ""}`].filter(Boolean).join(", ");
+        return `<div><i style="background:${colours[p]}"></i><span><b>${esc(p)}</b><span class="small mute">${span}</span></span></div>`;
       }).join("");
     }
   } catch (e) { console.error("homes section:", e); }
