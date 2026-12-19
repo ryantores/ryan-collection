@@ -47,7 +47,14 @@ img{max-width:100%}
 @media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#hero .note{margin-bottom:8px}}
 
 nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
-nav .scroll{display:flex;gap:4px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+.navbar{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+nav .scroll{display:flex;gap:4px;flex:1;min-width:0}
+.themetoggle{flex:none;display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;padding:8px 0;min-height:44px}
+.themetoggle .track{width:38px;height:22px;border-radius:11px;background:rgba(255,255,255,.25);position:relative;transition:background .2s}
+.themetoggle .knob{position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:#fff;transition:transform .2s}
+.themetoggle[aria-checked=true] .track{background:var(--butter)}
+.themetoggle[aria-checked=true] .knob{transform:translateX(16px);background:var(--plum)}
+.themetoggle:focus-visible{outline:2px solid var(--butter);outline-offset:2px}
 nav a{flex:none;text-decoration:none;padding:12px;min-height:44px;font-weight:600;font-size:15px}
 nav a:hover,nav a:focus-visible{background:var(--coral);color:#22142e;outline:none}
 nav a[aria-current]{box-shadow:inset 0 -3px var(--butter);color:var(--butter)}
@@ -110,6 +117,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .spot .st{font-size:14px;color:var(--mute)}
 .spot .eat{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
 .spot .eat strong{display:block;font:700 19px/1.2 Fraunces,Georgia,serif;color:var(--coral)}
+.spot .eat a{color:inherit;text-decoration:none}.spot .eat a:hover{text-decoration:underline}
 .tiles div{position:relative}
 .tiles div.spot-dot::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 1.5px var(--plum)}
 .tiles div.home.spot-dot::after{background:var(--coral);box-shadow:none}
@@ -120,8 +128,8 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
 .stamp{--r:0deg;color:var(--c);border:2.5px solid currentColor;border-radius:14px;padding:5px;transform:rotate(var(--r));transition:transform .2s}
 .stamp:hover{transform:rotate(0) scale(1.04)}
-.stamp.round{border-radius:999px}
-.stamp>div{border:1.5px dashed currentColor;border-radius:inherit;min-height:84px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 12px;text-align:center}
+.stamp{height:100%;box-sizing:border-box}
+.stamp>div{border:1.5px dashed currentColor;border-radius:inherit;min-height:84px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 12px;text-align:center}
 .stamp small{font:700 9.5px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
 .stamp b{font:800 14px/1.15 Fraunces,Georgia,serif;color:var(--ink);overflow-wrap:anywhere;hyphens:auto}
 .stamp.long b{font-size:12.5px}
@@ -139,8 +147,13 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 @media(min-width:760px){.ridecards{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .ridecards li>*{display:flex;flex-direction:column;gap:3px;color:inherit;text-decoration:none}
 .ridepic{position:relative;aspect-ratio:4/3;border-radius:14px;margin-bottom:8px;overflow:visible}
-.ridepic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:14px;transition:transform .2s}
-.ridecards a:hover .ridepic img{transform:translateY(-4px)}
+.ridepic{background:var(--soft);display:grid;place-items:center;padding:10px}
+.ridepic svg{width:100%;height:100%;overflow:visible;transition:transform .2s}
+.ridepic .ground{stroke:var(--line);stroke-width:2}
+.ridepic .legs line{stroke:var(--c);stroke-width:1.5;opacity:.45}
+.ridepic .rail{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
+.ridepic .tie{fill:none;stroke:var(--bg);stroke-width:1.5;stroke-dasharray:1 5}
+.ridecards a:hover .ridepic svg{transform:translateY(-4px)}
 .ridecards b{font:700 15px/1.2 "Instrument Sans",system-ui,sans-serif}
 .stamp svg{width:16px;height:16px}
 .top10{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
@@ -168,9 +181,22 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .sport .mute{grid-column:1/-1;margin-top:12px}
 #recentruns li{grid-template-columns:40px minmax(0,1fr) auto}
 #recentruns .ico{width:40px;height:40px;border-radius:50%}
+@media(min-width:760px){.rank.twocol{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:48px}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips span{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:14px}
 
+.legend{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0 0 26px}
+.legend>div{display:flex;align-items:center;gap:10px}
+.legend i{width:22px;height:22px;border-radius:5px;flex:none}
+.legend b{display:block;font-size:15px}
+.weeks{display:grid;grid-template-columns:2.2em repeat(52,minmax(0,1fr));gap:3px;max-width:900px}
+.weeks i{aspect-ratio:1;border-radius:2px;display:block}
+.weeks i.future{background:none;outline:1px dashed var(--line);outline-offset:-1px;opacity:.6}
+.weeks i.now{outline:2px solid var(--ink);outline-offset:1px;animation:nowpulse 1.6s ease-in-out infinite}
+@keyframes nowpulse{50%{opacity:.35}}
+@media(prefers-reduced-motion:reduce){.weeks i.now{animation:none}}
+.weeks .age{font-size:11px;color:var(--mute);line-height:1;align-self:center}
+@media(max-width:600px){.weeks{gap:1.5px}.weeks i{border-radius:1px}}
 .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
 .stop{padding:20px 20px 20px 0;border-top:6px solid var(--coral);position:relative}
 .stop::before{content:"";position:absolute;top:-13px;left:0;width:20px;height:20px;border-radius:50%;background:var(--bg);border:5px solid var(--coral)}
@@ -260,7 +286,7 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </header>
 
-<nav aria-label="Sections"><div class="scroll" id="navlinks"></div></nav>
+<nav aria-label="Sections"><div class="navbar"><div class="scroll" id="navlinks"></div><button type="button" class="themetoggle" id="themetoggle" role="switch" aria-checked="false"><span class="track"><span class="knob"></span></span><span class="lbl">90s</span></button></div></nav>
 
 <section id="stats" class="band" data-page="home"><div class="wrap stats" id="statgrid"></div></section>
 
@@ -309,7 +335,7 @@ footer{background:var(--coral);color:#22142e}
     <div id="continents"></div>
     <div id="frequentblock">
       <h3 style="margin:48px 0 6px;font-size:28px">Frequent spots</h3>
-      <p class="mute" style="margin:0 0 20px">Places I keep coming back to, and the table I always try to get.</p>
+      <p class="mute" style="margin:0 0 20px">Places I keep coming back to, and the table I always try to get. <a class="src" id="beli-link" href="#">My Beli profile</a></p>
       <div class="spots" id="spots"></div>
     </div>
   </div>
@@ -317,8 +343,9 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="lived" class="band" data-page="lived">
   <div class="wrap">
-    <div class="head"><div><h2>Where I’ve lived</h2><p class="mute">Every place I’ve called home, in order.</p></div></div>
-    <div class="timeline" id="homes"></div>
+    <div class="head"><div><h2>Where I’ve lived</h2><p class="mute" id="weeksdesc">Every week of my life, coloured by where I was living.</p></div></div>
+    <div class="legend" id="homelegend"></div>
+    <div class="weeks" id="homes" role="img"></div>
   </div>
 </section>
 
@@ -347,9 +374,9 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </section>
 
-<section id="plays" class="band" data-page="plays">
+<section id="plays" class="band" data-page="films">
   <div class="wrap">
-    <div class="head"><div><h2>Plays and musicals</h2><p class="mute">Every show I’ve seen live, newest first.</p></div></div>
+    <div class="head"><div><h2>Plays and musicals</h2><p class="mute">Every show I’ve seen live.</p></div></div>
     <div class="bills" id="bills"></div>
   </div>
 </section>
@@ -359,21 +386,18 @@ footer{background:var(--coral);color:#22142e}
     <div class="head"><div><h2>On repeat</h2><p class="mute">From Spotify: my most-played artists and songs over the last six months.</p></div><a class="src" id="sp-link" href="#">Spotify profile</a></div>
     <h3 style="margin:0 0 18px">Top artists right now</h3>
     <div class="artists" id="artists" style="margin-bottom:44px"></div>
-    <div class="cols">
-      <div><h3 style="margin-bottom:2px">Top songs right now</h3><p class="mute small" style="margin:0 0 6px">My most-played songs at the moment (the last six months), updated every few hours.</p><ol class="rank" id="tracks"></ol></div>
-      <div><p id="minutesline"><span class="big" id="minutes"></span> <span class="mute" id="minuteslabel">minutes listened</span></p>
-        <div id="genreblock"><h3 style="margin:24px 0 12px">Genres I keep coming back to</h3><div class="bars" id="genres"></div></div></div>
-    </div>
+    <h3 style="margin-bottom:2px">Top songs right now</h3><p class="mute small" style="margin:0 0 6px">My most-played songs at the moment (the last six months), updated every few hours.</p>
+    <ol class="rank twocol" id="tracks"></ol>
+    <p id="minutesline" style="margin-top:36px"><span class="big" id="minutes"></span> <span class="mute" id="minuteslabel">minutes listened</span></p>
+    <div id="genreblock"><h3 style="margin:24px 0 12px">Genres I keep coming back to</h3><div class="bars" id="genres"></div></div>
   </div>
 </section>
 
 <footer class="band">
   <div class="wrap">
-    <h3>Thanks for stopping by</h3>
-    <p style="margin:8px 0 0" id="updated"></p>
+    <p style="margin:0" id="updated"></p>
     <p class="hitcounter">Things logged on this site: <b id="hits">000000</b></p>
     <div class="badges88" aria-hidden="true"><span style="background:#000080;color:#fff">Best viewed<br>in any browser</span><span style="background:#ffd400;color:#000">Made with<br>Notepad ♥</span><span style="background:#e0287d;color:#fff">Updated<br>every 6 hrs</span><span style="background:#000;color:#39ff14">100%<br>handmade</span></div>
-    <p style="margin:14px 0 0"><a href="#" class="themeswitch" id="themeswitch"></a></p>
     <p class="small" style="margin:8px 0 0;opacity:.7">Posters from Letterboxd; director, ride and flag pictures from Wikipedia, Wikimedia Commons and flagcdn.com.</p>
   </div>
 </footer>
@@ -427,6 +451,43 @@ const FLAG_CODES = Object.fromEntries(Object.entries({
 const sportEntry = name => SPORT_ICONS.find(([re]) => re.test(name || "")) || [null, '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', "#6d5d78"];
 const sportColour = name => sportEntry(name)[2];
 const sportIcon = name => `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${sportEntry(name)[1]}</svg></span>`;
+// Decorative coaster track: lift hill, first drop, then hills and maybe a loop, seeded by the ride's name.
+function trackOutline(name) {
+  let seed = [...String(name)].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
+  const rnd = () => (seed = (seed * 1103515245 + 12345) >>> 0) / 2 ** 32;
+  const G = 104, top = 8 + rnd() * 26;
+  let x, d, supports;
+  if (rnd() < .4) {                                        // launch along the ground into a top hat
+    x = 30 + rnd() * 16;
+    d = `M4 ${G - 4} L${x} ${G - 4} C${x + 14} ${G - 4} ${x + 8} ${top} ${x + 18} ${top} C${x + 28} ${top} ${x + 22} ${G - 4} ${x + 38} ${G - 4}`;
+    supports = [[x + 18, top]]; x += 38;
+  } else {                                                 // classic chain lift and first drop
+    const run = 26 + rnd() * 18;
+    x = 10;
+    d = `M4 ${G} L${x} ${G} L${x + run} ${top}`;
+    supports = [[x + run, top]]; x += run;
+    d += ` C${x + 6} ${top - 6} ${x + 12} ${top - 4} ${x + 16} ${top + 10} L${x + 28} ${G - 4}`;
+    x += 28;
+  }
+  let loopDone = false;
+  while (x < 196) {
+    if (!loopDone && rnd() < .6 && x < 140) {          // a vertical loop
+      const r = 15 + rnd() * 7;
+      d += ` C${x + r * 1.6} ${G - 4} ${x + r * 2} ${G - r * 2.2} ${x + r} ${G - r * 2.2} C${x} ${G - r * 2.2} ${x + r * .3} ${G - 4} ${x + r * 2.4} ${G - 4}`;
+      supports.push([x + r, G - r * 2.2]);
+      x += r * 2.4; loopDone = true;
+    } else {                                              // an airtime hill
+      const w = 18 + rnd() * 26, h = 18 + rnd() * 56;
+      d += ` Q${x + w / 2} ${G - h * 1.9} ${x + w} ${G - 4}`;
+      supports.push([x + w / 2, G - h]);
+      x += w;
+    }
+  }
+  d += ` L210 ${G - 4}`;
+  const legs = supports.map(([sx, sy]) => `<line x1="${sx.toFixed(1)}" y1="${(sy + 4).toFixed(1)}" x2="${sx.toFixed(1)}" y2="${G}"/>`).join("");
+  return `<svg viewBox="0 0 210 120" aria-hidden="true"><line class="ground" x1="0" y1="${G}" x2="210" y2="${G}"/><g class="legs">${legs}</g><path class="rail" d="${d}"/><path class="tie" d="${d}"/></svg>`;
+}
+const TRACK_COLOURS = ["#ff6b4a", "#ffd23f", "#4fd8c4", "#6cb4ff", "#ff7ab5", "#c3a2ff"];
 const link = (id, url) => { const a = $(id); if (safeUrl(url)) a.href = url; else a.remove(); };
 
 // Hide any cover or picture that fails to load (e.g. a book with no cover on Open Library).
@@ -452,7 +513,7 @@ function render(M, A) {
   try {
     // nav
     if (!showCards) $("cards").remove();
-    $("navlinks").innerHTML = [["films","Films"],["running","Activity"],["coasters","Coasters"],["been","Travel"],["lived","Homes"],["games","Board games"],["cards","Cards"],["books","Books"],["plays","Plays"],["music","Music"]]
+    $("navlinks").innerHTML = [["films","Films"],["running","Activity"],["coasters","Coasters"],["been","Travel"],["lived","Homes"],["games","Board games"],["cards","Cards"],["books","Books"],["music","Music"]]
       .filter(s => s[0] !== "cards" || showCards).map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
     $("navlinks").insertAdjacentHTML("afterbegin", `<a href="#home">Home</a>`);
   } catch (e) { console.error("nav section:", e); }
@@ -461,7 +522,7 @@ function render(M, A) {
     // links
     const lb = acc.letterboxd && `https://letterboxd.com/${encodeURIComponent(acc.letterboxd)}/`;
     const bg = acc.bgg && `https://boardgamegeek.com/collection/user/${encodeURIComponent(acc.bgg)}`;
-    link("lb-link", lb); link("gr-link", acc.goodreads_profile); link("bgg-link", bg); link("strava-link", acc.strava_profile); link("sp-link", acc.spotify_profile);
+    link("lb-link", lb); link("beli-link", acc.beli_profile); link("gr-link", acc.goodreads_profile); link("bgg-link", bg); link("strava-link", acc.strava_profile); link("sp-link", acc.spotify_profile);
   } catch (e) { console.error("links section:", e); }
 
   try {
@@ -529,11 +590,10 @@ function render(M, A) {
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     if (C.badge) $("coasterbadge").innerHTML = `<span class="tag" style="margin:0">${esc(C.badge)}</span> <span class="mute small">LoopLog rider rank</span>`; else $("coasterbadge").remove();
     const tops = (C.top || []).slice(0, 5);
-    // Pictures and links come from Wikipedia (looked up by the sync); otherwise a coloured card.
+    // A stylised track outline per ride (drawn from its name, so it never changes); links go to Wikipedia when the sync found the ride there.
     if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p],i) => {
       const pic = (C.pics || {})[n] || {};
-      const img = safeUrl(pic.img) ? `<img src="${safeUrl(pic.img)}" alt="" loading="lazy">` : "";
-      const inner = `<div class="ridepic" style="background:${col(n)}">${img}<span class="rankbadge">${i+1}</span></div><b>${esc(n)}</b><span class="small mute">${esc(p)}</span>`;
+      const inner = `<div class="ridepic" style="--c:${TRACK_COLOURS[i % TRACK_COLOURS.length]}">${trackOutline(n)}<span class="rankbadge">${i+1}</span></div><b>${esc(n)}</b><span class="small mute">${esc(p)}</span>`;
       return `<li>${safeUrl(pic.url) ? `<a href="${safeUrl(pic.url)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
     }).join("");
     else $("toprides").remove();
@@ -559,7 +619,7 @@ function render(M, A) {
     let k = 0;
     $("parks").innerHTML = [...groups].sort((a, b) => (a[0] === OTHER) - (b[0] === OTHER) || b[1].length - a[1].length).map(([[name, , colour], parks]) => `
       <div class="stampgroup" style="--c:${colour}"><h4>${esc(name)} <span>${parks.length}</span></h4><div class="stamps">${
-        parks.sort().map(p => `<div class="stamp${k % 3 === 1 && p.length <= 18 ? " round" : ""}${p.length > 22 ? " long" : ""}" style="--r:${tilt[k++ % tilt.length]}deg"><div>${coasterIcon}<b>${esc(p)}</b><small>${esc(name === "Other" ? ownerOf(p) : name)}</small></div></div>`).join("")
+        parks.sort().map(p => `<div class="stamp${p.length > 22 ? " long" : ""}" style="--r:${tilt[k++ % tilt.length]}deg"><div>${coasterIcon}<b>${esc(p)}</b><small>${esc(name === "Other" ? ownerOf(p) : name)}</small></div></div>`).join("")
       }</div></div>`).join("");
   } catch (e) { console.error("coasters section:", e); }
 
@@ -571,7 +631,10 @@ function render(M, A) {
     const freq = V.frequent || [], freqStates = new Set(freq.map(f => f[1]));
     document.querySelectorAll("#usmap div").forEach(t => { if (freqStates.has(t.title)) t.classList.add("spot-dot"); });
     const pin = `<svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 41C17 41 32 25 32 15A15 15 0 0 0 2 15C2 25 17 41 17 41Z" fill="var(--coral)"/><circle cx="17" cy="15" r="6" fill="var(--butter)"/></svg>`;
-    if (freq.length) $("spots").innerHTML = freq.map(([city, st, food]) => `<div class="spot">${pin}<b>${esc(city)}</b><span class="st">${esc(st)}</span><div class="eat"><span class="mute small">Go-to restaurant</span><strong>${esc(food)}</strong></div></div>`).join("");
+    if (freq.length) $("spots").innerHTML = freq.map(([city, st, food, beli]) => {
+      const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)} <span aria-hidden="true">↗</span></a>` : esc(food);
+      return `<div class="spot">${pin}<b>${esc(city)}</b><span class="st">${esc(st)}</span><div class="eat"><span class="mute small">Go-to restaurant</span><strong>${name}</strong></div></div>`;
+    }).join("");
     else $("frequentblock").remove();
     const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
     states = [...been].filter(s => !(s in extraNames)).length;
@@ -588,7 +651,33 @@ function render(M, A) {
 
   try {
     // homes
-    $("homes").innerHTML = (M.homes || []).map(([y,p,n],i,a) => `<div class="stop ${i === a.length-1 ? "now" : ""}"><span class="small mute">${esc(y)}</span><b>${esc(p)}</b><span>${esc(n)}</span></div>`).join("");
+    // One square per week since birth, one row per year of age, coloured by the place lived in that month.
+    const H = M.homes || {}, periods = H.periods || [], colours = H.colours || {};
+    const [by, bm] = String(H.born || "").split("-").map(Number);
+    if (by && periods.length) {
+      const born = new Date(by, bm - 1, 1), now = new Date();
+      const monthKey = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+      const placeOn = d => { const k = monthKey(d); return (periods.find(([a, b]) => k >= a && (!b || k < b)) || [])[2]; };
+      const weeks = Math.floor((now - born) / 6048e5) + 1, rows = Math.ceil(weeks / 52), counts = {};
+      let html = "";
+      for (let r = 0; r < rows; r++) {
+        html += `<span class="age">${r % 5 === 0 ? r : ""}</span>`;
+        for (let c = 0; c < 52; c++) {
+          const i = r * 52 + c;
+          if (i >= weeks) { html += `<i class="future"></i>`; continue; }
+          const d = new Date(born.getTime() + i * 6048e5), place = placeOn(d) || "";
+          counts[place] = (counts[place] || 0) + 1;
+          html += `<i style="background:${colours[place] || "var(--line)"}"${i === weeks - 1 ? ' class="now"' : ""} title="${esc(place)} · ${d.toLocaleDateString("en-US", {month: "short", year: "numeric"})}"></i>`;
+        }
+      }
+      $("homes").innerHTML = html;
+      $("homes").setAttribute("aria-label", `${fmt(weeks)} weeks: ` + Object.entries(counts).map(([p, n]) => `${p} ${n} weeks`).join(", "));
+      $("weeksdesc").textContent = `Every week of my life so far (${fmt(weeks)} of them), one row per year, coloured by where I was living.`;
+      $("homelegend").innerHTML = Object.keys(colours).filter(p => counts[p]).map(p => {
+        const yrs = counts[p] / 52;
+        return `<div><i style="background:${colours[p]}"></i><span><b>${esc(p)}</b><span class="small mute">${fmt(counts[p])} weeks · ${yrs >= 1 ? `${yrs.toFixed(1)} years` : `${Math.round(counts[p] / 4.35)} months`}</span></span></div>`;
+      }).join("");
+    }
   } catch (e) { console.error("homes section:", e); }
 
   try {
@@ -621,7 +710,7 @@ function render(M, A) {
 
   try {
     // plays
-    $("bills").innerHTML = (M.plays || []).map(([t,v,d]) => `<div class="bill"><div class="top">PLAYBILL</div><div class="body"><b>${esc(t)}</b><span style="font-size:14px">${esc(v)}</span><br><span style="font-size:14px;color:#6d5d78">${esc(d)}</span></div></div>`).join("");
+    $("bills").innerHTML = (M.plays || []).map(([t,v,d = ""]) => `<div class="bill"><div class="top">PLAYBILL</div><div class="body"><b>${esc(t)}</b><span style="font-size:14px">${esc(v)}</span><br><span style="font-size:14px;color:#6d5d78">${esc(d)}</span></div></div>`).join("");
   } catch (e) { console.error("plays section:", e); }
 
   try {
@@ -654,7 +743,7 @@ function render(M, A) {
 
 // One page at a time: Home (banner + headline numbers) or a single section, picked from the menu.
 const STAT_PAGES = {"films this year": "films", "workouts this year": "running", "coasters ridden": "coasters", "frequent spots": "been",
-  "countries": "been", "states": "been", "books this year": "books", "shows seen": "plays"};
+  "countries": "been", "states": "been", "books this year": "books", "shows seen": "films"};
 function showPage() {
   const pages = [...document.querySelectorAll("[data-page]")];
   const want = location.hash.slice(1);
@@ -669,12 +758,12 @@ addEventListener("hashchange", showPage);
 
 // 90s theme extras: window title bars, a scrolling welcome banner, a "hit counter" and the switch.
 const WINDOW_NAMES = {home: "welcome.htm", films: "films.htm", running: "activity.exe", coasters: "coasters.htm", been: "travel_map.htm",
-  lived: "homes.txt", games: "games.htm", cards: "cards.htm", books: "bookshelf.htm", plays: "playbill.htm", music: "jukebox.exe"};
+  lived: "homes.txt", games: "games.htm", cards: "cards.htm", books: "bookshelf.htm", music: "jukebox.exe"};
 function retroExtras() {
   document.querySelectorAll(".band > .wrap").forEach(w => {
     if (w.querySelector(":scope > .titlebar")) return;
     const band = w.parentElement, page = band.dataset.page;
-    const name = band.id === "stats" ? "hit_counter.exe" : band.tagName === "FOOTER" ? "guestbook.htm" : WINDOW_NAMES[page] || "page.htm";
+    const name = band.id === "stats" ? "hit_counter.exe" : band.id === "plays" ? "playbill.htm" : band.tagName === "FOOTER" ? "guestbook.htm" : WINDOW_NAMES[page] || "page.htm";
     w.insertAdjacentHTML("afterbegin", `<div class="titlebar" aria-hidden="true"><span>📁 ${name}</span><span class="btns"><i>_</i><i>□</i><i>×</i></span></div>`);
   });
   const stats = [...document.querySelectorAll("#statgrid a")].map(a => `${a.querySelector("b").textContent} ${a.querySelector("span").textContent}`);
@@ -682,12 +771,10 @@ function retroExtras() {
   if (heroBar && !document.querySelector(".marquee")) heroBar.insertAdjacentHTML("afterend", `<div class="marquee"><span>★ Welcome to my logbook! ★ ${stats.map(esc).join(" ★ ")} ★ Thanks for visiting ★</span></div>`);
   const total = [...document.querySelectorAll("#statgrid b")].reduce((t, b) => t + (parseInt(b.textContent.replace(/,/g, "")) || 0), 0);
   $("hits").textContent = String(total).padStart(6, "0");
-  const retro = document.documentElement.classList.contains("retro");
-  $("themeswitch").textContent = retro ? "← Back to the modern look" : "★ Try the 90s version of this site ★";
+  $("themetoggle").setAttribute("aria-checked", document.documentElement.classList.contains("retro"));
 }
 document.addEventListener("click", e => {
-  if (e.target.id !== "themeswitch") return;
-  e.preventDefault();
+  if (!e.target.closest("#themetoggle")) return;
   const retro = document.documentElement.classList.toggle("retro");
   try { localStorage.setItem("theme", retro ? "90s" : "modern"); } catch (err) {}
   retroExtras();

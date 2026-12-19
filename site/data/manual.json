@@ -8,6 +8,7 @@
     "goodreads_profile": "",
     "bgg": "Ryno224",
     "looplog": "ryan",
+    "beli_profile": "",
     "strava_profile": "",
     "spotify_profile": ""
   },
@@ -42,12 +43,12 @@
   "been": {
     "home": "CT",
     "frequent": [
-      ["Thousand Oaks", "CA", "The Melting Pot"],
-      ["Tucson", "AZ", "Sweet Tomatoes"],
-      ["Syracuse", "NY", "Dinosaur Bar-B-Que"],
-      ["Stamford", "CT", "Kawa Ni"],
-      ["New York", "NY", "Ruby’s Cafe"],
-      ["Irvine", "CA", "Stonefire Grill"]
+      ["Thousand Oaks", "CA", "The Melting Pot", ""],
+      ["Syracuse", "NY", "Dinosaur Bar-B-Que", ""],
+      ["Stamford", "CT", "Kawa Ni", ""],
+      ["Irvine", "CA", "Stonefire Grill", ""],
+      ["Tucson", "AZ", "Sweet Tomatoes", ""],
+      ["New York City", "NY", "Ruby’s Cafe", ""]
     ],
     "states": ["AZ","CA","CT","DE","FL","GA","HI","IL","MD","MA","MO","NV","NH","NJ","NY","NC","OR","PA","RI","SC","TN","TX","UT","VT","VA","WA","WI","DC","PR","VI"],
     "countries": {
@@ -59,12 +60,22 @@
     }
   },
 
-  "homes": [
-    ["1998–2016", "Hometown", "Where it started"],
-    ["2016–2020", "College town", "Four years of school"],
-    ["2020–2022", "Chicago", "First job"],
-    ["2022–now", "New York", "Home for now"]
-  ],
+  "homes": {
+    "born": "2003-02",
+    "colours": {"Thousand Oaks, CA": "#ff6b4a", "Syracuse, NY": "#7a4fd0", "Florence, Italy": "#2f9e8f", "Stamford, CT": "#e0a800"},
+    "periods": [
+      ["2003-02", "2021-08", "Thousand Oaks, CA"],
+      ["2021-08", "2022-06", "Syracuse, NY"],
+      ["2022-06", "2022-08", "Thousand Oaks, CA"],
+      ["2022-08", "2023-06", "Syracuse, NY"],
+      ["2023-06", "2023-09", "Florence, Italy"],
+      ["2023-09", "2024-06", "Syracuse, NY"],
+      ["2024-06", "2024-08", "Thousand Oaks, CA"],
+      ["2024-08", "2025-06", "Syracuse, NY"],
+      ["2025-06", "2025-07", "Thousand Oaks, CA"],
+      ["2025-07", "", "Stamford, CT"]
+    ]
+  },
 
   "cards": {
     "show": true,
@@ -77,12 +88,11 @@
   },
 
   "plays": [
-    ["Hamilton", "Richard Rodgers Theatre", "Mar 2026"],
-    ["Oh, Mary!", "Lyceum Theatre", "Jan 2026"],
-    ["Stereophonic", "John Golden Theatre", "Sep 2025"],
-    ["Hadestown", "Walter Kerr Theatre", "May 2025"],
-    ["Merrily We Roll Along", "Hudson Theatre", "Jan 2024"],
-    ["Sweeney Todd", "Lunt-Fontanne Theatre", "Jul 2023"]
+    ["Hamilton", "Hollywood Pantages Theatre", "Los Angeles"],
+    ["Waitress", "Landmark Theatre", "Syracuse"],
+    ["Death Becomes Her", "Lunt-Fontanne Theatre", "Broadway"],
+    ["Operation Mincemeat", "John Golden Theatre", "Broadway"],
+    ["Oh, Mary!", "Ahmanson Theatre", "Los Angeles"]
   ],
 
   "samples": {
