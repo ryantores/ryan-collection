@@ -1,0 +1,6776 @@
+{
+"diary": {
+"(500) Days of Summer|2009|2020-10-14": {
+"d": "2020-10-14",
+"r": 3.5,
+"t": "(500) Days of Summer",
+"y": 2009
+},
+"10 Things I Hate About You|1999|2020-04-28": {
+"d": "2020-04-28",
+"r": 3.5,
+"t": "10 Things I Hate About You",
+"y": 1999
+},
+"12 Angry Men|1957|2020-09-14": {
+"d": "2020-09-14",
+"r": 5.0,
+"t": "12 Angry Men",
+"y": 1957
+},
+"12 Angry Men|1957|2020-11-24": {
+"d": "2020-11-24",
+"r": 5.0,
+"t": "12 Angry Men",
+"y": 1957
+},
+"12 Angry Men|1957|2026-06-20": {
+"d": "2026-06-20",
+"r": 5.0,
+"t": "12 Angry Men",
+"y": 1957
+},
+"13 Going on 30|2004|2024-01-24": {
+"d": "2024-01-24",
+"r": 2.5,
+"t": "13 Going on 30",
+"y": 2004
+},
+"1917|2019|2020-11-28": {
+"d": "2020-11-28",
+"r": 3.5,
+"t": "1917",
+"y": 2019
+},
+"2001: A Space Odyssey|1968|2020-09-06": {
+"d": "2020-09-06",
+"r": 4.0,
+"t": "2001: A Space Odyssey",
+"y": 1968
+},
+"2001: A Space Odyssey|1968|2023-08-03": {
+"d": "2023-08-03",
+"r": 4.0,
+"t": "2001: A Space Odyssey",
+"y": 1968
+},
+"3 Women|1977|2021-02-20": {
+"d": "2021-02-20",
+"r": 4.0,
+"t": "3 Women",
+"y": 1977
+},
+"50 First Dates|2004|2020-10-24": {
+"d": "2020-10-24",
+"r": 4.0,
+"t": "50 First Dates",
+"y": 2004
+},
+"50 First Dates|2004|2021-08-21": {
+"d": "2021-08-21",
+"r": 4.0,
+"t": "50 First Dates",
+"y": 2004
+},
+"A Bug's Life|1998|2020-06-09": {
+"d": "2020-06-09",
+"r": 3.0,
+"t": "A Bug's Life",
+"y": 1998
+},
+"A Charlie Brown Christmas|1965|2022-12-12": {
+"d": "2022-12-12",
+"r": null,
+"t": "A Charlie Brown Christmas",
+"y": 1965
+},
+"A Christmas Carol|2009|2020-12-31": {
+"d": "2020-12-31",
+"r": 1.5,
+"t": "A Christmas Carol",
+"y": 2009
+},
+"A Clockwork Orange|1971|2020-06-18": {
+"d": "2020-06-18",
+"r": 4.5,
+"t": "A Clockwork Orange",
+"y": 1971
+},
+"A Clockwork Orange|1971|2020-11-06": {
+"d": "2020-11-06",
+"r": 4.5,
+"t": "A Clockwork Orange",
+"y": 1971
+},
+"A Few Good Men|1992|2026-12-01": {
+"d": "2026-12-01",
+"poster": "https://a.ltrbxd.com/resized/sm/upload/dw/l7/qy/bb/WgWLwk55YaXFZdlMnPJTKlxGcz-0-600-0-900-crop.jpg?v=60ddf4aa47",
+"r": 4.0,
+"t": "A Few Good Men",
+"y": 1992
+},
+"A Fistful of Dollars|1964|2020-11-28": {
+"d": "2020-11-28",
+"r": 2.5,
+"t": "A Fistful of Dollars",
+"y": 1964
+},
+"A Ghost Story|2017|2020-09-06": {
+"d": "2020-09-06",
+"r": 5.0,
+"t": "A Ghost Story",
+"y": 2017
+},
+"A Ghost Story|2017|2022-10-05": {
+"d": "2022-10-05",
+"r": 5.0,
+"t": "A Ghost Story",
+"y": 2017
+},
+"A League of Their Own|1992|2020-05-09": {
+"d": "2020-05-09",
+"r": 3.5,
+"t": "A League of Their Own",
+"y": 1992
+},
+"A Man Called Otto|2022|2023-07-15": {
+"d": "2023-07-15",
+"r": 3.5,
+"t": "A Man Called Otto",
+"y": 2022
+},
+"A Muppet Family Christmas|1987|2022-12-25": {
+"d": "2022-12-25",
+"r": 3.5,
+"t": "A Muppet Family Christmas",
+"y": 1987
+},
+"A Muppets Christmas: Letters to Santa|2008|2021-11-25": {
+"d": "2021-11-25",
+"r": 2.5,
+"t": "A Muppets Christmas: Letters to Santa",
+"y": 2008
+},
+"A Prairie Home Companion|2006|2023-01-03": {
+"d": "2023-01-03",
+"r": 4.0,
+"t": "A Prairie Home Companion",
+"y": 2006
+},
+"A Real Pain|2024|2025-03-10": {
+"d": "2025-03-10",
+"r": 3.5,
+"t": "A Real Pain",
+"y": 2024
+},
+"A Serious Man|2009|2021-01-27": {
+"d": "2021-01-27",
+"r": 5.0,
+"t": "A Serious Man",
+"y": 2009
+},
+"A Serious Man|2009|2021-03-27": {
+"d": "2021-03-27",
+"r": 5.0,
+"t": "A Serious Man",
+"y": 2009
+},
+"A Serious Man|2009|2021-09-10": {
+"d": "2021-09-10",
+"r": 5.0,
+"t": "A Serious Man",
+"y": 2009
+},
+"A Serious Man|2009|2022-08-07": {
+"d": "2022-08-07",
+"r": 5.0,
+"t": "A Serious Man",
+"y": 2009
+},
+"A Serious Man|2009|2024-04-27": {
+"d": "2024-04-27",
+"r": 5.0,
+"t": "A Serious Man",
+"y": 2009
+},
+"A Storybots Halloween|2019|2021-05-24": {
+"d": "2021-05-24",
+"r": null,
+"t": "A Storybots Halloween",
+"y": 2019
+},
+"A Very Brady Sequel|1996|2020-11-14": {
+"d": "2020-11-14",
+"r": 3.5,
+"t": "A Very Brady Sequel",
+"y": 1996
+},
+"A Woman Under the Influence|1974|2022-03-17": {
+"d": "2022-03-17",
+"r": 4.0,
+"t": "A Woman Under the Influence",
+"y": 1974
+},
+"About Time|2013|2020-12-30": {
+"d": "2020-12-30",
+"r": 4.0,
+"t": "About Time",
+"y": 2013
+},
+"About Time|2013|2026-02-27": {
+"d": "2026-02-27",
+"r": 4.0,
+"t": "About Time",
+"y": 2013
+},
+"Ace in the Hole|1951|2023-01-12": {
+"d": "2023-01-12",
+"r": 3.5,
+"t": "Ace in the Hole",
+"y": 1951
+},
+"Across the Universe|2007|2023-01-05": {
+"d": "2023-01-05",
+"r": 2.5,
+"t": "Across the Universe",
+"y": 2007
+},
+"Adaptation.|2002|2021-03-16": {
+"d": "2021-03-16",
+"r": 4.0,
+"t": "Adaptation.",
+"y": 2002
+},
+"Adventureland|2009|2022-12-12": {
+"d": "2022-12-12",
+"r": 3.0,
+"t": "Adventureland",
+"y": 2009
+},
+"Adventures in Babysitting|1987|2020-12-31": {
+"d": "2020-12-31",
+"r": 3.0,
+"t": "Adventures in Babysitting",
+"y": 1987
+},
+"After Hours|1985|2020-10-24": {
+"d": "2020-10-24",
+"r": 5.0,
+"t": "After Hours",
+"y": 1985
+},
+"After Hours|1985|2024-03-31": {
+"d": "2024-03-31",
+"r": 5.0,
+"t": "After Hours",
+"y": 1985
+},
+"After Yang|2021|2023-01-06": {
+"d": "2023-01-06",
+"r": 3.5,
+"t": "After Yang",
+"y": 2021
+},
+"Aftersun|2022|2023-07-21": {
+"d": "2023-07-21",
+"r": 3.5,
+"t": "Aftersun",
+"y": 2022
+},
+"Airplane!|1980|2022-03-14": {
+"d": "2022-03-14",
+"r": 4.0,
+"t": "Airplane!",
+"y": 1980
+},
+"Akira|1988|2022-01-01": {
+"d": "2022-01-01",
+"r": 3.0,
+"t": "Akira",
+"y": 1988
+},
+"Aladdin|2019|2021-09-17": {
+"d": "2021-09-17",
+"r": 2.0,
+"t": "Aladdin",
+"y": 2019
+},
+"Alice Doesn't Live Here Anymore|1974|2021-01-21": {
+"d": "2021-01-21",
+"r": 3.5,
+"t": "Alice Doesn't Live Here Anymore",
+"y": 1974
+},
+"Alice in Wonderland|1951|2025-10-30": {
+"d": "2025-10-30",
+"r": 5.0,
+"t": "Alice in Wonderland",
+"y": 1951
+},
+"Alien|1979|2020-08-20": {
+"d": "2020-08-20",
+"r": 3.5,
+"t": "Alien",
+"y": 1979
+},
+"All That Heaven Allows|1955|2021-11-15": {
+"d": "2021-11-15",
+"r": 3.0,
+"t": "All That Heaven Allows",
+"y": 1955
+},
+"All That Jazz|1979|2021-07-23": {
+"d": "2021-07-23",
+"r": 4.0,
+"t": "All That Jazz",
+"y": 1979
+},
+"All Too Well: The Short Film|2021|2021-11-16": {
+"d": "2021-11-16",
+"r": null,
+"t": "All Too Well: The Short Film",
+"y": 2021
+},
+"All the President's Men|1976|2021-05-25": {
+"d": "2021-05-25",
+"r": 3.0,
+"t": "All the President's Men",
+"y": 1976
+},
+"Almost Famous|2000|2020-12-23": {
+"d": "2020-12-23",
+"r": 3.5,
+"t": "Almost Famous",
+"y": 2000
+},
+"Altman|2014|2023-12-26": {
+"d": "2023-12-26",
+"r": 3.0,
+"t": "Altman",
+"y": 2014
+},
+"Amadeus|1984|2020-11-18": {
+"d": "2020-11-18",
+"r": 4.0,
+"t": "Amadeus",
+"y": 1984
+},
+"American Beauty|1999|2020-06-15": {
+"d": "2020-06-15",
+"r": 4.0,
+"t": "American Beauty",
+"y": 1999
+},
+"American Fiction|2023|2024-02-11": {
+"d": "2024-02-11",
+"r": 3.5,
+"t": "American Fiction",
+"y": 2023
+},
+"American History X|1998|2021-10-13": {
+"d": "2021-10-13",
+"r": 3.0,
+"t": "American History X",
+"y": 1998
+},
+"American Pie|1999|2020-06-04": {
+"d": "2020-06-04",
+"r": 3.0,
+"t": "American Pie",
+"y": 1999
+},
+"American Psycho|2000|2020-08-15": {
+"d": "2020-08-15",
+"r": 3.5,
+"t": "American Psycho",
+"y": 2000
+},
+"American Psycho|2000|2022-03-18": {
+"d": "2022-03-18",
+"r": 3.5,
+"t": "American Psycho",
+"y": 2000
+},
+"Amsterdam|2022|2023-07-07": {
+"d": "2023-07-07",
+"r": 2.5,
+"t": "Amsterdam",
+"y": 2022
+},
+"Amélie|2001|2020-09-12": {
+"d": "2020-09-12",
+"r": 5.0,
+"t": "Amélie",
+"y": 2001
+},
+"Amélie|2001|2022-06-06": {
+"d": "2022-06-06",
+"r": 5.0,
+"t": "Amélie",
+"y": 2001
+},
+"Amélie|2001|2023-04-24": {
+"d": "2023-04-24",
+"r": 5.0,
+"t": "Amélie",
+"y": 2001
+},
+"Amélie|2001|2024-02-14": {
+"d": "2024-02-14",
+"r": 5.0,
+"t": "Amélie",
+"y": 2001
+},
+"Anatomy of a Fall|2023|2024-01-01": {
+"d": "2024-01-01",
+"r": 3.5,
+"t": "Anatomy of a Fall",
+"y": 2023
+},
+"Anchorman: The Legend of Ron Burgundy|2004|2020-10-30": {
+"d": "2020-10-30",
+"r": 1.5,
+"t": "Anchorman: The Legend of Ron Burgundy",
+"y": 2004
+},
+"Animaniacs: Wakko's Wish|1999|2020-12-10": {
+"d": "2020-12-10",
+"r": 3.0,
+"t": "Animaniacs: Wakko's Wish",
+"y": 1999
+},
+"Annie Hall|1977|2021-01-30": {
+"d": "2021-01-30",
+"r": 3.5,
+"t": "Annie Hall",
+"y": 1977
+},
+"Anomalisa|2015|2021-05-26": {
+"d": "2021-05-26",
+"r": 4.0,
+"t": "Anomalisa",
+"y": 2015
+},
+"Anora|2024|2024-12-14": {
+"d": "2024-12-14",
+"r": 4.5,
+"t": "Anora",
+"y": 2024
+},
+"Anora|2024|2025-01-11": {
+"d": "2025-01-11",
+"r": 4.5,
+"t": "Anora",
+"y": 2024
+},
+"Anyone But You|2023|2024-01-19": {
+"d": "2024-01-19",
+"r": 3.0,
+"t": "Anyone But You",
+"y": 2023
+},
+"Apocalypse Now|1979|2020-11-02": {
+"d": "2020-11-02",
+"r": 4.0,
+"t": "Apocalypse Now",
+"y": 1979
+},
+"Are You There God? It's Me, Margaret.|2023|2023-08-14": {
+"d": "2023-08-14",
+"r": 4.0,
+"t": "Are You There God? It's Me, Margaret.",
+"y": 2023
+},
+"Armed and Dangerous|1986|2020-07-05": {
+"d": "2020-07-05",
+"r": 1.5,
+"t": "Armed and Dangerous",
+"y": 1986
+},
+"Arrival|2016|2021-01-04": {
+"d": "2021-01-04",
+"r": 2.5,
+"t": "Arrival",
+"y": 2016
+},
+"Asteroid City|2023|2023-07-11": {
+"d": "2023-07-11",
+"r": 4.0,
+"t": "Asteroid City",
+"y": 2023
+},
+"Austin Powers: International Man of Mystery|1997|2020-05-05": {
+"d": "2020-05-05",
+"r": 2.5,
+"t": "Austin Powers: International Man of Mystery",
+"y": 1997
+},
+"Austin Powers: The Spy Who Shagged Me|1999|2020-05-30": {
+"d": "2020-05-30",
+"r": 3.0,
+"t": "Austin Powers: The Spy Who Shagged Me",
+"y": 1999
+},
+"Avengers: Age of Ultron|2015|2022-12-18": {
+"d": "2022-12-18",
+"r": 1.5,
+"t": "Avengers: Age of Ultron",
+"y": 2015
+},
+"Avengers: Doomsday|2026|2026-12-17": {
+"d": "2026-12-17",
+"poster": "https://a.ltrbxd.com/resized/film-poster/9/0/3/8/8/9/903889-avengers-doomsday-0-600-0-900-crop.jpg?v=200498b411",
+"r": 1.5,
+"t": "Avengers: Doomsday",
+"y": 2026
+},
+"Awakenings|1990|2022-08-07": {
+"d": "2022-08-07",
+"r": 3.0,
+"t": "Awakenings",
+"y": 1990
+},
+"Baby Driver|2017|2020-09-15": {
+"d": "2020-09-15",
+"r": 2.5,
+"t": "Baby Driver",
+"y": 2017
+},
+"Babylon|2022|2023-01-10": {
+"d": "2023-01-10",
+"r": 3.5,
+"t": "Babylon",
+"y": 2022
+},
+"Babyteeth|2019|2023-12-24": {
+"d": "2023-12-24",
+"r": 2.0,
+"t": "Babyteeth",
+"y": 2019
+},
+"Back to School|1986|2020-05-17": {
+"d": "2020-05-17",
+"r": 3.0,
+"t": "Back to School",
+"y": 1986
+},
+"Back to the Future|1985|2020-06-13": {
+"d": "2020-06-13",
+"r": 4.5,
+"t": "Back to the Future",
+"y": 1985
+},
+"Bad Times at the El Royale|2018|2020-08-02": {
+"d": "2020-08-02",
+"r": 2.5,
+"t": "Bad Times at the El Royale",
+"y": 2018
+},
+"Bad Trip|2021|2021-03-27": {
+"d": "2021-03-27",
+"r": 3.0,
+"t": "Bad Trip",
+"y": 2021
+},
+"Bamboozled|2000|2021-03-04": {
+"d": "2021-03-04",
+"r": 3.5,
+"t": "Bamboozled",
+"y": 2000
+},
+"Bananaland: Blood, Bullets & Poison|2016|2020-09-02": {
+"d": "2020-09-02",
+"r": 1.5,
+"t": "Bananaland: Blood, Bullets & Poison",
+"y": 2016
+},
+"Barbie in A Mermaid Tale|2010|2022-01-28": {
+"d": "2022-01-28",
+"r": 1.5,
+"t": "Barbie in A Mermaid Tale",
+"y": 2010
+},
+"Barbie|2023|2023-07-23": {
+"d": "2023-07-23",
+"r": 4.0,
+"t": "Barbie",
+"y": 2023
+},
+"Barry Lyndon|1975|2020-09-21": {
+"d": "2020-09-21",
+"r": 4.5,
+"t": "Barry Lyndon",
+"y": 1975
+},
+"Barry Lyndon|1975|2026-09-20": {
+"d": "2026-09-20",
+"r": 4.5,
+"t": "Barry Lyndon",
+"y": 1975
+},
+"Barton Fink|1991|2021-02-15": {
+"d": "2021-02-15",
+"r": 3.5,
+"t": "Barton Fink",
+"y": 1991
+},
+"Batman Begins|2005|2020-10-16": {
+"d": "2020-10-16",
+"r": 2.5,
+"t": "Batman Begins",
+"y": 2005
+},
+"Batman v Superman: Dawn of Justice|2016|2020-09-09": {
+"d": "2020-09-09",
+"r": 1.0,
+"t": "Batman v Superman: Dawn of Justice",
+"y": 2016
+},
+"Beaches|1988|2020-11-07": {
+"d": "2020-11-07",
+"r": 3.0,
+"t": "Beaches",
+"y": 1988
+},
+"Beau Is Afraid|2023|2023-05-03": {
+"d": "2023-05-03",
+"r": 4.5,
+"t": "Beau Is Afraid",
+"y": 2023
+},
+"Beau Is Afraid|2023|2023-12-24": {
+"d": "2023-12-24",
+"r": 4.5,
+"t": "Beau Is Afraid",
+"y": 2023
+},
+"Beautiful Boy|2018|2020-09-23": {
+"d": "2020-09-23",
+"r": 3.0,
+"t": "Beautiful Boy",
+"y": 2018
+},
+"Beetlejuice Beetlejuice|2024|2025-01-07": {
+"d": "2025-01-07",
+"r": 3.0,
+"t": "Beetlejuice Beetlejuice",
+"y": 2024
+},
+"Beetlejuice|1988|2024-03-24": {
+"d": "2024-03-24",
+"r": 3.5,
+"t": "Beetlejuice",
+"y": 1988
+},
+"Before Midnight|2013|2022-08-25": {
+"d": "2022-08-25",
+"r": 4.0,
+"t": "Before Midnight",
+"y": 2013
+},
+"Before Sunrise|1995|2022-01-17": {
+"d": "2022-01-17",
+"r": 4.5,
+"t": "Before Sunrise",
+"y": 1995
+},
+"Before Sunset|2004|2022-01-18": {
+"d": "2022-01-18",
+"r": 3.5,
+"t": "Before Sunset",
+"y": 2004
+},
+"Before the Flood|2016|2020-10-15": {
+"d": "2020-10-15",
+"r": 2.5,
+"t": "Before the Flood",
+"y": 2016
+},
+"Being John Malkovich|1999|2020-08-14": {
+"d": "2020-08-14",
+"r": 2.5,
+"t": "Being John Malkovich",
+"y": 1999
+},
+"Being There|1979|2021-01-12": {
+"d": "2021-01-12",
+"r": 3.5,
+"t": "Being There",
+"y": 1979
+},
+"Belly of the Beast|2020|2021-09-27": {
+"d": "2021-09-27",
+"r": 3.0,
+"t": "Belly of the Beast",
+"y": 2020
+},
+"Better Watch Out|2016|2020-12-21": {
+"d": "2020-12-21",
+"r": 3.5,
+"t": "Better Watch Out",
+"y": 2016
+},
+"Beverly Hills Cop|1984|2020-09-20": {
+"d": "2020-09-20",
+"r": 2.0,
+"t": "Beverly Hills Cop",
+"y": 1984
+},
+"Billy Joel - The Last Play at Shea|2010|2021-05-27": {
+"d": "2021-05-27",
+"r": 3.5,
+"t": "Billy Joel - The Last Play at Shea",
+"y": 2010
+},
+"Billy Joel: And So It Goes|2025|2025-07-26": {
+"d": "2025-07-26",
+"r": 4.5,
+"t": "Billy Joel: And So It Goes",
+"y": 2025
+},
+"Billy Joel: The 100th - Live at Madison Square Garden|2024|2024-04-15": {
+"d": "2024-04-15",
+"r": 3.5,
+"t": "Billy Joel: The 100th - Live at Madison Square Garden",
+"y": 2024
+},
+"Birdman or (The Unexpected Virtue of Ignorance)|2014|2020-07-22": {
+"d": "2020-07-22",
+"r": 4.5,
+"t": "Birdman or (The Unexpected Virtue of Ignorance)",
+"y": 2014
+},
+"BlacKkKlansman|2018|2021-05-09": {
+"d": "2021-05-09",
+"r": 4.0,
+"t": "BlacKkKlansman",
+"y": 2018
+},
+"Black Christmas|1974|2021-12-21": {
+"d": "2021-12-21",
+"r": 4.0,
+"t": "Black Christmas",
+"y": 1974
+},
+"Black Mirror: Beyond the Sea|2023|2023-06-22": {
+"d": "2023-06-22",
+"r": 3.0,
+"t": "Black Mirror: Beyond the Sea",
+"y": 2023
+},
+"Black Mirror: Joan Is Awful|2023|2023-06-21": {
+"d": "2023-06-21",
+"r": 3.0,
+"t": "Black Mirror: Joan Is Awful",
+"y": 2023
+},
+"Black Mirror: The Entire History of You|2011|2021-10-28": {
+"d": "2021-10-28",
+"r": 2.5,
+"t": "Black Mirror: The Entire History of You",
+"y": 2011
+},
+"Black Mirror: USS Callister|2017|2021-06-25": {
+"d": "2021-06-25",
+"r": 4.0,
+"t": "Black Mirror: USS Callister",
+"y": 2017
+},
+"Black Mirror: White Bear|2013|2021-02-18": {
+"d": "2021-02-18",
+"r": 3.5,
+"t": "Black Mirror: White Bear",
+"y": 2013
+},
+"Black Swan|2010|2021-02-17": {
+"d": "2021-02-17",
+"r": 4.0,
+"t": "Black Swan",
+"y": 2010
+},
+"Blazing Saddles|1974|2021-05-24": {
+"d": "2021-05-24",
+"r": 3.5,
+"t": "Blazing Saddles",
+"y": 1974
+},
+"Blood Simple|1984|2020-11-17": {
+"d": "2020-11-17",
+"r": 2.5,
+"t": "Blood Simple",
+"y": 1984
+},
+"Blue Valentine|2010|2021-10-24": {
+"d": "2021-10-24",
+"r": 3.5,
+"t": "Blue Valentine",
+"y": 2010
+},
+"Blue Velvet|1986|2020-12-14": {
+"d": "2020-12-14",
+"r": 4.5,
+"t": "Blue Velvet",
+"y": 1986
+},
+"Blue Velvet|1986|2025-02-21": {
+"d": "2025-02-21",
+"r": 4.5,
+"t": "Blue Velvet",
+"y": 1986
+},
+"Bo Burnham: Inside|2021|2021-06-02": {
+"d": "2021-06-02",
+"r": 3.0,
+"t": "Bo Burnham: Inside",
+"y": 2021
+},
+"Bodies Bodies Bodies|2022|2022-11-19": {
+"d": "2022-11-19",
+"r": 3.0,
+"t": "Bodies Bodies Bodies",
+"y": 2022
+},
+"Bohemian Rhapsody|2018|2020-09-08": {
+"d": "2020-09-08",
+"r": 2.5,
+"t": "Bohemian Rhapsody",
+"y": 2018
+},
+"Boogie Nights|1997|2020-11-17": {
+"d": "2020-11-17",
+"r": 4.5,
+"t": "Boogie Nights",
+"y": 1997
+},
+"Boogie Nights|1997|2026-01-31": {
+"d": "2026-01-31",
+"r": 4.5,
+"t": "Boogie Nights",
+"y": 1997
+},
+"Booksmart|2019|2020-10-13": {
+"d": "2020-10-13",
+"r": 3.5,
+"t": "Booksmart",
+"y": 2019
+},
+"Borat Subsequent Moviefilm: Delivery of Prodigious Bribe to American Regime for Make Benefit Once Glorious Nation of Kazakhstan|2020|2020-10-23": {
+"d": "2020-10-23",
+"r": 3.5,
+"t": "Borat Subsequent Moviefilm: Delivery of Prodigious Bribe to American Regime for Make Benefit Once Glorious Nation of Kazakhstan",
+"y": 2020
+},
+"Borat Subsequent Moviefilm: Delivery of Prodigious Bribe to American Regime for Make Benefit Once Glorious Nation of Kazakhstan|2020|2025-01-10": {
+"d": "2025-01-10",
+"r": 3.5,
+"t": "Borat Subsequent Moviefilm: Delivery of Prodigious Bribe to American Regime for Make Benefit Once Glorious Nation of Kazakhstan",
+"y": 2020
+},
+"Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan|2006|2020-07-06": {
+"d": "2020-07-06",
+"r": 4.5,
+"t": "Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan",
+"y": 2006
+},
+"Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan|2006|2020-09-24": {
+"d": "2020-09-24",
+"r": 4.5,
+"t": "Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan",
+"y": 2006
+},
+"Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan|2006|2020-10-29": {
+"d": "2020-10-29",
+"r": 4.5,
+"t": "Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan",
+"y": 2006
+},
+"Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan|2006|2021-07-11": {
+"d": "2021-07-11",
+"r": 4.5,
+"t": "Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan",
+"y": 2006
+},
+"Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan|2006|2021-09-06": {
+"d": "2021-09-06",
+"r": 4.5,
+"t": "Borat: Cultural Learnings of America for Make Benefit Glorious Nation of Kazakhstan",
+"y": 2006
+},
+"Borat: VHS Cassette of Material Deemed \"Sub-Acceptable\" by Kazakhstan Ministry of Censorship and Circumcision|2021|2021-05-24": {
+"d": "2021-05-24",
+"r": null,
+"t": "Borat: VHS Cassette of Material Deemed \"Sub-Acceptable\" by Kazakhstan Ministry of Censorship and Circumcision",
+"y": 2021
+},
+"Bottle Rocket|1996|2020-10-27": {
+"d": "2020-10-27",
+"r": 3.5,
+"t": "Bottle Rocket",
+"y": 1996
+},
+"Bottoms|2023|2023-11-20": {
+"d": "2023-11-20",
+"r": 3.5,
+"t": "Bottoms",
+"y": 2023
+},
+"Boyz n the Hood|1991|2020-06-20": {
+"d": "2020-06-20",
+"r": 4.0,
+"t": "Boyz n the Hood",
+"y": 1991
+},
+"Bram Stoker's Dracula|1992|2021-05-06": {
+"d": "2021-05-06",
+"r": 2.5,
+"t": "Bram Stoker's Dracula",
+"y": 1992
+},
+"Brave|2012|2020-05-01": {
+"d": "2020-05-01",
+"r": 2.0,
+"t": "Brave",
+"y": 2012
+},
+"Brazil|1985|2021-02-01": {
+"d": "2021-02-01",
+"r": 4.5,
+"t": "Brazil",
+"y": 1985
+},
+"Brazil|1985|2026-07-01": {
+"d": "2026-07-01",
+"r": 4.5,
+"t": "Brazil",
+"y": 1985
+},
+"Breathless|1960|2021-09-28": {
+"d": "2021-09-28",
+"r": 3.0,
+"t": "Breathless",
+"y": 1960
+},
+"Brewster McCloud|1970|2021-01-20": {
+"d": "2021-01-20",
+"r": 5.0,
+"t": "Brewster McCloud",
+"y": 1970
+},
+"Brewster McCloud|1970|2021-12-28": {
+"d": "2021-12-28",
+"r": 5.0,
+"t": "Brewster McCloud",
+"y": 1970
+},
+"Brewster McCloud|1970|2023-05-01": {
+"d": "2023-05-01",
+"r": 5.0,
+"t": "Brewster McCloud",
+"y": 1970
+},
+"Brewster McCloud|1970|2024-05-05": {
+"d": "2024-05-05",
+"r": 5.0,
+"t": "Brewster McCloud",
+"y": 1970
+},
+"Bringing Out the Dead|1999|2021-05-30": {
+"d": "2021-05-30",
+"r": 3.5,
+"t": "Bringing Out the Dead",
+"y": 1999
+},
+"Buffalo '66|1998|2021-12-20": {
+"d": "2021-12-20",
+"r": 4.0,
+"t": "Buffalo '66",
+"y": 1998
+},
+"Bugonia|2025|2026-01-02": {
+"d": "2026-01-02",
+"r": 4.5,
+"t": "Bugonia",
+"y": 2025
+},
+"Bullet Train|2022|2023-01-02": {
+"d": "2023-01-02",
+"r": 3.5,
+"t": "Bullet Train",
+"y": 2022
+},
+"Burn After Reading|2008|2020-08-21": {
+"d": "2020-08-21",
+"r": 4.0,
+"t": "Burn After Reading",
+"y": 2008
+},
+"Burn After Reading|2008|2023-08-12": {
+"d": "2023-08-12",
+"r": 4.0,
+"t": "Burn After Reading",
+"y": 2008
+},
+"But I'm a Cheerleader|1999|2021-01-05": {
+"d": "2021-01-05",
+"r": 3.0,
+"t": "But I'm a Cheerleader",
+"y": 1999
+},
+"C'mon C'mon|2021|2022-01-06": {
+"d": "2022-01-06",
+"r": 4.0,
+"t": "C'mon C'mon",
+"y": 2021
+},
+"California Split|1974|2021-02-03": {
+"d": "2021-02-03",
+"r": 3.5,
+"t": "California Split",
+"y": 1974
+},
+"Call Me by Your Name|2017|2023-07-07": {
+"d": "2023-07-07",
+"r": 3.5,
+"t": "Call Me by Your Name",
+"y": 2017
+},
+"Can't Buy Me Love|1987|2020-04-25": {
+"d": "2020-04-25",
+"r": 3.0,
+"t": "Can't Buy Me Love",
+"y": 1987
+},
+"Cape Fear|1991|2020-07-05": {
+"d": "2020-07-05",
+"r": 4.0,
+"t": "Cape Fear",
+"y": 1991
+},
+"Carlito's Way|1993|2026-08-08": {
+"d": "2026-08-08",
+"r": 3.5,
+"t": "Carlito's Way",
+"y": 1993
+},
+"Carrie|1976|2020-05-08": {
+"d": "2020-05-08",
+"r": 4.5,
+"t": "Carrie",
+"y": 1976
+},
+"Carry-On|2024|2024-12-15": {
+"d": "2024-12-15",
+"r": 1.5,
+"t": "Carry-On",
+"y": 2024
+},
+"Cars 2|2011|2020-06-07": {
+"d": "2020-06-07",
+"r": 3.5,
+"t": "Cars 2",
+"y": 2011
+},
+"Cars 3|2017|2020-06-12": {
+"d": "2020-06-12",
+"r": 2.5,
+"t": "Cars 3",
+"y": 2017
+},
+"Cars|2006|2020-05-06": {
+"d": "2020-05-06",
+"r": 4.0,
+"t": "Cars",
+"y": 2006
+},
+"Casablanca|1942|2021-01-05": {
+"d": "2021-01-05",
+"r": 3.5,
+"t": "Casablanca",
+"y": 1942
+},
+"Casino|1995|2020-09-26": {
+"d": "2020-09-26",
+"r": 4.0,
+"t": "Casino",
+"y": 1995
+},
+"Cast Away|2000|2020-12-22": {
+"d": "2020-12-22",
+"r": 3.5,
+"t": "Cast Away",
+"y": 2000
+},
+"Catch Me If You Can|2002|2020-10-24": {
+"d": "2020-10-24",
+"r": 3.0,
+"t": "Catch Me If You Can",
+"y": 2002
+},
+"Catch-22|1970|2021-05-07": {
+"d": "2021-05-07",
+"r": 3.5,
+"t": "Catch-22",
+"y": 1970
+},
+"Challengers|2024|2024-05-15": {
+"d": "2024-05-15",
+"r": 4.0,
+"t": "Challengers",
+"y": 2024
+},
+"Charlie and the Chocolate Factory|2005|2020-05-11": {
+"d": "2020-05-11",
+"r": 3.0,
+"t": "Charlie and the Chocolate Factory",
+"y": 2005
+},
+"Chicago|2002|2020-12-15": {
+"d": "2020-12-15",
+"r": 3.5,
+"t": "Chicago",
+"y": 2002
+},
+"Chicken Little|2005|2020-11-19": {
+"d": "2020-11-19",
+"r": 2.5,
+"t": "Chicken Little",
+"y": 2005
+},
+"Children of Men|2006|2020-12-08": {
+"d": "2020-12-08",
+"r": 3.0,
+"t": "Children of Men",
+"y": 2006
+},
+"Chinatown|1974|2020-12-13": {
+"d": "2020-12-13",
+"r": 4.0,
+"t": "Chinatown",
+"y": 1974
+},
+"Cinema Paradiso|1988|2020-12-24": {
+"d": "2020-12-24",
+"r": 4.5,
+"t": "Cinema Paradiso",
+"y": 1988
+},
+"Citizen Kane|1941|2020-11-24": {
+"d": "2020-11-24",
+"r": 4.0,
+"t": "Citizen Kane",
+"y": 1941
+},
+"City Lights|1931|2021-02-22": {
+"d": "2021-02-22",
+"r": 4.0,
+"t": "City Lights",
+"y": 1931
+},
+"City of God|2002|2021-01-06": {
+"d": "2021-01-06",
+"r": 4.0,
+"t": "City of God",
+"y": 2002
+},
+"Civil War|2024|2024-04-13": {
+"d": "2024-04-13",
+"r": 3.0,
+"t": "Civil War",
+"y": 2024
+},
+"Class Action Park|2020|2020-10-18": {
+"d": "2020-10-18",
+"r": 4.0,
+"t": "Class Action Park",
+"y": 2020
+},
+"Classic Albums: Steely Dan - Aja|1999|2022-10-08": {
+"d": "2022-10-08",
+"r": 4.0,
+"t": "Classic Albums: Steely Dan - Aja",
+"y": 1999
+},
+"Click|2006|2021-04-10": {
+"d": "2021-04-10",
+"r": 3.0,
+"t": "Click",
+"y": 2006
+},
+"Climax|2018|2020-11-12": {
+"d": "2020-11-12",
+"r": 4.5,
+"t": "Climax",
+"y": 2018
+},
+"Climax|2018|2023-01-03": {
+"d": "2023-01-03",
+"r": 4.5,
+"t": "Climax",
+"y": 2018
+},
+"Climax|2018|2025-04-10": {
+"d": "2025-04-10",
+"r": 4.5,
+"t": "Climax",
+"y": 2018
+},
+"Clueless|1995|2021-12-29": {
+"d": "2021-12-29",
+"r": 3.5,
+"t": "Clueless",
+"y": 1995
+},
+"Clue|1985|2020-09-28": {
+"d": "2020-09-28",
+"r": 5.0,
+"t": "Clue",
+"y": 1985
+},
+"Clue|1985|2022-03-12": {
+"d": "2022-03-12",
+"r": 5.0,
+"t": "Clue",
+"y": 1985
+},
+"Clue|1985|2023-04-28": {
+"d": "2023-04-28",
+"r": 5.0,
+"t": "Clue",
+"y": 1985
+},
+"Clue|1985|2025-11-01": {
+"d": "2025-11-01",
+"r": 5.0,
+"t": "Clue",
+"y": 1985
+},
+"Coco|2017|2020-06-06": {
+"d": "2020-06-06",
+"r": 4.5,
+"t": "Coco",
+"y": 2017
+},
+"Coco|2017|2021-09-19": {
+"d": "2021-09-19",
+"r": 4.5,
+"t": "Coco",
+"y": 2017
+},
+"Coherence|2013|2020-11-03": {
+"d": "2020-11-03",
+"r": 2.0,
+"t": "Coherence",
+"y": 2013
+},
+"Come and See|1985|2021-03-01": {
+"d": "2021-03-01",
+"r": 4.0,
+"t": "Come and See",
+"y": 1985
+},
+"Coming 2 America|2021|2021-03-06": {
+"d": "2021-03-06",
+"r": 3.0,
+"t": "Coming 2 America",
+"y": 2021
+},
+"Coming to America|1988|2020-06-01": {
+"d": "2020-06-01",
+"r": 3.0,
+"t": "Coming to America",
+"y": 1988
+},
+"Commando|1985|2020-06-02": {
+"d": "2020-06-02",
+"r": 3.5,
+"t": "Commando",
+"y": 1985
+},
+"Conclave|2024|2024-12-05": {
+"d": "2024-12-05",
+"r": 3.5,
+"t": "Conclave",
+"y": 2024
+},
+"Cool Runnings|1993|2021-07-18": {
+"d": "2021-07-18",
+"r": 3.5,
+"t": "Cool Runnings",
+"y": 1993
+},
+"Coraline|2009|2020-09-11": {
+"d": "2020-09-11",
+"r": 2.5,
+"t": "Coraline",
+"y": 2009
+},
+"Coyote vs. Acme|2026|2026-08-31": {
+"d": "2026-08-31",
+"r": 3.5,
+"t": "Coyote vs. Acme",
+"y": 2026
+},
+"Crash|2004|2020-11-01": {
+"d": "2020-11-01",
+"r": 2.5,
+"t": "Crash",
+"y": 2004
+},
+"Crazy Rich Asians|2018|2024-05-31": {
+"d": "2024-05-31",
+"r": 3.0,
+"t": "Crazy Rich Asians",
+"y": 2018
+},
+"Crazy, Stupid, Love.|2011|2026-07-12": {
+"d": "2026-07-12",
+"r": 3.0,
+"t": "Crazy, Stupid, Love.",
+"y": 2011
+},
+"Creep|2014|2023-01-30": {
+"d": "2023-01-30",
+"r": 2.0,
+"t": "Creep",
+"y": 2014
+},
+"Crossfire|1947|2022-02-23": {
+"d": "2022-02-23",
+"r": 2.5,
+"t": "Crossfire",
+"y": 1947
+},
+"Crouching Tiger, Hidden Dragon|2000|2021-11-05": {
+"d": "2021-11-05",
+"r": 2.0,
+"t": "Crouching Tiger, Hidden Dragon",
+"y": 2000
+},
+"Cruella|2021|2021-05-29": {
+"d": "2021-05-29",
+"r": 1.5,
+"t": "Cruella",
+"y": 2021
+},
+"Cunk on Cinema|2026|2026-11-20": {
+"d": "2026-11-20",
+"r": 3.0,
+"t": "Cunk on Cinema",
+"y": 2026
+},
+"Daddy Day Care|2003|2026-05-26": {
+"d": "2026-05-26",
+"r": 3.5,
+"t": "Daddy Day Care",
+"y": 2003
+},
+"Dallas Buyers Club|2013|2020-12-03": {
+"d": "2020-12-03",
+"r": 3.0,
+"t": "Dallas Buyers Club",
+"y": 2013
+},
+"Daria in 'Is It Fall Yet?'|2000|2020-10-16": {
+"d": "2020-10-16",
+"r": 3.5,
+"t": "Daria in 'Is It Fall Yet?'",
+"y": 2000
+},
+"David Byrne's American Utopia|2020|2021-04-14": {
+"d": "2021-04-14",
+"r": 3.5,
+"t": "David Byrne's American Utopia",
+"y": 2020
+},
+"Dazed and Confused|1993|2020-11-13": {
+"d": "2020-11-13",
+"r": 3.5,
+"t": "Dazed and Confused",
+"y": 1993
+},
+"Dazed and Confused|1993|2021-10-25": {
+"d": "2021-10-25",
+"r": 3.5,
+"t": "Dazed and Confused",
+"y": 1993
+},
+"Deadpool & Wolverine|2024|2024-11-22": {
+"d": "2024-11-22",
+"r": 3.0,
+"t": "Deadpool & Wolverine",
+"y": 2024
+},
+"Dear Zachary: A Letter to a Son About His Father|2008|2020-12-30": {
+"d": "2020-12-30",
+"r": 5.0,
+"t": "Dear Zachary: A Letter to a Son About His Father",
+"y": 2008
+},
+"Dear Zachary: A Letter to a Son About His Father|2008|2023-07-25": {
+"d": "2023-07-25",
+"r": 5.0,
+"t": "Dear Zachary: A Letter to a Son About His Father",
+"y": 2008
+},
+"Dear Zachary: A Letter to a Son About His Father|2008|2025-04-19": {
+"d": "2025-04-19",
+"r": 5.0,
+"t": "Dear Zachary: A Letter to a Son About His Father",
+"y": 2008
+},
+"Death Proof|2007|2020-09-19": {
+"d": "2020-09-19",
+"r": 3.5,
+"t": "Death Proof",
+"y": 2007
+},
+"Death Wish|1974|2023-12-30": {
+"d": "2023-12-30",
+"r": 2.0,
+"t": "Death Wish",
+"y": 1974
+},
+"Death to 2020|2020|2020-12-28": {
+"d": "2020-12-28",
+"r": 2.5,
+"t": "Death to 2020",
+"y": 2020
+},
+"Death to 2021|2021|2021-12-27": {
+"d": "2021-12-27",
+"r": 2.5,
+"t": "Death to 2021",
+"y": 2021
+},
+"Deathtrap|1982|2023-01-20": {
+"d": "2023-01-20",
+"r": 3.5,
+"t": "Deathtrap",
+"y": 1982
+},
+"Decision to Leave|2022|2023-01-21": {
+"d": "2023-01-21",
+"r": 4.0,
+"t": "Decision to Leave",
+"y": 2022
+},
+"Delicatessen|1991|2020-09-17": {
+"d": "2020-09-17",
+"r": 4.0,
+"t": "Delicatessen",
+"y": 1991
+},
+"Derek DelGaudio's In & of Itself|2020|2021-02-13": {
+"d": "2021-02-13",
+"r": 4.5,
+"t": "Derek DelGaudio's In & of Itself",
+"y": 2020
+},
+"Despicable Me 4|2024|2024-11-21": {
+"d": "2024-11-21",
+"r": 1.5,
+"t": "Despicable Me 4",
+"y": 2024
+},
+"Despicable Me|2010|2020-04-21": {
+"d": "2020-04-21",
+"r": 4.0,
+"t": "Despicable Me",
+"y": 2010
+},
+"Devil in a Blue Dress|1995|2021-10-20": {
+"d": "2021-10-20",
+"r": 3.0,
+"t": "Devil in a Blue Dress",
+"y": 1995
+},
+"Diary of a Wimpy Kid Christmas: Cabin Fever|2023|2023-12-18": {
+"d": "2023-12-18",
+"r": 2.0,
+"t": "Diary of a Wimpy Kid Christmas: Cabin Fever",
+"y": 2023
+},
+"Diary of a Wimpy Kid: Dog Days|2012|2020-06-19": {
+"d": "2020-06-19",
+"r": 3.5,
+"t": "Diary of a Wimpy Kid: Dog Days",
+"y": 2012
+},
+"Diary of a Wimpy Kid: Rodrick Rules|2022|2022-12-06": {
+"d": "2022-12-06",
+"r": 1.0,
+"t": "Diary of a Wimpy Kid: Rodrick Rules",
+"y": 2022
+},
+"Diary of a Wimpy Kid|2010|2024-11-27": {
+"d": "2024-11-27",
+"r": 3.5,
+"t": "Diary of a Wimpy Kid",
+"y": 2010
+},
+"Diary of a Wimpy Kid|2021|2021-12-04": {
+"d": "2021-12-04",
+"r": 1.5,
+"t": "Diary of a Wimpy Kid",
+"y": 2021
+},
+"Dick Johnson Is Dead|2020|2021-02-02": {
+"d": "2021-02-02",
+"r": 3.5,
+"t": "Dick Johnson Is Dead",
+"y": 2020
+},
+"Dicks: The Musical|2023|2022-08-09": {
+"d": "2022-08-09",
+"r": 3.5,
+"t": "Dicks: The Musical",
+"y": 2023
+},
+"Die Hard|1988|2020-08-29": {
+"d": "2020-08-29",
+"r": 4.0,
+"t": "Die Hard",
+"y": 1988
+},
+"Digger|2026|2026-10-08": {
+"d": "2026-10-08",
+"r": 3.0,
+"t": "Digger",
+"y": 2026
+},
+"Diggstown|1992|2020-05-30": {
+"d": "2020-05-30",
+"r": 3.5,
+"t": "Diggstown",
+"y": 1992
+},
+"Dirty Harry|1971|2022-08-28": {
+"d": "2022-08-28",
+"r": 3.0,
+"t": "Dirty Harry",
+"y": 1971
+},
+"Django Unchained|2012|2020-08-14": {
+"d": "2020-08-14",
+"r": 4.5,
+"t": "Django Unchained",
+"y": 2012
+},
+"Do the Right Thing|1989|2020-12-12": {
+"d": "2020-12-12",
+"r": 5.0,
+"t": "Do the Right Thing",
+"y": 1989
+},
+"Do the Right Thing|1989|2021-05-01": {
+"d": "2021-05-01",
+"r": 5.0,
+"t": "Do the Right Thing",
+"y": 1989
+},
+"Doctor Sleep|2019|2020-10-06": {
+"d": "2020-10-06",
+"r": 3.0,
+"t": "Doctor Sleep",
+"y": 2019
+},
+"Dog Day Afternoon|1975|2020-11-15": {
+"d": "2020-11-15",
+"r": 4.5,
+"t": "Dog Day Afternoon",
+"y": 1975
+},
+"Dog Man|2025|2025-05-15": {
+"d": "2025-05-15",
+"r": 3.5,
+"t": "Dog Man",
+"y": 2025
+},
+"Don't Breathe|2016|2022-07-10": {
+"d": "2022-07-10",
+"r": 3.0,
+"t": "Don't Breathe",
+"y": 2016
+},
+"Don't Look Up|2021|2021-12-25": {
+"d": "2021-12-25",
+"r": 3.0,
+"t": "Don't Look Up",
+"y": 2021
+},
+"Don't Worry Darling|2022|2023-05-10": {
+"d": "2023-05-10",
+"r": 2.5,
+"t": "Don't Worry Darling",
+"y": 2022
+},
+"Donnie Darko|2001|2020-05-27": {
+"d": "2020-05-27",
+"r": 2.5,
+"t": "Donnie Darko",
+"y": 2001
+},
+"Double Indemnity|1944|2021-10-10": {
+"d": "2021-10-10",
+"r": 4.0,
+"t": "Double Indemnity",
+"y": 1944
+},
+"Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb|1964|2020-09-24": {
+"d": "2020-09-24",
+"r": 5.0,
+"t": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+"y": 1964
+},
+"Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb|1964|2020-11-20": {
+"d": "2020-11-20",
+"r": 5.0,
+"t": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+"y": 1964
+},
+"Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb|1964|2023-07-28": {
+"d": "2023-07-28",
+"r": 5.0,
+"t": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+"y": 1964
+},
+"Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb|1964|2026-03-28": {
+"d": "2026-03-28",
+"r": 5.0,
+"t": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+"y": 1964
+},
+"Dream Scenario|2023|2025-05-23": {
+"d": "2025-05-23",
+"r": 3.0,
+"t": "Dream Scenario",
+"y": 2023
+},
+"Drive-Away Dolls|2024|2024-06-16": {
+"d": "2024-06-16",
+"r": 3.5,
+"t": "Drive-Away Dolls",
+"y": 2024
+},
+"Drive|2011|2020-09-06": {
+"d": "2020-09-06",
+"r": 1.5,
+"t": "Drive",
+"y": 2011
+},
+"Driving Miss Daisy|1989|2020-12-19": {
+"d": "2020-12-19",
+"r": 3.5,
+"t": "Driving Miss Daisy",
+"y": 1989
+},
+"Dug Days|2021|2021-09-07": {
+"d": "2021-09-07",
+"r": null,
+"t": "Dug Days",
+"y": 2021
+},
+"Dumbo|1941|2021-01-03": {
+"d": "2021-01-03",
+"r": 2.5,
+"t": "Dumbo",
+"y": 1941
+},
+"Dune: Part Two|2024|2024-03-07": {
+"d": "2024-03-07",
+"r": 4.0,
+"t": "Dune: Part Two",
+"y": 2024
+},
+"Dune|1984|2021-12-26": {
+"d": "2021-12-26",
+"r": 3.0,
+"t": "Dune",
+"y": 1984
+},
+"Dune|2021|2024-03-05": {
+"d": "2024-03-05",
+"r": 3.5,
+"t": "Dune",
+"y": 2021
+},
+"Dunkirk|2017|2020-12-16": {
+"d": "2020-12-16",
+"r": 3.0,
+"t": "Dunkirk",
+"y": 2017
+},
+"Dìdi (弟弟)|2024|2025-05-22": {
+"d": "2025-05-22",
+"r": 4.0,
+"t": "Dìdi (弟弟)",
+"y": 2024
+},
+"Easy A|2010|2023-05-10": {
+"d": "2023-05-10",
+"r": 2.0,
+"t": "Easy A",
+"y": 2010
+},
+"Eddington|2025|2025-07-25": {
+"d": "2025-07-25",
+"r": 4.0,
+"t": "Eddington",
+"y": 2025
+},
+"Edison Kinetoscopic Record of a Sneeze|1894|2025-03-29": {
+"d": "2025-03-29",
+"r": null,
+"t": "Edison Kinetoscopic Record of a Sneeze",
+"y": 1894
+},
+"Eight Crazy Nights|2002|2022-12-12": {
+"d": "2022-12-12",
+"r": 1.0,
+"t": "Eight Crazy Nights",
+"y": 2002
+},
+"El Camino: A Breaking Bad Movie|2019|2021-06-23": {
+"d": "2021-06-23",
+"r": 4.0,
+"t": "El Camino: A Breaking Bad Movie",
+"y": 2019
+},
+"Election|1999|2021-02-21": {
+"d": "2021-02-21",
+"r": 4.0,
+"t": "Election",
+"y": 1999
+},
+"Elemental|2023|2023-07-04": {
+"d": "2023-07-04",
+"r": 3.0,
+"t": "Elemental",
+"y": 2023
+},
+"Elio|2025|2025-12-30": {
+"d": "2025-12-30",
+"r": 3.5,
+"t": "Elio",
+"y": 2025
+},
+"Elvis|2022|2023-01-15": {
+"d": "2023-01-15",
+"r": 2.5,
+"t": "Elvis",
+"y": 2022
+},
+"Encanto|2021|2021-12-25": {
+"d": "2021-12-25",
+"r": 4.5,
+"t": "Encanto",
+"y": 2021
+},
+"Encanto|2021|2021-12-30": {
+"d": "2021-12-30",
+"r": 4.5,
+"t": "Encanto",
+"y": 2021
+},
+"Encanto|2021|2025-12-15": {
+"d": "2025-12-15",
+"r": 4.5,
+"t": "Encanto",
+"y": 2021
+},
+"Enemy|2013|2020-10-25": {
+"d": "2020-10-25",
+"r": 2.0,
+"t": "Enemy",
+"y": 2013
+},
+"Enron: The Smartest Guys in the Room|2005|2023-06-22": {
+"d": "2023-06-22",
+"r": 3.5,
+"t": "Enron: The Smartest Guys in the Room",
+"y": 2005
+},
+"Enter the Void|2009|2022-12-09": {
+"d": "2022-12-09",
+"r": 3.0,
+"t": "Enter the Void",
+"y": 2009
+},
+"Eraserhead|1977|2020-12-24": {
+"d": "2020-12-24",
+"r": 3.0,
+"t": "Eraserhead",
+"y": 1977
+},
+"Escape from Alcatraz|1979|2020-09-12": {
+"d": "2020-09-12",
+"r": 4.0,
+"t": "Escape from Alcatraz",
+"y": 1979
+},
+"Eternal Sunshine of the Spotless Mind|2004|2020-05-28": {
+"d": "2020-05-28",
+"r": 4.5,
+"t": "Eternal Sunshine of the Spotless Mind",
+"y": 2004
+},
+"Eternal Sunshine of the Spotless Mind|2004|2021-03-13": {
+"d": "2021-03-13",
+"r": 4.5,
+"t": "Eternal Sunshine of the Spotless Mind",
+"y": 2004
+},
+"Everything Everywhere All at Once|2022|2022-05-26": {
+"d": "2022-05-26",
+"r": 4.0,
+"t": "Everything Everywhere All at Once",
+"y": 2022
+},
+"Everything Everywhere All at Once|2022|2023-03-18": {
+"d": "2023-03-18",
+"r": 4.0,
+"t": "Everything Everywhere All at Once",
+"y": 2022
+},
+"Experimenter|2015|2023-06-16": {
+"d": "2023-06-16",
+"r": 3.0,
+"t": "Experimenter",
+"y": 2015
+},
+"Eyes Wide Shut|1999|2020-10-07": {
+"d": "2020-10-07",
+"r": 5.0,
+"t": "Eyes Wide Shut",
+"y": 1999
+},
+"Eyes Wide Shut|1999|2020-12-23": {
+"d": "2020-12-23",
+"r": 5.0,
+"t": "Eyes Wide Shut",
+"y": 1999
+},
+"Eyes Wide Shut|1999|2022-12-23": {
+"d": "2022-12-23",
+"r": 5.0,
+"t": "Eyes Wide Shut",
+"y": 1999
+},
+"Eyes Wide Shut|1999|2024-12-07": {
+"d": "2024-12-07",
+"r": 5.0,
+"t": "Eyes Wide Shut",
+"y": 1999
+},
+"Fallen Angels|1995|2021-05-11": {
+"d": "2021-05-11",
+"r": 2.0,
+"t": "Fallen Angels",
+"y": 1995
+},
+"Falling Down|1993|2022-05-03": {
+"d": "2022-05-03",
+"r": 3.5,
+"t": "Falling Down",
+"y": 1993
+},
+"Fall|2022|2023-08-01": {
+"d": "2023-08-01",
+"r": 1.5,
+"t": "Fall",
+"y": 2022
+},
+"Family Guy Presents: Blue Harvest|2007|2021-01-20": {
+"d": "2021-01-20",
+"r": 3.0,
+"t": "Family Guy Presents: Blue Harvest",
+"y": 2007
+},
+"Family Guy Presents: It's a Trap!|2010|2021-01-31": {
+"d": "2021-01-31",
+"r": 3.0,
+"t": "Family Guy Presents: It's a Trap!",
+"y": 2010
+},
+"Family Guy Presents: Something, Something, Something, Dark Side|2009|2021-01-26": {
+"d": "2021-01-26",
+"r": 2.5,
+"t": "Family Guy Presents: Something, Something, Something, Dark Side",
+"y": 2009
+},
+"Fanny and Alexander|1982|2022-12-25": {
+"d": "2022-12-25",
+"r": 3.5,
+"t": "Fanny and Alexander",
+"y": 1982
+},
+"Fantasia 2000|1999|2020-11-27": {
+"d": "2020-11-27",
+"r": 3.0,
+"t": "Fantasia 2000",
+"y": 1999
+},
+"Fantasia|1940|2020-10-17": {
+"d": "2020-10-17",
+"r": 3.5,
+"t": "Fantasia",
+"y": 1940
+},
+"Fantastic Mr. Fox|2009|2020-04-28": {
+"d": "2020-04-28",
+"r": 4.0,
+"t": "Fantastic Mr. Fox",
+"y": 2009
+},
+"Fantastic Mr. Fox|2009|2020-06-17": {
+"d": "2020-06-17",
+"r": 4.0,
+"t": "Fantastic Mr. Fox",
+"y": 2009
+},
+"Fantastic Mr. Fox|2009|2025-10-28": {
+"d": "2025-10-28",
+"r": 4.0,
+"t": "Fantastic Mr. Fox",
+"y": 2009
+},
+"Fargo|1996|2020-08-16": {
+"d": "2020-08-16",
+"r": 5.0,
+"t": "Fargo",
+"y": 1996
+},
+"Fargo|1996|2020-10-25": {
+"d": "2020-10-25",
+"r": 5.0,
+"t": "Fargo",
+"y": 1996
+},
+"Fast Times at Ridgemont High|1982|2020-12-15": {
+"d": "2020-12-15",
+"r": 3.5,
+"t": "Fast Times at Ridgemont High",
+"y": 1982
+},
+"Fear and Desire|1952|2020-10-14": {
+"d": "2020-10-14",
+"r": 2.0,
+"t": "Fear and Desire",
+"y": 1952
+},
+"Feels Good Man|2020|2020-12-27": {
+"d": "2020-12-27",
+"r": 3.5,
+"t": "Feels Good Man",
+"y": 2020
+},
+"Fight Club|1999|2020-05-27": {
+"d": "2020-05-27",
+"r": 4.0,
+"t": "Fight Club",
+"y": 1999
+},
+"Fight Club|1999|2021-06-05": {
+"d": "2021-06-05",
+"r": 4.5,
+"t": "Fight Club",
+"y": 1999
+},
+"Fight Club|1999|2022-01-22": {
+"d": "2022-01-22",
+"r": 4.0,
+"t": "Fight Club",
+"y": 1999
+},
+"Final Destination|2000|2025-05-18": {
+"d": "2025-05-18",
+"r": 1.5,
+"t": "Final Destination",
+"y": 2000
+},
+"Finding Dory|2016|2020-06-11": {
+"d": "2020-06-11",
+"r": 3.0,
+"t": "Finding Dory",
+"y": 2016
+},
+"Finding Nemo|2003|2020-04-28": {
+"d": "2020-04-28",
+"r": 4.5,
+"t": "Finding Nemo",
+"y": 2003
+},
+"First Reformed|2017|2022-01-12": {
+"d": "2022-01-12",
+"r": 5.0,
+"t": "First Reformed",
+"y": 2017
+},
+"Five Nights at Freddy's|2023|2023-12-31": {
+"d": "2023-12-31",
+"r": 1.5,
+"t": "Five Nights at Freddy's",
+"y": 2023
+},
+"Fletch|1985|2020-11-22": {
+"d": "2020-11-22",
+"r": 3.0,
+"t": "Fletch",
+"y": 1985
+},
+"Following|1998|2021-01-25": {
+"d": "2021-01-25",
+"r": 3.0,
+"t": "Following",
+"y": 1998
+},
+"For a Few Dollars More|1965|2020-12-29": {
+"d": "2020-12-29",
+"r": 3.5,
+"t": "For a Few Dollars More",
+"y": 1965
+},
+"Forgetting Sarah Marshall|2008|2023-05-21": {
+"d": "2023-05-21",
+"r": 2.5,
+"t": "Forgetting Sarah Marshall",
+"y": 2008
+},
+"Forrest Gump|1994|2020-10-29": {
+"d": "2020-10-29",
+"r": 4.5,
+"t": "Forrest Gump",
+"y": 1994
+},
+"Frances Ha|2012|2023-12-13": {
+"d": "2023-12-13",
+"r": 3.5,
+"t": "Frances Ha",
+"y": 2012
+},
+"Frankenweenie|2012|2020-04-10": {
+"d": "2020-04-10",
+"r": 3.5,
+"t": "Frankenweenie",
+"y": 2012
+},
+"Frank|2014|2021-02-16": {
+"d": "2021-02-16",
+"r": 2.0,
+"t": "Frank",
+"y": 2014
+},
+"Fried Green Tomatoes|1991|2020-10-18": {
+"d": "2020-10-18",
+"r": 3.5,
+"t": "Fried Green Tomatoes",
+"y": 1991
+},
+"Friends: The Reunion|2021|2021-05-26": {
+"d": "2021-05-26",
+"r": 2.5,
+"t": "Friends: The Reunion",
+"y": 2021
+},
+"Friendship|2024|2025-11-22": {
+"d": "2025-11-22",
+"r": 3.5,
+"t": "Friendship",
+"y": 2024
+},
+"Frozen II|2019|2020-03-19": {
+"d": "2020-03-19",
+"r": 1.5,
+"t": "Frozen II",
+"y": 2019
+},
+"Frozen II|2019|2021-02-04": {
+"d": "2021-02-04",
+"r": 1.5,
+"t": "Frozen II",
+"y": 2019
+},
+"Fruitvale Station|2013|2021-05-15": {
+"d": "2021-05-15",
+"r": 4.0,
+"t": "Fruitvale Station",
+"y": 2013
+},
+"Full Metal Jacket|1987|2020-08-31": {
+"d": "2020-08-31",
+"r": 4.0,
+"t": "Full Metal Jacket",
+"y": 1987
+},
+"Full Metal Jacket|1987|2020-11-15": {
+"d": "2020-11-15",
+"r": 4.0,
+"t": "Full Metal Jacket",
+"y": 1987
+},
+"Funny Games|1997|2021-04-01": {
+"d": "2021-04-01",
+"r": 4.0,
+"t": "Funny Games",
+"y": 1997
+},
+"Futurama: Bender's Big Score|2007|2023-07-14": {
+"d": "2023-07-14",
+"r": 3.0,
+"t": "Futurama: Bender's Big Score",
+"y": 2007
+},
+"Galaxy Quest|1999|2020-10-20": {
+"d": "2020-10-20",
+"r": 2.5,
+"t": "Galaxy Quest",
+"y": 1999
+},
+"Game Night|2018|2020-11-01": {
+"d": "2020-11-01",
+"r": 4.0,
+"t": "Game Night",
+"y": 2018
+},
+"Game of Thrones - Conquest & Rebellion: An Animated History of the Seven Kingdoms|2017|2021-12-19": {
+"d": "2021-12-19",
+"r": 3.0,
+"t": "Game of Thrones - Conquest & Rebellion: An Animated History of the Seven Kingdoms",
+"y": 2017
+},
+"Game of Thrones: The Last Watch|2019|2021-12-15": {
+"d": "2021-12-15",
+"r": 3.5,
+"t": "Game of Thrones: The Last Watch",
+"y": 2019
+},
+"George Harrison: Living in the Material World|2011|2021-11-16": {
+"d": "2021-11-16",
+"r": 4.0,
+"t": "George Harrison: Living in the Material World",
+"y": 2011
+},
+"Gerald's Game|2017|2020-03-26": {
+"d": "2020-03-26",
+"r": 3.0,
+"t": "Gerald's Game",
+"y": 2017
+},
+"Get Out|2017|2020-10-29": {
+"d": "2020-10-29",
+"r": 4.5,
+"t": "Get Out",
+"y": 2017
+},
+"Get Out|2017|2025-06-22": {
+"d": "2025-06-22",
+"r": 4.5,
+"t": "Get Out",
+"y": 2017
+},
+"Ghost World|2001|2020-11-23": {
+"d": "2020-11-23",
+"r": 4.0,
+"t": "Ghost World",
+"y": 2001
+},
+"Ghost|1990|2020-10-03": {
+"d": "2020-10-03",
+"r": 2.5,
+"t": "Ghost",
+"y": 1990
+},
+"Gimme Shelter|1970|2022-03-13": {
+"d": "2022-03-13",
+"r": 4.0,
+"t": "Gimme Shelter",
+"y": 1970
+},
+"Glass Onion|2022|2022-12-23": {
+"d": "2022-12-23",
+"r": 4.0,
+"t": "Glass Onion",
+"y": 2022
+},
+"Glass Onion|2022|2025-11-21": {
+"d": "2025-11-21",
+"r": 4.0,
+"t": "Glass Onion",
+"y": 2022
+},
+"Glitch: The Rise & Fall of HQ Trivia|2023|2023-03-05": {
+"d": "2023-03-05",
+"r": 3.0,
+"t": "Glitch: The Rise & Fall of HQ Trivia",
+"y": 2023
+},
+"Gone Girl|2014|2020-10-18": {
+"d": "2020-10-18",
+"r": 4.5,
+"t": "Gone Girl",
+"y": 2014
+},
+"Good Time|2017|2020-09-01": {
+"d": "2020-09-01",
+"r": 4.0,
+"t": "Good Time",
+"y": 2017
+},
+"Good Time|2017|2022-04-12": {
+"d": "2022-04-12",
+"r": 4.0,
+"t": "Good Time",
+"y": 2017
+},
+"Good Will Hunting|1997|2024-11-23": {
+"d": "2024-11-23",
+"r": 3.5,
+"t": "Good Will Hunting",
+"y": 1997
+},
+"GoodFellas|1990|2020-08-08": {
+"d": "2020-08-08",
+"r": 4.5,
+"t": "GoodFellas",
+"y": 1990
+},
+"GoodFellas|1990|2022-12-10": {
+"d": "2022-12-10",
+"r": 4.5,
+"t": "GoodFellas",
+"y": 1990
+},
+"Gosford Park|2001|2023-01-01": {
+"d": "2023-01-01",
+"r": 4.5,
+"t": "Gosford Park",
+"y": 2001
+},
+"Grand Canyon|1991|2020-12-25": {
+"d": "2020-12-25",
+"r": 3.5,
+"t": "Grand Canyon",
+"y": 1991
+},
+"Grave of the Fireflies|1988|2020-10-07": {
+"d": "2020-10-07",
+"r": 4.0,
+"t": "Grave of the Fireflies",
+"y": 1988
+},
+"Green Book|2018|2023-06-18": {
+"d": "2023-06-18",
+"r": 2.5,
+"t": "Green Book",
+"y": 2018
+},
+"Greener Grass|2019|2023-12-19": {
+"d": "2023-12-19",
+"r": 4.0,
+"t": "Greener Grass",
+"y": 2019
+},
+"Gremlins|1984|2020-07-18": {
+"d": "2020-07-18",
+"r": 3.0,
+"t": "Gremlins",
+"y": 1984
+},
+"Groundhog Day|1993|2021-02-02": {
+"d": "2021-02-02",
+"r": 3.5,
+"t": "Groundhog Day",
+"y": 1993
+},
+"Grown Ups|2010|2025-05-14": {
+"d": "2025-05-14",
+"r": 2.0,
+"t": "Grown Ups",
+"y": 2010
+},
+"Hail, Caesar!|2016|2021-05-10": {
+"d": "2021-05-10",
+"r": 4.0,
+"t": "Hail, Caesar!",
+"y": 2016
+},
+"Hairspray|2007|2020-09-28": {
+"d": "2020-09-28",
+"r": 3.0,
+"t": "Hairspray",
+"y": 2007
+},
+"Halloween|1978|2021-10-18": {
+"d": "2021-10-18",
+"r": 2.5,
+"t": "Halloween",
+"y": 1978
+},
+"Hamilton|2020|2020-07-03": {
+"d": "2020-07-03",
+"r": 5.0,
+"t": "Hamilton",
+"y": 2020
+},
+"Hamilton|2020|2020-11-26": {
+"d": "2020-11-26",
+"r": 5.0,
+"t": "Hamilton",
+"y": 2020
+},
+"Happiness|1998|2021-05-25": {
+"d": "2021-05-25",
+"r": 4.5,
+"t": "Happiness",
+"y": 1998
+},
+"Happy Gilmore 2|2025|2025-08-02": {
+"d": "2025-08-02",
+"r": 1.5,
+"t": "Happy Gilmore 2",
+"y": 2025
+},
+"Hard Eight|1996|2020-11-28": {
+"d": "2020-11-28",
+"r": 3.0,
+"t": "Hard Eight",
+"y": 1996
+},
+"Harold & Kumar Escape from Guantanamo Bay|2008|2021-05-14": {
+"d": "2021-05-14",
+"r": 3.0,
+"t": "Harold & Kumar Escape from Guantanamo Bay",
+"y": 2008
+},
+"Harold and Maude|1971|2020-09-18": {
+"d": "2020-09-18",
+"r": 3.5,
+"t": "Harold and Maude",
+"y": 1971
+},
+"Harry Potter 20th Anniversary: Return to Hogwarts|2022|2022-01-03": {
+"d": "2022-01-03",
+"r": 3.5,
+"t": "Harry Potter 20th Anniversary: Return to Hogwarts",
+"y": 2022
+},
+"Harry Potter and the Goblet of Fire|2005|2025-06-26": {
+"d": "2025-06-26",
+"r": 3.5,
+"t": "Harry Potter and the Goblet of Fire",
+"y": 2005
+},
+"Harry Potter and the Order of the Phoenix|2007|2025-06-27": {
+"d": "2025-06-27",
+"r": 3.5,
+"t": "Harry Potter and the Order of the Phoenix",
+"y": 2007
+},
+"Harry Potter and the Prisoner of Azkaban|2004|2021-12-13": {
+"d": "2021-12-13",
+"r": 3.5,
+"t": "Harry Potter and the Prisoner of Azkaban",
+"y": 2004
+},
+"Haunted Mansion|2023|2023-10-30": {
+"d": "2023-10-30",
+"r": 2.0,
+"t": "Haunted Mansion",
+"y": 2023
+},
+"Heartworn Highways|1976|2021-11-15": {
+"d": "2021-11-15",
+"r": 4.0,
+"t": "Heartworn Highways",
+"y": 1976
+},
+"Heathers|1989|2020-09-12": {
+"d": "2020-09-12",
+"r": 3.5,
+"t": "Heathers",
+"y": 1989
+},
+"Heat|1995|2021-03-20": {
+"d": "2021-03-20",
+"r": 3.5,
+"t": "Heat",
+"y": 1995
+},
+"Hercules|1997|2026-02-07": {
+"d": "2026-02-07",
+"r": 4.5,
+"t": "Hercules",
+"y": 1997
+},
+"Hereditary|2018|2020-08-06": {
+"d": "2020-08-06",
+"r": 1.5,
+"t": "Hereditary",
+"y": 2018
+},
+"Her|2013|2020-07-13": {
+"d": "2020-07-13",
+"r": 2.0,
+"t": "Her",
+"y": 2013
+},
+"High Noon|1952|2022-03-03": {
+"d": "2022-03-03",
+"r": 2.5,
+"t": "High Noon",
+"y": 1952
+},
+"High and Low|1963|2021-03-11": {
+"d": "2021-03-11",
+"r": 3.5,
+"t": "High and Low",
+"y": 1963
+},
+"Hit Man|2023|2024-06-08": {
+"d": "2024-06-08",
+"r": 3.0,
+"t": "Hit Man",
+"y": 2023
+},
+"Holes|2003|2020-04-25": {
+"d": "2020-04-25",
+"r": 3.0,
+"t": "Holes",
+"y": 2003
+},
+"Home Alone 2: Lost in New York|1992|2020-03-28": {
+"d": "2020-03-28",
+"r": 3.5,
+"t": "Home Alone 2: Lost in New York",
+"y": 1992
+},
+"Honey Boy|2019|2020-10-21": {
+"d": "2020-10-21",
+"r": 3.5,
+"t": "Honey Boy",
+"y": 2019
+},
+"Hoppers|2026|2026-03-07": {
+"d": "2026-03-07",
+"r": 4.0,
+"t": "Hoppers",
+"y": 2026
+},
+"Hoppers|2026|2026-06-26": {
+"d": "2026-06-26",
+"r": 4.0,
+"t": "Hoppers",
+"y": 2026
+},
+"Host|2020|2021-04-02": {
+"d": "2021-04-02",
+"r": 3.0,
+"t": "Host",
+"y": 2020
+},
+"Hot Fuzz|2007|2021-02-27": {
+"d": "2021-02-27",
+"r": 4.0,
+"t": "Hot Fuzz",
+"y": 2007
+},
+"How to Lose a Guy in 10 Days|2003|2022-12-19": {
+"d": "2022-12-19",
+"r": 3.0,
+"t": "How to Lose a Guy in 10 Days",
+"y": 2003
+},
+"Howard|2018|2020-08-07": {
+"d": "2020-08-07",
+"r": 2.0,
+"t": "Howard",
+"y": 2018
+},
+"Hubie Halloween|2020|2020-10-08": {
+"d": "2020-10-08",
+"r": 3.5,
+"t": "Hubie Halloween",
+"y": 2020
+},
+"Human Nature|2001|2021-12-23": {
+"d": "2021-12-23",
+"r": 2.5,
+"t": "Human Nature",
+"y": 2001
+},
+"I Saw the TV Glow|2024|2024-06-15": {
+"d": "2024-06-15",
+"r": 3.5,
+"t": "I Saw the TV Glow",
+"y": 2024
+},
+"I Want Your Sex|2026|2026-08-04": {
+"d": "2026-08-04",
+"r": 3.5,
+"t": "I Want Your Sex",
+"y": 2026
+},
+"I'm Gonna Git You Sucka|1988|2021-06-19": {
+"d": "2021-06-19",
+"r": 3.5,
+"t": "I'm Gonna Git You Sucka",
+"y": 1988
+},
+"I'm Thinking of Ending Things|2020|2021-03-15": {
+"d": "2021-03-15",
+"r": 4.5,
+"t": "I'm Thinking of Ending Things",
+"y": 2020
+},
+"I, Tonya|2017|2021-12-21": {
+"d": "2021-12-21",
+"r": 3.5,
+"t": "I, Tonya",
+"y": 2017
+},
+"Idiocracy|2006|2020-09-11": {
+"d": "2020-09-11",
+"r": 2.0,
+"t": "Idiocracy",
+"y": 2006
+},
+"If Beale Street Could Talk|2018|2021-03-23": {
+"d": "2021-03-23",
+"r": 3.5,
+"t": "If Beale Street Could Talk",
+"y": 2018
+},
+"Impractical Jokers: The Movie|2020|2020-09-04": {
+"d": "2020-09-04",
+"r": 3.0,
+"t": "Impractical Jokers: The Movie",
+"y": 2020
+},
+"In Bruges|2008|2021-12-24": {
+"d": "2021-12-24",
+"r": 4.0,
+"t": "In Bruges",
+"y": 2008
+},
+"Incendies|2010|2021-02-09": {
+"d": "2021-02-09",
+"r": 4.5,
+"t": "Incendies",
+"y": 2010
+},
+"Inception|2010|2020-08-05": {
+"d": "2020-08-05",
+"r": 4.5,
+"t": "Inception",
+"y": 2010
+},
+"Incredibles 2|2018|2020-06-13": {
+"d": "2020-06-13",
+"r": 3.0,
+"t": "Incredibles 2",
+"y": 2018
+},
+"Indiana Jones and the Dial of Destiny|2023|2023-07-15": {
+"d": "2023-07-15",
+"r": 3.0,
+"t": "Indiana Jones and the Dial of Destiny",
+"y": 2023
+},
+"Indiana Jones and the Temple of Doom|1984|2020-03-25": {
+"d": "2020-03-25",
+"r": 3.5,
+"t": "Indiana Jones and the Temple of Doom",
+"y": 1984
+},
+"Inglourious Basterds|2009|2020-08-15": {
+"d": "2020-08-15",
+"r": 4.5,
+"t": "Inglourious Basterds",
+"y": 2009
+},
+"Inglourious Basterds|2009|2021-04-04": {
+"d": "2021-04-04",
+"r": 4.5,
+"t": "Inglourious Basterds",
+"y": 2009
+},
+"Inglourious Basterds|2009|2021-05-28": {
+"d": "2021-05-28",
+"r": 4.5,
+"t": "Inglourious Basterds",
+"y": 2009
+},
+"Inglourious Basterds|2009|2026-09-18": {
+"d": "2026-09-18",
+"r": 4.5,
+"t": "Inglourious Basterds",
+"y": 2009
+},
+"Inherent Vice|2014|2021-01-02": {
+"d": "2021-01-02",
+"r": 3.0,
+"t": "Inherent Vice",
+"y": 2014
+},
+"Inland Empire|2006|2021-12-22": {
+"d": "2021-12-22",
+"r": 4.0,
+"t": "Inland Empire",
+"y": 2006
+},
+"Inside Llewyn Davis|2013|2020-12-02": {
+"d": "2020-12-02",
+"r": 4.5,
+"t": "Inside Llewyn Davis",
+"y": 2013
+},
+"Inside Llewyn Davis|2013|2026-06-28": {
+"d": "2026-06-28",
+"r": 4.5,
+"t": "Inside Llewyn Davis",
+"y": 2013
+},
+"Inside Man|2006|2022-01-08": {
+"d": "2022-01-08",
+"r": 4.0,
+"t": "Inside Man",
+"y": 2006
+},
+"Inside Out 2|2024|2024-06-15": {
+"d": "2024-06-15",
+"r": 3.5,
+"t": "Inside Out 2",
+"y": 2024
+},
+"Inside Out|2015|2020-05-31": {
+"d": "2020-05-31",
+"r": 3.5,
+"t": "Inside Out",
+"y": 2015
+},
+"Inside the Mind of a Dog|2024|2024-12-18": {
+"d": "2024-12-18",
+"r": 2.0,
+"t": "Inside the Mind of a Dog",
+"y": 2024
+},
+"Insomnia|2002|2021-01-23": {
+"d": "2021-01-23",
+"r": 4.0,
+"t": "Insomnia",
+"y": 2002
+},
+"Interstellar|2014|2020-08-10": {
+"d": "2020-08-10",
+"r": 4.0,
+"t": "Interstellar",
+"y": 2014
+},
+"Interstellar|2014|2026-07-25": {
+"d": "2026-07-25",
+"r": 4.0,
+"t": "Interstellar",
+"y": 2014
+},
+"Into the Wild|2007|2021-05-23": {
+"d": "2021-05-23",
+"r": 3.5,
+"t": "Into the Wild",
+"y": 2007
+},
+"Intolerable Cruelty|2003|2021-12-23": {
+"d": "2021-12-23",
+"r": 4.0,
+"t": "Intolerable Cruelty",
+"y": 2003
+},
+"Intolerable Cruelty|2003|2026-05-01": {
+"d": "2026-05-01",
+"r": 4.0,
+"t": "Intolerable Cruelty",
+"y": 2003
+},
+"Irreversible|2002|2022-01-07": {
+"d": "2022-01-07",
+"r": 4.5,
+"t": "Irreversible",
+"y": 2002
+},
+"Irreversible|2002|2022-09-23": {
+"d": "2022-09-23",
+"r": 4.5,
+"t": "Irreversible",
+"y": 2002
+},
+"Isle of Dogs|2018|2020-09-10": {
+"d": "2020-09-10",
+"r": 3.0,
+"t": "Isle of Dogs",
+"y": 2018
+},
+"It Happened One Night|1934|2020-12-03": {
+"d": "2020-12-03",
+"r": 4.0,
+"t": "It Happened One Night",
+"y": 1934
+},
+"It's Always Fair Weather|1955|2022-03-16": {
+"d": "2022-03-16",
+"r": 4.0,
+"t": "It's Always Fair Weather",
+"y": 1955
+},
+"It's Such a Beautiful Day|2012|2020-07-17": {
+"d": "2020-07-17",
+"r": 4.5,
+"t": "It's Such a Beautiful Day",
+"y": 2012
+},
+"It's Such a Beautiful Day|2012|2021-01-08": {
+"d": "2021-01-08",
+"r": 4.5,
+"t": "It's Such a Beautiful Day",
+"y": 2012
+},
+"It's Such a Beautiful Day|2012|2021-01-23": {
+"d": "2021-01-23",
+"r": 4.5,
+"t": "It's Such a Beautiful Day",
+"y": 2012
+},
+"It's Such a Beautiful Day|2012|2022-01-29": {
+"d": "2022-01-29",
+"r": 4.5,
+"t": "It's Such a Beautiful Day",
+"y": 2012
+},
+"It's Such a Beautiful Day|2012|2024-12-16": {
+"d": "2024-12-16",
+"r": 4.5,
+"t": "It's Such a Beautiful Day",
+"y": 2012
+},
+"It's a Wonderful Life|1946|2020-12-19": {
+"d": "2020-12-19",
+"r": 4.5,
+"t": "It's a Wonderful Life",
+"y": 1946
+},
+"It's a Wonderful Life|1946|2025-12-28": {
+"d": "2025-12-28",
+"r": 4.5,
+"t": "It's a Wonderful Life",
+"y": 1946
+},
+"It's the Great Pumpkin, Charlie Brown|1966|2021-10-31": {
+"d": "2021-10-31",
+"r": null,
+"t": "It's the Great Pumpkin, Charlie Brown",
+"y": 1966
+},
+"It|2017|2020-10-31": {
+"d": "2020-10-31",
+"r": 2.5,
+"t": "It",
+"y": 2017
+},
+"Jackie Brown|1997|2020-09-25": {
+"d": "2020-09-25",
+"r": 3.0,
+"t": "Jackie Brown",
+"y": 1997
+},
+"James and the Giant Peach|1996|2020-03-19": {
+"d": "2020-03-19",
+"r": 3.5,
+"t": "James and the Giant Peach",
+"y": 1996
+},
+"Jaws|1975|2020-10-17": {
+"d": "2020-10-17",
+"r": 4.0,
+"t": "Jaws",
+"y": 1975
+},
+"Jennifer's Body|2009|2024-10-19": {
+"d": "2024-10-19",
+"r": 3.5,
+"t": "Jennifer's Body",
+"y": 2009
+},
+"Jerry Maguire|1996|2020-10-18": {
+"d": "2020-10-18",
+"r": 3.0,
+"t": "Jerry Maguire",
+"y": 1996
+},
+"John Candy: I Like Me|2025|2025-11-28": {
+"d": "2025-11-28",
+"r": 4.0,
+"t": "John Candy: I Like Me",
+"y": 2025
+},
+"John Mulaney & The Sack Lunch Bunch|2019|2021-04-15": {
+"d": "2021-04-15",
+"r": 3.0,
+"t": "John Mulaney & The Sack Lunch Bunch",
+"y": 2019
+},
+"John Mulaney: Baby J|2023|2023-04-29": {
+"d": "2023-04-29",
+"r": 3.5,
+"t": "John Mulaney: Baby J",
+"y": 2023
+},
+"Jojo Rabbit|2019|2020-09-18": {
+"d": "2020-09-18",
+"r": 3.5,
+"t": "Jojo Rabbit",
+"y": 2019
+},
+"Joker: Folie à Deux|2024|2024-10-08": {
+"d": "2024-10-08",
+"r": 3.0,
+"t": "Joker: Folie à Deux",
+"y": 2024
+},
+"Joker|2019|2020-03-30": {
+"d": "2020-03-30",
+"r": 4.0,
+"t": "Joker",
+"y": 2019
+},
+"Joker|2019|2020-12-05": {
+"d": "2020-12-05",
+"r": 4.0,
+"t": "Joker",
+"y": 2019
+},
+"Joker|2019|2024-10-05": {
+"d": "2024-10-05",
+"r": 4.0,
+"t": "Joker",
+"y": 2019
+},
+"Joker|2019|2024-10-06": {
+"d": "2024-10-06",
+"r": 4.0,
+"t": "Joker",
+"y": 2019
+},
+"Journeys with George|2002|2021-05-27": {
+"d": "2021-05-27",
+"r": 2.0,
+"t": "Journeys with George",
+"y": 2002
+},
+"Joy Ride|2023|2023-11-24": {
+"d": "2023-11-24",
+"r": 3.0,
+"t": "Joy Ride",
+"y": 2023
+},
+"Judas and the Black Messiah|2021|2021-03-29": {
+"d": "2021-03-29",
+"r": 4.5,
+"t": "Judas and the Black Messiah",
+"y": 2021
+},
+"Juno|2007|2020-06-18": {
+"d": "2020-06-18",
+"r": 4.0,
+"t": "Juno",
+"y": 2007
+},
+"Jurassic Park|1993|2020-11-29": {
+"d": "2020-11-29",
+"r": 3.5,
+"t": "Jurassic Park",
+"y": 1993
+},
+"Juror #2|2024|2024-12-23": {
+"d": "2024-12-23",
+"r": 3.0,
+"t": "Juror #2",
+"y": 2024
+},
+"Just Eat It: A Food Waste Story|2014|2020-09-09": {
+"d": "2020-09-09",
+"r": 2.0,
+"t": "Just Eat It: A Food Waste Story",
+"y": 2014
+},
+"Kajillionaire|2020|2021-06-01": {
+"d": "2021-06-01",
+"r": 5.0,
+"t": "Kajillionaire",
+"y": 2020
+},
+"Kajillionaire|2020|2022-04-28": {
+"d": "2022-04-28",
+"r": 5.0,
+"t": "Kajillionaire",
+"y": 2020
+},
+"Kiki's Delivery Service|1989|2020-11-14": {
+"d": "2020-11-14",
+"r": 3.0,
+"t": "Kiki's Delivery Service",
+"y": 1989
+},
+"Kill Bill: Vol. 1|2003|2020-08-05": {
+"d": "2020-08-05",
+"r": 4.0,
+"t": "Kill Bill: Vol. 1",
+"y": 2003
+},
+"Kill Bill: Vol. 1|2003|2020-09-14": {
+"d": "2020-09-14",
+"r": 4.0,
+"t": "Kill Bill: Vol. 1",
+"y": 2003
+},
+"Kill Bill: Vol. 1|2003|2022-12-13": {
+"d": "2022-12-13",
+"r": 4.0,
+"t": "Kill Bill: Vol. 1",
+"y": 2003
+},
+"Kill Bill: Vol. 1|2003|2025-09-05": {
+"d": "2025-09-05",
+"r": 4.0,
+"t": "Kill Bill: Vol. 1",
+"y": 2003
+},
+"Kill Bill: Vol. 2|2004|2020-08-24": {
+"d": "2020-08-24",
+"r": 4.0,
+"t": "Kill Bill: Vol. 2",
+"y": 2004
+},
+"Kill Bill: Vol. 2|2004|2020-09-15": {
+"d": "2020-09-15",
+"r": 4.0,
+"t": "Kill Bill: Vol. 2",
+"y": 2004
+},
+"Kill Bill: Vol. 2|2004|2021-11-09": {
+"d": "2021-11-09",
+"r": 4.0,
+"t": "Kill Bill: Vol. 2",
+"y": 2004
+},
+"Killer's Kiss|1955|2020-10-28": {
+"d": "2020-10-28",
+"r": 3.0,
+"t": "Killer's Kiss",
+"y": 1955
+},
+"Killers of the Flower Moon|2023|2023-10-24": {
+"d": "2023-10-24",
+"r": 4.0,
+"t": "Killers of the Flower Moon",
+"y": 2023
+},
+"Kinds of Kindness|2024|2024-06-30": {
+"d": "2024-06-30",
+"r": 3.5,
+"t": "Kinds of Kindness",
+"y": 2024
+},
+"Kiss Kiss Bang Bang|2005|2025-11-11": {
+"d": "2025-11-11",
+"r": 3.5,
+"t": "Kiss Kiss Bang Bang",
+"y": 2005
+},
+"Klaus|2019|2020-12-18": {
+"d": "2020-12-18",
+"r": 3.5,
+"t": "Klaus",
+"y": 2019
+},
+"Knives Out|2019|2020-07-26": {
+"d": "2020-07-26",
+"r": 4.5,
+"t": "Knives Out",
+"y": 2019
+},
+"Knives Out|2019|2021-07-09": {
+"d": "2021-07-09",
+"r": 4.5,
+"t": "Knives Out",
+"y": 2019
+},
+"Kubrick Remembered|2014|2020-11-19": {
+"d": "2020-11-19",
+"r": 3.5,
+"t": "Kubrick Remembered",
+"y": 2014
+},
+"LEGO Star Wars Holiday Special|2020|2021-12-05": {
+"d": "2021-12-05",
+"r": 3.0,
+"t": "LEGO Star Wars Holiday Special",
+"y": 2020
+},
+"La Haine|1995|2020-12-24": {
+"d": "2020-12-24",
+"r": 4.0,
+"t": "La Haine",
+"y": 1995
+},
+"La La Land|2016|2020-09-08": {
+"d": "2020-09-08",
+"r": 4.5,
+"t": "La La Land",
+"y": 2016
+},
+"La La Land|2016|2022-01-23": {
+"d": "2022-01-23",
+"r": 4.5,
+"t": "La La Land",
+"y": 2016
+},
+"Lady Bird|2017|2020-08-08": {
+"d": "2020-08-08",
+"r": 4.0,
+"t": "Lady Bird",
+"y": 2017
+},
+"Lady Vengeance|2005|2021-05-03": {
+"d": "2021-05-03",
+"r": 3.5,
+"t": "Lady Vengeance",
+"y": 2005
+},
+"Legends of the Fall|1994|2023-07-09": {
+"d": "2023-07-09",
+"r": 2.0,
+"t": "Legends of the Fall",
+"y": 1994
+},
+"Lemonade Mouth|2011|2020-09-05": {
+"d": "2020-09-05",
+"r": 0.5,
+"t": "Lemonade Mouth",
+"y": 2011
+},
+"Leo|2023|2023-11-24": {
+"d": "2023-11-24",
+"r": 3.0,
+"t": "Leo",
+"y": 2023
+},
+"Lethal Weapon 2|1989|2023-12-17": {
+"d": "2023-12-17",
+"r": 2.5,
+"t": "Lethal Weapon 2",
+"y": 1989
+},
+"Lethal Weapon|1987|2020-08-30": {
+"d": "2020-08-30",
+"r": 2.5,
+"t": "Lethal Weapon",
+"y": 1987
+},
+"Licorice Pizza|2021|2021-11-27": {
+"d": "2021-11-27",
+"r": 4.0,
+"t": "Licorice Pizza",
+"y": 2021
+},
+"Licorice Pizza|2021|2024-03-11": {
+"d": "2024-03-11",
+"r": 4.0,
+"t": "Licorice Pizza",
+"y": 2021
+},
+"Life During Wartime|2009|2023-12-28": {
+"d": "2023-12-28",
+"r": 2.0,
+"t": "Life During Wartime",
+"y": 2009
+},
+"Life Is Beautiful|1997|2021-01-21": {
+"d": "2021-01-21",
+"r": 4.5,
+"t": "Life Is Beautiful",
+"y": 1997
+},
+"Life Is Beautiful|1997|2026-10-16": {
+"d": "2026-10-16",
+"r": 4.5,
+"t": "Life Is Beautiful",
+"y": 1997
+},
+"Lights Out|2016|2020-09-05": {
+"d": "2020-09-05",
+"r": 2.5,
+"t": "Lights Out",
+"y": 2016
+},
+"Lightyear|2022|2022-07-30": {
+"d": "2022-07-30",
+"r": 2.0,
+"t": "Lightyear",
+"y": 2022
+},
+"Lilo & Stitch|2002|2020-03-17": {
+"d": "2020-03-17",
+"r": 3.5,
+"t": "Lilo & Stitch",
+"y": 2002
+},
+"Little Miss Sunshine|2006|2020-12-14": {
+"d": "2020-12-14",
+"r": 3.5,
+"t": "Little Miss Sunshine",
+"y": 2006
+},
+"Little Shop of Horrors|1986|2020-09-08": {
+"d": "2020-09-08",
+"r": 4.0,
+"t": "Little Shop of Horrors",
+"y": 1986
+},
+"Little Shop of Horrors|1986|2020-10-01": {
+"d": "2020-10-01",
+"r": 4.0,
+"t": "Little Shop of Horrors",
+"y": 1986
+},
+"Little Shop of Horrors|1986|2024-04-11": {
+"d": "2024-04-11",
+"r": 4.0,
+"t": "Little Shop of Horrors",
+"y": 1986
+},
+"Little Women|2019|2020-12-13": {
+"d": "2020-12-13",
+"r": 3.5,
+"t": "Little Women",
+"y": 2019
+},
+"Lolita|1962|2020-10-21": {
+"d": "2020-10-21",
+"r": 4.0,
+"t": "Lolita",
+"y": 1962
+},
+"Lonesome|1928|2022-02-07": {
+"d": "2022-02-07",
+"r": 3.5,
+"t": "Lonesome",
+"y": 1928
+},
+"Long Shot|2017|2024-05-18": {
+"d": "2024-05-18",
+"r": 3.5,
+"t": "Long Shot",
+"y": 2017
+},
+"Loqueesha|2019|2021-07-21": {
+"d": "2021-07-21",
+"r": 0.5,
+"t": "Loqueesha",
+"y": 2019
+},
+"Lost Highway|1997|2021-05-12": {
+"d": "2021-05-12",
+"r": 4.0,
+"t": "Lost Highway",
+"y": 1997
+},
+"Lost Highway|1997|2026-01-17": {
+"d": "2026-01-17",
+"r": 4.0,
+"t": "Lost Highway",
+"y": 1997
+},
+"Lost in Translation|2003|2020-08-07": {
+"d": "2020-08-07",
+"r": 4.0,
+"t": "Lost in Translation",
+"y": 2003
+},
+"Love Actually|2003|2023-10-06": {
+"d": "2023-10-06",
+"r": 3.5,
+"t": "Love Actually",
+"y": 2003
+},
+"Love and Cameras in America|2009|2026-11-22": {
+"d": "2026-11-22",
+"r": 3.5,
+"t": "Love and Cameras in America",
+"y": 2009
+},
+"Luca|2021|2021-06-18": {
+"d": "2021-06-18",
+"r": 3.0,
+"t": "Luca",
+"y": 2021
+},
+"Lynch/Oz|2022|2023-05-30": {
+"d": "2023-05-30",
+"r": 4.0,
+"t": "Lynch/Oz",
+"y": 2022
+},
+"Léon: The Professional|1994|2020-09-11": {
+"d": "2020-09-11",
+"r": 3.5,
+"t": "Léon: The Professional",
+"y": 1994
+},
+"M*A*S*H|1970|2021-02-12": {
+"d": "2021-02-12",
+"r": 3.0,
+"t": "M*A*S*H",
+"y": 1970
+},
+"ME|2024|2024-12-15": {
+"d": "2024-12-15",
+"r": null,
+"t": "ME",
+"y": 2024
+},
+"Madagascar: Escape 2 Africa|2008|2021-10-22": {
+"d": "2021-10-22",
+"r": 3.0,
+"t": "Madagascar: Escape 2 Africa",
+"y": 2008
+},
+"Magnolia|1999|2020-11-16": {
+"d": "2020-11-16",
+"r": 4.5,
+"t": "Magnolia",
+"y": 1999
+},
+"Magnolia|1999|2020-12-25": {
+"d": "2020-12-25",
+"r": 4.5,
+"t": "Magnolia",
+"y": 1999
+},
+"Magnolia|1999|2022-11-18": {
+"d": "2022-11-18",
+"r": 4.5,
+"t": "Magnolia",
+"y": 1999
+},
+"Magnolia|1999|2024-05-31": {
+"d": "2024-05-31",
+"r": 4.5,
+"t": "Magnolia",
+"y": 1999
+},
+"Major League|1989|2021-02-28": {
+"d": "2021-02-28",
+"r": 3.5,
+"t": "Major League",
+"y": 1989
+},
+"Mamma Mia!|2008|2020-12-16": {
+"d": "2020-12-16",
+"r": 3.0,
+"t": "Mamma Mia!",
+"y": 2008
+},
+"Man on the Moon|1999|2020-11-16": {
+"d": "2020-11-16",
+"r": 3.5,
+"t": "Man on the Moon",
+"y": 1999
+},
+"Manchester by the Sea|2016|2020-11-05": {
+"d": "2020-11-05",
+"r": 3.5,
+"t": "Manchester by the Sea",
+"y": 2016
+},
+"Mank|2020|2020-12-04": {
+"d": "2020-12-04",
+"r": 3.5,
+"t": "Mank",
+"y": 2020
+},
+"Marcel the Shell with Shoes On|2021|2022-10-06": {
+"d": "2022-10-06",
+"r": 3.5,
+"t": "Marcel the Shell with Shoes On",
+"y": 2021
+},
+"Marriage Story|2019|2020-09-11": {
+"d": "2020-09-11",
+"r": 4.0,
+"t": "Marriage Story",
+"y": 2019
+},
+"Marty Supreme|2025|2026-01-03": {
+"d": "2026-01-03",
+"r": 4.0,
+"t": "Marty Supreme",
+"y": 2025
+},
+"Marty, Life Is Short|2026|2026-05-17": {
+"d": "2026-05-17",
+"r": 4.0,
+"t": "Marty, Life Is Short",
+"y": 2026
+},
+"Mask|1985|2020-05-02": {
+"d": "2020-05-02",
+"r": 3.5,
+"t": "Mask",
+"y": 1985
+},
+"Materialists|2025|2025-06-18": {
+"d": "2025-06-18",
+"r": 4.0,
+"t": "Materialists",
+"y": 2025
+},
+"Matilda|1996|2021-04-07": {
+"d": "2021-04-07",
+"r": 3.0,
+"t": "Matilda",
+"y": 1996
+},
+"May December|2023|2023-12-02": {
+"d": "2023-12-02",
+"r": 4.5,
+"t": "May December",
+"y": 2023
+},
+"McCabe & Mrs. Miller|1971|2021-04-13": {
+"d": "2021-04-13",
+"r": 4.0,
+"t": "McCabe & Mrs. Miller",
+"y": 1971
+},
+"Me and You and Everyone We Know|2005|2022-01-16": {
+"d": "2022-01-16",
+"r": 4.0,
+"t": "Me and You and Everyone We Know",
+"y": 2005
+},
+"Me and You and Everyone We Know|2005|2025-05-22": {
+"d": "2025-05-22",
+"r": 4.0,
+"t": "Me and You and Everyone We Know",
+"y": 2005
+},
+"Me, Myself & Irene|2000|2026-12-11": {
+"d": "2026-12-11",
+"poster": "https://a.ltrbxd.com/resized/sm/upload/az/sw/1h/jc/zbPNk5nR6kgG4hvW8j1pwyjiYPY-0-600-0-900-crop.jpg?v=9e8e854329",
+"r": 2.0,
+"t": "Me, Myself & Irene",
+"y": 2000
+},
+"Mean Girls|2024|2024-03-02": {
+"d": "2024-03-02",
+"r": 2.0,
+"t": "Mean Girls",
+"y": 2024
+},
+"Meet the Parents|2000|2020-12-05": {
+"d": "2020-12-05",
+"r": 3.5,
+"t": "Meet the Parents",
+"y": 2000
+},
+"Meet the Robinsons|2007|2020-03-27": {
+"d": "2020-03-27",
+"r": 4.0,
+"t": "Meet the Robinsons",
+"y": 2007
+},
+"Meet the Robinsons|2007|2025-11-29": {
+"d": "2025-11-29",
+"r": 4.0,
+"t": "Meet the Robinsons",
+"y": 2007
+},
+"Memento|2000|2020-11-10": {
+"d": "2020-11-10",
+"r": 4.5,
+"t": "Memento",
+"y": 2000
+},
+"Memories of Murder|2003|2021-03-25": {
+"d": "2021-03-25",
+"r": 3.5,
+"t": "Memories of Murder",
+"y": 2003
+},
+"Memories of a Penitent Heart|2016|2021-10-25": {
+"d": "2021-10-25",
+"r": 3.5,
+"t": "Memories of a Penitent Heart",
+"y": 2016
+},
+"Men in Black|1997|2023-06-20": {
+"d": "2023-06-20",
+"r": 3.0,
+"t": "Men in Black",
+"y": 1997
+},
+"Mickey 17|2025|2025-03-25": {
+"d": "2025-03-25",
+"r": 4.0,
+"t": "Mickey 17",
+"y": 2025
+},
+"Midnight Cowboy|1969|2020-12-13": {
+"d": "2020-12-13",
+"r": 3.0,
+"t": "Midnight Cowboy",
+"y": 1969
+},
+"Midsommar|2019|2020-08-04": {
+"d": "2020-08-04",
+"r": 3.5,
+"t": "Midsommar",
+"y": 2019
+},
+"Mikey and Nicky|1976|2022-08-06": {
+"d": "2022-08-06",
+"r": 3.5,
+"t": "Mikey and Nicky",
+"y": 1976
+},
+"Miller's Crossing|1990|2020-12-18": {
+"d": "2020-12-18",
+"r": 3.5,
+"t": "Miller's Crossing",
+"y": 1990
+},
+"Million Dollar Baby|2004|2020-09-28": {
+"d": "2020-09-28",
+"r": 3.5,
+"t": "Million Dollar Baby",
+"y": 2004
+},
+"Minari|2020|2021-03-31": {
+"d": "2021-03-31",
+"r": 4.0,
+"t": "Minari",
+"y": 2020
+},
+"Minions & Monsters|2026|2026-08-16": {
+"d": "2026-08-16",
+"r": 3.0,
+"t": "Minions & Monsters",
+"y": 2026
+},
+"Minions: The Rise of Gru|2022|2023-05-13": {
+"d": "2023-05-13",
+"r": 3.0,
+"t": "Minions: The Rise of Gru",
+"y": 2022
+},
+"Misery|1990|2020-10-31": {
+"d": "2020-10-31",
+"r": 4.0,
+"t": "Misery",
+"y": 1990
+},
+"Mishima: A Life in Four Chapters|1985|2021-03-02": {
+"d": "2021-03-02",
+"r": 4.0,
+"t": "Mishima: A Life in Four Chapters",
+"y": 1985
+},
+"Mission: Impossible II|2000|2023-08-06": {
+"d": "2023-08-06",
+"r": 2.0,
+"t": "Mission: Impossible II",
+"y": 2000
+},
+"Mission: Impossible|1996|2023-08-05": {
+"d": "2023-08-05",
+"r": 3.5,
+"t": "Mission: Impossible",
+"y": 1996
+},
+"Moana|2016|2023-11-16": {
+"d": "2023-11-16",
+"r": 3.5,
+"t": "Moana",
+"y": 2016
+},
+"Modern Times|1936|2020-12-06": {
+"d": "2020-12-06",
+"r": 4.5,
+"t": "Modern Times",
+"y": 1936
+},
+"Mommie Dearest|1981|2020-12-27": {
+"d": "2020-12-27",
+"r": 3.0,
+"t": "Mommie Dearest",
+"y": 1981
+},
+"Mommy|2014|2020-12-06": {
+"d": "2020-12-06",
+"r": 2.5,
+"t": "Mommy",
+"y": 2014
+},
+"Moneyball|2011|2026-07-24": {
+"d": "2026-07-24",
+"r": 3.5,
+"t": "Moneyball",
+"y": 2011
+},
+"Monsters University|2013|2020-05-16": {
+"d": "2020-05-16",
+"r": 4.0,
+"t": "Monsters University",
+"y": 2013
+},
+"Monsters University|2013|2022-09-04": {
+"d": "2022-09-04",
+"r": 4.0,
+"t": "Monsters University",
+"y": 2013
+},
+"Monsters, Inc.|2001|2020-04-27": {
+"d": "2020-04-27",
+"r": 4.0,
+"t": "Monsters, Inc.",
+"y": 2001
+},
+"Moonlight|2016|2020-11-19": {
+"d": "2020-11-19",
+"r": 3.5,
+"t": "Moonlight",
+"y": 2016
+},
+"Moonrise Kingdom|2012|2020-09-01": {
+"d": "2020-09-01",
+"r": 4.0,
+"t": "Moonrise Kingdom",
+"y": 2012
+},
+"Moonstruck|1987|2022-04-19": {
+"d": "2022-04-19",
+"r": 3.5,
+"t": "Moonstruck",
+"y": 1987
+},
+"Mulholland Drive|2001|2021-01-01": {
+"d": "2021-01-01",
+"r": 5.0,
+"t": "Mulholland Drive",
+"y": 2001
+},
+"Mulholland Drive|2001|2021-01-26": {
+"d": "2021-01-26",
+"r": 5.0,
+"t": "Mulholland Drive",
+"y": 2001
+},
+"Mulholland Drive|2001|2022-12-04": {
+"d": "2022-12-04",
+"r": 5.0,
+"t": "Mulholland Drive",
+"y": 2001
+},
+"Mulholland Drive|2001|2024-12-01": {
+"d": "2024-12-01",
+"r": 5.0,
+"t": "Mulholland Drive",
+"y": 2001
+},
+"Muppets Haunted Mansion|2021|2026-06-13": {
+"d": "2026-06-13",
+"r": 3.0,
+"t": "Muppets Haunted Mansion",
+"y": 2021
+},
+"Muppets Most Wanted|2014|2026-06-06": {
+"d": "2026-06-06",
+"r": 3.5,
+"t": "Muppets Most Wanted",
+"y": 2014
+},
+"My Cousin Vinny|1992|2021-03-20": {
+"d": "2021-03-20",
+"r": 3.5,
+"t": "My Cousin Vinny",
+"y": 1992
+},
+"My Life as a Zucchini|2016|2020-09-04": {
+"d": "2020-09-04",
+"r": 4.0,
+"t": "My Life as a Zucchini",
+"y": 2016
+},
+"My Neighbor Totoro|1988|2020-08-19": {
+"d": "2020-08-19",
+"r": 4.5,
+"t": "My Neighbor Totoro",
+"y": 1988
+},
+"My Own Private Idaho|1991|2020-12-11": {
+"d": "2020-12-11",
+"r": 3.5,
+"t": "My Own Private Idaho",
+"y": 1991
+},
+"My Suicide|2009|2020-09-03": {
+"d": "2020-09-03",
+"r": 3.5,
+"t": "My Suicide",
+"y": 2009
+},
+"Naked Gun 33⅓: The Final Insult|1994|2021-01-29": {
+"d": "2021-01-29",
+"r": 3.5,
+"t": "Naked Gun 33⅓: The Final Insult",
+"y": 1994
+},
+"Nashville|1975|2020-11-30": {
+"d": "2020-11-30",
+"r": 5.0,
+"t": "Nashville",
+"y": 1975
+},
+"Nashville|1975|2020-12-31": {
+"d": "2020-12-31",
+"r": 5.0,
+"t": "Nashville",
+"y": 1975
+},
+"Nashville|1975|2021-04-09": {
+"d": "2021-04-09",
+"r": 5.0,
+"t": "Nashville",
+"y": 1975
+},
+"Nashville|1975|2022-06-08": {
+"d": "2022-06-08",
+"r": 5.0,
+"t": "Nashville",
+"y": 1975
+},
+"Nashville|1975|2023-12-10": {
+"d": "2023-12-10",
+"r": 5.0,
+"t": "Nashville",
+"y": 1975
+},
+"Nashville|1975|2026-04-26": {
+"d": "2026-04-26",
+"r": 5.0,
+"t": "Nashville",
+"y": 1975
+},
+"Nathan for You: Finding Frances|2017|2020-06-19": {
+"d": "2020-06-19",
+"r": 4.5,
+"t": "Nathan for You: Finding Frances",
+"y": 2017
+},
+"Nathan for You: Finding Frances|2017|2024-07-21": {
+"d": "2024-07-21",
+"r": 4.5,
+"t": "Nathan for You: Finding Frances",
+"y": 2017
+},
+"National Lampoon's Christmas Vacation|1989|2020-12-19": {
+"d": "2020-12-19",
+"r": 3.0,
+"t": "National Lampoon's Christmas Vacation",
+"y": 1989
+},
+"Natural Born Killers|1994|2021-12-19": {
+"d": "2021-12-19",
+"r": 3.0,
+"t": "Natural Born Killers",
+"y": 1994
+},
+"Nebraska|2013|2024-05-26": {
+"d": "2024-05-26",
+"r": 4.0,
+"t": "Nebraska",
+"y": 2013
+},
+"Network|1976|2020-11-18": {
+"d": "2020-11-18",
+"r": 3.5,
+"t": "Network",
+"y": 1976
+},
+"Night of the Living Dead|1968|2022-03-19": {
+"d": "2022-03-19",
+"r": 2.5,
+"t": "Night of the Living Dead",
+"y": 1968
+},
+"Nightcrawler|2014|2020-08-30": {
+"d": "2020-08-30",
+"r": 4.0,
+"t": "Nightcrawler",
+"y": 2014
+},
+"Nine to Five|1980|2021-02-07": {
+"d": "2021-02-07",
+"r": 3.5,
+"t": "Nine to Five",
+"y": 1980
+},
+"Nirvanna the Band the Show the Movie|2025|2026-04-12": {
+"d": "2026-04-12",
+"r": 3.5,
+"t": "Nirvanna the Band the Show the Movie",
+"y": 2025
+},
+"No Country for Old Men|2007|2020-09-13": {
+"d": "2020-09-13",
+"r": 4.0,
+"t": "No Country for Old Men",
+"y": 2007
+},
+"No Country for Old Men|2007|2023-07-14": {
+"d": "2023-07-14",
+"r": 4.0,
+"t": "No Country for Old Men",
+"y": 2007
+},
+"No Country for Old Men|2007|2026-03-29": {
+"d": "2026-03-29",
+"r": 4.0,
+"t": "No Country for Old Men",
+"y": 2007
+},
+"No Hard Feelings|2023|2023-11-19": {
+"d": "2023-11-19",
+"r": 3.5,
+"t": "No Hard Feelings",
+"y": 2023
+},
+"No Other Choice|2025|2026-01-24": {
+"d": "2026-01-24",
+"r": 4.0,
+"t": "No Other Choice",
+"y": 2025
+},
+"Nobody|2021|2021-04-18": {
+"d": "2021-04-18",
+"r": 3.5,
+"t": "Nobody",
+"y": 2021
+},
+"Nomadland|2020|2021-02-19": {
+"d": "2021-02-19",
+"r": 4.0,
+"t": "Nomadland",
+"y": 2020
+},
+"Nope|2022|2023-01-03": {
+"d": "2023-01-03",
+"r": 4.5,
+"t": "Nope",
+"y": 2022
+},
+"North by Northwest|1959|2020-10-22": {
+"d": "2020-10-22",
+"r": 3.0,
+"t": "North by Northwest",
+"y": 1959
+},
+"Not Another Teen Movie|2001|2020-07-10": {
+"d": "2020-07-10",
+"r": 3.5,
+"t": "Not Another Teen Movie",
+"y": 2001
+},
+"Not Another Teen Movie|2001|2021-09-08": {
+"d": "2021-09-08",
+"r": 3.5,
+"t": "Not Another Teen Movie",
+"y": 2001
+},
+"O Brother, Where Art Thou?|2000|2020-10-26": {
+"d": "2020-10-26",
+"r": 2.5,
+"t": "O Brother, Where Art Thou?",
+"y": 2000
+},
+"Obi-Wan Kenobi|2022|2022-06-22": {
+"d": "2022-06-22",
+"r": 3.5,
+"t": "Obi-Wan Kenobi",
+"y": 2022
+},
+"Obsession|2025|2026-07-12": {
+"d": "2026-07-12",
+"r": 3.0,
+"t": "Obsession",
+"y": 2025
+},
+"Ocean's Eleven|2001|2020-08-07": {
+"d": "2020-08-07",
+"r": 4.0,
+"t": "Ocean's Eleven",
+"y": 2001
+},
+"Ocean's Eleven|2001|2026-04-11": {
+"d": "2026-04-11",
+"r": 4.0,
+"t": "Ocean's Eleven",
+"y": 2001
+},
+"Ocean's Twelve|2004|2021-04-28": {
+"d": "2021-04-28",
+"r": 3.0,
+"t": "Ocean's Twelve",
+"y": 2004
+},
+"Office Space|1999|2024-11-22": {
+"d": "2024-11-22",
+"r": 3.0,
+"t": "Office Space",
+"y": 1999
+},
+"Oldboy|2003|2021-02-10": {
+"d": "2021-02-10",
+"r": 5.0,
+"t": "Oldboy",
+"y": 2003
+},
+"Oldboy|2003|2021-05-08": {
+"d": "2021-05-08",
+"r": 5.0,
+"t": "Oldboy",
+"y": 2003
+},
+"Oldboy|2003|2021-10-12": {
+"d": "2021-10-12",
+"r": 5.0,
+"t": "Oldboy",
+"y": 2003
+},
+"Oldboy|2003|2024-06-23": {
+"d": "2024-06-23",
+"r": 5.0,
+"t": "Oldboy",
+"y": 2003
+},
+"Oldboy|2013|2021-05-05": {
+"d": "2021-05-05",
+"r": 2.5,
+"t": "Oldboy",
+"y": 2013
+},
+"Om Shanti Om|2007|2021-12-03": {
+"d": "2021-12-03",
+"r": 3.5,
+"t": "Om Shanti Om",
+"y": 2007
+},
+"Once Upon a Time in the West|1968|2021-01-27": {
+"d": "2021-01-27",
+"r": 3.0,
+"t": "Once Upon a Time in the West",
+"y": 1968
+},
+"Once Upon a Time... in Hollywood|2019|2020-09-25": {
+"d": "2020-09-25",
+"r": 4.0,
+"t": "Once Upon a Time... in Hollywood",
+"y": 2019
+},
+"One Battle After Another|2025|2025-10-04": {
+"d": "2025-10-04",
+"r": 4.5,
+"t": "One Battle After Another",
+"y": 2025
+},
+"One Flew Over the Cuckoo's Nest|1975|2020-09-16": {
+"d": "2020-09-16",
+"r": 4.5,
+"t": "One Flew Over the Cuckoo's Nest",
+"y": 1975
+},
+"Onward|2020|2020-04-03": {
+"d": "2020-04-03",
+"r": 4.0,
+"t": "Onward",
+"y": 2020
+},
+"Onward|2020|2020-06-04": {
+"d": "2020-06-04",
+"r": 4.0,
+"t": "Onward",
+"y": 2020
+},
+"Onward|2020|2026-05-03": {
+"d": "2026-05-03",
+"r": 4.0,
+"t": "Onward",
+"y": 2020
+},
+"Oppenheimer|2023|2023-07-23": {
+"d": "2023-07-23",
+"r": 3.5,
+"t": "Oppenheimer",
+"y": 2023
+},
+"Palm Springs|2020|2020-07-11": {
+"d": "2020-07-11",
+"r": 4.0,
+"t": "Palm Springs",
+"y": 2020
+},
+"Palm Springs|2020|2026-06-20": {
+"d": "2026-06-20",
+"r": 4.0,
+"t": "Palm Springs",
+"y": 2020
+},
+"Panic Room|2002|2022-01-07": {
+"d": "2022-01-07",
+"r": 3.5,
+"t": "Panic Room",
+"y": 2002
+},
+"Paper Moon|1973|2023-01-19": {
+"d": "2023-01-19",
+"r": 4.5,
+"t": "Paper Moon",
+"y": 1973
+},
+"Paper Trail|2026|2026-11-12": {
+"d": "2026-11-12",
+"r": null,
+"t": "Paper Trail",
+"y": 2026
+},
+"Paranormal Activity|2007|2020-09-02": {
+"d": "2020-09-02",
+"r": 1.0,
+"t": "Paranormal Activity",
+"y": 2007
+},
+"Parasite|2019|2020-04-08": {
+"d": "2020-04-08",
+"r": 5.0,
+"t": "Parasite",
+"y": 2019
+},
+"Parasite|2019|2020-07-20": {
+"d": "2020-07-20",
+"r": 5.0,
+"t": "Parasite",
+"y": 2019
+},
+"Parasite|2019|2020-10-30": {
+"d": "2020-10-30",
+"r": 5.0,
+"t": "Parasite",
+"y": 2019
+},
+"Parasite|2019|2021-12-13": {
+"d": "2021-12-13",
+"r": 5.0,
+"t": "Parasite",
+"y": 2019
+},
+"Parasite|2019|2025-04-12": {
+"d": "2025-04-12",
+"r": 5.0,
+"t": "Parasite",
+"y": 2019
+},
+"Parenthood|1989|2020-08-23": {
+"d": "2020-08-23",
+"r": 3.0,
+"t": "Parenthood",
+"y": 1989
+},
+"Paris, Texas|1984|2020-12-12": {
+"d": "2020-12-12",
+"r": 4.5,
+"t": "Paris, Texas",
+"y": 1984
+},
+"Paris, Texas|1984|2024-02-24": {
+"d": "2024-02-24",
+"r": 4.5,
+"t": "Paris, Texas",
+"y": 1984
+},
+"Past Lives|2023|2023-11-21": {
+"d": "2023-11-21",
+"r": 4.5,
+"t": "Past Lives",
+"y": 2023
+},
+"Past Lives|2023|2024-01-10": {
+"d": "2024-01-10",
+"r": 4.5,
+"t": "Past Lives",
+"y": 2023
+},
+"Paths of Glory|1957|2020-09-30": {
+"d": "2020-09-30",
+"r": 4.5,
+"t": "Paths of Glory",
+"y": 1957
+},
+"Pee-wee as Himself|2025|2025-05-28": {
+"d": "2025-05-28",
+"r": 3.5,
+"t": "Pee-wee as Himself",
+"y": 2025
+},
+"Persona|1966|2021-01-22": {
+"d": "2021-01-22",
+"r": 2.0,
+"t": "Persona",
+"y": 1966
+},
+"Phantom Thread|2017|2020-12-07": {
+"d": "2020-12-07",
+"r": 4.0,
+"t": "Phantom Thread",
+"y": 2017
+},
+"Phantom of the Paradise|1974|2021-05-11": {
+"d": "2021-05-11",
+"r": 3.5,
+"t": "Phantom of the Paradise",
+"y": 1974
+},
+"Phineas and Ferb Christmas Vacation!|2009|2024-11-27": {
+"d": "2024-11-27",
+"r": null,
+"t": "Phineas and Ferb Christmas Vacation!",
+"y": 2009
+},
+"Phineas and Ferb the Movie: Candace Against the Universe|2020|2020-08-28": {
+"d": "2020-08-28",
+"r": 3.5,
+"t": "Phineas and Ferb the Movie: Candace Against the Universe",
+"y": 2020
+},
+"Phineas and Ferb: Star Wars|2014|2021-01-19": {
+"d": "2021-01-19",
+"r": 3.0,
+"t": "Phineas and Ferb: Star Wars",
+"y": 2014
+},
+"Pig|2021|2024-02-09": {
+"d": "2024-02-09",
+"r": 3.5,
+"t": "Pig",
+"y": 2021
+},
+"Ping Pong Playa|2007|2021-05-31": {
+"d": "2021-05-31",
+"r": 2.0,
+"t": "Ping Pong Playa",
+"y": 2007
+},
+"Pink Floyd: The Wall|1982|2022-01-10": {
+"d": "2022-01-10",
+"r": 4.0,
+"t": "Pink Floyd: The Wall",
+"y": 1982
+},
+"Planes, Trains and Automobiles|1987|2020-11-26": {
+"d": "2020-11-26",
+"r": 5.0,
+"t": "Planes, Trains and Automobiles",
+"y": 1987
+},
+"Planes, Trains and Automobiles|1987|2021-11-25": {
+"d": "2021-11-25",
+"r": 5.0,
+"t": "Planes, Trains and Automobiles",
+"y": 1987
+},
+"Planes, Trains and Automobiles|1987|2022-11-24": {
+"d": "2022-11-24",
+"r": 5.0,
+"t": "Planes, Trains and Automobiles",
+"y": 1987
+},
+"Planes, Trains and Automobiles|1987|2023-11-23": {
+"d": "2023-11-23",
+"r": 5.0,
+"t": "Planes, Trains and Automobiles",
+"y": 1987
+},
+"Planes, Trains and Automobiles|1987|2024-11-28": {
+"d": "2024-11-28",
+"r": 5.0,
+"t": "Planes, Trains and Automobiles",
+"y": 1987
+},
+"Planes, Trains and Automobiles|1987|2025-11-19": {
+"d": "2025-11-19",
+"r": 5.0,
+"t": "Planes, Trains and Automobiles",
+"y": 1987
+},
+"Planes, Trains and Automobiles|1987|2025-11-27": {
+"d": "2025-11-27",
+"r": 5.0,
+"t": "Planes, Trains and Automobiles",
+"y": 1987
+},
+"Planes, Trains and Automobiles|1987|2026-11-26": {
+"d": "2026-11-26",
+"poster": "https://a.ltrbxd.com/resized/film-poster/5/0/1/9/3/50193-planes-trains-and-automobiles-0-600-0-900-crop.jpg?v=f36141cb58",
+"r": 5.0,
+"t": "Planes, Trains and Automobiles",
+"y": 1987
+},
+"Plastic Paradise: The Great Pacific Garbage Patch|2013|2021-01-28": {
+"d": "2021-01-28",
+"r": 1.5,
+"t": "Plastic Paradise: The Great Pacific Garbage Patch",
+"y": 2013
+},
+"Please Don't Destroy: The Treasure of Foggy Mountain|2023|2023-11-22": {
+"d": "2023-11-22",
+"r": 3.0,
+"t": "Please Don't Destroy: The Treasure of Foggy Mountain",
+"y": 2023
+},
+"Point Break|1991|2020-06-28": {
+"d": "2020-06-28",
+"r": 3.5,
+"t": "Point Break",
+"y": 1991
+},
+"Poor Things|2023|2023-12-29": {
+"d": "2023-12-29",
+"r": 4.0,
+"t": "Poor Things",
+"y": 2023
+},
+"Popeye|1980|2023-12-20": {
+"d": "2023-12-20",
+"r": 3.0,
+"t": "Popeye",
+"y": 1980
+},
+"Popstar: Never Stop Never Stopping|2016|2021-03-03": {
+"d": "2021-03-03",
+"r": 3.5,
+"t": "Popstar: Never Stop Never Stopping",
+"y": 2016
+},
+"Porco Rosso|1992|2020-10-23": {
+"d": "2020-10-23",
+"r": 4.0,
+"t": "Porco Rosso",
+"y": 1992
+},
+"Pretty in Pink|1986|2020-08-16": {
+"d": "2020-08-16",
+"r": 1.5,
+"t": "Pretty in Pink",
+"y": 1986
+},
+"Pride & Prejudice|2005|2021-04-16": {
+"d": "2021-04-16",
+"r": 2.0,
+"t": "Pride & Prejudice",
+"y": 2005
+},
+"Primal Fear|1996|2020-07-06": {
+"d": "2020-07-06",
+"r": 3.0,
+"t": "Primal Fear",
+"y": 1996
+},
+"Primetime|2026|2026-09-25": {
+"d": "2026-09-25",
+"r": 3.0,
+"t": "Primetime",
+"y": 2026
+},
+"Princess Mononoke|1997|2020-09-24": {
+"d": "2020-09-24",
+"r": 2.5,
+"t": "Princess Mononoke",
+"y": 1997
+},
+"Priscilla|2023|2024-03-08": {
+"d": "2024-03-08",
+"r": 3.0,
+"t": "Priscilla",
+"y": 2023
+},
+"Prisoners|2013|2020-07-25": {
+"d": "2020-07-25",
+"r": 4.5,
+"t": "Prisoners",
+"y": 2013
+},
+"Problemista|2023|2024-06-29": {
+"d": "2024-06-29",
+"r": 5.0,
+"t": "Problemista",
+"y": 2023
+},
+"Project Hail Mary|2026|2026-04-10": {
+"d": "2026-04-10",
+"r": 4.0,
+"t": "Project Hail Mary",
+"y": 2026
+},
+"Project X|2012|2020-09-07": {
+"d": "2020-09-07",
+"r": 1.5,
+"t": "Project X",
+"y": 2012
+},
+"Promising Young Woman|2020|2021-03-28": {
+"d": "2021-03-28",
+"r": 4.0,
+"t": "Promising Young Woman",
+"y": 2020
+},
+"Promising Young Woman|2020|2021-06-22": {
+"d": "2021-06-22",
+"r": 4.0,
+"t": "Promising Young Woman",
+"y": 2020
+},
+"Promising Young Woman|2020|2024-11-09": {
+"d": "2024-11-09",
+"r": 4.0,
+"t": "Promising Young Woman",
+"y": 2020
+},
+"Psycho|1960|2020-08-31": {
+"d": "2020-08-31",
+"r": 4.0,
+"t": "Psycho",
+"y": 1960
+},
+"Pulp Fiction|1994|2020-09-02": {
+"d": "2020-09-02",
+"r": 3.5,
+"t": "Pulp Fiction",
+"y": 1994
+},
+"Punch-Drunk Love|2002|2020-11-09": {
+"d": "2020-11-09",
+"r": 4.5,
+"t": "Punch-Drunk Love",
+"y": 2002
+},
+"Punch-Drunk Love|2002|2022-02-19": {
+"d": "2022-02-19",
+"r": 4.5,
+"t": "Punch-Drunk Love",
+"y": 2002
+},
+"Puss in Boots: The Last Wish|2022|2023-01-13": {
+"d": "2023-01-13",
+"r": 3.5,
+"t": "Puss in Boots: The Last Wish",
+"y": 2022
+},
+"Quiet on Set: The Dark Side of Kids TV|2024|2024-05-26": {
+"d": "2024-05-26",
+"r": 3.0,
+"t": "Quiet on Set: The Dark Side of Kids TV",
+"y": 2024
+},
+"Quiz Lady|2023|2025-05-15": {
+"d": "2025-05-15",
+"r": 3.5,
+"t": "Quiz Lady",
+"y": 2023
+},
+"Raging Bull|1980|2020-10-12": {
+"d": "2020-10-12",
+"r": 3.0,
+"t": "Raging Bull",
+"y": 1980
+},
+"Raising Arizona|1987|2020-10-19": {
+"d": "2020-10-19",
+"r": 3.0,
+"t": "Raising Arizona",
+"y": 1987
+},
+"Rambo: First Blood Part II|1985|2020-06-04": {
+"d": "2020-06-04",
+"r": 3.5,
+"t": "Rambo: First Blood Part II",
+"y": 1985
+},
+"Ratatouille|2007|2020-04-30": {
+"d": "2020-04-30",
+"r": 4.0,
+"t": "Ratatouille",
+"y": 2007
+},
+"Ratcatcher|1999|2021-09-20": {
+"d": "2021-09-20",
+"r": 4.0,
+"t": "Ratcatcher",
+"y": 1999
+},
+"Raya and the Last Dragon|2021|2021-03-06": {
+"d": "2021-03-06",
+"r": 3.0,
+"t": "Raya and the Last Dragon",
+"y": 2021
+},
+"Ready Player One|2018|2021-03-14": {
+"d": "2021-03-14",
+"r": 2.0,
+"t": "Ready Player One",
+"y": 2018
+},
+"Rear Window|1954|2020-09-24": {
+"d": "2020-09-24",
+"r": 4.0,
+"t": "Rear Window",
+"y": 1954
+},
+"Rebecca|1940|2021-01-07": {
+"d": "2021-01-07",
+"r": 3.5,
+"t": "Rebecca",
+"y": 1940
+},
+"Remember the Titans|2000|2021-07-20": {
+"d": "2021-07-20",
+"r": 3.0,
+"t": "Remember the Titans",
+"y": 2000
+},
+"Remembering Dolly: A Rhinestone Life|2026|2026-08-30": {
+"d": "2026-08-30",
+"r": null,
+"t": "Remembering Dolly: A Rhinestone Life",
+"y": 2026
+},
+"Reservoir Dogs|1992|2020-09-23": {
+"d": "2020-09-23",
+"r": 4.0,
+"t": "Reservoir Dogs",
+"y": 1992
+},
+"Return of the Jedi|1983|2021-01-15": {
+"d": "2021-01-15",
+"r": 3.5,
+"t": "Return of the Jedi",
+"y": 1983
+},
+"Return of the Jedi|1983|2021-08-21": {
+"d": "2021-08-21",
+"r": 3.5,
+"t": "Return of the Jedi",
+"y": 1983
+},
+"Revenge of the Nerds|1984|2020-11-07": {
+"d": "2020-11-07",
+"r": 3.0,
+"t": "Revenge of the Nerds",
+"y": 1984
+},
+"Rick Springfield: The Beat of the Live Drum|1985|2021-05-31": {
+"d": "2021-05-31",
+"r": 2.5,
+"t": "Rick Springfield: The Beat of the Live Drum",
+"y": 1985
+},
+"Rise of the Planet of the Apes|2011|2024-05-14": {
+"d": "2024-05-14",
+"r": 3.0,
+"t": "Rise of the Planet of the Apes",
+"y": 2011
+},
+"Road House|1989|2021-02-21": {
+"d": "2021-02-21",
+"r": 2.5,
+"t": "Road House",
+"y": 1989
+},
+"Road Trip|2000|2021-11-26": {
+"d": "2021-11-26",
+"r": 2.5,
+"t": "Road Trip",
+"y": 2000
+},
+"Roald Dahl's Matilda the Musical|2022|2022-12-25": {
+"d": "2022-12-25",
+"r": 3.5,
+"t": "Roald Dahl's Matilda the Musical",
+"y": 2022
+},
+"Roald Dahl's The Witches|2020|2020-10-21": {
+"d": "2020-10-21",
+"r": 2.5,
+"t": "Roald Dahl's The Witches",
+"y": 2020
+},
+"Robin Hood|1973|2021-01-28": {
+"d": "2021-01-28",
+"r": 3.0,
+"t": "Robin Hood",
+"y": 1973
+},
+"Rocketman|2019|2020-07-11": {
+"d": "2020-07-11",
+"r": 3.5,
+"t": "Rocketman",
+"y": 2019
+},
+"Rogue One: A Star Wars Story|2016|2021-02-07": {
+"d": "2021-02-07",
+"r": 3.0,
+"t": "Rogue One: A Star Wars Story",
+"y": 2016
+},
+"Romeo + Juliet|1996|2022-10-12": {
+"d": "2022-10-12",
+"r": 3.0,
+"t": "Romeo + Juliet",
+"y": 1996
+},
+"Rope|1948|2020-10-13": {
+"d": "2020-10-13",
+"r": 4.0,
+"t": "Rope",
+"y": 1948
+},
+"Rosemary's Baby|1968|2021-01-10": {
+"d": "2021-01-10",
+"r": 4.0,
+"t": "Rosemary's Baby",
+"y": 1968
+},
+"Rounders|1998|2020-05-23": {
+"d": "2020-05-23",
+"r": 3.0,
+"t": "Rounders",
+"y": 1998
+},
+"Run Lola Run|1998|2021-12-06": {
+"d": "2021-12-06",
+"r": 4.0,
+"t": "Run Lola Run",
+"y": 1998
+},
+"Rushmore|1998|2020-10-13": {
+"d": "2020-10-13",
+"r": 4.0,
+"t": "Rushmore",
+"y": 1998
+},
+"Rustlers' Rhapsody|1985|2020-10-03": {
+"d": "2020-10-03",
+"r": 3.0,
+"t": "Rustlers' Rhapsody",
+"y": 1985
+},
+"Ruthless People|1986|2026-08-14": {
+"d": "2026-08-14",
+"r": 2.5,
+"t": "Ruthless People",
+"y": 1986
+},
+"Saltburn|2023|2023-12-22": {
+"d": "2023-12-22",
+"r": 3.0,
+"t": "Saltburn",
+"y": 2023
+},
+"Saludos Amigos|1942|2020-12-09": {
+"d": "2020-12-09",
+"r": 2.0,
+"t": "Saludos Amigos",
+"y": 1942
+},
+"Samsara|2011|2021-03-30": {
+"d": "2021-03-30",
+"r": 1.0,
+"t": "Samsara",
+"y": 2011
+},
+"Saturday Night|2024|2025-04-11": {
+"d": "2025-04-11",
+"r": 3.0,
+"t": "Saturday Night",
+"y": 2024
+},
+"Saving Christmas|2014|2020-12-23": {
+"d": "2020-12-23",
+"r": 0.5,
+"t": "Saving Christmas",
+"y": 2014
+},
+"Scarface|1983|2020-09-07": {
+"d": "2020-09-07",
+"r": 4.0,
+"t": "Scarface",
+"y": 1983
+},
+"Scarface|1983|2022-09-05": {
+"d": "2022-09-05",
+"r": 4.0,
+"t": "Scarface",
+"y": 1983
+},
+"Scent of a Woman|1992|2020-09-05": {
+"d": "2020-09-05",
+"r": 3.5,
+"t": "Scent of a Woman",
+"y": 1992
+},
+"Schindler's List|1993|2020-09-05": {
+"d": "2020-09-05",
+"r": 4.0,
+"t": "Schindler's List",
+"y": 1993
+},
+"School Ties|1992|2020-12-19": {
+"d": "2020-12-19",
+"r": 3.5,
+"t": "School Ties",
+"y": 1992
+},
+"Scott Pilgrim Takes Off|2023|2023-11-19": {
+"d": "2023-11-19",
+"r": 4.0,
+"t": "Scott Pilgrim Takes Off",
+"y": 2023
+},
+"Scott Pilgrim vs. the World|2010|2020-08-05": {
+"d": "2020-08-05",
+"r": 4.0,
+"t": "Scott Pilgrim vs. the World",
+"y": 2010
+},
+"Scott Pilgrim vs. the World|2010|2020-11-27": {
+"d": "2020-11-27",
+"r": 4.0,
+"t": "Scott Pilgrim vs. the World",
+"y": 2010
+},
+"Scream|1996|2020-10-25": {
+"d": "2020-10-25",
+"r": 3.5,
+"t": "Scream",
+"y": 1996
+},
+"Se7en|1995|2020-08-09": {
+"d": "2020-08-09",
+"r": 4.0,
+"t": "Se7en",
+"y": 1995
+},
+"Se7en|1995|2022-03-03": {
+"d": "2022-03-03",
+"r": 4.0,
+"t": "Se7en",
+"y": 1995
+},
+"See How They Run|2022|2023-07-07": {
+"d": "2023-07-07",
+"r": 2.0,
+"t": "See How They Run",
+"y": 2022
+},
+"Serpico|1973|2021-05-04": {
+"d": "2021-05-04",
+"r": 4.5,
+"t": "Serpico",
+"y": 1973
+},
+"She's Gotta Have It|1986|2021-06-30": {
+"d": "2021-06-30",
+"r": 3.5,
+"t": "She's Gotta Have It",
+"y": 1986
+},
+"Shiva Baby|2020|2021-04-06": {
+"d": "2021-04-06",
+"r": 4.0,
+"t": "Shiva Baby",
+"y": 2020
+},
+"Shock Treatment|1981|2026-11-06": {
+"d": "2026-11-06",
+"r": 3.0,
+"t": "Shock Treatment",
+"y": 1981
+},
+"Short Cuts|1993|2020-12-11": {
+"d": "2020-12-11",
+"r": 4.5,
+"t": "Short Cuts",
+"y": 1993
+},
+"Shutter Island|2010|2020-11-08": {
+"d": "2020-11-08",
+"r": 3.0,
+"t": "Shutter Island",
+"y": 2010
+},
+"Sicario|2015|2020-11-14": {
+"d": "2020-11-14",
+"r": 2.0,
+"t": "Sicario",
+"y": 2015
+},
+"Silver Linings Playbook|2012|2021-07-31": {
+"d": "2021-07-31",
+"r": 3.5,
+"t": "Silver Linings Playbook",
+"y": 2012
+},
+"Singin' in the Rain|1952|2020-10-01": {
+"d": "2020-10-01",
+"r": 4.0,
+"t": "Singin' in the Rain",
+"y": 1952
+},
+"Sinners|2025|2026-03-07": {
+"d": "2026-03-07",
+"r": 4.5,
+"t": "Sinners",
+"y": 2025
+},
+"Sixteen Candles|1984|2023-01-07": {
+"d": "2023-01-07",
+"r": 2.5,
+"t": "Sixteen Candles",
+"y": 1984
+},
+"Slap Shot|1977|2023-07-08": {
+"d": "2023-07-08",
+"r": 3.5,
+"t": "Slap Shot",
+"y": 1977
+},
+"Slumdog Millionaire|2008|2020-04-11": {
+"d": "2020-04-11",
+"r": 3.5,
+"t": "Slumdog Millionaire",
+"y": 2008
+},
+"Snow Buddies|2008|2021-12-07": {
+"d": "2021-12-07",
+"r": 1.5,
+"t": "Snow Buddies",
+"y": 2008
+},
+"Snowpiercer|2013|2023-01-17": {
+"d": "2023-01-17",
+"r": 3.0,
+"t": "Snowpiercer",
+"y": 2013
+},
+"Solo: A Star Wars Story|2018|2021-02-11": {
+"d": "2021-02-11",
+"r": 2.5,
+"t": "Solo: A Star Wars Story",
+"y": 2018
+},
+"Some Like It Hot|1959|2021-04-26": {
+"d": "2021-04-26",
+"r": 4.0,
+"t": "Some Like It Hot",
+"y": 1959
+},
+"Sophie Scholl: The Final Days|2005|2021-09-19": {
+"d": "2021-09-19",
+"r": 3.0,
+"t": "Sophie Scholl: The Final Days",
+"y": 2005
+},
+"Sorry to Bother You|2018|2020-08-06": {
+"d": "2020-08-06",
+"r": 3.5,
+"t": "Sorry to Bother You",
+"y": 2018
+},
+"Soul Man|1986|2020-05-19": {
+"d": "2020-05-19",
+"r": 2.5,
+"t": "Soul Man",
+"y": 1986
+},
+"Soul|2020|2020-12-24": {
+"d": "2020-12-24",
+"r": 3.5,
+"t": "Soul",
+"y": 2020
+},
+"Sound of Metal|2019|2021-04-23": {
+"d": "2021-04-23",
+"r": 4.5,
+"t": "Sound of Metal",
+"y": 2019
+},
+"South ParQ Vaccination Special|2021|2021-03-17": {
+"d": "2021-03-17",
+"r": 2.0,
+"t": "South ParQ Vaccination Special",
+"y": 2021
+},
+"Space Jam: A New Legacy|2021|2021-07-17": {
+"d": "2021-07-17",
+"r": 2.0,
+"t": "Space Jam: A New Legacy",
+"y": 2021
+},
+"Spaceballs|1987|2022-01-18": {
+"d": "2022-01-18",
+"r": 3.0,
+"t": "Spaceballs",
+"y": 1987
+},
+"Spartacus|1960|2020-11-11": {
+"d": "2020-11-11",
+"r": 4.0,
+"t": "Spartacus",
+"y": 1960
+},
+"Speed|1994|2021-04-11": {
+"d": "2021-04-11",
+"r": 3.5,
+"t": "Speed",
+"y": 1994
+},
+"Spider-Man: Across the Spider-Verse|2023|2023-10-19": {
+"d": "2023-10-19",
+"r": 4.0,
+"t": "Spider-Man: Across the Spider-Verse",
+"y": 2023
+},
+"Spider-Man: Brand New Day|2026|2026-07-30": {
+"d": "2026-07-30",
+"r": 3.5,
+"t": "Spider-Man: Brand New Day",
+"y": 2026
+},
+"Spider-Man: Into the Spider-Verse|2018|2020-08-07": {
+"d": "2020-08-07",
+"r": 3.5,
+"t": "Spider-Man: Into the Spider-Verse",
+"y": 2018
+},
+"Spider-Man: No Way Home|2021|2021-12-21": {
+"d": "2021-12-21",
+"r": 2.5,
+"t": "Spider-Man: No Way Home",
+"y": 2021
+},
+"Spirited Away|2001|2020-07-23": {
+"d": "2020-07-23",
+"r": 4.0,
+"t": "Spirited Away",
+"y": 2001
+},
+"Splash|1984|2020-09-08": {
+"d": "2020-09-08",
+"r": 2.5,
+"t": "Splash",
+"y": 1984
+},
+"Spookley and the Christmas Kittens|2019|2020-12-26": {
+"d": "2020-12-26",
+"r": 1.0,
+"t": "Spookley and the Christmas Kittens",
+"y": 2019
+},
+"Springsteen: Deliver Me from Nowhere|2025|2025-11-02": {
+"d": "2025-11-02",
+"r": 3.0,
+"t": "Springsteen: Deliver Me from Nowhere",
+"y": 2025
+},
+"Squid Game|2021|2021-09-22": {
+"d": "2021-09-22",
+"r": 4.0,
+"t": "Squid Game",
+"y": 2021
+},
+"Stanley Kubrick - Ein Leben für den Film|2001|2020-11-11": {
+"d": "2020-11-11",
+"r": 4.0,
+"t": "Stanley Kubrick - Ein Leben für den Film",
+"y": 2001
+},
+"Star Wars: Episode I – The Phantom Menace|1999|2021-01-16": {
+"d": "2021-01-16",
+"r": 3.0,
+"t": "Star Wars: Episode I – The Phantom Menace",
+"y": 1999
+},
+"Star Wars: Episode I – The Phantom Menace|1999|2021-08-15": {
+"d": "2021-08-15",
+"r": 3.0,
+"t": "Star Wars: Episode I – The Phantom Menace",
+"y": 1999
+},
+"Star Wars: Episode I – The Phantom Menace|1999|2022-05-04": {
+"d": "2022-05-04",
+"r": 3.0,
+"t": "Star Wars: Episode I – The Phantom Menace",
+"y": 1999
+},
+"Star Wars: Episode II – Attack of the Clones|2002|2021-01-16": {
+"d": "2021-01-16",
+"r": 3.5,
+"t": "Star Wars: Episode II – Attack of the Clones",
+"y": 2002
+},
+"Star Wars: Episode II – Attack of the Clones|2002|2021-08-18": {
+"d": "2021-08-18",
+"r": 3.5,
+"t": "Star Wars: Episode II – Attack of the Clones",
+"y": 2002
+},
+"Star Wars: Episode III – Revenge of the Sith|2005|2021-01-17": {
+"d": "2021-01-17",
+"r": 4.0,
+"t": "Star Wars: Episode III – Revenge of the Sith",
+"y": 2005
+},
+"Star Wars: Episode III – Revenge of the Sith|2005|2021-08-20": {
+"d": "2021-08-20",
+"r": 4.0,
+"t": "Star Wars: Episode III – Revenge of the Sith",
+"y": 2005
+},
+"Star Wars: The Force Awakens|2015|2021-01-17": {
+"d": "2021-01-17",
+"r": 3.5,
+"t": "Star Wars: The Force Awakens",
+"y": 2015
+},
+"Star Wars: The Force Awakens|2015|2021-10-06": {
+"d": "2021-10-06",
+"r": 3.5,
+"t": "Star Wars: The Force Awakens",
+"y": 2015
+},
+"Star Wars: The Last Jedi|2017|2021-01-18": {
+"d": "2021-01-18",
+"r": 4.0,
+"t": "Star Wars: The Last Jedi",
+"y": 2017
+},
+"Star Wars: The Last Jedi|2017|2021-10-07": {
+"d": "2021-10-07",
+"r": 4.0,
+"t": "Star Wars: The Last Jedi",
+"y": 2017
+},
+"Star Wars: The Rise of Skywalker|2019|2021-01-18": {
+"d": "2021-01-18",
+"r": 2.5,
+"t": "Star Wars: The Rise of Skywalker",
+"y": 2019
+},
+"Star Wars: The Rise of Skywalker|2019|2021-10-09": {
+"d": "2021-10-09",
+"r": 2.5,
+"t": "Star Wars: The Rise of Skywalker",
+"y": 2019
+},
+"Star Wars|1977|2021-01-14": {
+"d": "2021-01-14",
+"r": 4.0,
+"t": "Star Wars",
+"y": 1977
+},
+"Star Wars|1977|2021-08-13": {
+"d": "2021-08-13",
+"r": 4.0,
+"t": "Star Wars",
+"y": 1977
+},
+"Stella Dallas|1937|2022-02-16": {
+"d": "2022-02-16",
+"r": 3.5,
+"t": "Stella Dallas",
+"y": 1937
+},
+"Still Alice|2014|2022-12-20": {
+"d": "2022-12-20",
+"r": 3.5,
+"t": "Still Alice",
+"y": 2014
+},
+"Stop Making Sense|1984|2020-11-20": {
+"d": "2020-11-20",
+"r": 4.5,
+"t": "Stop Making Sense",
+"y": 1984
+},
+"Stop Making Sense|1984|2023-10-09": {
+"d": "2023-10-09",
+"r": 4.5,
+"t": "Stop Making Sense",
+"y": 1984
+},
+"Strange World|2022|2023-07-07": {
+"d": "2023-07-07",
+"r": 3.0,
+"t": "Strange World",
+"y": 2022
+},
+"Stranger Things 5: The Finale|2025|2025-12-31": {
+"d": "2025-12-31",
+"r": 2.5,
+"t": "Stranger Things 5: The Finale",
+"y": 2025
+},
+"Sunset Boulevard|1950|2020-12-29": {
+"d": "2020-12-29",
+"r": 4.0,
+"t": "Sunset Boulevard",
+"y": 1950
+},
+"Super Dark Times|2017|2020-07-18": {
+"d": "2020-07-18",
+"r": 2.0,
+"t": "Super Dark Times",
+"y": 2017
+},
+"Superman|2025|2025-07-19": {
+"d": "2025-07-19",
+"r": 3.5,
+"t": "Superman",
+"y": 2025
+},
+"Surf's Up|2007|2020-12-14": {
+"d": "2020-12-14",
+"r": 3.0,
+"t": "Surf's Up",
+"y": 2007
+},
+"Survivor 50: Epic Party|2026|2026-02-25": {
+"d": "2026-02-25",
+"r": null,
+"t": "Survivor 50: Epic Party",
+"y": 2026
+},
+"Suspiria|1977|2020-10-09": {
+"d": "2020-10-09",
+"r": 1.5,
+"t": "Suspiria",
+"y": 1977
+},
+"Synecdoche, New York|2008|2020-07-21": {
+"d": "2020-07-21",
+"r": 3.5,
+"t": "Synecdoche, New York",
+"y": 2008
+},
+"Tampopo|1985|2021-02-08": {
+"d": "2021-02-08",
+"r": 2.0,
+"t": "Tampopo",
+"y": 1985
+},
+"Taxi Driver|1976|2020-07-10": {
+"d": "2020-07-10",
+"r": 3.5,
+"t": "Taxi Driver",
+"y": 1976
+},
+"Team America: World Police|2004|2026-06-28": {
+"d": "2026-06-28",
+"r": 2.0,
+"t": "Team America: World Police",
+"y": 2004
+},
+"Tenet|2020|2020-12-17": {
+"d": "2020-12-17",
+"r": 3.5,
+"t": "Tenet",
+"y": 2020
+},
+"Tenet|2020|2021-05-02": {
+"d": "2021-05-02",
+"r": 3.5,
+"t": "Tenet",
+"y": 2020
+},
+"That Moment: Magnolia Diary|2000|2021-02-23": {
+"d": "2021-02-23",
+"r": 3.5,
+"t": "That Moment: Magnolia Diary",
+"y": 2000
+},
+"The Addams Family|2019|2020-09-28": {
+"d": "2020-09-28",
+"r": 2.5,
+"t": "The Addams Family",
+"y": 2019
+},
+"The Adventures of Ichabod and Mr. Toad|1949|2020-10-02": {
+"d": "2020-10-02",
+"r": 3.0,
+"t": "The Adventures of Ichabod and Mr. Toad",
+"y": 1949
+},
+"The Amusement Park|1975|2021-06-12": {
+"d": "2021-06-12",
+"r": 4.0,
+"t": "The Amusement Park",
+"y": 1975
+},
+"The Apartment|1960|2020-12-22": {
+"d": "2020-12-22",
+"r": 4.5,
+"t": "The Apartment",
+"y": 1960
+},
+"The Apprentice|2024|2025-01-10": {
+"d": "2025-01-10",
+"r": 3.5,
+"t": "The Apprentice",
+"y": 2024
+},
+"The Aristocats|1970|2020-10-28": {
+"d": "2020-10-28",
+"r": 2.5,
+"t": "The Aristocats",
+"y": 1970
+},
+"The Aviator|2004|2020-12-20": {
+"d": "2020-12-20",
+"r": 3.5,
+"t": "The Aviator",
+"y": 2004
+},
+"The Bad Guys|2022|2022-08-12": {
+"d": "2022-08-12",
+"r": 2.0,
+"t": "The Bad Guys",
+"y": 2022
+},
+"The Ballad of Buster Scruggs|2018|2020-12-07": {
+"d": "2020-12-07",
+"r": 4.0,
+"t": "The Ballad of Buster Scruggs",
+"y": 2018
+},
+"The Banshees of Inisherin|2022|2022-12-30": {
+"d": "2022-12-30",
+"r": 3.5,
+"t": "The Banshees of Inisherin",
+"y": 2022
+},
+"The Batman|2022|2022-03-12": {
+"d": "2022-03-12",
+"r": 4.0,
+"t": "The Batman",
+"y": 2022
+},
+"The Bee Gees: How Can You Mend a Broken Heart|2020|2020-12-15": {
+"d": "2020-12-15",
+"r": 3.0,
+"t": "The Bee Gees: How Can You Mend a Broken Heart",
+"y": 2020
+},
+"The Bet|1997|2026-08-24": {
+"d": "2026-08-24",
+"r": 2.0,
+"t": "The Bet",
+"y": 1997
+},
+"The Big Lebowski|1998|2020-09-22": {
+"d": "2020-09-22",
+"r": 4.5,
+"t": "The Big Lebowski",
+"y": 1998
+},
+"The Big Lebowski|1998|2024-03-14": {
+"d": "2024-03-14",
+"r": 4.5,
+"t": "The Big Lebowski",
+"y": 1998
+},
+"The Big Short|2015|2026-06-30": {
+"d": "2026-06-30",
+"r": 3.0,
+"t": "The Big Short",
+"y": 2015
+},
+"The Birds|1963|2020-09-29": {
+"d": "2020-09-29",
+"r": 4.0,
+"t": "The Birds",
+"y": 1963
+},
+"The Bob's Burgers Movie|2022|2022-07-17": {
+"d": "2022-07-17",
+"r": 3.5,
+"t": "The Bob's Burgers Movie",
+"y": 2022
+},
+"The Brady Bunch Movie|1995|2020-05-21": {
+"d": "2020-05-21",
+"r": 3.5,
+"t": "The Brady Bunch Movie",
+"y": 1995
+},
+"The Breakfast Club|1985|2020-09-26": {
+"d": "2020-09-26",
+"r": 3.5,
+"t": "The Breakfast Club",
+"y": 1985
+},
+"The Brutalist|2024|2025-01-17": {
+"d": "2025-01-17",
+"r": 3.0,
+"t": "The Brutalist",
+"y": 2024
+},
+"The Butterfly Effect|2004|2020-04-17": {
+"d": "2020-04-17",
+"r": 3.5,
+"t": "The Butterfly Effect",
+"y": 2004
+},
+"The Cat Returns|2002|2021-01-01": {
+"d": "2021-01-01",
+"r": 2.5,
+"t": "The Cat Returns",
+"y": 2002
+},
+"The Color Purple|1985|2022-01-20": {
+"d": "2022-01-20",
+"r": 3.5,
+"t": "The Color Purple",
+"y": 1985
+},
+"The Comeback: 2004 Boston Red Sox|2024|2024-11-24": {
+"d": "2024-11-24",
+"r": 4.0,
+"t": "The Comeback: 2004 Boston Red Sox",
+"y": 2024
+},
+"The Comeback: 2004 Boston Red Sox|2024|2026-07-23": {
+"d": "2026-07-23",
+"r": 4.0,
+"t": "The Comeback: 2004 Boston Red Sox",
+"y": 2024
+},
+"The Conversation|1974|2020-11-17": {
+"d": "2020-11-17",
+"r": 4.0,
+"t": "The Conversation",
+"y": 1974
+},
+"The Curse|2023|2024-01-13": {
+"d": "2024-01-13",
+"r": 5.0,
+"t": "The Curse",
+"y": 2023
+},
+"The Curse|2023|2026-09-15": {
+"d": "2026-09-15",
+"r": 5.0,
+"t": "The Curse",
+"y": 2023
+},
+"The Darjeeling Limited|2007|2020-10-20": {
+"d": "2020-10-20",
+"r": 3.0,
+"t": "The Darjeeling Limited",
+"y": 2007
+},
+"The Dark Knight Rises|2012|2020-12-03": {
+"d": "2020-12-03",
+"r": 3.5,
+"t": "The Dark Knight Rises",
+"y": 2012
+},
+"The Dark Knight|2008|2020-08-03": {
+"d": "2020-08-03",
+"r": 4.0,
+"t": "The Dark Knight",
+"y": 2008
+},
+"The Departed|2006|2020-09-18": {
+"d": "2020-09-18",
+"r": 4.5,
+"t": "The Departed",
+"y": 2006
+},
+"The Departed|2006|2025-09-06": {
+"d": "2025-09-06",
+"r": 4.5,
+"t": "The Departed",
+"y": 2006
+},
+"The Devil Wears Prada|2006|2026-11-03": {
+"d": "2026-11-03",
+"r": 3.0,
+"t": "The Devil Wears Prada",
+"y": 2006
+},
+"The Dictator|2012|2026-07-07": {
+"d": "2026-07-07",
+"r": 3.0,
+"t": "The Dictator",
+"y": 2012
+},
+"The Drama|2026|2026-04-19": {
+"d": "2026-04-19",
+"r": 4.5,
+"t": "The Drama",
+"y": 2026
+},
+"The Dreyfus Affair|1899|2026-08-21": {
+"d": "2026-08-21",
+"r": null,
+"t": "The Dreyfus Affair",
+"y": 1899
+},
+"The Edge of Seventeen|2016|2022-01-11": {
+"d": "2022-01-11",
+"r": 3.5,
+"t": "The Edge of Seventeen",
+"y": 2016
+},
+"The Elephant Man|1980|2021-01-13": {
+"d": "2021-01-13",
+"r": 4.0,
+"t": "The Elephant Man",
+"y": 1980
+},
+"The Emperor's New Groove|2000|2026-02-20": {
+"d": "2026-02-20",
+"r": 4.0,
+"t": "The Emperor's New Groove",
+"y": 2000
+},
+"The Empire Strikes Back|1980|2021-01-15": {
+"d": "2021-01-15",
+"r": 4.0,
+"t": "The Empire Strikes Back",
+"y": 1980
+},
+"The Empire Strikes Back|1980|2021-08-14": {
+"d": "2021-08-14",
+"r": 4.0,
+"t": "The Empire Strikes Back",
+"y": 1980
+},
+"The Fabelmans|2022|2022-12-29": {
+"d": "2022-12-29",
+"r": 4.5,
+"t": "The Fabelmans",
+"y": 2022
+},
+"The Fabelmans|2022|2025-11-08": {
+"d": "2025-11-08",
+"r": 4.5,
+"t": "The Fabelmans",
+"y": 2022
+},
+"The Fantastic 4: First Steps|2025|2025-07-24": {
+"d": "2025-07-24",
+"r": 2.5,
+"t": "The Fantastic 4: First Steps",
+"y": 2025
+},
+"The Farewell|2019|2020-11-25": {
+"d": "2020-11-25",
+"r": 4.0,
+"t": "The Farewell",
+"y": 2019
+},
+"The Father|2020|2021-04-20": {
+"d": "2021-04-20",
+"r": 4.0,
+"t": "The Father",
+"y": 2020
+},
+"The Favourite|2018|2024-03-12": {
+"d": "2024-03-12",
+"r": 3.0,
+"t": "The Favourite",
+"y": 2018
+},
+"The Firemen's Ball|1967|2021-03-08": {
+"d": "2021-03-08",
+"r": 3.5,
+"t": "The Firemen's Ball",
+"y": 1967
+},
+"The Florida Project|2017|2020-07-29": {
+"d": "2020-07-29",
+"r": 3.5,
+"t": "The Florida Project",
+"y": 2017
+},
+"The Fox and the Hound|1981|2020-09-10": {
+"d": "2020-09-10",
+"r": 3.0,
+"t": "The Fox and the Hound",
+"y": 1981
+},
+"The French Connection|1971|2020-12-19": {
+"d": "2020-12-19",
+"r": 3.5,
+"t": "The French Connection",
+"y": 1971
+},
+"The French Dispatch of the Liberty, Kansas Evening Sun|2021|2021-11-23": {
+"d": "2021-11-23",
+"r": 3.5,
+"t": "The French Dispatch of the Liberty, Kansas Evening Sun",
+"y": 2021
+},
+"The Game|1997|2021-04-09": {
+"d": "2021-04-09",
+"r": 3.5,
+"t": "The Game",
+"y": 1997
+},
+"The Girl with the Dragon Tattoo|2011|2020-12-16": {
+"d": "2020-12-16",
+"r": 4.0,
+"t": "The Girl with the Dragon Tattoo",
+"y": 2011
+},
+"The Godfather Part II|1974|2020-08-23": {
+"d": "2020-08-23",
+"r": 4.5,
+"t": "The Godfather Part II",
+"y": 1974
+},
+"The Godfather|1972|2020-08-22": {
+"d": "2020-08-22",
+"r": 4.5,
+"t": "The Godfather",
+"y": 1972
+},
+"The Good Dinosaur|2015|2020-05-30": {
+"d": "2020-05-30",
+"r": 3.5,
+"t": "The Good Dinosaur",
+"y": 2015
+},
+"The Good, the Bad and the Ugly|1966|2020-09-07": {
+"d": "2020-09-07",
+"r": 5.0,
+"t": "The Good, the Bad and the Ugly",
+"y": 1966
+},
+"The Graduate|1967|2020-09-09": {
+"d": "2020-09-09",
+"r": 4.5,
+"t": "The Graduate",
+"y": 1967
+},
+"The Graduate|1967|2024-08-04": {
+"d": "2024-08-04",
+"r": 4.5,
+"t": "The Graduate",
+"y": 1967
+},
+"The Graduate|1967|2026-05-08": {
+"d": "2026-05-08",
+"r": 4.5,
+"t": "The Graduate",
+"y": 1967
+},
+"The Grand Budapest Hotel|2014|2020-07-14": {
+"d": "2020-07-14",
+"r": 4.5,
+"t": "The Grand Budapest Hotel",
+"y": 2014
+},
+"The Great Dictator|1940|2021-01-24": {
+"d": "2021-01-24",
+"r": 4.5,
+"t": "The Great Dictator",
+"y": 1940
+},
+"The Great Escape|1963|2024-05-13": {
+"d": "2024-05-13",
+"r": 3.5,
+"t": "The Great Escape",
+"y": 1963
+},
+"The Great Gatsby|2013|2022-01-09": {
+"d": "2022-01-09",
+"r": 2.5,
+"t": "The Great Gatsby",
+"y": 2013
+},
+"The Great Outdoors|1988|2021-01-23": {
+"d": "2021-01-23",
+"r": 3.0,
+"t": "The Great Outdoors",
+"y": 1988
+},
+"The Greatest Night in Pop|2024|2024-02-22": {
+"d": "2024-02-22",
+"r": 3.5,
+"t": "The Greatest Night in Pop",
+"y": 2024
+},
+"The Greatest Showman|2017|2020-09-23": {
+"d": "2020-09-23",
+"r": 2.5,
+"t": "The Greatest Showman",
+"y": 2017
+},
+"The Green Knight|2021|2021-08-03": {
+"d": "2021-08-03",
+"r": 1.0,
+"t": "The Green Knight",
+"y": 2021
+},
+"The Green Mile|1999|2025-02-07": {
+"d": "2025-02-07",
+"r": 4.5,
+"t": "The Green Mile",
+"y": 1999
+},
+"The Guilty|2021|2023-05-12": {
+"d": "2023-05-12",
+"r": 2.5,
+"t": "The Guilty",
+"y": 2021
+},
+"The Handmaiden|2016|2021-05-09": {
+"d": "2021-05-09",
+"r": 4.0,
+"t": "The Handmaiden",
+"y": 2016
+},
+"The Hateful Eight|2015|2020-10-03": {
+"d": "2020-10-03",
+"r": 4.5,
+"t": "The Hateful Eight",
+"y": 2015
+},
+"The Heartbreak Kid|2007|2021-05-16": {
+"d": "2021-05-16",
+"r": 3.0,
+"t": "The Heartbreak Kid",
+"y": 2007
+},
+"The History of Concrete|2026|2026-09-19": {
+"d": "2026-09-19",
+"r": 4.5,
+"t": "The History of Concrete",
+"y": 2026
+},
+"The History of Concrete|2026|2026-11-13": {
+"d": "2026-11-13",
+"r": 4.5,
+"t": "The History of Concrete",
+"y": 2026
+},
+"The Holdovers|2023|2023-12-23": {
+"d": "2023-12-23",
+"r": 4.5,
+"t": "The Holdovers",
+"y": 2023
+},
+"The Hudsucker Proxy|1994|2021-05-10": {
+"d": "2021-05-10",
+"r": 4.0,
+"t": "The Hudsucker Proxy",
+"y": 1994
+},
+"The Hudsucker Proxy|1994|2024-08-24": {
+"d": "2024-08-24",
+"r": 4.0,
+"t": "The Hudsucker Proxy",
+"y": 1994
+},
+"The Hunger Games: Catching Fire|2013|2022-03-01": {
+"d": "2022-03-01",
+"r": 3.5,
+"t": "The Hunger Games: Catching Fire",
+"y": 2013
+},
+"The Hunger Games: Catching Fire|2013|2026-11-28": {
+"d": "2026-11-28",
+"poster": "https://a.ltrbxd.com/resized/sm/upload/0a/6m/bl/rt/esWEsDI83IYqUBGSN69hb4A1Vfu-0-600-0-900-crop.jpg?v=a9ecd05d8f",
+"r": 3.5,
+"t": "The Hunger Games: Catching Fire",
+"y": 2013
+},
+"The Hunger Games: Mockingjay – Part 1|2014|2023-11-18": {
+"d": "2023-11-18",
+"r": 2.5,
+"t": "The Hunger Games: Mockingjay – Part 1",
+"y": 2014
+},
+"The Hunger Games: Mockingjay – Part 2|2015|2023-11-20": {
+"d": "2023-11-20",
+"r": 3.0,
+"t": "The Hunger Games: Mockingjay – Part 2",
+"y": 2015
+},
+"The Hunger Games: Sunrise on the Reaping|2026|2026-11-24": {
+"d": "2026-11-24",
+"poster": "https://a.ltrbxd.com/resized/film-poster/1/1/8/2/6/9/2/1182692-the-hunger-games-sunrise-on-the-reaping-0-600-0-900-crop.jpg?v=91001efc76",
+"r": 3.0,
+"t": "The Hunger Games: Sunrise on the Reaping",
+"y": 2026
+},
+"The Hunger Games: The Ballad of Songbirds & Snakes|2023|2023-11-20": {
+"d": "2023-11-20",
+"r": 4.0,
+"t": "The Hunger Games: The Ballad of Songbirds & Snakes",
+"y": 2023
+},
+"The Hunger Games|2012|2026-11-28": {
+"d": "2026-11-28",
+"poster": "https://a.ltrbxd.com/resized/sm/upload/x3/tw/wu/z4/vAkjFEm76Lu5hSevquxPgQ91OtI-0-600-0-900-crop.jpg?v=f4bfaf16df",
+"r": 3.5,
+"t": "The Hunger Games",
+"y": 2012
+},
+"The Imagineering Story|2019|2025-11-30": {
+"d": "2025-11-30",
+"r": null,
+"t": "The Imagineering Story",
+"y": 2019
+},
+"The Imitation Game|2014|2023-07-30": {
+"d": "2023-07-30",
+"r": 3.0,
+"t": "The Imitation Game",
+"y": 2014
+},
+"The Incredibles|2004|2020-06-10": {
+"d": "2020-06-10",
+"r": 4.5,
+"t": "The Incredibles",
+"y": 2004
+},
+"The Interview|2014|2020-12-04": {
+"d": "2020-12-04",
+"r": 2.5,
+"t": "The Interview",
+"y": 2014
+},
+"The Invite|2026|2026-07-10": {
+"d": "2026-07-10",
+"r": 4.5,
+"t": "The Invite",
+"y": 2026
+},
+"The Invite|2026|2026-11-14": {
+"d": "2026-11-14",
+"r": 4.5,
+"t": "The Invite",
+"y": 2026
+},
+"The Irishman|2019|2020-11-24": {
+"d": "2020-11-24",
+"r": 4.5,
+"t": "The Irishman",
+"y": 2019
+},
+"The Iron Giant|1999|2020-09-23": {
+"d": "2020-09-23",
+"r": 3.5,
+"t": "The Iron Giant",
+"y": 1999
+},
+"The Joy Luck Club|1993|2024-05-19": {
+"d": "2024-05-19",
+"r": 4.0,
+"t": "The Joy Luck Club",
+"y": 1993
+},
+"The Killer|2023|2023-11-22": {
+"d": "2023-11-22",
+"r": 3.0,
+"t": "The Killer",
+"y": 2023
+},
+"The Killing of a Sacred Deer|2017|2020-10-08": {
+"d": "2020-10-08",
+"r": 3.5,
+"t": "The Killing of a Sacred Deer",
+"y": 2017
+},
+"The Killing|1956|2020-11-04": {
+"d": "2020-11-04",
+"r": 4.5,
+"t": "The Killing",
+"y": 1956
+},
+"The King of Comedy|1982|2020-10-17": {
+"d": "2020-10-17",
+"r": 4.5,
+"t": "The King of Comedy",
+"y": 1982
+},
+"The Ladykillers|2004|2021-12-26": {
+"d": "2021-12-26",
+"r": 3.5,
+"t": "The Ladykillers",
+"y": 2004
+},
+"The Land Before Time|1988|2020-12-20": {
+"d": "2020-12-20",
+"r": 3.0,
+"t": "The Land Before Time",
+"y": 1988
+},
+"The Last Picture Show|1971|2021-12-31": {
+"d": "2021-12-31",
+"r": 4.0,
+"t": "The Last Picture Show",
+"y": 1971
+},
+"The Last Temptation of Christ|1988|2021-12-26": {
+"d": "2021-12-26",
+"r": 2.5,
+"t": "The Last Temptation of Christ",
+"y": 1988
+},
+"The Last Waltz|1978|2021-05-13": {
+"d": "2021-05-13",
+"r": 3.5,
+"t": "The Last Waltz",
+"y": 1978
+},
+"The Life Aquatic with Steve Zissou|2004|2020-09-28": {
+"d": "2020-09-28",
+"r": 4.5,
+"t": "The Life Aquatic with Steve Zissou",
+"y": 2004
+},
+"The Lighthouse|2019|2020-10-31": {
+"d": "2020-10-31",
+"r": 3.0,
+"t": "The Lighthouse",
+"y": 2019
+},
+"The Lion King|1994|2021-09-11": {
+"d": "2021-09-11",
+"r": 4.0,
+"t": "The Lion King",
+"y": 1994
+},
+"The Lobster|2015|2020-10-13": {
+"d": "2020-10-13",
+"r": 3.0,
+"t": "The Lobster",
+"y": 2015
+},
+"The Long Goodbye|1973|2021-01-10": {
+"d": "2021-01-10",
+"r": 4.5,
+"t": "The Long Goodbye",
+"y": 1973
+},
+"The Lord of the Rings: The Fellowship of the Ring|2001|2021-05-17": {
+"d": "2021-05-17",
+"r": 3.5,
+"t": "The Lord of the Rings: The Fellowship of the Ring",
+"y": 2001
+},
+"The Lord of the Rings: The Return of the King|2003|2021-05-21": {
+"d": "2021-05-21",
+"r": 3.5,
+"t": "The Lord of the Rings: The Return of the King",
+"y": 2003
+},
+"The Lord of the Rings: The Two Towers|2002|2021-05-18": {
+"d": "2021-05-18",
+"r": 3.5,
+"t": "The Lord of the Rings: The Two Towers",
+"y": 2002
+},
+"The Lure|2015|2021-01-11": {
+"d": "2021-01-11",
+"r": 2.0,
+"t": "The Lure",
+"y": 2015
+},
+"The Man Who Wasn't There|2001|2020-11-02": {
+"d": "2020-11-02",
+"r": 4.5,
+"t": "The Man Who Wasn't There",
+"y": 2001
+},
+"The Master|2012|2020-12-01": {
+"d": "2020-12-01",
+"r": 3.0,
+"t": "The Master",
+"y": 2012
+},
+"The Matrix|1999|2020-10-06": {
+"d": "2020-10-06",
+"r": 2.5,
+"t": "The Matrix",
+"y": 1999
+},
+"The Menu|2022|2023-01-06": {
+"d": "2023-01-06",
+"r": 4.0,
+"t": "The Menu",
+"y": 2022
+},
+"The Menu|2022|2024-11-18": {
+"d": "2024-11-18",
+"r": 4.0,
+"t": "The Menu",
+"y": 2022
+},
+"The Mist|2007|2020-12-20": {
+"d": "2020-12-20",
+"r": 3.5,
+"t": "The Mist",
+"y": 2007
+},
+"The Mitchells vs. the Machines|2021|2021-05-02": {
+"d": "2021-05-02",
+"r": 3.5,
+"t": "The Mitchells vs. the Machines",
+"y": 2021
+},
+"The Muppet Christmas Carol|1992|2020-12-21": {
+"d": "2020-12-21",
+"r": 2.0,
+"t": "The Muppet Christmas Carol",
+"y": 1992
+},
+"The Muppet Movie|1979|2020-11-07": {
+"d": "2020-11-07",
+"r": 3.5,
+"t": "The Muppet Movie",
+"y": 1979
+},
+"The Muppets|2011|2026-05-27": {
+"d": "2026-05-27",
+"r": 4.0,
+"t": "The Muppets",
+"y": 2011
+},
+"The Naked Gun 2½: The Smell of Fear|1991|2020-11-15": {
+"d": "2020-11-15",
+"r": 3.0,
+"t": "The Naked Gun 2½: The Smell of Fear",
+"y": 1991
+},
+"The Naked Gun: From the Files of Police Squad!|1988|2023-04-23": {
+"d": "2023-04-23",
+"r": 5.0,
+"t": "The Naked Gun: From the Files of Police Squad!",
+"y": 1988
+},
+"The Naked Gun: From the Files of Police Squad!|1988|2025-03-22": {
+"d": "2025-03-22",
+"r": 5.0,
+"t": "The Naked Gun: From the Files of Police Squad!",
+"y": 1988
+},
+"The Naked Gun|2025|2025-08-03": {
+"d": "2025-08-03",
+"r": 4.0,
+"t": "The Naked Gun",
+"y": 2025
+},
+"The Nice Guys|2016|2021-05-30": {
+"d": "2021-05-30",
+"r": 4.0,
+"t": "The Nice Guys",
+"y": 2016
+},
+"The Nightmare Before Christmas|1993|2020-10-27": {
+"d": "2020-10-27",
+"r": 3.5,
+"t": "The Nightmare Before Christmas",
+"y": 1993
+},
+"The Notebook|2004|2020-12-22": {
+"d": "2020-12-22",
+"r": 2.5,
+"t": "The Notebook",
+"y": 2004
+},
+"The Odyssey|2026|2026-07-21": {
+"d": "2026-07-21",
+"r": 3.5,
+"t": "The Odyssey",
+"y": 2026
+},
+"The Parenting|2025|2022-08-18": {
+"d": "2022-08-18",
+"r": 2.5,
+"t": "The Parenting",
+"y": 2025
+},
+"The Perks of Being a Wallflower|2012|2020-07-22": {
+"d": "2020-07-22",
+"r": 3.5,
+"t": "The Perks of Being a Wallflower",
+"y": 2012
+},
+"The Phantom Tollbooth|1970|2020-09-27": {
+"d": "2020-09-27",
+"r": 3.5,
+"t": "The Phantom Tollbooth",
+"y": 1970
+},
+"The Phoenician Scheme|2025|2025-05-31": {
+"d": "2025-05-31",
+"r": 4.0,
+"t": "The Phoenician Scheme",
+"y": 2025
+},
+"The Pianist|2002|2020-12-30": {
+"d": "2020-12-30",
+"r": 3.5,
+"t": "The Pianist",
+"y": 2002
+},
+"The Piano|1993|2021-09-16": {
+"d": "2021-09-16",
+"r": 2.0,
+"t": "The Piano",
+"y": 1993
+},
+"The Pink Panther|2006|2023-02-04": {
+"d": "2023-02-04",
+"r": 2.5,
+"t": "The Pink Panther",
+"y": 2006
+},
+"The Player|1992|2020-11-29": {
+"d": "2020-11-29",
+"r": 4.5,
+"t": "The Player",
+"y": 1992
+},
+"The Player|1992|2021-03-07": {
+"d": "2021-03-07",
+"r": 4.5,
+"t": "The Player",
+"y": 1992
+},
+"The Player|1992|2023-08-04": {
+"d": "2023-08-04",
+"r": 4.5,
+"t": "The Player",
+"y": 1992
+},
+"The Player|1992|2026-04-08": {
+"d": "2026-04-08",
+"r": 4.5,
+"t": "The Player",
+"y": 1992
+},
+"The Polar Express|2004|2020-12-29": {
+"d": "2020-12-29",
+"r": 1.5,
+"t": "The Polar Express",
+"y": 2004
+},
+"The Prestige|2006|2020-10-23": {
+"d": "2020-10-23",
+"r": 4.0,
+"t": "The Prestige",
+"y": 2006
+},
+"The Prestige|2006|2025-05-03": {
+"d": "2025-05-03",
+"r": 4.0,
+"t": "The Prestige",
+"y": 2006
+},
+"The Prince of Tides|1991|2021-07-03": {
+"d": "2021-07-03",
+"r": 3.5,
+"t": "The Prince of Tides",
+"y": 1991
+},
+"The Princess Bride|1987|2021-12-28": {
+"d": "2021-12-28",
+"r": 3.5,
+"t": "The Princess Bride",
+"y": 1987
+},
+"The Princess and the Frog|2009|2025-03-05": {
+"d": "2025-03-05",
+"r": 3.0,
+"t": "The Princess and the Frog",
+"y": 2009
+},
+"The Producers|1967|2026-06-06": {
+"d": "2026-06-06",
+"r": 3.5,
+"t": "The Producers",
+"y": 1967
+},
+"The Rocky Horror Picture Show|1975|2020-10-05": {
+"d": "2020-10-05",
+"r": 4.5,
+"t": "The Rocky Horror Picture Show",
+"y": 1975
+},
+"The Rocky Horror Picture Show|1975|2023-10-26": {
+"d": "2023-10-26",
+"r": 4.5,
+"t": "The Rocky Horror Picture Show",
+"y": 1975
+},
+"The Rocky Horror Picture Show|1975|2024-10-24": {
+"d": "2024-10-24",
+"r": 4.5,
+"t": "The Rocky Horror Picture Show",
+"y": 1975
+},
+"The Roses|2025|2025-12-28": {
+"d": "2025-12-28",
+"r": 3.5,
+"t": "The Roses",
+"y": 2025
+},
+"The Royal Tenenbaums|2001|2020-09-26": {
+"d": "2020-09-26",
+"r": 3.0,
+"t": "The Royal Tenenbaums",
+"y": 2001
+},
+"The Running Man|2025|2026-07-18": {
+"d": "2026-07-18",
+"r": 2.5,
+"t": "The Running Man",
+"y": 2025
+},
+"The Shawshank Redemption|1994|2026-04-17": {
+"d": "2026-04-17",
+"r": 5.0,
+"t": "The Shawshank Redemption",
+"y": 1994
+},
+"The Sheep Detectives|2026|2026-05-09": {
+"d": "2026-05-09",
+"r": 4.0,
+"t": "The Sheep Detectives",
+"y": 2026
+},
+"The Shining|1980|2020-08-01": {
+"d": "2020-08-01",
+"r": 4.0,
+"t": "The Shining",
+"y": 1980
+},
+"The Shining|1980|2020-10-07": {
+"d": "2020-10-07",
+"r": 4.0,
+"t": "The Shining",
+"y": 1980
+},
+"The Silence of the Lambs|1991|2020-07-12": {
+"d": "2020-07-12",
+"r": 4.5,
+"t": "The Silence of the Lambs",
+"y": 1991
+},
+"The Silence of the Lambs|1991|2021-10-31": {
+"d": "2021-10-31",
+"r": 4.5,
+"t": "The Silence of the Lambs",
+"y": 1991
+},
+"The Silent Partner|1978|2023-12-25": {
+"d": "2023-12-25",
+"r": 4.0,
+"t": "The Silent Partner",
+"y": 1978
+},
+"The Social Dilemma|2020|2020-10-04": {
+"d": "2020-10-04",
+"r": 2.0,
+"t": "The Social Dilemma",
+"y": 2020
+},
+"The Social Network|2010|2020-04-19": {
+"d": "2020-04-19",
+"r": 3.0,
+"t": "The Social Network",
+"y": 2010
+},
+"The Sound of Music|1965|2020-12-28": {
+"d": "2020-12-28",
+"r": 3.5,
+"t": "The Sound of Music",
+"y": 1965
+},
+"The Speed Cubers|2020|2020-08-03": {
+"d": "2020-08-03",
+"r": 3.0,
+"t": "The Speed Cubers",
+"y": 2020
+},
+"The Straight Story|1999|2021-12-24": {
+"d": "2021-12-24",
+"r": 3.5,
+"t": "The Straight Story",
+"y": 1999
+},
+"The Substance|2024|2024-12-22": {
+"d": "2024-12-22",
+"r": 3.0,
+"t": "The Substance",
+"y": 2024
+},
+"The Suicide Squad|2021|2021-08-24": {
+"d": "2021-08-24",
+"r": 4.0,
+"t": "The Suicide Squad",
+"y": 2021
+},
+"The Super Mario Bros. Movie|2023|2023-04-08": {
+"d": "2023-04-08",
+"r": 3.0,
+"t": "The Super Mario Bros. Movie",
+"y": 2023
+},
+"The Texas Chain Saw Massacre|1974|2021-03-09": {
+"d": "2021-03-09",
+"r": 4.0,
+"t": "The Texas Chain Saw Massacre",
+"y": 1974
+},
+"The Thing|1982|2020-10-04": {
+"d": "2020-10-04",
+"r": 3.5,
+"t": "The Thing",
+"y": 1982
+},
+"The Three Caballeros|1944|2020-08-17": {
+"d": "2020-08-17",
+"r": 1.5,
+"t": "The Three Caballeros",
+"y": 1944
+},
+"The Tragedy of Macbeth|2021|2022-01-13": {
+"d": "2022-01-13",
+"r": 4.5,
+"t": "The Tragedy of Macbeth",
+"y": 2021
+},
+"The Trial of the Chicago 7|2020|2021-04-25": {
+"d": "2021-04-25",
+"r": 3.0,
+"t": "The Trial of the Chicago 7",
+"y": 2020
+},
+"The Trials of Karen Read|2026|2026-12-02": {
+"d": "2026-12-02",
+"poster": "https://a.ltrbxd.com/resized/film-poster/1/6/8/6/7/3/2/1686732-the-trials-of-karen-read-2026-0-600-0-900-crop.jpg?v=aeac76e381",
+"r": 1.0,
+"t": "The Trials of Karen Read",
+"y": 2026
+},
+"The Truman Show|1998|2020-08-01": {
+"d": "2020-08-01",
+"r": 4.0,
+"t": "The Truman Show",
+"y": 1998
+},
+"The Twilight Saga: Breaking Dawn – Part 1|2011|2021-11-29": {
+"d": "2021-11-29",
+"r": 0.5,
+"t": "The Twilight Saga: Breaking Dawn – Part 1",
+"y": 2011
+},
+"The Twilight Saga: New Moon|2009|2021-11-08": {
+"d": "2021-11-08",
+"r": 0.5,
+"t": "The Twilight Saga: New Moon",
+"y": 2009
+},
+"The Usual Suspects|1995|2020-08-16": {
+"d": "2020-08-16",
+"r": 3.0,
+"t": "The Usual Suspects",
+"y": 1995
+},
+"The Virgin Suicides|1999|2021-06-08": {
+"d": "2021-06-08",
+"r": 4.0,
+"t": "The Virgin Suicides",
+"y": 1999
+},
+"The War with Grandpa|2020|2021-04-10": {
+"d": "2021-04-10",
+"r": 1.0,
+"t": "The War with Grandpa",
+"y": 2020
+},
+"The Warriors|1979|2020-11-07": {
+"d": "2020-11-07",
+"r": 3.0,
+"t": "The Warriors",
+"y": 1979
+},
+"The Way Way Back|2013|2020-09-27": {
+"d": "2020-09-27",
+"r": 2.0,
+"t": "The Way Way Back",
+"y": 2013
+},
+"The Whale|2022|2023-01-14": {
+"d": "2023-01-14",
+"r": 4.0,
+"t": "The Whale",
+"y": 2022
+},
+"The Wolf of Wall Street|2013|2020-07-28": {
+"d": "2020-07-28",
+"r": 3.5,
+"t": "The Wolf of Wall Street",
+"y": 2013
+},
+"The Wonderful Story of Henry Sugar and Three More|2024|2024-03-21": {
+"d": "2024-03-21",
+"r": 3.5,
+"t": "The Wonderful Story of Henry Sugar and Three More",
+"y": 2024
+},
+"The Wonderful Story of Henry Sugar|2023|2023-09-29": {
+"d": "2023-09-29",
+"r": null,
+"t": "The Wonderful Story of Henry Sugar",
+"y": 2023
+},
+"The Worst Person in the World|2021|2022-05-21": {
+"d": "2022-05-21",
+"r": 3.5,
+"t": "The Worst Person in the World",
+"y": 2021
+},
+"The Wrong Trousers|1993|2021-04-29": {
+"d": "2021-04-29",
+"r": null,
+"t": "The Wrong Trousers",
+"y": 1993
+},
+"The Zone of Interest|2023|2024-03-09": {
+"d": "2024-03-09",
+"r": 3.0,
+"t": "The Zone of Interest",
+"y": 2023
+},
+"Theater Camp|2023|2023-11-19": {
+"d": "2023-11-19",
+"r": 3.0,
+"t": "Theater Camp",
+"y": 2023
+},
+"There Will Be Blood|2007|2020-10-25": {
+"d": "2020-10-25",
+"r": 4.5,
+"t": "There Will Be Blood",
+"y": 2007
+},
+"There's Something About Mary|1998|2022-01-14": {
+"d": "2022-01-14",
+"r": 2.0,
+"t": "There's Something About Mary",
+"y": 1998
+},
+"This Is Spinal Tap|1984|2022-01-15": {
+"d": "2022-01-15",
+"r": 1.5,
+"t": "This Is Spinal Tap",
+"y": 1984
+},
+"This Is the End|2013|2022-12-24": {
+"d": "2022-12-24",
+"r": 3.0,
+"t": "This Is the End",
+"y": 2013
+},
+"This Place Rules|2022|2023-01-04": {
+"d": "2023-01-04",
+"r": 3.5,
+"t": "This Place Rules",
+"y": 2022
+},
+"Three Billboards Outside Ebbing, Missouri|2017|2020-10-15": {
+"d": "2020-10-15",
+"r": 4.5,
+"t": "Three Billboards Outside Ebbing, Missouri",
+"y": 2017
+},
+"Three Colours: Blue|1993|2021-03-19": {
+"d": "2021-03-19",
+"r": 1.5,
+"t": "Three Colours: Blue",
+"y": 1993
+},
+"Titanic|1997|2020-09-12": {
+"d": "2020-09-12",
+"r": 3.5,
+"t": "Titanic",
+"y": 1997
+},
+"Tommy Boy|1995|2021-05-07": {
+"d": "2021-05-07",
+"r": 3.0,
+"t": "Tommy Boy",
+"y": 1995
+},
+"Top Gun: Maverick|2022|2022-07-11": {
+"d": "2022-07-11",
+"r": 3.5,
+"t": "Top Gun: Maverick",
+"y": 2022
+},
+"Top Secret!|1984|2022-06-04": {
+"d": "2022-06-04",
+"r": 4.0,
+"t": "Top Secret!",
+"y": 1984
+},
+"Toy Story 2|1999|2020-05-07": {
+"d": "2020-05-07",
+"r": 3.0,
+"t": "Toy Story 2",
+"y": 1999
+},
+"Toy Story 3|2010|2020-06-08": {
+"d": "2020-06-08",
+"r": 4.0,
+"t": "Toy Story 3",
+"y": 2010
+},
+"Toy Story 3|2010|2026-06-27": {
+"d": "2026-06-27",
+"r": 4.0,
+"t": "Toy Story 3",
+"y": 2010
+},
+"Toy Story 4|2019|2020-06-14": {
+"d": "2020-06-14",
+"r": 3.5,
+"t": "Toy Story 4",
+"y": 2019
+},
+"Toy Story 5|2026|2026-06-19": {
+"d": "2026-06-19",
+"r": 3.5,
+"t": "Toy Story 5",
+"y": 2026
+},
+"Toy Story|1995|2020-04-29": {
+"d": "2020-04-29",
+"r": 3.5,
+"t": "Toy Story",
+"y": 1995
+},
+"Trading Places|1983|2026-11-28": {
+"d": "2026-11-28",
+"poster": "https://a.ltrbxd.com/resized/sm/upload/qa/o0/ac/wd/jaYll3wckw6HrvTq6s2Q0a4WTGV-0-600-0-900-crop.jpg?v=5eeb418746",
+"r": 3.0,
+"t": "Trading Places",
+"y": 1983
+},
+"Trainspotting|1996|2020-09-09": {
+"d": "2020-09-09",
+"r": 2.5,
+"t": "Trainspotting",
+"y": 1996
+},
+"Triangle of Sadness|2022|2023-12-17": {
+"d": "2023-12-17",
+"r": 4.0,
+"t": "Triangle of Sadness",
+"y": 2022
+},
+"Tropic Thunder|2008|2021-06-05": {
+"d": "2021-06-05",
+"r": 3.0,
+"t": "Tropic Thunder",
+"y": 2008
+},
+"True Grit|2010|2021-01-09": {
+"d": "2021-01-09",
+"r": 3.0,
+"t": "True Grit",
+"y": 2010
+},
+"True Romance|1993|2021-11-17": {
+"d": "2021-11-17",
+"r": 4.0,
+"t": "True Romance",
+"y": 1993
+},
+"True Stories|1986|2021-02-24": {
+"d": "2021-02-24",
+"r": 3.5,
+"t": "True Stories",
+"y": 1986
+},
+"Turning Red|2022|2022-03-12": {
+"d": "2022-03-12",
+"r": 3.0,
+"t": "Turning Red",
+"y": 2022
+},
+"Twin Peaks: Fire Walk with Me|1992|2021-06-27": {
+"d": "2021-06-27",
+"r": 4.5,
+"t": "Twin Peaks: Fire Walk with Me",
+"y": 1992
+},
+"Twin Peaks: Fire Walk with Me|1992|2023-06-09": {
+"d": "2023-06-09",
+"r": 4.5,
+"t": "Twin Peaks: Fire Walk with Me",
+"y": 1992
+},
+"Twin Peaks: Fire Walk with Me|1992|2025-02-17": {
+"d": "2025-02-17",
+"r": 4.5,
+"t": "Twin Peaks: Fire Walk with Me",
+"y": 1992
+},
+"Twin Peaks: Fire Walk with Me|1992|2026-11-22": {
+"d": "2026-11-22",
+"poster": "https://a.ltrbxd.com/resized/sm/upload/xb/qg/78/zd/tOQekTHJmVCgfUYXTb6dLAu6l8W-0-600-0-900-crop.jpg?v=647348df81",
+"r": 4.5,
+"t": "Twin Peaks: Fire Walk with Me",
+"y": 1992
+},
+"Twin Peaks: The Missing Pieces|2014|2021-06-28": {
+"d": "2021-06-28",
+"r": 4.0,
+"t": "Twin Peaks: The Missing Pieces",
+"y": 2014
+},
+"Twin Peaks: The Missing Pieces|2014|2025-02-18": {
+"d": "2025-02-18",
+"r": 4.0,
+"t": "Twin Peaks: The Missing Pieces",
+"y": 2014
+},
+"Twin Peaks: The Return|2017|2023-06-04": {
+"d": "2023-06-04",
+"r": 5.0,
+"t": "Twin Peaks: The Return",
+"y": 2017
+},
+"Twin Peaks: The Return|2017|2023-11-09": {
+"d": "2023-11-09",
+"r": 5.0,
+"t": "Twin Peaks: The Return",
+"y": 2017
+},
+"Twin Peaks: The Return|2017|2025-03-08": {
+"d": "2025-03-08",
+"r": 5.0,
+"t": "Twin Peaks: The Return",
+"y": 2017
+},
+"Twin Peaks|1989|2021-02-14": {
+"d": "2021-02-14",
+"r": 4.5,
+"t": "Twin Peaks",
+"y": 1989
+},
+"Twin Peaks|1989|2025-01-16": {
+"d": "2025-01-16",
+"r": 4.5,
+"t": "Twin Peaks",
+"y": 1989
+},
+"TÁR|2022|2023-01-28": {
+"d": "2023-01-28",
+"r": 4.0,
+"t": "TÁR",
+"y": 2022
+},
+"UHF|1989|2023-01-07": {
+"d": "2023-01-07",
+"r": 3.0,
+"t": "UHF",
+"y": 1989
+},
+"Uncle Buck|1989|2026-02-07": {
+"d": "2026-02-07",
+"r": 3.5,
+"t": "Uncle Buck",
+"y": 1989
+},
+"Uncut Gems|2019|2021-05-26": {
+"d": "2021-05-26",
+"r": 5.0,
+"t": "Uncut Gems",
+"y": 2019
+},
+"Uncut Gems|2019|2023-07-21": {
+"d": "2023-07-21",
+"r": 5.0,
+"t": "Uncut Gems",
+"y": 2019
+},
+"Uncut Gems|2019|2025-06-21": {
+"d": "2025-06-21",
+"r": 5.0,
+"t": "Uncut Gems",
+"y": 2019
+},
+"Unforgiven|1992|2020-11-22": {
+"d": "2020-11-22",
+"r": 2.5,
+"t": "Unforgiven",
+"y": 1992
+},
+"Unfrosted|2024|2024-05-18": {
+"d": "2024-05-18",
+"r": 2.5,
+"t": "Unfrosted",
+"y": 2024
+},
+"Up|2009|2020-04-26": {
+"d": "2020-04-26",
+"r": 4.5,
+"t": "Up",
+"y": 2009
+},
+"Us|2019|2021-09-02": {
+"d": "2021-09-02",
+"r": 3.0,
+"t": "Us",
+"y": 2019
+},
+"V for Vendetta|2005|2020-08-18": {
+"d": "2020-08-18",
+"r": 2.0,
+"t": "V for Vendetta",
+"y": 2005
+},
+"Vanilla Sky|2001|2026-11-01": {
+"d": "2026-11-01",
+"r": 3.5,
+"t": "Vanilla Sky",
+"y": 2001
+},
+"Venom: Let There Be Carnage|2021|2021-10-16": {
+"d": "2021-10-16",
+"r": 1.0,
+"t": "Venom: Let There Be Carnage",
+"y": 2021
+},
+"Vertigo|1958|2020-09-16": {
+"d": "2020-09-16",
+"r": 4.0,
+"t": "Vertigo",
+"y": 1958
+},
+"Videodrome|1983|2023-01-21": {
+"d": "2023-01-21",
+"r": 3.5,
+"t": "Videodrome",
+"y": 1983
+},
+"Vivre Sa Vie|1962|2020-09-22": {
+"d": "2020-09-22",
+"r": 3.5,
+"t": "Vivre Sa Vie",
+"y": 1962
+},
+"WALL·E|2008|2020-05-03": {
+"d": "2020-05-03",
+"r": 4.0,
+"t": "WALL·E",
+"y": 2008
+},
+"Waiting for Guffman|1996|2026-02-21": {
+"d": "2026-02-21",
+"r": 3.5,
+"t": "Waiting for Guffman",
+"y": 1996
+},
+"Wake Up Dead Man|2025|2025-12-12": {
+"d": "2025-12-12",
+"r": 3.5,
+"t": "Wake Up Dead Man",
+"y": 2025
+},
+"Walk Hard: The Dewey Cox Story|2007|2024-06-22": {
+"d": "2024-06-22",
+"r": 3.5,
+"t": "Walk Hard: The Dewey Cox Story",
+"y": 2007
+},
+"WarGames|1983|2026-08-15": {
+"d": "2026-08-15",
+"r": 3.0,
+"t": "WarGames",
+"y": 1983
+},
+"Weird: The Al Yankovic Story|2022|2022-12-31": {
+"d": "2022-12-31",
+"r": 3.5,
+"t": "Weird: The Al Yankovic Story",
+"y": 2022
+},
+"Welcome to the Dollhouse|1995|2022-01-19": {
+"d": "2022-01-19",
+"r": 3.0,
+"t": "Welcome to the Dollhouse",
+"y": 1995
+},
+"Wendy and Lucy|2008|2024-03-16": {
+"d": "2024-03-16",
+"r": 4.0,
+"t": "Wendy and Lucy",
+"y": 2008
+},
+"Wet Hot American Summer|2001|2026-07-08": {
+"d": "2026-07-08",
+"r": 4.0,
+"t": "Wet Hot American Summer",
+"y": 2001
+},
+"What's Up, Doc?|1972|2023-05-13": {
+"d": "2023-05-13",
+"r": 5.0,
+"t": "What's Up, Doc?",
+"y": 1972
+},
+"What's Up, Doc?|1972|2023-12-13": {
+"d": "2023-12-13",
+"r": 5.0,
+"t": "What's Up, Doc?",
+"y": 1972
+},
+"When Harry Met Sally...|1989|2020-12-24": {
+"d": "2020-12-24",
+"r": 5.0,
+"t": "When Harry Met Sally...",
+"y": 1989
+},
+"When Harry Met Sally...|1989|2022-07-08": {
+"d": "2022-07-08",
+"r": 5.0,
+"t": "When Harry Met Sally...",
+"y": 1989
+},
+"When Harry Met Sally...|1989|2022-11-27": {
+"d": "2022-11-27",
+"r": 5.0,
+"t": "When Harry Met Sally...",
+"y": 1989
+},
+"When Harry Met Sally...|1989|2024-01-01": {
+"d": "2024-01-01",
+"r": 5.0,
+"t": "When Harry Met Sally...",
+"y": 1989
+},
+"When the Wind Blows|1986|2021-03-10": {
+"d": "2021-03-10",
+"r": 4.0,
+"t": "When the Wind Blows",
+"y": 1986
+},
+"Whiplash|2014|2020-09-09": {
+"d": "2020-09-09",
+"r": 4.0,
+"t": "Whiplash",
+"y": 2014
+},
+"Whiplash|2014|2022-02-19": {
+"d": "2022-02-19",
+"r": 4.0,
+"t": "Whiplash",
+"y": 2014
+},
+"Who Framed Roger Rabbit|1988|2020-08-08": {
+"d": "2020-08-08",
+"r": 4.5,
+"t": "Who Framed Roger Rabbit",
+"y": 1988
+},
+"Who Killed Santa? A Murderville Murder Mystery|2022|2023-01-02": {
+"d": "2023-01-02",
+"r": 2.5,
+"t": "Who Killed Santa? A Murderville Murder Mystery",
+"y": 2022
+},
+"Who's Harry Crumb?|1989|2022-01-17": {
+"d": "2022-01-17",
+"r": 2.5,
+"t": "Who's Harry Crumb?",
+"y": 1989
+},
+"Wicked: For Good|2025|2025-11-23": {
+"d": "2025-11-23",
+"r": 2.5,
+"t": "Wicked: For Good",
+"y": 2025
+},
+"Wicked|2024|2024-11-23": {
+"d": "2024-11-23",
+"r": 3.5,
+"t": "Wicked",
+"y": 2024
+},
+"Wild at Heart|1990|2021-11-17": {
+"d": "2021-11-17",
+"r": 4.0,
+"t": "Wild at Heart",
+"y": 1990
+},
+"Willy Wonka & the Chocolate Factory|1971|2020-05-11": {
+"d": "2020-05-11",
+"r": 4.0,
+"t": "Willy Wonka & the Chocolate Factory",
+"y": 1971
+},
+"Winnie the Pooh|2011|2020-10-21": {
+"d": "2020-10-21",
+"r": 2.0,
+"t": "Winnie the Pooh",
+"y": 2011
+},
+"Wish|2023|2024-06-23": {
+"d": "2024-06-23",
+"r": 1.0,
+"t": "Wish",
+"y": 2023
+},
+"Wonka|2023|2024-02-08": {
+"d": "2024-02-08",
+"r": 3.0,
+"t": "Wonka",
+"y": 2023
+},
+"World of Tomorrow Episode Three: The Absent Destinations of David Prime|2020|2020-10-09": {
+"d": "2020-10-09",
+"r": null,
+"t": "World of Tomorrow Episode Three: The Absent Destinations of David Prime",
+"y": 2020
+},
+"World of Tomorrow Episode Two: The Burden of Other People's Thoughts|2017|2020-09-06": {
+"d": "2020-09-06",
+"r": null,
+"t": "World of Tomorrow Episode Two: The Burden of Other People's Thoughts",
+"y": 2017
+},
+"World of Tomorrow|2015|2020-09-06": {
+"d": "2020-09-06",
+"r": null,
+"t": "World of Tomorrow",
+"y": 2015
+},
+"World of Tomorrow|2015|2021-03-30": {
+"d": "2021-03-30",
+"r": null,
+"t": "World of Tomorrow",
+"y": 2015
+},
+"World of Tomorrow|2015|2022-09-26": {
+"d": "2022-09-26",
+"r": null,
+"t": "World of Tomorrow",
+"y": 2015
+},
+"Y2K|2024|2025-05-17": {
+"d": "2025-05-17",
+"r": 1.0,
+"t": "Y2K",
+"y": 2024
+},
+"Yacht Rock: A DOCKumentary|2024|2024-12-03": {
+"d": "2024-12-03",
+"r": 2.5,
+"t": "Yacht Rock: A DOCKumentary",
+"y": 2024
+},
+"Year One|2009|2020-08-21": {
+"d": "2020-08-21",
+"r": 1.5,
+"t": "Year One",
+"y": 2009
+},
+"Yesterday|2019|2020-09-14": {
+"d": "2020-09-14",
+"r": 3.5,
+"t": "Yesterday",
+"y": 2019
+},
+"Yojimbo|1961|2023-12-28": {
+"d": "2023-12-28",
+"r": 3.0,
+"t": "Yojimbo",
+"y": 1961
+},
+"You Are So Not Invited to My Bat Mitzvah|2023|2023-11-19": {
+"d": "2023-11-19",
+"r": 3.0,
+"t": "You Are So Not Invited to My Bat Mitzvah",
+"y": 2023
+},
+"You Can See Everything|2026|2026-10-15": {
+"d": "2026-10-15",
+"r": 5.0,
+"t": "You Can See Everything",
+"y": 2026
+},
+"You Can See Everything|2026|2026-10-20": {
+"d": "2026-10-20",
+"r": 5.0,
+"t": "You Can See Everything",
+"y": 2026
+},
+"You've Got Mail|1998|2024-06-14": {
+"d": "2024-06-14",
+"r": 3.0,
+"t": "You've Got Mail",
+"y": 1998
+},
+"Zack Snyder's Justice League|2021|2021-03-21": {
+"d": "2021-03-21",
+"r": 4.0,
+"t": "Zack Snyder's Justice League",
+"y": 2021
+},
+"Zodiac|2007|2020-08-03": {
+"d": "2020-08-03",
+"r": 2.5,
+"t": "Zodiac",
+"y": 2007
+},
+"mid90s|2018|2020-09-16": {
+"d": "2020-09-16",
+"r": 2.5,
+"t": "mid90s",
+"y": 2018
+},
+"tick, tick... BOOM!|2021|2022-01-05": {
+"d": "2022-01-05",
+"r": 3.5,
+"t": "tick, tick... BOOM!",
+"y": 2021
+}
+}
+}

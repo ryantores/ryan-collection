@@ -1,175 +1,78 @@
 {
  "films": {
-  "export": false,
-  "total": 10,
-  "thisYear": 10,
+  "export": true,
+  "total": 1401,
+  "thisYear": 84,
   "perYear": {
-   "2026": 10
+   "2026": 88,
+   "2025": 65,
+   "2024": 79,
+   "2023": 118,
+   "2022": 98,
+   "2021": 270,
+   "2020": 409
   },
   "top": [
    {
-    "t": "Planes, Trains and Automobiles",
-    "y": 1987,
-    "dir": [
-     "John Hughes"
-    ],
-    "url": "https://letterboxd.com/film/planes-trains-and-automobiles/",
+    "t": "Nashville",
+    "y": 1975,
+    "url": "https://boxd.it/25GE",
     "r": 5.0
    },
    {
-    "t": "Twin Peaks: Fire Walk with Me",
-    "y": 1992,
-    "dir": [
-     "David Lynch"
-    ],
-    "url": "https://letterboxd.com/film/twin-peaks-fire-walk-with-me/",
-    "r": 4.5
+    "t": "A Serious Man",
+    "y": 2009,
+    "url": "https://boxd.it/1RFW",
+    "r": 5.0
    },
    {
-    "t": "A Few Good Men",
-    "y": 1992,
-    "dir": [
-     "Rob Reiner"
-    ],
-    "url": "https://letterboxd.com/film/a-few-good-men/",
-    "r": 4.0
+    "t": "Brewster McCloud",
+    "y": 1970,
+    "url": "https://boxd.it/1tIi",
+    "r": 5.0
    },
    {
-    "t": "The Hunger Games: Catching Fire",
-    "y": 2013,
-    "dir": [
-     "Francis Lawrence"
-    ],
-    "url": "https://letterboxd.com/film/the-hunger-games-catching-fire/",
-    "r": 3.5
+    "t": "Eyes Wide Shut",
+    "y": 1999,
+    "url": "https://boxd.it/2axs",
+    "r": 5.0
    },
    {
-    "t": "The Hunger Games",
-    "y": 2012,
-    "dir": [
-     "Gary Ross"
-    ],
-    "url": "https://letterboxd.com/film/the-hunger-games/",
-    "r": 3.5
+    "t": "Parasite",
+    "y": 2019,
+    "url": "https://boxd.it/hTha",
+    "r": 5.0
    },
    {
-    "t": "Trading Places",
-    "y": 1983,
-    "dir": [
-     "John Landis"
-    ],
-    "url": "https://letterboxd.com/film/trading-places/",
-    "r": 3.0
+    "t": "Mulholland Drive",
+    "y": 2001,
+    "url": "https://boxd.it/297o",
+    "r": 5.0
    },
    {
-    "t": "The Hunger Games: Sunrise on the Reaping",
-    "y": 2026,
-    "dir": [
-     "Francis Lawrence"
-    ],
-    "url": "https://letterboxd.com/film/the-hunger-games-sunrise-on-the-reaping/",
-    "r": 3.0
+    "t": "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+    "y": 1964,
+    "url": "https://boxd.it/29eY",
+    "r": 5.0
    },
    {
-    "t": "Me, Myself & Irene",
-    "y": 2000,
-    "dir": [
-     "Bobby Farrelly",
-     "Peter Farrelly"
-    ],
-    "url": "https://letterboxd.com/film/me-myself-irene/",
-    "r": 2.0
+    "t": "Do the Right Thing",
+    "y": 1989,
+    "url": "https://boxd.it/29gA",
+    "r": 5.0
    },
    {
-    "t": "Avengers: Doomsday",
-    "y": 2026,
-    "dir": [
-     "Anthony Russo",
-     "Joe Russo"
-    ],
-    "url": "https://letterboxd.com/film/avengers-doomsday/",
-    "r": 1.5
+    "t": "When Harry Met Sally...",
+    "y": 1989,
+    "url": "https://boxd.it/29W2",
+    "r": 5.0
    },
    {
-    "t": "The Trials of Karen Read",
-    "y": 2026,
-    "dir": [],
-    "url": "https://letterboxd.com/film/the-trials-of-karen-read/",
-    "r": 1.0
+    "t": "Planes, Trains and Automobiles",
+    "y": 1987,
+    "url": "https://boxd.it/26zE",
+    "r": 5.0
    }
-  ],
-  "directors": [
-   [
-    "Francis Lawrence",
-    2,
-    [
-     "The Hunger Games: Catching Fire",
-     "The Hunger Games: Sunrise on the Reaping"
-    ]
-   ],
-   [
-    "Anthony Russo",
-    1,
-    [
-     "Avengers: Doomsday"
-    ]
-   ],
-   [
-    "Bobby Farrelly",
-    1,
-    [
-     "Me, Myself & Irene"
-    ]
-   ],
-   [
-    "David Lynch",
-    1,
-    [
-     "Twin Peaks: Fire Walk with Me"
-    ]
-   ],
-   [
-    "Gary Ross",
-    1,
-    [
-     "The Hunger Games"
-    ]
-   ],
-   [
-    "Joe Russo",
-    1,
-    [
-     "Avengers: Doomsday"
-    ]
-   ],
-   [
-    "John Hughes",
-    1,
-    [
-     "Planes, Trains and Automobiles"
-    ]
-   ],
-   [
-    "John Landis",
-    1,
-    [
-     "Trading Places"
-    ]
-   ],
-   [
-    "Peter Farrelly",
-    1,
-    [
-     "Me, Myself & Irene"
-    ]
-   ],
-   [
-    "Rob Reiner",
-    1,
-    [
-     "A Few Good Men"
-    ]
-   ]
   ],
   "recent": [
    {
@@ -201,11 +104,11 @@
     "poster": "https://a.ltrbxd.com/resized/sm/upload/dw/l7/qy/bb/WgWLwk55YaXFZdlMnPJTKlxGcz-0-600-0-900-crop.jpg?v=60ddf4aa47"
    },
    {
-    "t": "The Hunger Games: Catching Fire",
-    "y": 2013,
+    "t": "Trading Places",
+    "y": 1983,
     "d": "2026-11-28",
-    "r": 3.5,
-    "poster": "https://a.ltrbxd.com/resized/sm/upload/0a/6m/bl/rt/esWEsDI83IYqUBGSN69hb4A1Vfu-0-600-0-900-crop.jpg?v=a9ecd05d8f"
+    "r": 3.0,
+    "poster": "https://a.ltrbxd.com/resized/sm/upload/qa/o0/ac/wd/jaYll3wckw6HrvTq6s2Q0a4WTGV-0-600-0-900-crop.jpg?v=5eeb418746"
    },
    {
     "t": "The Hunger Games",
@@ -215,11 +118,11 @@
     "poster": "https://a.ltrbxd.com/resized/sm/upload/x3/tw/wu/z4/vAkjFEm76Lu5hSevquxPgQ91OtI-0-600-0-900-crop.jpg?v=f4bfaf16df"
    },
    {
-    "t": "Trading Places",
-    "y": 1983,
+    "t": "The Hunger Games: Catching Fire",
+    "y": 2013,
     "d": "2026-11-28",
-    "r": 3.0,
-    "poster": "https://a.ltrbxd.com/resized/sm/upload/qa/o0/ac/wd/jaYll3wckw6HrvTq6s2Q0a4WTGV-0-600-0-900-crop.jpg?v=5eeb418746"
+    "r": 3.5,
+    "poster": "https://a.ltrbxd.com/resized/sm/upload/0a/6m/bl/rt/esWEsDI83IYqUBGSN69hb4A1Vfu-0-600-0-900-crop.jpg?v=a9ecd05d8f"
    },
    {
     "t": "Planes, Trains and Automobiles",
@@ -229,7 +132,7 @@
     "poster": "https://a.ltrbxd.com/resized/film-poster/5/0/1/9/3/50193-planes-trains-and-automobiles-0-600-0-900-crop.jpg?v=f36141cb58"
    }
   ],
-  "synced": "2026-12-19T20:35:31+00:00"
+  "synced": "2026-12-19T20:46:05+00:00"
  },
  "spotify": {
   "artists": [
