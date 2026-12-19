@@ -92,45 +92,7 @@ LB = {"lb": "https://letterboxd.com"}
 
 
 LB_DIR = IMPORTS / "letterboxd"
-LB_CACHE = ROOT / "cache" / "letterboxd.json"   # diary history + film/director lookups, kept between runs
-
-
-class _NoRedirect(urllib.request.HTTPRedirectHandler):
-    def redirect_request(self, *a, **kw):
-        return None
-
-
-def lb_slug_from_uri(uri):
-    """Letterboxd exports use boxd.it short links; the redirect target names the film page."""
-    m = re.search(r"/film/([^/]+)/", uri or "")
-    if m:
-        return m.group(1)
-    if "boxd.it/" not in (uri or ""):
-        return None
-    try:
-        urllib.request.build_opener(_NoRedirect).open(urllib.request.Request(uri, headers={"User-Agent": UA}), timeout=20)
-    except urllib.error.HTTPError as e:
-        m = re.search(r"/film/([^/]+)/", e.headers.get("Location") or "")
-        return m.group(1) if m else None
-    except Exception:
-        return None
-    return None
-
-
-def wikidata_directors(slugs):
-    """Map Letterboxd film slugs to director names using Wikidata's Letterboxd film ID (P6127)."""
-    out = {}
-    for k in range(0, len(slugs), 80):
-        batch = slugs[k:k + 80]
-        values = " ".join(json.dumps(x) for x in batch)
-        q = f"""SELECT ?lb (GROUP_CONCAT(DISTINCT ?name; separator="|") AS ?dirs) WHERE {{
-          VALUES ?lb {{ {values} }} ?film wdt:P6127 ?lb; wdt:P57 ?dir.
-          ?dir rdfs:label ?name FILTER(LANG(?name) = "en") }} GROUP BY ?lb"""
-        res = getjson("https://query.wikidata.org/sparql?format=json&query=" + urllib.parse.quote(q))
-        for b in res["results"]["bindings"]:
-            out[b["lb"]["value"]] = sorted(b["dirs"]["value"].split("|"))
-        time.sleep(1)
-    return out
+LB_CACHE = ROOT / "cache" / "letterboxd.json"   # diary entries seen in the feed, kept between runs
 
 
 def lb_csv(name):
@@ -145,7 +107,6 @@ def letterboxd(user, old, pinned_top=()):
     fkey = lambda t, y: f"{t}|{y or ''}"
     cache = json.loads(LB_CACHE.read_text(encoding="utf-8")) if LB_CACHE.exists() else {}
     diary = cache.get("diary") or {f'{fkey(e["t"], e.get("y"))}|{e.get("d")}': e for e in old.get("history", [])}
-    slugs, directors, checked = cache.get("slugs", {}), cache.get("directors", {}), cache.get("checked", {})
     films = {}   # every film ever watched: key -> {t, y, uri}
 
     for r in lb_csv("watched.csv"):
@@ -167,40 +128,16 @@ def letterboxd(user, old, pinned_top=()):
         if not title:  # lists and other non-diary items
             continue
         poster = re.search(r'<img src="([^"]+)"', it.findtext("description") or "")
-        link = it.findtext("link") or ""
         e = {"t": title, "y": num(it.findtext("lb:filmYear", namespaces=LB), int),
              "d": it.findtext("lb:watchedDate", namespaces=LB) or "",
              "r": num(it.findtext("lb:memberRating", namespaces=LB)),
              "poster": poster.group(1) if poster else ""}
         k = f'{fkey(e["t"], e["y"])}|{e["d"]}'
         diary[k] = {**diary.get(k, {}), **{a: b for a, b in e.items() if b not in (None, "")}}
-        if lb_slug_from_uri(link):
-            slugs[fkey(e["t"], e["y"])] = lb_slug_from_uri(link)
 
     for e in diary.values():
         films.setdefault(fkey(e["t"], e.get("y")), {"t": e["t"], "y": e.get("y"), "uri": ""})
 
-    # Find each film's Letterboxd page (politely, a few hundred per run), then its directors.
-    todo = [k for k, f in films.items() if k not in slugs and f["uri"]][:300]
-    for k in todo:
-        slug = lb_slug_from_uri(films[k]["uri"])
-        if slug:
-            slugs[k] = slug
-        time.sleep(0.2)
-    today = dt.date.today().isoformat()
-    stale = (dt.date.today() - dt.timedelta(days=30)).isoformat()
-    want = sorted({s for k, s in slugs.items() if k in films and (s not in directors or (not directors[s] and checked.get(s, "") < stale))})
-    if want:
-        try:
-            found = wikidata_directors(want)
-        except Exception as e:  # e.g. Wikidata busy: keep everything else, retry these next run
-            warn(f"films: director lookup skipped ({e})")
-        else:
-            for s in want:
-                directors[s] = found.get(s, [])
-                checked[s] = today
-
-    dirs_of = lambda k: directors.get(slugs.get(k, ""), [])
     entries = sorted(diary.values(), key=lambda e: e.get("d") or "", reverse=True)
     per_year = {}
     for e in entries:
@@ -219,26 +156,19 @@ def letterboxd(user, old, pinned_top=()):
     pinned = [by_title[t.lower()] for t in pinned_top if t.lower() in by_title]
     ranked = sorted(ratings, key=lambda k: (ratings[k][0], logs.get(k, 0), ratings[k][1]), reverse=True)
     top_keys = list(dict.fromkeys(pinned + ranked))[:10]
-    film_out = lambda k: {"t": films[k]["t"], "y": films[k]["y"], "dir": dirs_of(k),
-                          "url": f"https://letterboxd.com/film/{slugs[k]}/" if k in slugs else ""}
-
-    count = {}
-    for k in films:
-        for d in dirs_of(k):
-            count.setdefault(d, []).append(films[k]["t"])
-    top_dirs = sorted(count.items(), key=lambda kv: (-len(kv[1]), kv[0]))[:10]
+    # The export's boxd.it short links open each film's Letterboxd page.
+    film_out = lambda k: {"t": films[k]["t"], "y": films[k]["y"], "url": films[k]["uri"] if films[k]["uri"].startswith("https://") else ""}
 
     if not DRY:
         LB_CACHE.parent.mkdir(exist_ok=True)
-        LB_CACHE.write_text(json.dumps({"diary": diary, "slugs": slugs, "directors": directors, "checked": checked},
+        LB_CACHE.write_text(json.dumps({"diary": diary},
                                        ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     return {
         "export": bool(lb_csv("watched.csv")),
         "total": len(films),
         "thisYear": len(this_year),
         "perYear": per_year,
-        "top": [{**film_out(k), "r": ratings[k][0]} for k in top_keys],
-        "directors": [[d, len(t), t[:4]] for d, t in top_dirs],
+        "top": [{**film_out(k), "r": ratings.get(k, (None,))[0]} for k in top_keys],
         "recent": [{"t": e["t"], "y": e.get("y"), "d": e.get("d"), "r": e.get("r"), "poster": e.get("poster", "")} for e in entries[:8]],
     }
 

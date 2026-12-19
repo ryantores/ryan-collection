@@ -108,6 +108,23 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .stamp small{font:700 9.5px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
 .stamp b{font:800 14px/1.15 Fraunces,Georgia,serif;color:var(--ink)}
 .stamp svg{width:16px;height:16px}
+.directors{display:grid;gap:12px}
+.directors div{display:flex;align-items:center;gap:16px;padding:14px 16px;border:1px solid var(--line);border-radius:16px}
+.directors span{flex:none;width:52px;height:52px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:800 17px/1 Fraunces,Georgia,serif}
+.directors b{font:800 22px/1.15 Fraunces,Georgia,serif}
+.ico{flex:none;display:grid;place-items:center;border-radius:12px;background:var(--c);color:#fff}
+.ico svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.sports{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.sport{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center}
+.sport .ico{width:52px;height:52px;grid-row:span 2}
+.sport b{font:600 15px/1.2 "Instrument Sans",system-ui,sans-serif}
+.sport strong{font:800 26px/1 Fraunces,Georgia,serif}
+.sport strong small{font:500 13px/1 "Instrument Sans",system-ui,sans-serif;color:var(--mute);margin-left:3px}
+.sport .meter{grid-column:1/-1;height:5px;border-radius:3px;background:var(--line);margin-top:12px;overflow:hidden}
+.sport .meter i{display:block;height:100%;background:var(--c);border-radius:3px}
+.sport .mute{grid-column:1/-1;margin-top:6px}
+#recentruns li{grid-template-columns:40px minmax(0,1fr) auto}
+#recentruns .ico{width:40px;height:40px;border-radius:50%}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips span{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:14px}
 
@@ -204,14 +221,14 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="films" class="band">
   <div class="wrap">
-    <div class="head"><div><h2>Films</h2><p class="mute">From my Letterboxd: everything I’ve watched, my all-time top 10 and the directors I keep coming back to.</p></div><a class="src" id="lb-link" href="#">Letterboxd profile</a></div>
+    <div class="head"><div><h2>Films</h2><p class="mute">From my Letterboxd: everything I’ve watched, my all-time top 10 and my favourite directors.</p></div><a class="src" id="lb-link" href="#">Letterboxd profile</a></div>
     <div class="figs" id="filmfigs" style="margin-top:0"></div>
     <p class="mute small" id="lbnote" style="margin:10px 0 0"></p>
     <h3 id="favhead" style="margin-top:36px">Four favourites</h3>
     <div class="posters" id="fav4" style="margin:14px 0 0"></div>
     <div class="cols" style="margin-top:40px">
       <div id="filmtopblock"><h3 style="margin:0 0 4px">Top 10 movies</h3><ol class="rank" id="filmtop"></ol></div>
-      <div id="dirblock"><h3 style="margin:0 0 14px">Top 10 directors</h3><p class="mute small" style="margin:-8px 0 14px">By number of their films I’ve seen.</p><div class="bars" id="directors"></div></div>
+      <div id="dirblock"><h3 style="margin:0 0 14px">Favourite directors</h3><div class="directors" id="directors"></div></div>
     </div>
     <h3 style="margin:44px 0 14px">Recently watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))"></div>
   </div>
@@ -221,11 +238,11 @@ footer{background:var(--coral);color:#22142e}
   <div class="wrap">
     <div class="head"><div><h2>Activity</h2><p class="mute">Every workout synced from Strava (my Garmin uploads there): hours moving each month this year, and what I spent them on.</p></div><a class="src" id="strava-link" href="#">Strava profile</a></div>
     <div class="cols">
-      <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month, busiest month in yellow</p><div class="figs" id="runfigs"></div>
-        <h3 style="margin:28px 0 12px">By sport, in hours</h3><div class="bars" id="sports"></div></div>
+      <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month, busiest month in yellow</p><div class="figs" id="runfigs"></div></div>
       <div><h3 style="margin-bottom:4px">Latest activities</h3><ul class="plain" id="recentruns"></ul>
         <div id="prblock"><h3 style="margin:28px 0 4px">Running personal bests</h3><ul class="plain" id="prs"></ul></div></div>
     </div>
+    <h3 style="margin:44px 0 14px">This year, by sport</h3><div class="sports" id="sports"></div><p class="mute small" id="sportsmore" style="margin:14px 0 0"></p>
   </div>
 </section>
 
@@ -329,6 +346,27 @@ const YEAR = new Date().getFullYear();
 const bars = (rows, unit = "") => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.map(([l,v]) => `<div class="bar"><span>${esc(l)}</span><i style="width:${v/m*100}%"></i><em>${fmt(v)}${unit}</em></div>`).join(""); };
 const vbars = rows => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.map(([l,v]) => `<div title="${esc(l)}: ${fmt(v)}"><small>${v ? fmt(Math.round(v)) : ""}</small><i class="${v && v===m ? "hi" : ""}" style="height:${v/m*72}%"></i><span>${esc(l)}</span></div>`).join(""); };
 const poster = (title, sub, img) => `<div class="poster" style="background:${col(title)}">${safeUrl(img) ? `<img src="${safeUrl(img)}" alt="${esc(title)}" loading="lazy">` : ""}<b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
+// Sport icons: simple line drawings, matched on the Strava activity name.
+const SPORT_ICONS = [
+  [/hiit|interval|treadmill|crossfit/i, '<path d="M2 19h14l5-11"/><path d="M19 8h3"/><circle cx="4" cy="19" r="1.4"/><circle cx="14" cy="19" r="1.4"/><circle cx="9.5" cy="3.8" r="1.7"/><path d="M9.3 6.2 8 11l2.6 2.2-.6 3.3M8 11l-2.8 2.4M9.6 7.6l3.2 1.6"/>', "#e4572e"],
+  [/weight|strength|lift/i, '<path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/>', "#7a4fd0"],
+  [/yoga|pilates|stretch/i, '<circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6M4.5 9.5 12 11l7.5-1.5M7 21l5-8 5 8M9 18h6"/>', "#2f9e8f"],
+  [/climb|boulder/i, '<path d="M8 3h5a4 4 0 0 1 4 4v10a4 4 0 0 1-4 4H11a4 4 0 0 1-4-4V6"/><path d="M7 9l4-3"/><path d="M17 11h-3"/>', "#b5651d"],
+  [/hike/i, '<path d="M2 20 9 8l4 6 3-4 6 10z"/><path d="M7.6 10.4 9 12l1.5-1.6"/>', "#4f8a3c"],
+  [/walk/i, '<circle cx="13" cy="4" r="1.8"/><path d="m13 6.5-2 6 3 3 1 5.5M11 12.5l-2.5 8M12.2 8.4 8.5 10.5v3M13 8l2.8 3.2H19"/>', "#3d7ea6"],
+  [/run/i, '<circle cx="15.5" cy="4" r="1.8"/><path d="m14.5 6.8-4.5 3 2.5 4-3 7M12.5 13.8l4 1.7 1 5.5M10 9.8H6M14.5 6.8l2.5 4H21"/>', "#ff6b4a"],
+  [/pickleball|tennis|padel/i, '<rect x="3.5" y="2.5" width="9" height="11" rx="4.5" transform="rotate(-40 8 8)"/><path d="m11.5 12 6.5 6.5"/><circle cx="18.5" cy="5.5" r="2.2"/>', "#c9a227"],
+  [/racquet|squash|badminton/i, '<ellipse cx="9" cy="9" rx="4.8" ry="6" transform="rotate(-45 9 9)"/><path d="m12.8 12.8 6.7 6.7M6 6l6 6M6 12l6-6"/><circle cx="19" cy="5" r="1.6"/>', "#c2266e"],
+  [/ride|bike|cycl/i, '<circle cx="6" cy="16.5" r="3.8"/><circle cx="18" cy="16.5" r="3.8"/><path d="m6 16.5 4-7.5h6l2 7.5M10 9l3.3 7.5H6M14 6h3"/>', "#1f6fd1"],
+  [/kayak|canoe|row/i, '<path d="M2 15.5c4 3 16 3 20 0-4-2.2-16-2.2-20 0z"/><path d="m5 4 14 15M4 6l2-2.5M18 20.5l2-2"/>', "#0f8a9a"],
+  [/paddle|surf/i, '<path d="M3 19c3 2 15 2 18 0-3-2-15-2-18 0z"/><path d="M15 2.5v13M13.4 13.5h3.2"/><circle cx="10" cy="7" r="1.6"/><path d="M10 9v5M8 11l2-1 2 1"/>', "#2b8fbf"],
+  [/swim/i, '<circle cx="16" cy="6" r="1.8"/><path d="M3 14c2 0 2-1.5 4.5-1.5S10 14 12 14s2.5-1.5 4.5-1.5S19 14 21 14M3 19c2 0 2-1.5 4.5-1.5S10 19 12 19s2.5-1.5 4.5-1.5S19 19 21 19M6 11l5-4 3 3"/>', "#2f6fd6"],
+  [/stair|step/i, '<path d="M3 20h5v-5h5v-5h5V5h3"/>', "#8a5a9e"],
+  [/elliptical/i, '<ellipse cx="12" cy="16" rx="8" ry="3.5"/><path d="M12 12.5V4M9 4h6M8 9l4 3.5 4-3.5"/>', "#5a6fd0"],
+];
+const sportEntry = name => SPORT_ICONS.find(([re]) => re.test(name || "")) || [null, '<path d="M13 2 4 14h7l-1 8 9-12h-7z"/>', "#6d5d78"];
+const sportColour = name => sportEntry(name)[2];
+const sportIcon = name => `<span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24">${sportEntry(name)[1]}</svg></span>`;
 const link = (id, url) => { const a = $(id); if (safeUrl(url)) a.href = url; else a.remove(); };
 
 // Hide any cover or picture that fails to load (e.g. a book with no cover on Open Library).
@@ -385,14 +423,12 @@ function render(M, A) {
     const top = F.top || [];
     if (top.length) $("filmtop").innerHTML = top.slice(0, 10).map((f, i) => {
       const title = safeUrl(f.url) ? `<a href="${safeUrl(f.url)}" style="color:inherit;text-decoration:none">${esc(f.t)}</a>` : esc(f.t);
-      return `<li><span class="n">${i+1}</span><span><b>${title}</b><br><span class="small mute">${[f.y, (f.dir || []).join(" & ")].filter(Boolean).map(esc).join(" · ")}</span></span><span></span></li>`;
+      return `<li><span class="n">${i+1}</span><span><b>${title}</b><br><span class="small mute">${esc(f.y || "")}</span></span><span></span></li>`;
     }).join("");
     else $("filmtopblock").remove();
-    const dirs = F.directors || [];
-    if (dirs.length) {
-      $("directors").innerHTML = bars(dirs.map(([d, n]) => [d, n]));
-      [...$("directors").children].forEach((b, i) => b.title = (dirs[i][2] || []).join(", "));
-    } else $("dirblock").remove();
+    const dirs = M.films?.directors || [];
+    if (dirs.length) $("directors").innerHTML = dirs.map(d => `<div style="--c:${col(d)}"><span aria-hidden="true">${esc(d.split(" ").filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join("").slice(0, 3))}</span><b>${esc(d)}</b></div>`).join("");
+    else $("dirblock").remove();
     $("diary").innerHTML = recent.map(e => `<div>${poster(e.t, e.y, e.poster)}<div class="cap"><span class="stars">${stars(e.r)}</span><br><span class="mute">${day(e.d)}</span></div></div>`).join("");
   } catch (e) { console.error("films section:", e); }
 
@@ -402,8 +438,15 @@ function render(M, A) {
     $("runmonths").innerHTML = vbars((R.months || []).map((v,i) => [mon[i], v]));
     $("runfigs").innerHTML = [[fmt(R.count), "activities this year"], [fmt(R.hours), "hours this year"], [fmt(R.ytdKm), "km this year"], R.allTimeKm ? [fmt(R.allTimeKm), "km all time"] : null]
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
-    $("sports").innerHTML = bars((R.sports || []).slice(0, 6).map(([s,,h]) => [s, h]), " h");
-    $("recentruns").innerHTML = (R.recent || []).map(r => `<li><span class="mute small">${day(r.d)}</span><span>${esc(r.name)}<br><span class="small mute">${esc(r.type)}</span></span><span style="text-align:end">${r.km ? `<b>${esc(r.km)} km</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc(r.pace || r.time) : ""}</span></span></li>`).join("");
+    const sports = R.sports || [], maxH = Math.max(1, ...sports.map(x => x[2]));
+    $("sports").innerHTML = sports.slice(0, 8).map(([name, n, h, km]) => `
+      <div class="sport" style="--c:${sportColour(name)}">${sportIcon(name)}<b>${esc(name)}</b><strong>${fmt(h)}<small>hours</small></strong>
+        <div class="meter"><i style="width:${h / maxH * 100}%"></i></div>
+        <span class="mute small">${fmt(n)} session${n === 1 ? "" : "s"}${km ? ` · ${fmt(km)} km` : ""}</span></div>`).join("");
+    const rest = sports.slice(8);
+    if (rest.length) $("sportsmore").textContent = "Also: " + rest.map(([name, , h]) => `${name} (${fmt(h)} h)`).join(", ") + ".";
+    else $("sportsmore").remove();
+    $("recentruns").innerHTML = (R.recent || []).map(r => `<li style="--c:${sportColour(r.type)}">${sportIcon(r.type, "ico")}<span>${esc(r.name)}<br><span class="small mute">${day(r.d)} · ${esc(r.type)}</span></span><span style="text-align:end">${r.km ? `<b>${esc(r.km)} km</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc(r.pace || r.time) : ""}</span></span></li>`).join("");
     const prs = M.running?.prs || [];
     if (prs.length) $("prs").innerHTML = prs.map(([d,t]) => `<li><span></span><span>${esc(d)}</span><b style="font:800 22px/1 Fraunces,Georgia,serif">${esc(t)}</b></li>`).join("");
     else $("prblock").remove();
