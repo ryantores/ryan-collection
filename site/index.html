@@ -280,7 +280,7 @@ footer{background:var(--coral);color:#22142e}
     <div class="cols">
       <div><h3 style="margin-bottom:4px">Top songs</h3><ol class="rank" id="tracks"></ol></div>
       <div><p id="minutesline"><span class="big" id="minutes"></span> <span class="mute" id="minuteslabel">minutes listened</span></p>
-        <h3 style="margin:24px 0 12px">Genres I keep coming back to</h3><div class="bars" id="genres"></div></div>
+        <div id="genreblock"><h3 style="margin:24px 0 12px">Genres I keep coming back to</h3><div class="bars" id="genres"></div></div></div>
     </div>
   </div>
 </section>
@@ -410,7 +410,7 @@ function render(M, A) {
   const P = pick("spotify", "music");
   $("artists").innerHTML = (P.artists || []).slice(0, 12).map((a,i) => { const pic = safeUrl(a.img) ? `<img class="pic" src="${safeUrl(a.img)}" alt="" loading="lazy">` : `<span class="pic">${i+1}</span>`; return safeUrl(a.url) ? `<a href="${safeUrl(a.url)}">${pic}${esc(a.n)}</a>` : `<div>${pic}${esc(a.n)}</div>`; }).join("");
   $("tracks").innerHTML = (P.tracks || []).map((t,i) => `<li><span class="n">${i+1}</span><span><b>${esc(t.n)}</b><br><span class="small mute">${esc(t.a)}</span></span>${safeUrl(t.img) ? `<img class="thumb" src="${safeUrl(t.img)}" alt="" loading="lazy">` : "<span></span>"}</li>`).join("");
-  $("genres").innerHTML = bars(P.genres || []);
+  if ((P.genres || []).length) $("genres").innerHTML = bars(P.genres); else $("genreblock").remove();
   if (M.spotify?.minutes) { $("minutes").textContent = fmt(M.spotify.minutes); $("minuteslabel").textContent = `minutes listened${M.spotify.minutesNote ? `, ${M.spotify.minutesNote}` : ""}`; }
   else $("minutesline").remove();
 
