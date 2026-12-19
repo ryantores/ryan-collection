@@ -3,17 +3,17 @@
   "updated": "December 2026",
 
   "accounts": {
-    "letterboxd": "",
+    "letterboxd": "YarnStore",
     "goodreads_rss": "",
     "goodreads_profile": "",
-    "bgg": "",
+    "bgg": "Ryno224",
     "strava_profile": "",
     "spotify_profile": ""
   },
 
   "films": {
-    "favourites": [["Before Sunrise", 1995], ["Spirited Away", 2001], ["The Grand Budapest Hotel", 2014], ["Parasite", 2019]],
-    "perYear": {"2021": 88, "2022": 104, "2023": 131, "2024": 142, "2025": 156, "2026": 163}
+    "favourites": [],
+    "perYear": {}
   },
 
   "running": {

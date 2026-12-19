@@ -182,8 +182,8 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="films" class="band">
   <div class="wrap">
-    <div class="head"><div><h2>Films</h2><p class="mute">From my Letterboxd diary. Four favourites, then the latest watches.</p></div><a class="src" id="lb-link" href="#">Letterboxd profile</a></div>
-    <h3>Four favourites</h3>
+    <div class="head"><div><h2>Films</h2><p class="mute">From my Letterboxd diary: the latest watches and how many films I log each year.</p></div><a class="src" id="lb-link" href="#">Letterboxd profile</a></div>
+    <h3 id="favhead">Four favourites</h3>
     <div class="posters" id="fav4" style="margin:14px 0 36px"></div>
     <div class="cols">
       <div><h3 style="margin-bottom:14px">Recently watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(auto-fill,minmax(96px,1fr))"></div></div>
@@ -257,7 +257,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="books" class="band">
   <div class="wrap">
-    <div class="head"><div><h2>Books</h2><p class="mute">From Goodreads: this year’s reading challenge and the shelf so far.</p></div><a class="src" id="gr-link" href="#">Goodreads profile</a></div>
+    <div class="head"><div><h2>Books</h2><p class="mute">From my Goodreads library: this year’s reading challenge and the shelf so far.</p></div><a class="src" id="gr-link" href="#">Goodreads profile</a></div>
     <div class="cols">
       <div><p><span class="big" id="bookdone"></span> <span class="mute" id="booksof"></span></p><div class="progress"><i id="bookbar"></i></div><p class="small mute" id="bookpace"></p>
         <h3 style="margin:24px 0 4px">Currently reading</h3><ul class="plain" id="reading"></ul></div>
@@ -309,6 +309,9 @@ const vbars = rows => { const m = Math.max(1, ...rows.map(r => r[1])); return ro
 const poster = (title, sub, img) => `<div class="poster" style="background:${col(title)}">${safeUrl(img) ? `<img src="${safeUrl(img)}" alt="${esc(title)}" loading="lazy">` : ""}<b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
 const link = (id, url) => { const a = $(id); if (safeUrl(url)) a.href = url; else a.remove(); };
 
+// Hide any cover or picture that fails to load (e.g. a book with no cover on Open Library).
+document.addEventListener("error", e => { if (e.target.tagName === "IMG") e.target.remove(); }, true);
+
 const load = p => fetch(p, {cache: "no-store"}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
 
 function render(M, A) {
@@ -340,7 +343,9 @@ function render(M, A) {
   hist.forEach(e => { const y = +String(e.d).slice(0,4); if (y) per[y] = (per[y] || 0) + 1; });
   Object.entries(M.films?.perYear || {}).forEach(([y,n]) => per[y] = Math.max(per[y] || 0, n));
   const posterOf = t => (hist.find(e => e.t === t && e.poster) || {}).poster;
-  $("fav4").innerHTML = (M.films?.favourites || []).map(([t,y]) => poster(t, y, posterOf(t))).join("");
+  const favs = M.films?.favourites || [];
+  if (favs.length) $("fav4").innerHTML = favs.map(([t,y]) => poster(t, y, posterOf(t))).join("");
+  else { $("favhead").remove(); $("fav4").remove(); }
   $("diary").innerHTML = hist.slice(0, 8).map(e => `<div>${poster(e.t, e.y, e.poster)}<div class="cap"><span class="stars">${stars(e.r)}</span><br><span class="mute">${day(e.d)}</span></div></div>`).join("");
   $("filmyears").innerHTML = vbars(Array.from({length: 6}, (_, i) => YEAR - 5 + i).map(y => [y, per[y] || 0]));
 

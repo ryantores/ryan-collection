@@ -144,6 +144,28 @@ def goodreads(feed, old):
             "current": list(shelf("currently-reading"))}
 
 
+GOODREADS_CSV = IMPORTS / "goodreads" / "goodreads_library_export.csv"
+
+
+def goodreads_csv(old):
+    """Read the file from Goodreads → My Books → Import and export → Export library."""
+    clean = lambda s: re.sub(r'^="?|"$', "", (s or "").strip())  # ISBNs come as ="978..."
+    hist, current = [], []
+    with GOODREADS_CSV.open(encoding="utf-8-sig") as f:
+        for row in csv.DictReader(f):
+            shelf = row.get("Exclusive Shelf", "")
+            if shelf not in ("read", "currently-reading"):
+                continue
+            isbn = clean(row.get("ISBN13")) or clean(row.get("ISBN"))
+            e = {"t": row.get("Title", "").strip(), "a": row.get("Author", "").strip(),
+                 "r": num(row.get("My Rating"), int) or None,
+                 "d": (row.get("Date Read") or "").strip().replace("/", "-"),
+                 "cover": f"https://covers.openlibrary.org/b/isbn/{isbn}-M.jpg?default=false" if isbn else "",
+                 "url": f"https://www.goodreads.com/book/show/{row['Book Id']}" if row.get("Book Id") else ""}
+            (hist if shelf == "read" else current).append(e)
+    return {"history": sorted(hist, key=lambda e: e["d"], reverse=True), "current": current}
+
+
 # ---------- Strava: official API ----------
 RUN_TYPES = {"Run", "TrailRun", "VirtualRun"}
 
@@ -260,7 +282,8 @@ def main():
 
     jobs = {
         "films": (acc.get("letterboxd"), lambda old: letterboxd(acc["letterboxd"].strip(), old)),
-        "books": (acc.get("goodreads_rss"), lambda old: goodreads(acc["goodreads_rss"].strip(), old)),
+        "books": (acc.get("goodreads_rss") or GOODREADS_CSV.exists(),
+                  lambda old: goodreads(acc["goodreads_rss"].strip(), old) if acc.get("goodreads_rss") else goodreads_csv(old)),
         "running": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),
         "spotify": (env("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"), spotify),
         "games": (acc.get("bgg"), lambda old: bgg(acc["bgg"].strip(), old)),

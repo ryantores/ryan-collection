@@ -19,7 +19,7 @@ imports/letterboxd/      optional: drop your Letterboxd diary.csv here
 | Section | Source | Needs |
 |---|---|---|
 | Films | Letterboxd public RSS feed | your username |
-| Books | Goodreads shelf RSS feed | the RSS link from your My Books page |
+| Books | Goodreads library export (upload) | drop the export file in `imports/goodreads/` |
 | Board games | BoardGameGeek XML API | your username + a free BGG app token (step 6) |
 | Running | Strava API (turn on Garmin → Strava auto-upload) | a Strava app + 3 secrets |
 | Music | Spotify API | a Spotify app + 3 secrets |
@@ -52,7 +52,12 @@ Edit `site/data/manual.json` → `accounts`:
   "spotify_profile": "https://open.spotify.com/user/yourid"
 }
 ```
-To find the Goodreads RSS link, open Goodreads → **My Books**, scroll to the bottom of the page, and copy the **RSS** link. It contains a personal key, which is what lets the feed work. The job reads both your "read" and "currently-reading" shelves from it.
+**Goodreads** no longer offers shelf feeds on every account, so books come from your library export instead:
+1. On goodreads.com go to **My Books → Import and export** (in the left sidebar under Tools) → **Export Library**. Download `goodreads_library_export.csv` when it's ready.
+2. On GitHub, open the `imports/goodreads` folder → **Add file → Upload files**, drop the file in (keep its name), and **Commit**.
+3. Repeat whenever you've finished a few books. The upload replaces the old file and the site rebuilds in about a minute.
+
+Covers come from Open Library by ISBN. Books without one get a coloured cover with the title. If your account does have an RSS link (My Books → bottom of the page), you can put it in `goodreads_rss` instead and books update on their own.
 
 Commit. The **Actions** tab shows the job running, and the site is live when it finishes. You can also click **Run workflow** there at any time.
 
