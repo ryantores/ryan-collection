@@ -63,6 +63,10 @@ section.alt{background:var(--soft)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:28px}
 .head p{margin:8px 0 0;max-width:60ch}
 .src{font-size:14px;color:var(--mute);text-decoration:none;border-bottom:1px solid currentColor}
+.src.app{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;color:var(--ink);font-weight:600;white-space:nowrap;transition:border-color .15s,background .15s}
+.src.app img{width:22px;height:22px;border-radius:6px;flex:none}
+.src.app .ext{color:var(--mute);font-weight:400}
+.src.app:hover,.src.app:focus-visible{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,transparent);outline:none}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
 .big{font:800 clamp(44px,6vw,64px)/1 Fraunces,Georgia,serif;color:var(--coral)}
 .figs{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:20px}
@@ -133,7 +137,8 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .flags .noflag{display:grid;place-items:center;font-size:34px;background:var(--soft)}
 .flags b{font:600 14.5px/1.2 "Instrument Sans",system-ui,sans-serif}
 .flags div.next{border:2px dashed var(--butter);background:color-mix(in srgb,var(--butter) 8%,transparent)}
-.flags .when{font-size:13px;font-weight:700;color:var(--butter);margin-top:-6px}
+.flags .namerow{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
+.flags .when{font-size:12.5px;font-weight:700;color:var(--butter);white-space:nowrap}
 .ridecards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}
 @media(min-width:760px){.ridecards{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .ridecards li>*{display:flex;flex-direction:column;gap:3px;color:inherit;text-decoration:none}
@@ -154,6 +159,10 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .stamp svg{width:16px;height:16px}
 .top10{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
 @media(min-width:760px){.top10{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.top10.small{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 10px}
+@media(max-width:599px){.top10.small b{font-size:11.5px}.top10.small .small{display:none}.top10.small .rankbadge{width:22px;height:22px;font-size:11px;top:-6px;left:-6px}}
+@media(min-width:960px){.top10.small{grid-template-columns:repeat(10,minmax(0,1fr))}}
+.top10.small b{font-size:13px;overflow-wrap:anywhere;hyphens:auto}.top10.small .rankbadge{width:26px;height:26px;font-size:13px;top:-8px;left:-8px}
 .top10 li>*{display:flex;flex-direction:column;gap:3px;color:inherit;text-decoration:none;position:relative}
 .top10 .poster{margin-bottom:8px;transition:transform .2s}
 .top10 a:hover .poster{transform:translateY(-4px)}
@@ -233,6 +242,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 
 #music{background:var(--plum);color:#fff}
 #music .mute,#music .src{color:#cbb9d8}
+#music .src.app{color:inherit}
 #music .bar i{background:var(--butter)}
 #music .bar em{color:#cbb9d8}
 #music .plain li,#music .rank li{border-color:#47305a}
@@ -295,7 +305,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="films" class="band" data-page="films">
   <div class="wrap">
-    <div class="head"><div><h2>Media</h2><p class="mute">Movies, TV and live theatre. Films come from my Letterboxd: everything I’ve watched, my all-time top 10 and my favourite directors.</p></div><a class="src" id="lb-link" href="#">Letterboxd profile</a></div>
+    <div class="head"><div><h2>Media</h2><p class="mute">Movies, TV and live theatre. Films come from my Letterboxd: everything I’ve watched, my all-time top 10 and my favourite directors.</p></div><a class="src app" id="lb-link" href="#"><img src="img/apps/letterboxd.png" alt="" width="22" height="22">Letterboxd profile<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="filmfigs" style="margin-top:0"></div>
     <p class="mute small" id="lbnote" style="margin:10px 0 0"></p>
     <h3 id="favhead" style="margin-top:36px">Four favourites</h3>
@@ -308,7 +318,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="running" class="band" data-page="running">
   <div class="wrap">
-    <div class="head"><div><h2>Activity</h2><p class="mute">Every workout synced from Strava (my Garmin uploads there): hours moving each month this year, and what I spent them on.</p></div><a class="src" id="strava-link" href="#">Strava profile</a></div>
+    <div class="head"><div><h2>Activity</h2><p class="mute">Every workout synced from Strava (my Garmin uploads there): hours moving each month this year, and what I spent them on.</p></div><a class="src app" id="strava-link" href="#"><img src="img/apps/strava.png" alt="" width="22" height="22">Strava profile<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="cols">
       <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours moving per month</p><div class="figs" id="runfigs"></div></div>
       <div><h3 style="margin-bottom:4px">Latest activities</h3><ul class="plain" id="recentruns"></ul>
@@ -320,7 +330,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="coasters" class="band" data-page="coasters">
   <div class="wrap">
-    <div class="head"><div><h2>Rollercoasters</h2><p class="mute">Synced from my LoopLog rider passport: every credit, my top 5 and every park I’ve stamped.</p></div><a class="src" id="ll-link" href="#">LoopLog passport</a></div>
+    <div class="head"><div><h2>Rollercoasters</h2><p class="mute">Synced from my LoopLog rider passport: every credit, my top 5 and every park I’ve stamped.</p></div><a class="src app" id="ll-link" href="#"><img src="img/apps/looplog.png" alt="" width="22" height="22">LoopLog passport<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="coasterfigs" style="margin-top:0"></div><p id="coasterbadge" style="margin:18px 0 0"></p>
     <div id="toprides" style="margin-top:36px"><h3 style="margin:0 0 16px">Top 5 Rides</h3><ol class="ridecards" id="coasterlist"></ol></div>
     <h3 style="margin:44px 0 4px">Park stamps</h3><p class="mute" style="margin:0 0 8px">Grouped by who runs the park.</p>
@@ -337,8 +347,7 @@ footer{background:var(--coral);color:#22142e}
     <h3 class="travelh" style="margin-top:56px"><span class="big" id="countrycount"></span> countries</h3>
     <div id="continents"></div>
     <div id="frequentblock">
-      <h3 style="margin:48px 0 6px;font-size:28px">Frequent spots</h3>
-      <p class="mute" style="margin:0 0 20px">Places I keep coming back to, and the table I always try to get. <a class="src" id="beli-link" href="#">My Beli profile</a></p>
+      <div class="head" style="margin:48px 0 20px;align-items:center"><h3 style="margin:0;font-size:28px">Frequent Places and Restaurants</h3><a class="src app" id="beli-link" href="#"><img src="img/apps/beli.png" alt="" width="22" height="22">Beli profile<span class="ext" aria-hidden="true">↗</span></a></div>
       <div class="spots" id="spots"></div>
     </div>
   </div>
@@ -354,7 +363,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="games" class="band" data-page="games">
   <div class="wrap">
-    <div class="head"><div><h2>Board Games</h2><p class="mute">My BoardGameGeek collection, sorted by plays. Bars show the BGG weight, from light to heavy.</p></div><a class="src" id="bgg-link" href="#">BGG collection</a></div>
+    <div class="head"><div><h2>Board Games</h2><p class="mute">My BoardGameGeek collection, sorted by plays. Bars show the BGG weight, from light to heavy.</p></div><a class="src app" id="bgg-link" href="#"><img src="img/apps/bgg.png" alt="" width="22" height="22">BGG collection<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="games" id="gamebox"></div>
   </div>
 </section>
@@ -362,7 +371,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="books" class="band" data-page="books">
   <div class="wrap">
-    <div class="head"><div><h2>Books</h2><p class="mute">From my Goodreads library: this year’s reading challenge and the shelf so far.</p></div><a class="src" id="gr-link" href="#">Goodreads profile</a></div>
+    <div class="head"><div><h2>Books</h2><p class="mute">From my Goodreads library: this year’s reading challenge and the shelf so far.</p></div><a class="src app" id="gr-link" href="#"><img src="img/apps/goodreads.png" alt="" width="22" height="22">Goodreads profile<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="cols">
       <div><p><span class="big" id="bookdone"></span> <span class="mute" id="booksof"></span></p><div class="progress"><i id="bookbar"></i></div><p class="small mute" id="bookpace"></p>
         <h3 style="margin:24px 0 4px">Currently reading</h3><ul class="plain" id="reading"></ul></div>
@@ -374,8 +383,8 @@ footer{background:var(--coral);color:#22142e}
 <section id="tv" class="band" data-page="films">
   <div class="wrap">
     <div class="head"><div><h2>TV</h2></div></div>
-    <div id="tvscriptedblock"><h3 style="margin:0 0 16px">Top 10 Scripted</h3><ol class="top10" id="tvscripted"></ol></div>
-    <div id="tvunscriptedblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Top 5 Unscripted</h3><ol class="top10" id="tvunscripted"></ol></div>
+    <div id="tvscriptedblock"><h3 style="margin:0 0 16px">Top 10 Scripted</h3><ol class="top10 small" id="tvscripted"></ol></div>
+    <div id="tvunscriptedblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Top 5 Unscripted</h3><ol class="top10 small" id="tvunscripted"></ol></div>
   </div>
 </section>
 <section id="plays" class="band" data-page="films">
@@ -387,7 +396,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="records" class="band" data-page="music">
   <div class="wrap">
-    <div class="head"><div><h2>Record collection</h2><p class="mute" id="recdesc">From Discogs: every record on my shelf, newest additions first.</p></div><a class="src" id="discogs-link" href="#">Discogs profile</a></div>
+    <div class="head"><div><h2>Record collection</h2><p class="mute" id="recdesc">From Discogs: every record on my shelf, newest additions first.</p></div><a class="src app" id="discogs-link" href="#"><img src="img/apps/discogs.png" alt="" width="22" height="22">Discogs profile<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="recfigs"></div>
     <div class="crates" id="crates"></div>
     <button type="button" class="more" id="recmore" hidden>Show all records</button>
@@ -400,7 +409,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="music" class="band" data-page="music">
   <div class="wrap">
-    <div class="head"><div><h2>On repeat</h2><p class="mute">From Spotify: my most-played artists and songs over the last six months.</p></div><a class="src" id="sp-link" href="#">Spotify profile</a></div>
+    <div class="head"><div><h2>On repeat</h2><p class="mute">From Spotify: my most-played artists and songs over the last six months.</p></div><a class="src app" id="sp-link" href="#"><img src="img/apps/spotify.png" alt="" width="22" height="22">Spotify profile<span class="ext" aria-hidden="true">↗</span></a></div>
     <h3 style="margin:0 0 18px">Top artists right now</h3>
     <div class="artists" id="artists" style="margin-bottom:44px"></div>
     <h3 style="margin-bottom:2px">Top songs right now</h3><p class="mute small" style="margin:0 0 6px">My most-played songs at the moment (the last six months), updated every few hours.</p>
@@ -682,7 +691,7 @@ function render(M, A) {
     const pin = `<svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 41C17 41 32 25 32 15A15 15 0 0 0 2 15C2 25 17 41 17 41Z" fill="var(--coral)"/><circle cx="17" cy="15" r="6" fill="var(--butter)"/></svg>`;
     if (freq.length) $("spots").innerHTML = freq.map(([city, st, food, beli]) => {
       const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)} <span aria-hidden="true">↗</span></a>` : esc(food);
-      return `<div class="spot">${pin}<b>${esc(city)}</b><span class="st">${esc(st)}</span><div class="eat"><span class="mute small">Go-to restaurant</span><strong>${name}</strong></div></div>`;
+      return `<div class="spot">${pin}<b>${esc(city)}</b><span class="st">${esc(st)}</span><div class="eat"><strong>${name}</strong></div></div>`;
     }).join("");
     else $("frequentblock").remove();
     const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
@@ -697,7 +706,7 @@ function render(M, A) {
     upcoming.forEach(([, cont]) => { if (cont && !groups[cont]) groups[cont] = []; });
     $("continents").innerHTML = Object.entries(groups).map(([k,v]) => {
       const soon = upcoming.filter(([, cont]) => cont === k);
-      return `<h4 class="continent">${esc(k)} <span class="mute">${v.length}</span></h4><div class="flags">${soon.map(([c, , when]) => `<div class="next">${flag(c)}<b>${esc(c)}</b><span class="when">✈ Visiting ${esc(when)}</span></div>`).join("")}${v.map(c => `<div>${flag(c)}<b>${esc(c)}</b></div>`).join("")}</div>`;
+      return `<h4 class="continent">${esc(k)} <span class="mute">${v.length}</span></h4><div class="flags">${soon.map(([c, , when]) => `<div class="next">${flag(c)}<span class="namerow"><b>${esc(c)}</b><span class="when">✈ ${esc(when)}</span></span></div>`).join("")}${v.map(c => `<div>${flag(c)}<b>${esc(c)}</b></div>`).join("")}</div>`;
     }).join("");
     // Trips coming up sit at the front of their continent, dashed, and aren't counted.
   } catch (e) { console.error("been section:", e); }
