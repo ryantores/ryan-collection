@@ -95,6 +95,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .spot .eat strong{display:block;font:700 19px/1.2 Fraunces,Georgia,serif;color:var(--coral)}
 .tiles div{position:relative}
 .tiles div.spot-dot::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 1.5px var(--plum)}
+.tiles div.home.spot-dot::after{background:var(--coral);box-shadow:none}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips span{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:14px}
 
@@ -384,7 +385,7 @@ function render(M, A) {
   const states = [...been].filter(s => !(s in extraNames)).length;
   const extras = Object.keys(extraNames).filter(k => been.has(k)).map(k => extraNames[k]);
   $("statecount").textContent = `${states} of 50 states` + (extras.length ? `, plus ${extras.length > 1 ? extras.slice(0,-1).join(", ") + " and " + extras.at(-1) : extras[0]}` : "");
-  $("beendesc").textContent = `From the Been app: places I’ve been in coral${V.home ? ", home state in plum" : ""}${freq.length ? ", dots on my frequent spots" : ""}.`;
+  $("beendesc").textContent = `From the Been app: places I’ve been in coral${V.home ? ", home state highlighted" : ""}${freq.length ? ", dots on my frequent spots" : ""}.`;
   const countries = Object.values(V.countries || {}).flat().length;
   $("countrycount").textContent = countries;
   $("continents").innerHTML = Object.entries(V.countries || {}).map(([k,v]) => `<h3 style="margin-top:18px">${esc(k)} <span class="mute small">${v.length}</span></h3><div class="chips">${v.map(c => `<span>${esc(c)}</span>`).join("")}</div>`).join("");
