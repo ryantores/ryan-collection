@@ -451,14 +451,8 @@ a.concert:hover,a.concert:focus-visible{background:var(--soft);outline:none}
 .splay img{width:16px;height:16px;border-radius:4px}
 .concertitem{display:flex;flex-direction:column;align-items:center;min-width:0}
 .concertitem .concert{width:100%;box-sizing:border-box}
-.cvenue{width:100%;text-align:center;margin-top:2px}
-.cvenue summary{display:inline-flex;align-items:center;gap:6px;list-style:none;cursor:pointer;font-size:12.5px;font-weight:600;color:var(--mute);padding:5px 12px;border:1px solid var(--line);border-radius:999px;transition:border-color .15s,color .15s}
-.cvenue summary::-webkit-details-marker{display:none}
-.cvenue summary::after{content:"+";font-weight:700}
-.cvenue[open] summary::after{content:"–"}
-.cvenue summary:hover,.cvenue summary:focus-visible,.cvenue[open] summary{color:var(--butter);border-color:var(--butter);outline:none}
-.cvenue > div{display:flex;flex-direction:column;align-items:center;gap:3px;margin-top:10px;padding:0 4px}
-.cvenue > div b{font-size:14px;line-height:1.25}
+.cvenue{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;margin-top:2px;padding:0 4px;box-sizing:border-box}
+.cvenue b{font-size:13.5px;line-height:1.25;font-weight:600}
 .plyear{margin-bottom:22px}
 .plyear h3{margin:0 0 10px;font-size:22px}
 .plrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
@@ -1398,7 +1392,7 @@ function render(M, A) {
         $("concertlist").innerHTML = CO.map(c => { const img = safeUrl((CA[c.spotify] || {}).img), url = safeUrl(c.spotify);
           const inner = `<span class="cimg">${img ? `<img src="${img}" alt="" loading="lazy">` : `<span>${esc(c.artist[0])}</span>`}${c.times > 1 ? `<em>×${c.times}</em>` : ""}</span><b>${esc(c.artist)}</b>`;
           const card = url ? `<a class="concert" href="${url}" aria-label="${esc(c.artist)} on Spotify">${inner}<span class="splay"><img src="img/apps/spotify.png" alt="" width="16" height="16">Spotify ↗</span></a>` : `<div class="concert">${inner}</div>`;
-          const venue = c.venue ? `<details class="cvenue"><summary>Venue</summary><div>${c.times > 1 ? `<span class="small mute">Most recent</span>` : ""}<b>${esc(c.venue)}</b>${c.when ? `<span class="small mute">${esc(c.when)}</span>` : ""}</div></details>` : "";
+          const venue = c.venue ? `<div class="cvenue"><b>${esc(c.venue)}</b>${c.city ? `<span class="small mute">${esc(c.city)}</span>` : ""}</div>` : "";
           return `<div class="concertitem">${card}${venue}</div>`; }).join("");
         // even rows: the most columns that fit (cells at least 118px) and leave the fewest empty slots in the last row
         const cl = $("concertlist"), evenRows = () => { const n = cl.children.length, w = cl.clientWidth; if (!w || !n) return;
