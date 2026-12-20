@@ -252,7 +252,17 @@
         "Disney Adventure World",
         "Disneyland Paris"
       ]
-    }
+    },
+    "upcoming": [
+      [
+        "Tokyo DisneySea",
+        "Japan"
+      ],
+      [
+        "Fuji-Q Highland",
+        "Japan"
+      ]
+    ]
   },
   "been": {
     "home": "CT",
