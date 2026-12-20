@@ -232,7 +232,8 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .directors b{font:800 21px/1.15 Fraunces,Georgia,serif}
 .ico{flex:none;display:grid;place-items:center;border-radius:12px;background:var(--c);color:#fff}
 .ico svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.sports{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:14px}
+.sports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(min-width:900px){.sports{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .sport{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center}
 .sport .ico{width:52px;height:52px;grid-row:span 2}
 .sport b{font:600 15px/1.2 "Instrument Sans",system-ui,sans-serif}
@@ -479,7 +480,7 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,16px) 26px;color:va
       <div><h3 style="margin-bottom:4px">Latest Activities:</h3><ul class="plain" id="recentruns"></ul>
         <div id="prblock"><h3 style="margin:28px 0 4px">Running Personal Bests</h3><ul class="plain" id="prs"></ul></div></div>
     </div>
-    <h3 style="margin:44px 0 14px">This Year, by Sport</h3><div class="sports" id="sports"></div><p class="mute small" id="sportsmore" style="margin:14px 0 0"></p>
+    <h3 style="margin:44px 0 14px">This Year, by Sport</h3><div class="sports" id="sports"></div>
   </div>
 </section>
 
@@ -821,12 +822,9 @@ function render(M, A) {
     $("runfigs").innerHTML = [[fmt(R.count), "activities this year"], [fmt(R.hours), "hours this year"], [fmt(mi(R.ytdKm || 0)), "miles this year"], R.allTimeKm ? [fmt(mi(R.allTimeKm)), "miles all time"] : null]
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     const sports = R.sports || [];
-    $("sports").innerHTML = sports.slice(0, 8).map(([name, n, h, km]) => `
+    $("sports").innerHTML = sports.slice(0, 10).map(([name, n, h, km]) => `
       <div class="sport" style="--c:${sportColour(name)}">${sportIcon(name)}<b>${esc(name)}</b><strong>${fmt(h)}<small>hours</small></strong>
         <span class="mute small">${fmt(n)} session${n === 1 ? "" : "s"}${km ? ` · ${fmt(mi(km))} mi` : ""}</span></div>`).join("");
-    const rest = sports.slice(8);
-    if (rest.length) $("sportsmore").textContent = "Also: " + rest.map(([name, , h]) => `${name} (${fmt(h)} h)`).join(", ") + ".";
-    else $("sportsmore").remove();
     $("recentruns").innerHTML = (R.recent || []).map(r => `<li style="--c:${sportColour(r.type)}">${sportIcon(r.type, "ico")}<span>${esc(r.name)}<br><span class="small mute">${day(r.d)}${r.hr ? ` · avg HR ${fmt(r.hr)} bpm` : ""}${r.cal ? ` · ${fmt(r.cal)} cal` : ""}</span></span><span style="text-align:end">${r.km ? `<b>${mi1(r.km)} mi</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc((r.pace || "").replace(/^(\d+):(\d\d)\/km$/, (_, m, sec) => { const t = (+m * 60 + +sec) * 1.609344; return `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}/mi`; }) || r.time) : ""}</span></span></li>`).join("");
     const prs = M.running?.prs || [];
     if (prs.length) $("prs").innerHTML = prs.map(([d,t]) => `<li><span></span><span>${esc(d)}</span><b style="font:800 22px/1 Fraunces,Georgia,serif">${esc(t)}</b></li>`).join("");
