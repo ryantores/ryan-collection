@@ -401,7 +401,8 @@
     "territories": [
       "Puerto Rico"
     ],
-    "countryView": "map"
+    "countryView": "map",
+    "worldTotal": 197
   },
   "homes": {
     "born": "2003-02",

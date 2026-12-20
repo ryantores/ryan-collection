@@ -147,7 +147,9 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .cbubbles{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
 .cb{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--w-been) 16%,transparent);border:1.5px solid color-mix(in srgb,var(--w-been) 55%,transparent)}
 .cb img{width:22px;height:22px;border-radius:50%;object-fit:cover}
-.cb em{font-style:normal;font:800 12px/1 Fraunces,Georgia,serif;background:var(--butter);color:#2a1a10;padding:3px 6px;border-radius:999px}
+.cb{position:relative}
+.cb em{position:absolute;top:-9px;right:-8px;font-style:normal;font:800 11.5px/1 Fraunces,Georgia,serif;background:var(--butter);color:#2a1a10;padding:3px 6px;border-radius:999px;box-shadow:0 2px 5px rgba(0,0,0,.3)}
+.cbubbles{row-gap:14px;column-gap:12px;padding-top:4px}
 .cb-lived{background:color-mix(in srgb,var(--w-lived) 18%,transparent);border-color:color-mix(in srgb,var(--w-lived) 60%,transparent)}
 .cb-soon{background:transparent;border:1.5px dashed var(--w-soon)}.cb small{font-size:12px;font-weight:700;color:var(--butter)}
 .maplegend i{width:14px;height:14px;border-radius:3px;display:inline-block;position:relative;flex:none}
@@ -173,6 +175,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .stamp.round>div{padding-inline:18px}
 .travelh{font-size:28px;margin:0 0 18px;display:flex;align-items:baseline;gap:12px}
 .travelh .big{font-size:48px}
+.travelh .worldring{align-self:center;margin-left:6px}.worldring svg{width:64px;height:64px}
 .continent{margin:34px 0 14px;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .continent span{letter-spacing:0;margin-left:6px}
 .flags{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:14px}
@@ -492,8 +495,8 @@ footer{background:var(--coral);color:#22142e}
     <div class="travelrow">
       <div><h3 class="travelh">US States</h3><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><div class="maplegend" id="maplegend"></div></div>
     </div>
-    <h3 class="travelh" id="countries" style="margin-top:56px"><span class="big" id="countrycount"></span> Countries</h3>
-    <div id="worldblock" hidden><p class="worldpct" id="worldpct"></p><div class="worldmap" id="worldmap" role="img" aria-label="World map of countries I have been to"></div><div class="maplegend" id="worldlegend"></div><div class="cbubbles" id="cbubbles"></div></div>
+    <h3 class="travelh" id="countries" style="margin-top:56px"><span class="big" id="countrycount"></span> Countries<span class="lring worldring" id="worldring"></span></h3>
+    <div id="worldblock" hidden><div class="worldmap" id="worldmap" role="img" aria-label="World map of countries I have been to"></div><div class="maplegend" id="worldlegend"></div><div class="cbubbles" id="cbubbles"></div></div>
     <div id="continents"></div>
     <div id="frequentblock">
       <div class="head" style="margin:48px 0 20px;align-items:center"><h3 style="margin:0;font-size:28px">Go-To Restaurants at Frequent Cities</h3><a class="src app" id="beli-link" href="#"><img src="img/apps/beli.png" alt="" width="22" height="22">Beli<span class="ext" aria-hidden="true">↗</span></a></div>
@@ -884,7 +887,7 @@ function render(M, A) {
     const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
     states = [...been].filter(s => !(s in extraNames)).length;
     const extras = Object.keys(extraNames).filter(k => been.has(k)).map(k => extraNames[k]);
-    $("maplegend").innerHTML = [["on", `Visited · ${states} of 50`], V.home ? ["home", "Home state"] : null, freq.length ? ["dot", "Frequent city"] : null, ["off", "Not yet"]]
+    $("maplegend").innerHTML = [["on", `Visited · ${states} of 50`], V.home ? ["home", "Home"] : null, freq.length ? ["dot", "Frequent City"] : null, ["off", "Not Yet"]]
       .filter(Boolean).map(([k, l]) => `<span><i class="lg-${k}" aria-hidden="true"></i>${l}</span>`).join("");
     countries = Object.values(V.countries || {}).flat().length;
     $("countrycount").textContent = countries;
@@ -900,9 +903,10 @@ function render(M, A) {
     if (V.countryView === "map") {
       $("continents").hidden = true; $("worldblock").hidden = false;
       const all = Object.values(V.countries || {}).flat(), terr = new Set(V.territories || []), lived = new Set(V.lived || []);
-      const sovereign = all.filter(c => !terr.has(c)).length, WORLD = 195;
+      const sovereign = all.filter(c => !terr.has(c)).length, WORLD = +V.worldTotal || 197, pct = sovereign / WORLD, RR = 46, LL = 2 * Math.PI * RR;
       countries = sovereign; $("countrycount").textContent = sovereign;
-      $("worldpct").innerHTML = `<b>${Math.round(sovereign / WORLD * 100)}%</b> of the world’s ${WORLD} countries${terr.size ? `, plus ${[...terr].filter(t => all.includes(t)).map(esc).join(" and ")}` : ""}`;
+      $("worldring").setAttribute("aria-label", `${Math.round(pct * 100)}% of the world’s countries`); $("worldring").setAttribute("title", `${sovereign} of ${WORLD} countries`);
+      $("worldring").innerHTML = `<svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${RR}" class="trk"/><circle cx="55" cy="55" r="${RR}" class="fill" stroke-dasharray="${(LL * pct).toFixed(1)} ${LL.toFixed(1)}" transform="rotate(-90 55 55)"/><text x="55" y="56" text-anchor="middle" dominant-baseline="central" class="n">${Math.round(pct * 100)}%</text></svg>`;
       const MAPNAME = {"United States": "United States of America", "Dominican Republic": "Dominican Rep.", "Bosnia and Herzegovina": "Bosnia and Herz.", "Czech Republic": "Czechia", "Central African Republic": "Central African Rep.", "North Macedonia": "Macedonia", "South Sudan": "S. Sudan"};
       const status = {};
       all.forEach(c => status[MAPNAME[c] || c] = lived.has(c) ? "lived" : "been");
@@ -912,13 +916,13 @@ function render(M, A) {
         box.querySelectorAll("path[data-name]").forEach(p => { const n = p.dataset.name, st = status[n];
           if (st) { p.classList.add("w-" + st); const t = document.createElementNS("http://www.w3.org/2000/svg", "title"); t.textContent = n.replace("United States of America", "United States").replace("Dominican Rep.", "Dominican Republic"); p.append(t); } });
       }).catch(e => console.error("world map:", e));
-      $("worldlegend").innerHTML = [["been", "Been there"], lived.size ? ["lived", "Lived there"] : null, upcoming.length ? ["soon", "Coming soon"] : null, ["off", "Not yet"]]
+      $("worldlegend").innerHTML = [["been", "Been"], lived.size ? ["lived", "Lived"] : null, upcoming.length ? ["soon", "Next"] : null, ["off", "Not Yet"]]
         .filter(Boolean).map(([k, l]) => `<span><i class="wl-${k}" aria-hidden="true"></i>${l}</span>`).join("");
       const mini = c => { const code = FLAG_CODES[String(c).toLowerCase()]; return code ? `<img src="https://flagcdn.com/w80/${code}.png" alt="" loading="lazy">` : ""; };
       const items = [...all.map(c => [c, lived.has(c) ? "lived" : "been"]), ...upcoming.filter(([c]) => !all.includes(c)).map(([c, , when]) => [c, "soon", when])]
         .sort((a, b) => a[0].localeCompare(b[0]));
       $("cbubbles").innerHTML = items.map(([c, st, when]) => { const x = +(V.visits || {})[c] || 0;
-        return `<span class="cb cb-${st}">${mini(c)}${esc(c)}${x > 1 ? `<em>×${x}</em>` : ""}${st === "soon" ? `<small>✈ ${esc(when || "")}</small>` : ""}</span>`; }).join("");
+        return `<span class="cb cb-${st}">${mini(c)}${esc(c)}${x > 1 ? `<em>×${x}</em>` : ""}</span>`; }).join("");
     }
   } catch (e) { console.error("been section:", e); }
 
