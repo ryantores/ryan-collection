@@ -964,7 +964,8 @@
         "show": "Big Brother",
         "season": "4",
         "term": "Spring 2020",
-        "cast": 16
+        "cast": 16,
+        "theme": "Fans vs. Favorites"
       },
       {
         "org": "WHS",
@@ -979,14 +980,16 @@
         "show": "Survivor",
         "season": "3",
         "term": "Summer 2020",
-        "cast": 20
+        "cast": 20,
+        "theme": "Redemption Island"
       },
       {
         "org": "WHS",
         "show": "Big Brother",
         "season": "5",
         "term": "Fall 2020",
-        "cast": 16
+        "cast": 16,
+        "theme": "Action!"
       },
       {
         "org": "WHS",

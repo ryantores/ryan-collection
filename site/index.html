@@ -1041,7 +1041,7 @@ function render(M, A) {
       const groups = []; RS.forEach(e => { const k = e.group || e.org, g = groups[groups.length - 1]; if (g && g.org === k) g.items.push(e); else groups.push({org: k, items: [e]}); });
       $("realitygroups").innerHTML = groups.map(g => `<h4 class="continent">${esc((RG.groupTitles || {})[g.org] || g.org)}</h4><div class="rgames">${g.items.map(e => {
         const k = e.show.split(":")[0].replace(/\s+/g, "").toLowerCase();
-        return `<div class="rgame${e.upcoming ? " soon" : ""}"><span><b>${esc(/westlake/i.test(e.show) ? e.show : `${e.org} ${e.show}`)}${e.season ? ` <em>S${esc(e.season)}</em>` : ""}</b>${e.theme ? `<i>“${esc(e.theme)}”</i>` : ""}<small>${e.upcoming ? `Coming ${esc(e.term)}` : esc(e.term)}${e.cast ? ` · ${e.cast} players` : ""}</small></span></div>`; }).join("")}</div>`).join("");
+        return `<div class="rgame${e.upcoming ? " soon" : ""}"><span><b>${esc(/westlake/i.test(e.show) ? e.show : /^syrvivor/i.test(e.org) ? e.org : `${e.org} ${e.show}`)}${e.season ? ` <em>S${esc(e.season)}</em>` : ""}</b>${e.theme ? `<i>“${esc(e.theme)}”</i>` : ""}<small>${e.upcoming ? `Coming ${esc(e.term)}` : esc(e.term)}${e.cast ? ` · ${e.cast} players` : ""}</small></span></div>`; }).join("")}</div>`).join("");
     }
     // sports
     { const SP = M.sports || {}, SA = A.sports || {}, teams = SP.teams || [], parks = SP.ballparks || [], total = SP.ballparksTotal || 30;
