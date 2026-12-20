@@ -85,7 +85,8 @@ nav a:hover,nav a:focus-visible{background:var(--coral);color:#22142e;outline:no
 nav a[aria-current]{box-shadow:inset 0 -3px var(--butter);color:var(--butter)}
 nav a[aria-current]:hover{color:#22142e}
 [data-page][hidden],.band.nodata{display:none!important}
-section.lastsec{min-height:calc(100vh - 160px)}
+body{min-height:100vh;display:flex;flex-direction:column}
+footer{margin-top:auto!important}
 
 #stats{background:var(--plum);color:#fff;padding-top:28px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -974,8 +975,8 @@ function render(M, A) {
         $("effortchart").querySelector("svg").addEventListener("mouseleave", () => $("ereadout").setAttribute("visibility", "hidden"));
         $("effortblock").hidden = false;
       } }
-    $("sports").innerHTML = sports.slice(0, 10).map(([name, n, h, km, raw]) => `
-      <div class="sport" style="--c:${sportColour(name)}">${raw ? `<a class="stretch" href="https://www.strava.com/athlete/training?activity_type=${encodeURIComponent(raw)}" aria-label="My ${esc(name)} activities on Strava"></a>` : ""}${sportIcon(name)}<b>${esc(name)}</b><strong>${fmt(h)}<small>hours</small></strong>
+    $("sports").innerHTML = sports.slice(0, 10).map(([name, n, h, km]) => `
+      <div class="sport" style="--c:${sportColour(name)}">${sportIcon(name)}<b>${esc(name)}</b><strong>${fmt(h)}<small>hours</small></strong>
         <span class="mute small">${fmt(n)} session${n === 1 ? "" : "s"}${km ? ` · ${fmt(mi(km))} mi` : ""}</span></div>`).join("");
     $("recentruns").innerHTML = (R.recent || []).map(r => `<li style="--c:${sportColour(r.type)}">${/^\d+$/.test(String(r.id || "")) ? `<a class="stretch" href="https://www.strava.com/activities/${r.id}" aria-label="${esc(r.name)} on Strava"></a>` : ""}${sportIcon(r.type, "ico")}<span>${esc(r.name)}<br><span class="small mute">${day(r.d)}${r.hr ? ` · avg HR ${fmt(r.hr)} bpm` : ""}${r.cal ? ` · ${fmt(r.cal)} cal` : ""}</span></span><span style="text-align:end">${r.km ? `<b>${mi1(r.km)} mi</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc((r.pace || "").replace(/^(\d+):(\d\d)\/km$/, (_, m, sec) => { const t = (+m * 60 + +sec) * 1.609344; return `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}/mi`; }) || r.time) : ""}</span></span></li>`).join("");
     const prs = M.running?.prs || [];
