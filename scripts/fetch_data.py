@@ -284,6 +284,9 @@ def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None, lis
     return {
         "export": bool(lb_csv("watched.csv")),
         "total": len(films),
+        "rated": len([v for v in ratings.values() if v[0]]),
+        "avgRating": round(sum(v[0] for v in ratings.values() if v[0]) / max(1, len([v for v in ratings.values() if v[0]])), 2),
+        "fiveStars": len([v for v in ratings.values() if v[0] == 5]),
         "thisYear": len(this_year),
         "perYear": per_year,
         "hours": round(minutes / 60) if timed else None,

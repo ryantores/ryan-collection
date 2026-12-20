@@ -14,6 +14,10 @@
 --coral:#ff6b4a;--plum:#2a1838;--butter:#ffd23f}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
+a.figlink{color:inherit;text-decoration:none;display:flex;flex-direction:column}
+a.figlink:hover b{color:var(--coral)}
+a.figlink:hover span{text-decoration:underline}
+.figstar{font-size:.6em;color:var(--butter);margin-left:3px;vertical-align:.25em}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
@@ -242,7 +246,6 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .ridepic .car{fill:var(--c)}
 .ridecards .feat{color:var(--c,var(--coral));margin-top:2px}
 .ridecards b{font:700 15px/1.2 "Instrument Sans",system-ui,sans-serif}
-.stamp svg{width:16px;height:16px}
 .top10{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 18px}
 @media(min-width:760px){.top10{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .top10.small{grid-template-columns:repeat(5,minmax(0,1fr));gap:20px 10px}
@@ -523,7 +526,7 @@ body.freak footer .foot-mark{color:#ff1fbf;font-family:Impact,sans-serif;font-si
 
 <section id="films" class="band" data-page="media">
   <div class="wrap">
-    <div class="head"><div><h2>Media</h2><p class="mute">Movies, TV and live theatre. Films come from my Letterboxd: everything I’ve watched, my all-time top 10 and my favourite directors.</p></div><a class="src app" id="lb-link" href="#"><img src="img/apps/letterboxd.png" alt="" width="22" height="22">Letterboxd<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Movies</h2></div><a class="src app" id="lb-link" href="#"><img src="img/apps/letterboxd.png" alt="" width="22" height="22">Letterboxd<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="filmfigs" style="margin-top:0"></div>
     <p class="mute small" id="lbnote" style="margin:10px 0 0"></p>
     <h3 id="favhead" style="margin-top:36px">Four Favorites</h3>
@@ -855,8 +858,12 @@ function render(M, A) {
     const seenThisYear = F.thisYear ?? new Set(hist.filter(e => String(e.d).startsWith(String(YEAR))).map(e => e.t)).size;
     const total = F.total ?? new Set(hist.map(e => e.t)).size;
     per = {[YEAR]: seenThisYear};
-    $("filmfigs").innerHTML = [[fmt(total), "movies seen"], [fmt(seenThisYear), `movies seen in ${YEAR}`], ...(F.hours ? [[fmt(F.hours), "hours of movies"]] : [])]
-      .map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
+    const lbU = encodeURIComponent((M.accounts || {}).letterboxd || "yarnstore"), lbBase = `https://letterboxd.com/${lbU}`;
+    $("filmfigs").innerHTML = [[fmt(total), "movies seen", `${lbBase}/films/`], [fmt(seenThisYear), `movies seen in ${YEAR}`, `${lbBase}/diary/`],
+        ...(F.hours ? [[fmt(F.hours), "hours of movies"]] : []),
+        ...(F.avgRating ? [[`${Number(F.avgRating).toFixed(1)}<span class="figstar">★</span>`, "average rating"]] : []),
+        ...(F.fiveStars ? [[fmt(F.fiveStars), "five-star films", `${lbBase}/films/rated/5/`]] : [])]
+      .map(([n, l, u]) => u ? `<a class="figlink" href="${u}"><b>${n}</b><span class="mute small">${l} ↗</span></a>` : `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     if (F.synced && !F.export) $("lbnote").textContent = "Counting my recent diary for now; my full Letterboxd history is on its way.";
     else $("lbnote").remove();
     const posterOf = t => ([...recent, ...hist].find(e => e.t === t && e.poster) || {}).poster;
@@ -951,11 +958,10 @@ function render(M, A) {
       groups.get(op).push(park);
     }
     const tilt = [-3, 2, -1.5, 3, -2.5, 1.5, 0, -2];
-    const coasterIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 18c3-9 6-12 9-12s4 6 6 6 2-2 3-3"/><circle cx="7" cy="20" r="1.5"/><circle cx="17" cy="20" r="1.5"/></svg>`;
     let k = 0;
     $("parks").innerHTML = [...groups].sort((a, b) => (a[0] === OTHER) - (b[0] === OTHER) || b[1].length - a[1].length).map(([[name, , colour], parks]) => `
       <div class="stampgroup" style="--c:${colour}"><h4>${esc(name)} <span>${parks.length}</span></h4><div class="stamps">${
-        parks.sort().map(p => `<div class="stamp${p.length > 22 ? " long" : ""}" style="--r:${tilt[k++ % tilt.length]}deg"><div>${coasterIcon}<b>${esc(p)}</b><small>${esc(name === "Other" ? ownerOf(p) : name)}</small></div></div>`).join("")
+        parks.sort().map(p => `<div class="stamp${p.length > 22 ? " long" : ""}" style="--r:${tilt[k++ % tilt.length]}deg"><div><b>${esc(p)}</b><small>${esc(name === "Other" ? ownerOf(p) : name)}</small></div></div>`).join("")
       }</div></div>`).join("");
   } catch (e) { console.error("coasters section:", e); }
 
