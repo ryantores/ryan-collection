@@ -415,7 +415,12 @@ def bgg_widgets(user, old):
             games[g["id"]] = g
     if not top and not games:
         raise RuntimeError("BGG widget returned no games")
-    return {"source": "widgets", "top10": top, "collection": sorted(games.values(), key=lambda g: g["n"].lower())}
+    try:
+        recent = _bgg_widget(user, "recentplays", 3)
+    except Exception as e:
+        print("BGG recent plays:", e); recent = (old or {}).get("recent", [])
+    return {"source": "widgets", "top10": top, "recent": recent,
+            "collection": sorted(games.values(), key=lambda g: g["n"].lower())}
 
 
 def goodreads_csv(old):

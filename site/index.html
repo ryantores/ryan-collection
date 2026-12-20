@@ -370,6 +370,10 @@ a.nowbook:hover{transform:translateY(-3px)}
 .nowbook b{display:block;font:800 17px/1.2 Fraunces,Georgia,serif}
 .nowbook .small{display:block;margin-top:4px}
 .top10.books .poster{aspect-ratio:2/3}
+.top10.filmtop{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 12px}
+@media(max-width:759px){.top10.filmtop b{font-size:12px}.top10.filmtop .small{font-size:11px}.top10.filmtop .rankbadge{width:24px;height:24px;font-size:12px;top:-7px;left:-7px}}
+@media(max-width:759px){.top10.filmtop b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
+@media(max-width:420px){.top10.filmtop{gap:18px 8px}.top10.filmtop b{font-size:10.5px}.top10.filmtop .small{display:none}}
 .bgames .boxart{display:grid;place-items:center;aspect-ratio:1;background:var(--soft);border-radius:10px;padding:8px;margin-bottom:8px;transition:transform .2s}
 .bgames .boxart img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
 .bgames > li > a > b,.bgames > li > b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
@@ -462,7 +466,7 @@ footer{background:var(--coral);color:#22142e}
     <p class="mute small" id="lbnote" style="margin:10px 0 0"></p>
     <h3 id="favhead" style="margin-top:36px">Four Favorites</h3>
     <div class="posters" id="fav4" style="margin:14px 0 0"></div>
-    <div id="filmtopblock" style="margin-top:40px"><h3 style="margin:0 0 16px">Top 10 Movies</h3><ol class="top10" id="filmtop"></ol></div>
+    <div id="filmtopblock" style="margin-top:40px"><h3 style="margin:0 0 16px">Top 10 Movies</h3><ol class="top10 filmtop" id="filmtop"></ol></div>
     <div id="dirblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Favorite Directors</h3><div class="directors" id="directors"></div></div>
     <h3 style="margin:44px 0 14px">Recently Watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(var(--dn,8),minmax(0,1fr))"></div>
   </div>
@@ -530,6 +534,7 @@ footer{background:var(--coral);color:#22142e}
     <div class="head"><div><h2>Board Games</h2></div><a class="src app" id="bgg-link" href="#"><img src="img/apps/bgg.png" alt="" width="22" height="22">BoardGameGeek<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="gamefigs" style="margin:0 0 32px"></div>
     <div id="bggtopblock"><h3 style="margin:0 0 16px">Top 10</h3><ol class="top10 small bgames" id="bggtop"></ol></div>
+    <div id="bggrecentblock" style="margin-bottom:48px"><h3 style="margin:0 0 16px">Recently Played</h3><ol class="top10 small bgames recentplays" id="bggrecent"></ol></div>
     <div id="bggrandblock" style="margin-top:48px"><div class="head" style="margin:0 0 16px;align-items:center"><h3 style="margin:0">10 Randomized Games from My Collection</h3><button type="button" class="shuffle" id="bggshuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div><ol class="top10 small bgames" id="bggrandom"></ol></div>
     <div class="games" id="gamebox"></div>
   </div>
@@ -978,18 +983,22 @@ function render(M, A) {
     if (G.source === "widgets") {
       const coll = G.collection || [], top = G.top10 || [];
       gamesN = coll.length; $("gamebox").remove();
-      $("gamefigs").innerHTML = `<div><span class="big">${fmt(coll.length)}</span><br><span class="small mute">games in my collection</span></div>`;
+      const BG = M.boardgames || {}; if (BG.owned) gamesN = BG.owned;
+      $("gamefigs").innerHTML = [[BG.played, "games played"], [BG.owned || coll.length, "currently owned"]].filter(([n]) => n)
+        .map(([n, l]) => `<div><span class="big">${fmt(n)}</span><br><span class="small mute">${l}</span></div>`).join("");
       const short = t => String(t);
       const tile = (g, i) => { const inner = `${i != null ? `<span class="rankbadge">${i + 1}</span>` : ""}<span class="boxart">${safeUrl(g.img) ? `<img src="${safeUrl(g.img)}" alt="" loading="lazy">` : `<b>${esc(short(g.n))}</b>`}</span><b>${esc(short(g.n))}</b>`;
         return `<li>${safeUrl(g.url) ? `<a href="${safeUrl(g.url)}" title="${esc(g.n)}">${inner}</a>` : inner}</li>`; };
       if (top.length) $("bggtop").innerHTML = top.map(tile).join(""); else $("bggtopblock").remove();
+      const rec = G.recent || [];
+      if (rec.length) $("bggrecent").innerHTML = rec.map(g => tile(g)).join(""); else $("bggrecentblock").remove();
       if (coll.length) {
         const deal = () => { const a = coll.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
           $("bggrandom").innerHTML = a.slice(0, 10).map(g => tile(g)).join(""); };
         deal(); $("bggshuffle").addEventListener("click", deal);
       } else $("bggrandblock").remove();
     } else {
-      $("gamefigs").remove(); $("bggtopblock").remove(); $("bggrandblock").remove();
+      $("gamefigs").remove(); $("bggtopblock").remove(); $("bggrandblock").remove(); $("bggrecentblock").remove();
       gamesN = (G.list || []).length;
     $("gamebox").innerHTML = (G.list || []).slice(0, 24).map(g => `<div class="box"><b style="font:700 19px/1.15 Fraunces,Georgia,serif">${esc(g.n)}</b><span class="small mute">${esc(g.y || "")}${g.w ? ` · weight ${esc(g.w)}` : ""}</span>${g.w ? `<div class="w" aria-label="Weight ${esc(g.w)} of 5">${[1,2,3,4,5].map(k => `<i class="${g.w >= k-.5 ? "on" : ""}"></i>`).join("")}</div>` : ""}<span><b>${fmt(g.plays)}</b> plays</span>${safeUrl(g.img) ? `<img class="thumb" src="${safeUrl(g.img)}" alt="" loading="lazy">` : ""}</div>`).join("");
     }
