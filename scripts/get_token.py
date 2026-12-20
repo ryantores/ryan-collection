@@ -81,8 +81,13 @@ def main():
     else:
         headers["Authorization"] = "Basic " + base64.b64encode(f"{cid}:{secret}".encode()).decode()
     req = urllib.request.Request(svc["token"], data=urllib.parse.urlencode(data).encode(), headers=headers)
-    with urllib.request.urlopen(req, timeout=30) as r:
-        tok = json.loads(r.read())
+    try:
+        with urllib.request.urlopen(req, timeout=30) as r:
+            tok = json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        reason = e.read().decode("utf-8", "replace")[:300]
+        hint = " The Client Secret was probably mistyped or pasted with a space: run this again." if "invalid_client" in reason else ""
+        sys.exit(f"\n{name.title()} refused the sign-in (HTTP {e.code}): {reason}{hint}")
 
     prefix = name.upper()
     print("\nAdd these three secrets to your GitHub repository (Settings → Secrets and variables → Actions):\n")
