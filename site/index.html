@@ -27,27 +27,29 @@ h3{font-size:20px;font-weight:600}
 a{color:inherit}
 img{max-width:100%}
 .band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+@media(max-width:600px){.band{padding-left:22px;padding-right:22px}.weeks{padding:0 2px}}
 .wrap{max-width:1240px;margin:0 auto}
 .scroll{overflow-x:auto}
 .mute{color:var(--mute)}
 .small{font-size:14px}
 .tag{display:inline-block;font:600 13px/1 "Instrument Sans",sans-serif;background:var(--butter);color:#22142e;padding:6px 10px;border-radius:999px;vertical-align:middle;margin-left:10px}
 
-#hero{background:var(--coral);color:#22142e;padding-bottom:0}
-#hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,4vw,48px);align-items:end}
-#hero h1{margin:0 0 clamp(24px,4vw,56px)}
+#hero{background:var(--coral);color:#22142e}
+#hero .wrap{display:block}
+#hero h1{margin:0;max-width:16ch}
 #hero .note{font-size:14px;margin:14px 0 clamp(24px,4vw,56px);opacity:.8}
 #hero svg{display:block;width:100%;height:auto}
 @media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#hero .note{margin-bottom:8px}}
 
 nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
-.freaktoggle{flex:none;display:inline-flex;align-items:center;gap:7px;background:none;border:0;color:#fff;opacity:.75;cursor:pointer;font:600 12px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 0}
+.freaktoggle{position:absolute;right:max(5vw,16px);top:50%;transform:translateY(-50%);display:inline-flex;align-items:center;gap:7px;background:none;border:0;color:#fff;opacity:.75;cursor:pointer;font:600 12px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 0}
 .freaktoggle:hover{opacity:1}
 .freaktoggle .knob{position:relative;width:28px;height:16px;border-radius:999px;background:rgba(255,255,255,.25);transition:background .2s}
 .freaktoggle .knob::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .2s}
 .freaktoggle[aria-pressed="true"] .knob{background:var(--coral)}
 .freaktoggle[aria-pressed="true"] .knob::after{transform:translateX(12px)}
-@media(max-width:759px){.freaktoggle .lbl{display:none}}
+@media(max-width:1000px){.freaktoggle .lbl{display:none}}
+@media(max-width:759px){.freaktoggle{position:fixed;top:auto;bottom:16px;right:16px;transform:none;z-index:20;background:var(--plum);border-radius:999px;padding:9px 10px;box-shadow:0 4px 14px rgba(0,0,0,.35);opacity:.9}}
 .recbox{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);max-width:760px}
 .recbox h3{font-size:24px;margin:0}
 #recform{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:18px}
@@ -79,10 +81,10 @@ nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 .subbar button:hover,.subbar button:focus-visible{color:var(--ink)}
 .subbar button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
 .subbar button[aria-current]{color:var(--ink);border-bottom-color:var(--coral)}
-.navbar{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
-nav .scroll{display:flex;gap:4px;flex:1;min-width:0}
+.navbar{position:relative;display:flex;align-items:center;justify-content:center;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
+nav .scroll{display:flex;justify-content:center;gap:4px;min-width:0}
 nav a{flex:none;text-decoration:none;padding:12px;min-height:44px;font-weight:600;font-size:15px}
-@media(max-width:759px){nav .scroll{flex-wrap:wrap;overflow:visible;gap:0 2px;padding:4px 0}nav a{padding:8px 9px;min-height:36px;font-size:14px}}
+@media(max-width:759px){nav .scroll{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;overflow:visible;gap:0 4px;padding:4px 0}nav a{padding:8px 9px;min-height:36px;font-size:14px;text-align:center}}
 nav a:hover,nav a:focus-visible{background:var(--coral);color:#22142e;outline:none}
 nav a[aria-current]{box-shadow:inset 0 -3px var(--butter);color:var(--butter)}
 nav a[aria-current]:hover{color:#22142e}
@@ -291,6 +293,16 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .more{margin-top:24px;background:none;border:2px solid var(--line);color:inherit;border-radius:999px;padding:10px 20px;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;min-height:44px}
 .more:hover{border-color:var(--coral)}
 .vgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;align-items:start}
+.rgroup{border-bottom:1px solid var(--line)}
+.rgroup:first-child{border-top:1px solid var(--line)}
+.rgroup summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:14px;padding:18px 0}
+.rgroup summary::-webkit-details-marker{display:none}
+.rgroup summary span{font:700 15px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.rgroup summary small{color:var(--mute);font-size:13px}
+.rgroup summary::after{content:"+";margin-left:auto;font:400 24px/1 "Instrument Sans",system-ui,sans-serif;color:var(--mute);transition:transform .2s}
+.rgroup[open] summary::after{transform:rotate(45deg)}
+.rgroup summary:hover span{color:var(--coral)}
+.rgroup .rgames{margin-bottom:22px}
 .rgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));column-gap:32px;margin-bottom:12px;border-top:1px solid var(--line)}
 .rgame{padding:14px 0 15px;border-bottom:1px solid var(--line)}
 .rgame b{display:block;font:800 18px/1.2 Fraunces,Georgia,serif}
@@ -449,47 +461,26 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,16px) 26px;color:va
 #credits:empty{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#train{display:none}}
 
-/* ---------- FREAK MODE ---------- */
-body.freak{--bg:#f4ff3a;--ink:#0a0a0a;--mute:#222;--soft:#fff;--line:#0a0a0a;--coral:#ff1fbf;--plum:#0026ff;--butter:#00ff85;
-  background:#f4ff3a repeating-linear-gradient(45deg,transparent 0 22px,rgba(255,0,170,.09) 22px 44px);color:#0a0a0a;
-  font-family:"Times New Roman",Times,serif;cursor:crosshair}
-body.freak h1,body.freak h2{font-family:Impact,"Arial Black","Helvetica Neue",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;
-  color:#ff1fbf;-webkit-text-stroke:2px #0a0a0a;text-shadow:5px 5px 0 #0026ff,10px 10px 0 #0a0a0a;transform:rotate(-2deg);display:inline-block}
-body.freak h3{font-family:"Courier New",Courier,monospace;font-weight:700;text-transform:uppercase;background:#0a0a0a;color:#00ff85;display:inline-block;padding:2px 8px;transform:rotate(1deg)}
-body.freak h4{font-family:"Comic Sans MS","Comic Sans","Chalkboard SE",cursive}
-body.freak a{color:#0026ff}
-body.freak a:hover{background:#0a0a0a;color:#f4ff3a}
-body.freak nav{background:#ff1fbf;border-bottom:4px solid #0a0a0a}
-body.freak nav a{font-family:"Courier New",monospace;font-weight:700;color:#0a0a0a;text-transform:uppercase}
-body.freak nav a[aria-current]{background:#0a0a0a;color:#f4ff3a}
-body.freak .freaktoggle{color:#0a0a0a;opacity:1}
-body.freak .subnav{background:#00ff85;border-bottom:3px dashed #0a0a0a}
-body.freak .subnav a{font-family:"Comic Sans MS","Chalkboard SE",cursive;color:#0a0a0a}
-body.freak .band:nth-of-type(even){background:#fff}
-body.freak .band:nth-of-type(3n){background:#00ff85}
-body.freak #hero{background:#0026ff}
-body.freak #hero h1{color:#f4ff3a}
-body.freak #hero svg{filter:hue-rotate(160deg) saturate(2.4) contrast(1.3);transform:rotate(3deg);border:6px double #0a0a0a}
-body.freak .big,body.freak strong{font-family:Impact,"Arial Black",sans-serif;color:#0026ff}
-body.freak img{filter:contrast(1.25) saturate(1.6)}
-body.freak .box,body.freak .sport,body.freak .team,body.freak .park,body.freak .listcard,body.freak .stamp,body.freak .spot,body.freak .rgame,body.freak .pagegrid>*,body.freak .vgame,body.freak .cbubble{
-  border:3px solid #0a0a0a!important;border-radius:0!important;background:#fff!important;box-shadow:6px 6px 0 #0a0a0a!important}
-body.freak .sport:nth-child(odd),body.freak .team:nth-child(odd),body.freak .park:nth-child(3n),body.freak .stamp:nth-child(odd),body.freak .pagegrid>*:nth-child(odd){transform:rotate(-1.5deg)}
-body.freak .sport:nth-child(even),body.freak .team:nth-child(even),body.freak .park:nth-child(3n+1),body.freak .stamp:nth-child(even),body.freak .pagegrid>*:nth-child(even){transform:rotate(1.2deg)}
-body.freak .poster,body.freak .boxart,body.freak .pic{border-radius:0!important;outline:3px solid #0a0a0a;box-shadow:5px 5px 0 #ff1fbf}
-body.freak .top10 li:nth-child(odd){transform:rotate(-3deg)}body.freak .top10 li:nth-child(even){transform:rotate(2deg) translateY(6px)}
-body.freak .rankbadge{background:#ff1fbf!important;color:#fff!important;border-radius:0!important;font-family:Impact,sans-serif}
-body.freak .src.app{border:2px solid #0a0a0a;border-radius:0;background:#f4ff3a;font-family:"Courier New",monospace}
-body.freak button:not(.freaktoggle){font-family:"Comic Sans MS","Chalkboard SE",cursive!important;border:3px solid #0a0a0a!important;border-radius:0!important;background:#ff1fbf!important;color:#fff!important;box-shadow:4px 4px 0 #0a0a0a}
-body.freak input,body.freak textarea{border:3px inset #888!important;border-radius:0!important;background:#fff!important;font-family:"Courier New",monospace!important}
-body.freak footer{background:#0a0a0a;color:#00ff85;font-family:"Courier New",monospace}
-body.freak footer .foot-mark{color:#ff1fbf;font-family:Impact,sans-serif;font-size:22px}
-@media(prefers-reduced-motion:no-preference){
-  body.freak h2{animation:freakwobble 3s ease-in-out infinite alternate}
-  body.freak .rankbadge{animation:freakspin 6s linear infinite}
-}
-@keyframes freakwobble{from{transform:rotate(-2deg)}to{transform:rotate(1.5deg) skewX(-4deg)}}
-@keyframes freakspin{to{transform:rotate(360deg)}}
+/* ---------- FREAK MODE: THUNDERSTORM ---------- */
+body.freak{--bg:#0d1118;--ink:#dfe6f0;--mute:#8592a6;--soft:#161d28;--line:#263142;--coral:#9fc3ff;--plum:#0a0e14;--butter:#e8f0ff;
+  background:radial-gradient(ellipse at 50% -20%,#2a3446 0%,#121822 45%,#07090d 100%) fixed;color:var(--ink)}
+body.freak::before{content:"";position:fixed;inset:-50% 0 0;z-index:30;pointer-events:none;opacity:.55;
+  background-image:repeating-linear-gradient(105deg,transparent 0 9px,rgba(170,195,230,.16) 9px 10px,transparent 10px 23px),
+                   repeating-linear-gradient(100deg,transparent 0 31px,rgba(170,195,230,.10) 31px 32px,transparent 32px 57px);
+  background-size:220px 220px,340px 340px}
+body.freak::after{content:"";position:fixed;inset:0;z-index:31;pointer-events:none;background:radial-gradient(ellipse at var(--lx,50%) 0%,rgba(235,242,255,.95),rgba(190,210,255,.55) 40%,rgba(120,150,210,.15) 75%);opacity:0}
+body.freak.flash::after{animation:bolt var(--ld,.55s) ease-out}
+body.freak #hero{background:linear-gradient(180deg,#1b2230,#0d1118);color:var(--ink)}
+body.freak nav{background:rgba(7,9,13,.9);backdrop-filter:blur(6px)}
+body.freak .subnav{background:rgba(13,17,24,.85)}
+body.freak footer{border-top-color:#1e2735}
+body.freak img{filter:saturate(.55) brightness(.85);transition:filter .15s}
+body.freak.flash img{filter:saturate(.3) brightness(1.35)}
+body.freak h1,body.freak h2{text-shadow:0 0 18px rgba(160,195,255,.25)}
+@keyframes bolt{0%{opacity:0}6%{opacity:1}14%{opacity:.15}22%{opacity:.85}40%{opacity:.1}100%{opacity:0}}
+@media(prefers-reduced-motion:no-preference){body.freak::before{animation:rain .45s linear infinite}}
+@keyframes rain{to{background-position:-60px 220px,-90px 340px}}
+@media(prefers-reduced-motion:reduce){body.freak.flash::after{animation:none}}
 </style>
 </head>
 <body>
@@ -502,22 +493,6 @@ body.freak footer .foot-mark{color:#ff1fbf;font-family:Impact,sans-serif;font-si
     <div>
       <h1>Everything I Track, Collect, and Enjoy</h1>
     </div>
-    <svg viewBox="0 0 640 420" role="img" aria-label="Illustration of hills and a town at sunset">
-      <defs>
-        <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
-        <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2d5f"/><stop offset="1" stop-color="#2a1838"/></linearGradient>
-      </defs>
-      <rect width="640" height="420" fill="url(#sky)"/>
-      <circle cx="470" cy="150" r="70" fill="#fff3c4"/>
-      <circle cx="470" cy="150" r="96" fill="#fff3c4" opacity=".25"/>
-      <path d="M0 290 Q120 220 240 270 T480 250 T640 240 V420 H0Z" fill="#f08a6e"/>
-      <g fill="#c4566a">
-        <rect x="40" y="236" width="26" height="70"/><rect x="70" y="214" width="20" height="92"/><rect x="94" y="246" width="30" height="60"/>
-        <path d="M128 306 V236 L146 220 L164 236 V306Z"/><rect x="560" y="226" width="22" height="80"/><rect x="586" y="246" width="34" height="60"/>
-      </g>
-      <path d="M0 330 Q160 270 320 320 T640 300 V420 H0Z" fill="#a0436a"/>
-      <path d="M0 370 Q200 330 400 365 T640 350 V420 H0Z" fill="url(#hill)"/>
-    </svg>
   </div>
 </header>
 
@@ -726,7 +701,16 @@ const fmt = n => Number(n || 0).toLocaleString("en-US");
 // freak mode toggle
 { const t = $("freaktoggle"), set = on => { document.body.classList.toggle("freak", on); t.setAttribute("aria-pressed", on); try { localStorage.setItem("freak", on ? "1" : "0"); } catch (e) {} };
   t.setAttribute("aria-pressed", document.body.classList.contains("freak"));
-  t.addEventListener("click", () => set(!document.body.classList.contains("freak"))); }
+  t.addEventListener("click", () => set(!document.body.classList.contains("freak")));
+  const calm = matchMedia("(prefers-reduced-motion: reduce)");
+  const strike = () => { const b = document.body;
+    if (b.classList.contains("freak") && !calm.matches && !document.hidden) {
+      b.style.setProperty("--lx", `${10 + Math.random() * 80}%`); b.style.setProperty("--ld", `${.4 + Math.random() * .4}s`);
+      b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash");
+      setTimeout(() => b.classList.remove("flash"), 900);
+    }
+    setTimeout(strike, 2500 + Math.random() * 5500); };
+  setTimeout(strike, 1500); }
 const stars = r => r ? "★".repeat(Math.floor(r)) + (r % 1 ? "½" : "") : "";
 const PAL = ["#c2563f","#3d7ea6","#c9577a","#3c5a3a","#b3762b","#6a3d6a","#2b6d8f","#5a4a3a"];
 const col = s => PAL[[...String(s)].reduce((a,c) => a + c.charCodeAt(0), 0) % PAL.length];
@@ -1127,9 +1111,9 @@ function render(M, A) {
     else {
       $("realityintro").textContent = RG.intro || "";
       const groups = []; RS.forEach(e => { const k = e.group || e.org, g = groups[groups.length - 1]; if (g && g.org === k) g.items.push(e); else groups.push({org: k, items: [e]}); });
-      $("realitygroups").innerHTML = groups.map(g => `<h4 class="continent">${esc((RG.groupTitles || {})[g.org] || g.org)}</h4><div class="rgames">${g.items.map(e => {
+      $("realitygroups").innerHTML = groups.map(g => `<details class="rgroup"><summary><span>${esc((RG.groupTitles || {})[g.org] || g.org)}</span><small>${g.items.filter(e => !e.upcoming).length} season${g.items.filter(e => !e.upcoming).length === 1 ? "" : "s"}${g.items.some(e => e.upcoming) ? " + 1 upcoming" : ""}</small></summary><div class="rgames">${g.items.map(e => {
         const k = e.show.split(":")[0].replace(/\s+/g, "").toLowerCase();
-        return `<div class="rgame${e.upcoming ? " soon" : ""}"><span><b>${esc(/westlake/i.test(e.show) ? e.show : /^syrvivor/i.test(e.org) ? e.org : `${e.org} ${e.show}`)}${e.season ? ` <em>S${esc(e.season)}</em>` : ""}</b>${e.theme ? `<i>“${esc(e.theme)}”</i>` : ""}<small>${e.upcoming ? `Coming ${esc(e.term)}` : esc(e.term)}${e.cast ? ` · ${e.cast} players` : ""}</small></span></div>`; }).join("")}</div>`).join("");
+        return `<div class="rgame${e.upcoming ? " soon" : ""}"><span><b>${esc(/westlake/i.test(e.show) ? e.show : /^syrvivor/i.test(e.org) ? e.org : `${e.org} ${e.show}`)}${e.season ? ` <em>S${esc(e.season)}</em>` : ""}</b>${e.theme ? `<i>“${esc(e.theme)}”</i>` : ""}<small>${e.upcoming ? `Coming ${esc(e.term)}` : esc(e.term)}${e.cast ? ` · ${e.cast} players` : ""}</small></span></div>`; }).join("")}</div></details>`).join("");
     }
     // sports
     { const SP = M.sports || {}, SA = A.sports || {}, teams = SP.teams || [], parks = SP.ballparks || [], total = SP.ballparksTotal || 30;
