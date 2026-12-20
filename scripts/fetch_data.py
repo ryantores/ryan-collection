@@ -94,6 +94,7 @@ LB = {"lb": "https://letterboxd.com"}
 
 LB_DIR = IMPORTS / "letterboxd"
 LB_CACHE = ROOT / "cache" / "letterboxd.json"   # diary entries seen in the feed, kept between runs
+STRAVA_CAL = ROOT / "cache" / "strava_calories.json"   # calories per activity (only in each full record)
 STRAVA_CACHE = ROOT / "cache" / "strava.json"   # per-activity heart-rate zones and effort, kept between runs
 
 
@@ -177,6 +178,61 @@ def lb_film(uri):
     img = re.search(r'"image":"(https://a\.ltrbxd\.com/resized/[^"]+)"', page)
     return {"avg": round(float(avg.group(1)), 2) if avg else None,
             "img": img.group(1).replace("-0-600-0-900-", "-0-230-0-345-") if img else ""}
+
+
+def lb_rankings(groups, old):
+    """Ryan's ranked Letterboxd lists, grouped as in manual.json, read straight from each list page."""
+    cache = json.loads(LB_CACHE.read_text(encoding="utf-8")) if LB_CACHE.exists() else {}
+    slugimg = cache.get("slugimg", {})
+    prev = {l["url"]: l for g in (old.get("groups") or []) for l in g.get("lists", [])}
+    out, looked = [], 0
+    for g in groups:
+        lists = []
+        for label, url in g.get("lists", []):
+            try:
+                films, desc, title, page = [], "", "", 1
+                while True:
+                    html_ = http(url.rstrip("/") + ("/" if page == 1 else f"/page/{page}/")).decode("utf-8", "replace")
+                    if page == 1:
+                        m = re.search(r'<meta name="description" content="([^"]*)"', html_)
+                        desc = html.unescape(m.group(1)) if m else ""
+                        m = re.search(r'og:title" content="([^"]*)"', html_)
+                        title = html.unescape(m.group(1)) if m else label
+                    for li in re.finditer(r'<li class="posteritem[^"]*"([^>]*)>(.*?)</li>', html_, re.S):
+                        r = re.search(r'data-owner-rating="(\d+)"', li.group(1))
+                        name = re.search(r'data-item-name="([^"]*)"', li.group(2))
+                        link = re.search(r'data-item-link="/film/([^/"]+)/"', li.group(2))
+                        if name and link:
+                            films.append([html.unescape(name.group(1)), link.group(1), int(r.group(1)) / 2 if r and r.group(1) != "0" else None])
+                    if f'/page/{page + 1}/' not in html_:
+                        break
+                    page += 1
+                    time.sleep(1)
+                about = desc.split("About this list:", 1)[1] if "About this list:" in desc else ""
+                rated = [f[2] for f in films if f[2]]
+                for f in films[:3]:  # posters for the top three, looked up once and kept
+                    if f[1] not in slugimg and looked < 60:
+                        looked += 1
+                        try:
+                            slugimg[f[1]] = lb_film(f"https://letterboxd.com/film/{f[1]}/").get("img", "")
+                        except Exception:
+                            pass
+                        time.sleep(1)
+                lists.append({"label": label, "url": url, "title": title,
+                              "completed": "Completed:" in about, "inProgress": "Completing:" in about,
+                              "avg": round(sum(rated) / len(rated), 2) if rated else None, "n": len(films),
+                              "films": films, "top": [slugimg.get(f[1], "") for f in films[:3]]})
+            except Exception as e:
+                warn(f"rankings: {label} ({e}); keeping previous")
+                if url in prev:
+                    lists.append(prev[url])
+            time.sleep(1)
+        out.append({"name": g["name"], "order": g.get("order", "rank"), "lists": lists})
+    if not DRY:
+        cache = json.loads(LB_CACHE.read_text(encoding="utf-8")) if LB_CACHE.exists() else {}
+        cache["slugimg"] = slugimg
+        LB_CACHE.write_text(json.dumps(cache, ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
+    return {"groups": out}
 
 
 def lb_csv(name):
@@ -305,7 +361,7 @@ def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None, lis
 
     if not DRY:
         LB_CACHE.parent.mkdir(exist_ok=True)
-        LB_CACHE.write_text(json.dumps({"diary": diary, "posters": posters, "people": people, "runtimes": runtimes, "info": info},
+        LB_CACHE.write_text(json.dumps({**cache, "diary": diary, "posters": posters, "people": people, "runtimes": runtimes, "info": info},
                                        ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     return {
         "export": bool(lb_csv("watched.csv")),
@@ -536,12 +592,24 @@ def strava(old):
     if len(latest) < 6:
         latest = getjson(f"{api}/athlete/activities?per_page=6", headers=auth)
 
-    # Calories are only in each activity's full record, so fetch those six (heart rate is in the summary).
-    def calories(a):
+    # Calories are only in each activity's full record: read up to 60 a run, newest first, and keep them.
+    cal = json.loads(STRAVA_CAL.read_text(encoding="utf-8")) if STRAVA_CAL.exists() else {}
+    need = [a for a in sorted(year, key=lambda a: a["start_date_local"], reverse=True) if str(a["id"]) not in cal]
+    for a in [a for a in latest if str(a["id"]) not in cal] + need[:60]:
+        if str(a["id"]) in cal:
+            continue
         try:
-            return round(getjson(f"{api}/activities/{a['id']}", headers=auth).get("calories") or 0)
-        except Exception:
-            return 0
+            cal[str(a["id"])] = round(getjson(f"{api}/activities/{a['id']}", headers=auth).get("calories") or 0)
+        except Exception as e:
+            warn(f"strava calories: stopped ({e}); will continue next run")
+            break
+    if not DRY:
+        STRAVA_CAL.parent.mkdir(exist_ok=True)
+        STRAVA_CAL.write_text(json.dumps(cal, separators=(",", ":")) + "\n", encoding="utf-8")
+    calories = lambda a: cal.get(str(a["id"]), 0)
+    cal_months = [0] * 12
+    for a in year:
+        cal_months[int(a["start_date_local"][5:7]) - 1] += cal.get(str(a["id"]), 0)
 
     out = {
         "year": YEAR,
@@ -549,6 +617,8 @@ def strava(old):
         "monthsKm": [round(k, 1) for k in km],
         "monthSports": [sorted(([k, round(v, 1)] for k, v in ms.items() if v >= 0.05), key=lambda r: -r[1]) for ms in msports],
         "count": len(year),
+        "calories": sum(cal_months), "calMonths": cal_months,
+        "calCover": [sum(1 for a in year if str(a["id"]) in cal), len(year)],
         "hours": round(sum(hours)),
         "ytdKm": round(sum(km)),
         "sports": sorted(([k, v["n"], round(v["h"], 1), round(v["km"])] for k, v in sports.items()), key=lambda r: -r[2]),
@@ -955,6 +1025,7 @@ def main():
         "sports": (manual.get("sports", {}).get("teams"), lambda old: sports(manual["sports"]["teams"], old)),
         "concerts": (manual.get("concerts"), lambda old: concerts(manual["concerts"], old)),
         "videogames": (manual.get("videogames"), lambda old: videogames(manual["videogames"], old)),
+        "rankings": ((manual.get("rankings") or {}).get("groups"), lambda old: lb_rankings(manual["rankings"]["groups"], old)),
         "games": (acc.get("bgg"), lambda old: bgg(acc["bgg"].strip(), old) if os.environ.get("BGG_TOKEN") else bgg_widgets(acc["bgg"].strip(), old)),
         "coasters": (acc.get("looplog"), lambda old: looplog(acc["looplog"].strip(), old)),
     }

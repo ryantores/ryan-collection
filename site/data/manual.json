@@ -1093,5 +1093,223 @@
       "https://nytimes.onelink.me/IM32/c2xhbxc4",
       "nytgames.svg"
     ]
-  ]
+  ],
+  "rankings": {
+    "profile": "https://letterboxd.com/YarnStore/lists/",
+    "groups": [
+      {
+        "name": "Director Rankings",
+        "link": "https://letterboxd.com/yarnstore/tag/ranked-director/lists/",
+        "lists": [
+          [
+            "Kubrick",
+            "https://letterboxd.com/yarnstore/list/kubrick-ranked/"
+          ],
+          [
+            "Tarantino",
+            "https://letterboxd.com/yarnstore/list/tarantino-ranked/"
+          ],
+          [
+            "De Palma",
+            "https://letterboxd.com/yarnstore/list/de-palma-ranked/"
+          ],
+          [
+            "Nolan",
+            "https://letterboxd.com/yarnstore/list/nolan-ranked/"
+          ],
+          [
+            "Coen",
+            "https://letterboxd.com/yarnstore/list/coen-ranked/"
+          ],
+          [
+            "P. T. Anderson",
+            "https://letterboxd.com/yarnstore/list/p-t-anderson-ranked/"
+          ],
+          [
+            "Park",
+            "https://letterboxd.com/yarnstore/list/park-ranked/"
+          ],
+          [
+            "Lynch",
+            "https://letterboxd.com/yarnstore/list/lynch-ranked/"
+          ],
+          [
+            "Lanthimos",
+            "https://letterboxd.com/yarnstore/list/lanthimos-ranked/"
+          ],
+          [
+            "Spielberg",
+            "https://letterboxd.com/yarnstore/list/spielberg-ranked/"
+          ],
+          [
+            "W. Anderson",
+            "https://letterboxd.com/yarnstore/list/w-anderson-ranked/"
+          ],
+          [
+            "Scorsese",
+            "https://letterboxd.com/yarnstore/list/scorsese-ranked/"
+          ],
+          [
+            "Coppola",
+            "https://letterboxd.com/yarnstore/list/coppola-ranked/"
+          ],
+          [
+            "Villeneuve",
+            "https://letterboxd.com/yarnstore/list/villeneuve-ranked/"
+          ],
+          [
+            "Altman",
+            "https://letterboxd.com/yarnstore/list/altman-ranked/"
+          ],
+          [
+            "Fincher",
+            "https://letterboxd.com/yarnstore/list/fincher-ranked/"
+          ],
+          [
+            "Wilder",
+            "https://letterboxd.com/yarnstore/list/wilder-ranked-1/"
+          ],
+          [
+            "Lumet",
+            "https://letterboxd.com/yarnstore/list/lumet-ranked-1/"
+          ],
+          [
+            "Lee",
+            "https://letterboxd.com/yarnstore/list/lee-ranked-1/"
+          ],
+          [
+            "Hitchcock",
+            "https://letterboxd.com/yarnstore/list/hitchcock-ranked/"
+          ],
+          [
+            "Zemeckis",
+            "https://letterboxd.com/yarnstore/list/zemeckis-ranked/"
+          ]
+        ]
+      },
+      {
+        "name": "Writer Rankings",
+        "link": "https://letterboxd.com/yarnstore/tag/ranked-writer/lists/",
+        "lists": [
+          [
+            "King",
+            "https://letterboxd.com/yarnstore/list/king-ranked-1/"
+          ],
+          [
+            "Dahl",
+            "https://letterboxd.com/yarnstore/list/dahl-ranked/"
+          ],
+          [
+            "Hughes",
+            "https://letterboxd.com/yarnstore/list/hughes-ranked-1/"
+          ],
+          [
+            "Kaufman",
+            "https://letterboxd.com/yarnstore/list/kaufman-ranked-1/"
+          ]
+        ]
+      },
+      {
+        "name": "Animation Rankings",
+        "link": "https://letterboxd.com/yarnstore/tag/ranked-animation/lists/",
+        "lists": [
+          [
+            "Pixar",
+            "https://letterboxd.com/yarnstore/list/pixar-ranked/"
+          ],
+          [
+            "Disney",
+            "https://letterboxd.com/yarnstore/list/disney-ranked/"
+          ],
+          [
+            "Ghibli",
+            "https://letterboxd.com/yarnstore/list/ghibli-ranked/"
+          ],
+          [
+            "DreamWorks",
+            "https://letterboxd.com/yarnstore/list/dreamworks-ranked/"
+          ]
+        ]
+      },
+      {
+        "name": "Year Rankings",
+        "lists": []
+      },
+      {
+        "name": "Award Rankings",
+        "link": "https://letterboxd.com/yarnstore/tag/ranked-award/lists/",
+        "lists": [
+          [
+            "Best Picture",
+            "https://letterboxd.com/yarnstore/list/best-picture-ranked/"
+          ],
+          [
+            "Palme d’Or",
+            "https://letterboxd.com/yarnstore/list/palme-dor-winners-ranked/"
+          ],
+          [
+            "Best Animated Feature",
+            "https://letterboxd.com/yarnstore/list/best-animated-feature-ranked/"
+          ]
+        ]
+      },
+      {
+        "name": "Other Rankings",
+        "link": "https://letterboxd.com/yarnstore/tag/other-ranking/lists/",
+        "lists": [
+          [
+            "Netflix",
+            "https://letterboxd.com/yarnstore/list/netflix-ranked/"
+          ],
+          [
+            "A24",
+            "https://letterboxd.com/yarnstore/list/a24-ranked/"
+          ]
+        ]
+      },
+      {
+        "name": "Top 10 of Each Decade",
+        "order": "chron",
+        "link": "https://letterboxd.com/yarnstore/tag/decade/lists/",
+        "lists": [
+          [
+            "1940s",
+            "https://letterboxd.com/yarnstore/list/top-10-1940s/"
+          ],
+          [
+            "1950s",
+            "https://letterboxd.com/yarnstore/list/top-10-1950s/"
+          ],
+          [
+            "1960s",
+            "https://letterboxd.com/yarnstore/list/top-10-1960s/"
+          ],
+          [
+            "1970s",
+            "https://letterboxd.com/yarnstore/list/top-10-1970s/"
+          ],
+          [
+            "1980s",
+            "https://letterboxd.com/yarnstore/list/top-10-1980s/"
+          ],
+          [
+            "1990s",
+            "https://letterboxd.com/yarnstore/list/top-10-1990s/"
+          ],
+          [
+            "2000s",
+            "https://letterboxd.com/yarnstore/list/top-10-2000s/"
+          ],
+          [
+            "2010s",
+            "https://letterboxd.com/yarnstore/list/top-10-2010s/"
+          ],
+          [
+            "2020s",
+            "https://letterboxd.com/yarnstore/list/top-10-2020s/"
+          ]
+        ]
+      }
+    ]
+  }
 }

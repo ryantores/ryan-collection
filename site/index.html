@@ -84,7 +84,7 @@ nav .scroll.rows{display:grid;grid-template-columns:repeat(4,auto);justify-conte
 nav a:hover,nav a:focus-visible{background:var(--coral);color:#22142e;outline:none}
 nav a[aria-current]{box-shadow:inset 0 -3px var(--butter);color:var(--butter)}
 nav a[aria-current]:hover{color:#22142e}
-[data-page][hidden]{display:none!important}
+[data-page][hidden],.band.nodata{display:none!important}
 section.lastsec{min-height:calc(100vh - 160px)}
 
 #stats{background:var(--plum);color:#fff;padding-top:28px}
@@ -110,6 +110,35 @@ section.alt{background:var(--soft)}
 .effortkey i.line{height:3px;border-radius:2px;width:18px;background:var(--butter)}
 .effortchart svg{width:100%;height:auto;display:block;overflow:visible}
 .effortchart text{fill:var(--mute);font:12px "Instrument Sans",system-ui,sans-serif}
+.ranksort{display:flex;align-items:center;gap:10px;margin:-6px 0 18px;color:var(--mute)}
+.ranksort select{background:var(--soft);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:7px 10px;font:600 14px "Instrument Sans",system-ui,sans-serif}
+.rgrp{border-top:1px solid var(--line)}
+.rgrp:last-child{border-bottom:1px solid var(--line)}
+.rgrp>summary{display:flex;align-items:baseline;gap:12px;padding:16px 2px;cursor:pointer;list-style:none}
+.rgrp>summary::-webkit-details-marker{display:none}
+.rgrp>summary b{font:800 22px/1.2 Fraunces,Georgia,serif}
+.rgrp>summary .mute{font-size:14px}
+.rgrp>summary::after{content:"+";margin-left:auto;font:400 26px/1 "Instrument Sans",system-ui,sans-serif;color:var(--mute);transition:transform .2s}
+.rgrp[open]>summary::after{transform:rotate(45deg)}
+.rlists{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px;padding:2px 0 22px;align-items:start}
+.rlist{background:var(--soft);border:1px solid var(--line);border-radius:12px}
+.rlist>summary{display:flex;align-items:center;gap:12px;padding:10px 12px;cursor:pointer;list-style:none}
+.rlist>summary::-webkit-details-marker{display:none}
+.rstack{display:flex;flex:none}
+.rstack span{width:30px;height:45px;border-radius:3px;background:var(--line) center/cover no-repeat;box-shadow:0 0 0 2px var(--soft)}
+.rstack span+span{margin-left:-12px}
+.rmeta{min-width:0;flex:1}
+.rmeta b{display:block;font-size:15.5px;line-height:1.25}
+.rmeta small{color:var(--mute);font-size:12.5px}
+.rdone{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6aaa64;border:1px solid currentColor;border-radius:999px;padding:2px 7px;flex:none}
+.rdone.prog{color:var(--butter)}
+.rfilms{margin:0;padding:4px 14px 12px 40px;font-size:13.5px;line-height:1.7;max-height:320px;overflow:auto}
+.rfilms li span{color:var(--mute);margin-left:6px;font-size:12px}
+.rfilms + a{display:block;padding:0 14px 12px;font-size:13px;font-weight:700}
+.calbox{margin-top:30px}
+.calbox b.big{font:800 40px/1 Fraunces,Georgia,serif;color:var(--coral)}
+.calspark{display:flex;align-items:flex-end;gap:4px;height:46px;margin-top:12px}
+.calspark i{flex:1;background:var(--coral);opacity:.55;border-radius:2px 2px 0 0;min-height:2px}
 .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
 .socials.balanced{display:grid;grid-template-columns:repeat(var(--cols),max-content);justify-content:start}
 #mysocials + .socials.apps{margin-top:0;padding-top:18px}
@@ -522,7 +551,8 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   <div class="wrap">
     <div class="head"><div><h2>Activity</h2></div><a class="src app" id="strava-link" href="#"><img src="img/apps/strava.png" alt="" width="22" height="22">Strava<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="cols">
-      <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month</p><div class="figs" id="runfigs"></div></div>
+      <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month</p><div class="figs" id="runfigs"></div>
+        <div class="calbox" id="calbox" hidden><b class="big" id="caltotal"></b> <span class="mute">calories burned this year</span><div class="calspark" id="calspark" aria-hidden="true"></div><p class="small mute" id="calnote" style="margin-top:6px"></p></div></div>
       <div><h3 style="margin-bottom:4px">Latest Activities:</h3><ul class="plain" id="recentruns"></ul>
         <div id="prblock"><h3 style="margin:28px 0 4px">Running Personal Bests</h3><ul class="plain" id="prs"></ul></div></div>
     </div>
@@ -633,6 +663,15 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   <div class="wrap">
     <div class="head"><div><h2>Famous Lists</h2></div></div>
     <div class="lists" id="listrings"></div>
+  </div>
+</section>
+
+<section id="rankings" class="band nodata" data-page="media">
+  <div class="wrap">
+    <div class="head"><div><h2>Personal Lists</h2></div><a class="src app" id="rankprofile" href="#"><img src="img/apps/letterboxd.png" alt="" width="22" height="22">Letterboxd<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="ranksort small"><label for="ranksort">Sort lists by</label>
+      <select id="ranksort"><option value="default">Completed first, then my average</option><option value="avg">My average rating</option><option value="n">Number of films</option><option value="az">Name (A–Z)</option></select></div>
+    <div id="rankgroups"></div>
   </div>
 </section>
 <section id="tv" class="band" data-page="media">
@@ -894,6 +933,15 @@ function render(M, A) {
     $("runfigs").innerHTML = [[fmt(R.count), "activities this year"], [fmt(R.hours), "hours this year"], [fmt(mi(R.ytdKm || 0)), "miles this year"], R.allTimeKm ? [fmt(mi(R.allTimeKm)), "miles all time"] : null]
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     const sports = R.sports || [];
+    // calories burned this year, with a monthly sparkline
+    if (R.synced && R.calories) {
+      const CM = R.calMonths || [], top = Math.max(...CM, 1), mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+      $("caltotal").textContent = fmt(R.calories);
+      $("calspark").innerHTML = CM.map((v, i) => `<i style="height:${Math.max(4, v / top * 100)}%" title="${mons[i]}: ${fmt(v)} cal"></i>`).join("");
+      const [c, n] = R.calCover || [0, 0];
+      $("calnote").textContent = c < n ? `From ${fmt(c)} of ${fmt(n)} workouts so far; the rest fill in over the next day.` : "";
+      $("calbox").hidden = false;
+    }
     // weekly relative effort line, with a readout on hover or tap
     { const W = R.weeks || [];
       if (R.synced && W.length > 2 && W.some(w => w[1] > 0)) {
@@ -1129,6 +1177,31 @@ function render(M, A) {
           ${url || safeUrl(g.friend) ? `<div class="vlinks">${url ? `<a class="src app" href="${url}">Stats<span class="ext" aria-hidden="true">↗</span></a>` : ""}${safeUrl(g.friend) ? `<a class="src app" href="${safeUrl(g.friend)}">Friend<span class="ext" aria-hidden="true">↗</span></a>` : ""}</div>` : ""}</div>`;
       }).join("")}</div>` : ""}`; }).join("");
     }
+    // personal ranked lists from Letterboxd, grouped and collapsible
+    try { const RK = (A.rankings || {}).groups || [], cfg = M.rankings || {};
+      if (RK.some(g => (g.lists || []).length)) {
+        if (safeUrl(cfg.profile)) $("rankprofile").href = safeUrl(cfg.profile);
+        const links = Object.fromEntries((cfg.groups || []).map(g => [g.name, g.link]));
+        const sorters = { default: (a, b) => (b.completed - a.completed) || ((b.avg || 0) - (a.avg || 0)),
+          avg: (a, b) => (b.avg || 0) - (a.avg || 0), n: (a, b) => b.n - a.n, az: (a, b) => a.label.localeCompare(b.label) };
+        const card = l => { const u = safeUrl(l.url);
+          return `<details class="rlist"><summary><span class="rstack">${[0, 1, 2].map(k => `<span${safeUrl(l.top?.[k]) ? ` style="background-image:url('${safeUrl(l.top[k])}')"` : ""}></span>`).join("")}</span>
+            <span class="rmeta"><b>${esc(l.label)}</b><small>${l.n} film${l.n === 1 ? "" : "s"}${l.avg ? ` · ${Number(l.avg).toFixed(2)} / 5 avg` : ""}</small></span>
+            ${l.completed ? '<span class="rdone">Completed</span>' : l.inProgress ? '<span class="rdone prog">In progress</span>' : ""}</summary>
+            <ol class="rfilms">${(l.films || []).map(([t, , r]) => `<li>${esc(t)}${r ? `<span>${Number(r).toFixed(1)}</span>` : ""}</li>`).join("")}</ol>
+            ${u ? `<a href="${u}">View on Letterboxd ↗</a>` : ""}</details>`; };
+        const draw = () => { const how = $("ranksort").value;
+          $("rankgroups").innerHTML = RK.filter(g => (g.lists || []).length).map(g => {
+            const ls = [...g.lists].sort(g.order === "chron" && how === "default" ? () => 0 : sorters[how] || sorters.default);
+            const done = ls.filter(l => l.completed).length, lk = safeUrl(links[g.name]);
+            return `<details class="rgrp"><summary><b>${esc(g.name)}</b><span class="mute">${ls.length} list${ls.length === 1 ? "" : "s"}${done ? ` · ${done} completed` : ""}</span></summary>
+              <div class="rlists">${ls.map(card).join("")}</div>${lk ? `<p class="small" style="margin:-10px 0 20px"><a href="${lk}">All ${esc(g.name.toLowerCase())} on Letterboxd ↗</a></p>` : ""}</details>`; }).join("");
+        };
+        const openNow = () => [...document.querySelectorAll("#rankgroups .rgrp")].map(d => d.open);
+        $("ranksort").addEventListener("change", () => { const o = openNow(); draw(); document.querySelectorAll("#rankgroups .rgrp").forEach((d, i) => d.open = o[i]); });
+        draw(); $("rankings").classList.remove("nodata");
+      }
+    } catch (e) { console.error("rankings:", e); }
     // reality games: every season produced, from manual.json
     const RG = M.reality || {}, RS = RG.seasons || [];
     if (!RS.length) $("reality").remove();
@@ -1294,7 +1367,7 @@ function showPage() {
   const SUB = {
     travel: [["been", "US States"], ["countries", "Countries"], ["frequentblock", "Restaurants"], ["lived", "Lived"]],
     music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
-    media: [["films", "Movies"], ["tv", "TV"]],
+    media: [["films", "Movies"], ["filmlists", "Famous Lists"], ["rankings", "Personal Lists"], ["tv", "TV"]],
     books: [["books", "Books"], ["plays", "Plays"]],
     games: [["games", "Board Games"], ["reality", "Reality Games"], ["videogames", "Video Games"], ["teamsports", "Sports"]],
   };
@@ -1331,7 +1404,8 @@ const gatherSocials = () => { const seen = new Set(), out = [];
   const order = [...document.querySelectorAll("#navlinks a")].map(a => a.getAttribute("href").slice(1)).filter(p => p !== "home");
   order.flatMap(p => [...document.querySelectorAll(`section[data-page="${p}"] a.src.app`)]).forEach(a => {
     const h = a.getAttribute("href") || "";
-    if (!a.querySelector("img") || h === "#" || !h || seen.has(a.href)) return; seen.add(a.href);
+    const key = a.querySelector("img")?.getAttribute("src");
+    if (!key || h === "#" || !h || seen.has(key)) return; seen.add(key);
     const c = a.cloneNode(true); c.removeAttribute("id"); out.push(c.outerHTML); });
   $("socials").innerHTML = out.join(""); };
 // spread a row of buttons into evenly filled lines (9 -> 5 + 4), whatever the count and width
