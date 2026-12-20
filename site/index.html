@@ -103,6 +103,17 @@ section.alt{background:var(--soft)}
 .src.app{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;color:var(--ink);font-weight:600;white-space:nowrap;transition:border-color .15s,background .15s}
 .src.app img{width:22px;height:22px;border-radius:6px;flex:none}
 .vlinks{display:flex;flex-wrap:wrap;gap:8px}
+.zonepie{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+#zonesvg{width:150px;height:150px;flex:none}
+.zonelegend li{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:14.5px}
+.zonelegend i{width:12px;height:12px;border-radius:3px;flex:none}
+.zonelegend em{font-style:normal;color:var(--mute);margin-left:6px}
+.effortkey{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 10px;color:var(--mute)}
+.effortkey span{display:flex;align-items:center;gap:8px}
+.effortkey i{width:12px;height:12px;border-radius:2px;display:inline-block}
+.effortkey i.line{height:3px;border-radius:2px;width:18px;background:var(--butter)}
+.effortchart svg{width:100%;height:auto;display:block;overflow:visible}
+.effortchart text{fill:var(--mute);font:12px "Instrument Sans",system-ui,sans-serif}
 .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
 #mysocials + .socials.apps{margin-top:0;padding-top:18px}
 #mysocials:not(:empty){padding-bottom:18px;margin-bottom:0;border-bottom:1px solid var(--line)}
@@ -513,11 +524,15 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   <div class="wrap">
     <div class="head"><div><h2>Activity</h2></div><a class="src app" id="strava-link" href="#"><img src="img/apps/strava.png" alt="" width="22" height="22">Strava<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="cols">
-      <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month</p><div class="figs" id="runfigs"></div></div>
+      <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month</p><div class="figs" id="runfigs"></div>
+        <div id="zoneblock" hidden><h3 style="margin:34px 0 14px">Time in Heart-Rate Zones</h3><div class="zonepie"><svg id="zonesvg" viewBox="0 0 120 120" role="img" aria-label="Time in each heart-rate zone"></svg><ul class="plain zonelegend" id="zonelegend"></ul></div><p class="small mute" id="zonenote"></p></div></div>
       <div><h3 style="margin-bottom:4px">Latest Activities:</h3><ul class="plain" id="recentruns"></ul>
         <div id="prblock"><h3 style="margin:28px 0 4px">Running Personal Bests</h3><ul class="plain" id="prs"></ul></div></div>
     </div>
     <h3 style="margin:44px 0 14px">This Year, by Sport</h3><div class="sports" id="sports"></div>
+    <div id="effortblock" hidden><h3 style="margin:48px 0 6px">Relative Effort &amp; Fitness, Week by Week</h3>
+      <div class="effortkey small"><span><i class="line" style="background:var(--coral)"></i>Weekly Relative Effort</span><span><i class="line"></i>Fitness (estimated)</span></div>
+      <div class="effortchart" id="effortchart"></div><p class="small mute" id="effortnote"></p></div>
   </div>
 </section>
 
@@ -633,7 +648,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 
 <section id="records" class="band" data-page="music">
   <div class="wrap">
-    <div class="head"><div><h2>Record Collection</h2><p class="mute" id="recdesc">These are the newest records in my collection.</p></div><a class="src app" id="discogs-link" href="#"><img src="img/apps/discogs.png" alt="" width="22" height="22">Discogs<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Record Collection</h2><p class="mute" id="recdesc">Newest additions</p></div><a class="src app" id="discogs-link" href="#"><img src="img/apps/discogs.png" alt="" width="22" height="22">Discogs<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="recfigs"></div>
     <div class="crates" id="crates"></div>
     <button type="button" class="more" id="recmore" hidden>Show All Records</button>
@@ -883,6 +898,41 @@ function render(M, A) {
     $("runfigs").innerHTML = [[fmt(R.count), "activities this year"], [fmt(R.hours), "hours this year"], [fmt(mi(R.ytdKm || 0)), "miles this year"], R.allTimeKm ? [fmt(mi(R.allTimeKm)), "miles all time"] : null]
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     const sports = R.sports || [];
+    // heart-rate zones donut
+    { const Z = R.zones || [], tot = Z.reduce((a, b) => a + b, 0);
+      if (R.synced && tot > 0) {
+        const cols = ["#7fb3d5", "#6aaa64", "#e9c46a", "#f08a5d", "#d1495b"], names = ["Recovery", "Endurance", "Tempo", "Threshold", "Anaerobic"];
+        let a0 = -Math.PI / 2, arcs = "";
+        Z.forEach((v, i) => { if (!v) return; const a1 = a0 + v / tot * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0,
+          p = (a, r) => `${(60 + r * Math.cos(a)).toFixed(2)} ${(60 + r * Math.sin(a)).toFixed(2)}`;
+          arcs += v === tot ? `<circle cx="60" cy="60" r="44" fill="none" stroke="${cols[i]}" stroke-width="28"/>`
+            : `<path d="M${p(a0, 58)} A58 58 0 ${big} 1 ${p(a1, 58)} L${p(a1, 30)} A30 30 0 ${big} 0 ${p(a0, 30)} Z" fill="${cols[i]}"><title>Zone ${i + 1}: ${v} hours</title></path>`;
+          a0 = a1; });
+        $("zonesvg").innerHTML = arcs;
+        $("zonelegend").innerHTML = Z.map((v, i) => `<li><i style="background:${cols[i]}"></i>Zone ${i + 1} · ${names[i]}<em>${Math.round(v / tot * 100)}% · ${v < 1 ? Math.round(v * 60) + "m" : Math.round(v) + "h"}</em></li>`).join("");
+        const [c, n] = R.zonesCover || [0, 0];
+        $("zonenote").textContent = c < n ? `This year so far, from ${fmt(c)} of ${fmt(n)} workouts with heart rate (the rest fill in over the next day).` : "All workouts this year with heart rate.";
+        $("zoneblock").hidden = false;
+      } }
+    // weekly relative effort bars + fitness line
+    { const W = R.weeks || [];
+      if (R.synced && W.length > 2 && W.some(w => w[1] > 0)) {
+        const w = 760, h = 220, pl = 34, pr = 34, pt = 10, pb = 26, cw = w - pl - pr, ch = h - pt - pb;
+        const maxE = Math.max(...W.map(x => x[1])) || 1, maxF = Math.max(...W.map(x => x[2])) || 1, bw = cw / W.length;
+        const ePts = W.map((x, i) => `${(pl + i * bw + bw / 2).toFixed(1)},${(pt + ch - x[1] / maxE * ch).toFixed(1)}`);
+        const bars = `<polygon points="${pl + bw / 2},${pt + ch} ${ePts.join(" ")} ${(pl + (W.length - .5) * bw).toFixed(1)},${pt + ch}" fill="var(--coral)" opacity=".14"/><polyline points="${ePts.join(" ")}" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`
+          + W.map((x, i) => `<circle cx="${(pl + i * bw + bw / 2).toFixed(1)}" cy="${(pt + ch - x[1] / maxE * ch).toFixed(1)}" r="7" fill="transparent"><title>Week of ${x[0]}: effort ${x[1]}, fitness ${Math.round(x[2])}</title></circle>`).join("");
+        const pts = W.map((x, i) => `${(pl + i * bw + bw / 2).toFixed(1)},${(pt + ch - x[2] / maxF * ch * .9).toFixed(1)}`).join(" ");
+        const mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; let lastM = -1, labels = "";
+        W.forEach((x, i) => { const m = +x[0].slice(5, 7) - 1; if (x[0].slice(0, 4) == R.year && m !== lastM) { lastM = m; labels += `<text x="${(pl + i * bw).toFixed(1)}" y="${h - 6}">${mons[m]}</text>`; } });
+        $("effortchart").innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Weekly relative effort and estimated fitness">
+          <line x1="${pl}" x2="${w - pr}" y1="${pt + ch}" y2="${pt + ch}" stroke="var(--line)"/>
+          <text x="${pl - 6}" y="${pt + 10}" text-anchor="end">${fmt(maxE)}</text><text x="${w - pr + 6}" y="${pt + ch * .1 + 4}">${Math.round(maxF)}</text>
+          ${bars}<polyline points="${pts}" fill="none" stroke="var(--butter)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${labels}</svg>`;
+        const last = W[W.length - 1];
+        $("effortnote").textContent = `Fitness now: ${Math.round(last[2])}. Strava doesn't share its Fitness score, so this one is rebuilt the same way: a six-week weighted average of daily Relative Effort.`;
+        $("effortblock").hidden = false;
+      } }
     $("sports").innerHTML = sports.slice(0, 10).map(([name, n, h, km]) => `
       <div class="sport" style="--c:${sportColour(name)}">${sportIcon(name)}<b>${esc(name)}</b><strong>${fmt(h)}<small>hours</small></strong>
         <span class="mute small">${fmt(n)} session${n === 1 ? "" : "s"}${km ? ` · ${fmt(mi(km))} mi` : ""}</span></div>`).join("");
