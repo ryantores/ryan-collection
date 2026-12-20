@@ -1005,10 +1005,11 @@ def bgg(user, old):
         print("BGG plays:", e)
         plays = None
 
-    # games played / owned stay as you set them in manual.json; the log shows what BGG reports
+    # games played = everything in the BGG collection; currently owned = games marked Own there
     print(f"BGG: {len(games)} games in collection, {sum(g['own'] for g in games.values())} marked owned, "
           f"{sum(1 for g in games.values() if g['plays'])} with logged plays")
-    out = {"source": "api", "top10": [], "collection": sorted(games.values(), key=lambda g: g["n"].lower())}
+    out = {"source": "api", "top10": [], "played": len(games), "owned": sum(1 for g in games.values() if g["own"]),
+           "collection": sorted(games.values(), key=lambda g: g["n"].lower())}
     try:
         out["top10"] = _bgg_widget(user, "top10", 10)
     except Exception as e:

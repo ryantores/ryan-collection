@@ -1206,9 +1206,9 @@ function render(M, A) {
     if (G.source === "widgets" || G.source === "api") {
       const coll = G.collection || [], top = G.top10 || [];
       gamesN = coll.length; $("gamebox").remove();
-      const BG = M.boardgames || {}, played = G.played || BG.played, owned = G.owned || BG.owned;
+      const BG = M.boardgames || {}, played = G.played ?? BG.played, owned = G.owned ?? BG.owned;
       if (owned) gamesN = owned;
-      $("gamefigs").innerHTML = [[played, "games played"], [owned || coll.length, "currently owned"]].filter(([n]) => n)
+      $("gamefigs").innerHTML = [[played, "games played"], [owned ?? coll.length, "currently owned"]].filter(([n]) => n != null)
         .map(([n, l]) => `<div><span class="big">${fmt(n)}</span><br><span class="small mute">${l}</span></div>`).join("");
       const short = t => String(t);
       const tile = (g, i) => { const inner = `${i != null ? `<span class="rankbadge">${i + 1}</span>` : ""}<span class="boxart">${safeUrl(g.img) ? `<img src="${safeUrl(g.img)}" alt="" loading="lazy">` : `<b>${esc(short(g.n))}</b>`}</span><b>${esc(short(g.n))}</b>`;
