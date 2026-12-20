@@ -691,8 +691,9 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 
 <section id="records" class="band" data-page="music">
   <div class="wrap">
-    <div class="head"><div><h2>Record Collection</h2><p class="mute" id="recdesc">Newest additions</p></div><a class="src app" id="discogs-link" href="#"><img src="img/apps/discogs.png" alt="" width="22" height="22">Discogs<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Record Collection</h2></div><a class="src app" id="discogs-link" href="#"><img src="img/apps/discogs.png" alt="" width="22" height="22">Discogs<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="recfigs"></div>
+    <h3 style="margin:36px 0 16px">Recent Additions</h3>
     <div class="crates" id="crates"></div>
     <button type="button" class="more" id="recmore" hidden>Show All Records</button>
     <div class="cols" id="recstats" style="margin-top:40px">
@@ -1283,7 +1284,7 @@ function render(M, A) {
       draw(false);
       if (recs.length > shown) { $("recmore").hidden = false; $("recmore").textContent = `Show All ${fmt(recs.length)} Records`; $("recmore").onclick = () => { draw(true); $("recmore").hidden = true; }; }
       const vinyl = (REC.formats || []).find(([f]) => /vinyl/i.test(f));
-      $("recfigs").innerHTML = [[REC.count, "records"], [new Set(recs.flatMap(r => r.a.split(", "))).size, "artists"], ...(vinyl && vinyl[1] !== REC.count ? [[vinyl[1], "on vinyl"]] : [])]
+      $("recfigs").innerHTML = [[REC.count, "records"], [new Set(recs.flatMap(r => r.a.split(", "))).size, "artists"], ...(vinyl && vinyl[1] !== REC.count ? [[vinyl[1], "on vinyl"]] : []), ...((REC.genres || []).length ? [[REC.genres.length, "genres"]] : [])]
         .map(([n, l]) => `<div><b>${fmt(n)}</b><span class="mute">${l}</span></div>`).join("");
       const named = (REC.artists || []).filter(a => !/^various/i.test(a[0]) && a[1] > 1);
       if (named.length) $("recartists").innerHTML = bars(named.slice(0, 6)); else $("recartists").parentElement.remove();

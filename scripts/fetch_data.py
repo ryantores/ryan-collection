@@ -840,7 +840,7 @@ def discogs(user, old, hide_folders=()):
         page += 1
         time.sleep(1.1)  # Discogs allows 60 requests a minute
     artist_name = lambda a: re.sub(r" \(\d+\)$", "", a["name"])  # "Prince (2)" -> "Prince"
-    out, artists, formats, decades = [], {}, {}, {}
+    out, artists, formats, decades, genres = [], {}, {}, {}, {}
     for r in records:
         if r.get("folder_id") in hidden:
             continue
@@ -852,6 +852,8 @@ def discogs(user, old, hide_folders=()):
             artists[n] = artists.get(n, 0) + 1
         if fmt:
             formats[fmt] = formats.get(fmt, 0) + 1
+        for g in b.get("genres") or []:
+            genres[g] = genres.get(g, 0) + 1
         if year:
             decades[f"{year // 10 * 10}s"] = decades.get(f"{year // 10 * 10}s", 0) + 1
         out.append({"t": b.get("title", ""), "a": ", ".join(names), "y": year, "f": fmt, "added": (r.get("date_added") or "")[:10],
@@ -862,6 +864,7 @@ def discogs(user, old, hide_folders=()):
         "artists": sorted(artists.items(), key=lambda kv: (-kv[1], kv[0]))[:8],
         "formats": sorted(formats.items(), key=lambda kv: -kv[1]),
         "decades": sorted(decades.items()),
+        "genres": sorted(genres.items(), key=lambda kv: (-kv[1], kv[0])),
     }
 
 
