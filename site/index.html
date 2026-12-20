@@ -102,6 +102,7 @@ section.alt{background:var(--soft)}
 .src{font-size:14px;color:var(--mute);text-decoration:none;border-bottom:1px solid currentColor}
 .src.app{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;color:var(--ink);font-weight:600;white-space:nowrap;transition:border-color .15s,background .15s}
 .src.app img{width:22px;height:22px;border-radius:6px;flex:none}
+.vlinks{display:flex;flex-wrap:wrap;gap:8px}
 .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
 #mysocials + .socials.apps{margin-top:0;padding-top:18px}
 #mysocials:not(:empty){padding-bottom:18px;margin-bottom:0;border-bottom:1px solid var(--line)}
@@ -1083,7 +1084,7 @@ function render(M, A) {
         const url = safeUrl(g.url) || safeUrl((PROFILE[g.name] || (() => ""))(g));
         return `<div class="vgame"><div class="vtop">${g.logo ? `<img class="vlogo" src="img/apps/${esc(g.logo)}.png" alt="${esc(g.name)}">` : `${g.icon ? `<img src="img/apps/${esc(g.icon)}.png" alt="" width="52" height="52">` : ""}`}<span>${g.logo ? "" : `<b${g.name.length > 22 ? ' class="long"' : ""}>${esc(g.name)}</b>`}${live.player ? `<span class="small mute">${esc(live.player)}</span>` : ""}</span></div>
           ${stats.length ? `<dl>${stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${typeof v === "number" ? fmt(v) : esc(v)}</dd></div>`).join("")}</dl>` : ""}
-          ${url ? `<a class="src app" href="${url}">Stats<span class="ext" aria-hidden="true">↗</span></a>` : ""}</div>`;
+          ${url || safeUrl(g.friend) ? `<div class="vlinks">${url ? `<a class="src app" href="${url}">Stats<span class="ext" aria-hidden="true">↗</span></a>` : ""}${safeUrl(g.friend) ? `<a class="src app" href="${safeUrl(g.friend)}">Friend<span class="ext" aria-hidden="true">↗</span></a>` : ""}</div>` : ""}</div>`;
       }).join("")}</div>` : ""}`; }).join("");
     }
     // reality games: every season produced, from manual.json
@@ -1285,8 +1286,10 @@ addEventListener("hashchange", showPage);
 
 // Home: every app badge used on the site, gathered from the pages (Been's download and game stats links left out)
 const gatherSocials = () => { const seen = new Set(), out = [];
-  document.querySelectorAll('section:not([data-page="home"]) a.src.app[href^="http"]').forEach(a => {
-    if (!a.querySelector("img") || seen.has(a.href)) return; seen.add(a.href);
+  const order = [...document.querySelectorAll("#navlinks a")].map(a => a.getAttribute("href").slice(1)).filter(p => p !== "home");
+  order.flatMap(p => [...document.querySelectorAll(`section[data-page="${p}"] a.src.app`)]).forEach(a => {
+    const h = a.getAttribute("href") || "";
+    if (!a.querySelector("img") || h === "#" || !h || seen.has(a.href)) return; seen.add(a.href);
     const c = a.cloneNode(true); c.removeAttribute("id"); out.push(c.outerHTML); });
   $("socials").innerHTML = out.join(""); };
 const drawMySocials = M => { $("mysocials").innerHTML = (M.socials || []).filter(x => safeUrl(x[1])).map(([n, u, ic]) =>

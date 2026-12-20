@@ -56,13 +56,15 @@
       "type": "Mobile",
       "name": "Brawl Stars",
       "icon": "brawlstars",
-      "tag": "28UCG029"
+      "tag": "28UCG029",
+      "friend": "https://link.brawlstars.com/invite/friend/en/?tag=28UCG029"
     },
     {
       "type": "Mobile",
       "name": "Clash Royale",
       "icon": "clashroyale",
-      "tag": "8YJU0RG2"
+      "tag": "8YJU0RG2",
+      "friend": "https://link.clashroyale.com/invite/friend/en?tag=8YJU0RG2&token=btefnds8&platform=iOS&m=0"
     },
     {
       "type": "Computer",
@@ -80,7 +82,8 @@
     {
       "type": "Computer",
       "name": "Sporcle",
-      "icon": "sporcle"
+      "icon": "sporcle",
+      "url": "https://www.sporcle.com/user/BoggelTeam/stats/"
     },
     {
       "type": "Computer",
