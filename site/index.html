@@ -1322,8 +1322,7 @@ function render(M, A) {
         $("recmore").onclick = () => { open = !open; draw(open); label();
           if (!open) $("crates").scrollIntoView({block: "nearest", behavior: "smooth"}); };
       }
-      const vinyl = (REC.formats || []).find(([f]) => /vinyl/i.test(f));
-      $("recfigs").innerHTML = [[REC.count, "records"], [new Set(recs.flatMap(r => r.a.split(", "))).size, "artists"], ...(vinyl && vinyl[1] !== REC.count ? [[vinyl[1], "on vinyl"]] : []), ...((REC.genres || []).length ? [[REC.genres.length, "genres"]] : [])]
+      $("recfigs").innerHTML = [[REC.count, "records"], [new Set(recs.flatMap(r => r.a.split(", "))).size, "artists"], ...((REC.genres || []).length ? [[REC.genres.length, "genres"]] : [])]
         .map(([n, l]) => `<div><b>${fmt(n)}</b><span class="mute">${l}</span></div>`).join("");
       const named = (REC.artists || []).filter(a => !/^various/i.test(a[0]) && a[1] > 1);
       if (named.length) $("recartists").innerHTML = bars(named.slice(0, 6)); else $("recartists").parentElement.remove();
