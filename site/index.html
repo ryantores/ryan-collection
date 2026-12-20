@@ -140,6 +140,9 @@ section.alt{background:var(--soft)}
 .calbox b.big{font:800 40px/1 Fraunces,Georgia,serif;color:var(--coral)}
 .calspark{display:flex;align-items:flex-end;gap:4px;height:46px;margin-top:12px}
 .calspark i{flex:1;background:var(--coral);opacity:.55;border-radius:2px 2px 0 0;min-height:2px}
+.diarylink{display:block;color:inherit;text-decoration:none;transition:transform .15s}
+.diarylink:hover{transform:translateY(-3px)}
+.diarylink:hover .poster{outline:2px solid var(--coral);outline-offset:2px}
 .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
 .socials.balanced{display:grid;grid-template-columns:repeat(var(--cols),max-content);justify-content:start}
 #mysocials + .socials.apps{margin-top:0;padding-top:18px}
@@ -539,12 +542,14 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <p class="mute small" id="lbnote" style="margin:10px 0 0"></p>
     <h3 id="favhead" style="margin-top:36px">Four Favorites</h3>
     <div class="posters" id="fav4" style="margin:14px 0 0"></div>
-    <div id="filmtopblock" style="margin-top:40px"><h3 style="margin:0 0 16px">Top 10 Movies</h3><ol class="top10 filmtop" id="filmtop"></ol></div>
-    <h3 style="margin:44px 0 14px">Recently Watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(var(--dn,8),minmax(0,1fr))"></div>
+    <h3 style="margin:40px 0 14px">Recently Watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(var(--dn,8),minmax(0,1fr))"></div>
+    <div id="filmtopblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Top 10 Movies</h3><ol class="top10 filmtop" id="filmtop"></ol></div>
     <div id="randfilmblock" hidden><h3 style="margin:44px 0 14px">Random Movie I’ve Seen</h3>
       <div class="randfilm"><a id="rfposter" class="rfposter"></a><div class="rfbody"><b id="rftitle"></b><span id="rfyear" class="mute"></span>
         <div class="rfscores"><div><small>Letterboxd average</small><span id="rfavg"></span></div><div><small>Ryan’s rating</small><span id="rfmine"></span></div></div>
         <button type="button" class="more" id="rfshuffle">Shuffle</button></div></div></div>
+    <h3 style="margin:44px 0 14px">Famous Lists</h3>
+    <div class="lists" id="listrings"></div>
   </div>
 </section>
 
@@ -660,12 +665,6 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   </div>
 </section>
 
-<section id="filmlists" class="band" data-page="media">
-  <div class="wrap">
-    <div class="head"><div><h2>Famous Lists</h2></div></div>
-    <div class="lists" id="listrings"></div>
-  </div>
-</section>
 
 <section id="rankings" class="band nodata" data-page="media">
   <div class="wrap">
@@ -900,7 +899,7 @@ function render(M, A) {
       }).join("");
     }
     if (!(TV.scripted || []).length && !(TV.unscripted || []).length) $("tv").remove();
-    $("diary").innerHTML = recent.map(e => `<div>${poster(e.t, e.y, e.poster)}<div class="cap"><span class="stars">${stars(e.r)}</span><br><span class="mute">${day(e.d)}</span></div></div>`).join("");
+    $("diary").innerHTML = recent.map(e => `<div>${safeUrl(e.url) ? `<a class="diarylink" href="${safeUrl(e.url)}" title="My diary entry for ${esc(e.t)}">${poster(e.t, e.y, e.poster)}</a>` : poster(e.t, e.y, e.poster)}<div class="cap"><span class="stars">${stars(e.r)}</span><br><span class="mute">${day(e.d)}</span></div></div>`).join("");
     { const pool = (F.pool || []).filter(p => p && p[0]);
       if (pool.length) {
         let last = -1;
@@ -1227,7 +1226,7 @@ function render(M, A) {
     }
     // film list progress
     { const LS = (A.films || {}).lists || [];
-      if (!LS.length) $("filmlists").remove();
+      if (!LS.length) { $("listrings").previousElementSibling.remove(); $("listrings").remove(); }
       else $("listrings").innerHTML = LS.map(l => { const pct = l.total ? l.seen / l.total : 0, R = 46, L = 2 * Math.PI * R;
         const ring = `<svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="trk"/><circle cx="55" cy="55" r="${R}" class="fill" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 55 55)"/><text x="55" y="56" text-anchor="middle" dominant-baseline="central" class="n">${Math.round(pct * 100)}%</text></svg>`;
         const body = `<span class="lring">${ring}</span><span><b>${esc(l.name)}</b><span class="mute">${fmt(l.seen)} of ${fmt(l.total)} seen</span></span>`;
@@ -1368,7 +1367,7 @@ function showPage() {
   const SUB = {
     travel: [["been", "US States"], ["countries", "Countries"], ["frequentblock", "Restaurants"], ["lived", "Lived"]],
     music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
-    media: [["films", "Movies"], ["filmlists", "Famous Lists"], ["rankings", "Personal Lists"], ["tv", "TV"]],
+    media: [["films", "Movies"], ["rankings", "Personal Lists"], ["tv", "TV"]],
     books: [["books", "Books"], ["plays", "Plays"]],
     games: [["games", "Board Games"], ["reality", "Reality Games"], ["videogames", "Video Games"], ["teamsports", "Sports"]],
   };

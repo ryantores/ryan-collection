@@ -271,7 +271,7 @@ def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None, lis
         e = {"t": title, "y": num(it.findtext("lb:filmYear", namespaces=LB), int),
              "d": it.findtext("lb:watchedDate", namespaces=LB) or "",
              "r": num(it.findtext("lb:memberRating", namespaces=LB)),
-             "poster": poster.group(1) if poster else ""}
+             "poster": poster.group(1) if poster else "", "url": (it.findtext("link") or "").strip()}
         k = f'{fkey(e["t"], e["y"])}|{e["d"]}'
         diary[k] = {**diary.get(k, {}), **{a: b for a, b in e.items() if b not in (None, "")}}
 
@@ -377,7 +377,7 @@ def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None, lis
         "pool": pool,
         "top": [{**film_out(k), "r": ratings.get(k, (None,))[0], "poster": posters.get(films[k]["uri"], "")} for k in top_keys],
         "directors": [{"n": n, **people.get(n, {})} for n in fav_directors],
-        "recent": [{"t": e["t"], "y": e.get("y"), "d": e.get("d"), "r": e.get("r"), "poster": e.get("poster", "")} for e in entries[:8]],
+        "recent": [{"t": e["t"], "y": e.get("y"), "d": e.get("d"), "r": e.get("r"), "poster": e.get("poster", ""), "url": e.get("url", "")} for e in entries[:8]],
     }
 
 
