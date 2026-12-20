@@ -13,6 +13,7 @@ Uses only the Python standard library, so there is nothing to install.
 import base64
 import csv
 import datetime as dt
+import html
 import json
 import os
 import re
@@ -147,6 +148,27 @@ def lb_poster(uri):
     return m.group(1) if m else ""
 
 
+def lb_list(url):
+    """Every film on a public Letterboxd list: [(short id, "Title (Year)")], following its pages."""
+    out, page = [], 1
+    while page <= 12:
+        html_ = http(url.rstrip("/") + (f"/page/{page}/" if page > 1 else "/")).decode("utf-8", "replace")
+        found = re.findall(r'data-item-full-display-name="([^"]*)"[^>]*?data-postered-identifier=\'\{&quot;lid&quot;:&quot;([A-Za-z0-9]+)&quot;', html_)
+        out += [(lid, html.unescape(name)) for name, lid in found]
+        if f"/page/{page + 1}/" not in html_ or not found:
+            break
+        page += 1
+        time.sleep(2)
+    return out
+
+
+def lb_runtime(uri):
+    """Runtime in minutes from a film's Letterboxd page, or 0 if it has none."""
+    page = http(uri).decode("utf-8", "replace")
+    m = re.search(r"(\d+)&nbsp;mins", page)
+    return int(m.group(1)) if m else 0
+
+
 def lb_csv(name):
     f = LB_DIR / name
     if not f.exists():
@@ -155,7 +177,7 @@ def lb_csv(name):
         return [r for r in csv.DictReader(fh) if r.get("Name")]
 
 
-def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None):
+def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None, lists=(), runtime_batch=200):
     fkey = lambda t, y: f"{t}|{y or ''}"
     cache = json.loads(LB_CACHE.read_text(encoding="utf-8")) if LB_CACHE.exists() else {}
     diary = cache.get("diary") or {f'{fkey(e["t"], e.get("y"))}|{e.get("d")}': e for e in old.get("history", [])}
@@ -225,15 +247,48 @@ def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None):
             except Exception as e:
                 warn(f"films: no photo for {name} yet ({e})")
 
+    # List progress: films on each list matched to my watched films by Letterboxd short id.
+    seen_ids = {f["uri"].rstrip("/").rsplit("/", 1)[-1] for f in films.values() if f["uri"].startswith("https://boxd.it/")}
+    old_lists = {l.get("name"): l for l in old.get("lists", [])}
+    list_out = []
+    for spec in lists:
+        try:
+            items = lb_list(spec["url"])
+            if not items:
+                raise ValueError("no films found")
+            list_out.append({"name": spec["name"], "url": spec["url"], "total": len(items),
+                             "seen": sum(1 for lid, _ in items if lid in seen_ids)})
+        except Exception as e:
+            warn(f"films: list {spec.get('name')}: {e} (keeping previous numbers)")
+            if spec.get("name") in old_lists:
+                list_out.append(old_lists[spec["name"]])
+
+    # Hours watched: runtimes are looked up a batch at a time and kept, so the total fills in over a few runs.
+    runtimes = cache.get("runtimes", {})
+    todo = [f["uri"] for f in films.values() if f["uri"].startswith("https://") and f["uri"] not in runtimes][:runtime_batch]
+    for uri in todo:
+        try:
+            runtimes[uri] = lb_runtime(uri)
+        except Exception as e:
+            warn(f"films: runtime lookup stopped ({e}); will continue next run")
+            break
+        time.sleep(2)
+    timed = [runtimes[f["uri"]] for f in films.values() if runtimes.get(f["uri"])]
+    untimed = sum(1 for f in films.values() if f["uri"] not in runtimes)
+    minutes = sum(timed) + (round(sum(timed) / len(timed)) * untimed if timed else 0)
+
     if not DRY:
         LB_CACHE.parent.mkdir(exist_ok=True)
-        LB_CACHE.write_text(json.dumps({"diary": diary, "posters": posters, "people": people},
+        LB_CACHE.write_text(json.dumps({"diary": diary, "posters": posters, "people": people, "runtimes": runtimes},
                                        ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     return {
         "export": bool(lb_csv("watched.csv")),
         "total": len(films),
         "thisYear": len(this_year),
         "perYear": per_year,
+        "hours": round(minutes / 60) if timed else None,
+        "hoursEstimated": bool(untimed),
+        "lists": list_out,
         "top": [{**film_out(k), "r": ratings.get(k, (None,))[0], "poster": posters.get(films[k]["uri"], "")} for k in top_keys],
         "directors": [{"n": n, **people.get(n, {})} for n in fav_directors],
         "recent": [{"t": e["t"], "y": e.get("y"), "d": e.get("d"), "r": e.get("r"), "poster": e.get("poster", "")} for e in entries[:8]],
@@ -643,7 +698,7 @@ def main():
     env = lambda *keys: all(os.environ.get(k) for k in keys)
 
     jobs = {
-        "films": (acc.get("letterboxd"), lambda old: letterboxd(acc["letterboxd"].strip(), old, (manual.get("films") or {}).get("top10") or [], (manual.get("films") or {}).get("directors") or [], (manual.get("films") or {}).get("wikipedia") or {})),
+        "films": (acc.get("letterboxd"), lambda old: letterboxd(acc["letterboxd"].strip(), old, (manual.get("films") or {}).get("top10") or [], (manual.get("films") or {}).get("directors") or [], (manual.get("films") or {}).get("wikipedia") or {}, (manual.get("films") or {}).get("lists") or [])),
         "books": (acc.get("goodreads_rss") or GOODREADS_CSV.exists(),
                   lambda old: goodreads(acc["goodreads_rss"].strip(), old) if acc.get("goodreads_rss") else goodreads_csv(old)),
         "activity": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),

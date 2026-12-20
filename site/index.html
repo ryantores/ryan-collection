@@ -39,6 +39,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 .navbar{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 nav .scroll{display:flex;gap:4px;flex:1;min-width:0}
 nav a{flex:none;text-decoration:none;padding:12px;min-height:44px;font-weight:600;font-size:15px}
+@media(max-width:759px){nav .scroll{flex-wrap:wrap;overflow:visible;gap:0 2px;padding:4px 0}nav a{padding:8px 9px;min-height:36px;font-size:14px}}
 nav a:hover,nav a:focus-visible{background:var(--coral);color:#22142e;outline:none}
 nav a[aria-current]{box-shadow:inset 0 -3px var(--butter);color:var(--butter)}
 nav a[aria-current]:hover{color:#22142e}
@@ -144,7 +145,9 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .ridecards li>*{display:flex;flex-direction:column;gap:3px;color:inherit;text-decoration:none}
 .ridepic{position:relative;aspect-ratio:4/3;border-radius:14px;margin-bottom:8px;overflow:visible}
 .ridepic{background:var(--soft);display:grid;place-items:center;padding:10px}
-.ridepic svg{width:100%;height:100%;overflow:visible;transition:transform .2s}
+.ridepic img{width:100%;height:100%;object-fit:contain;transition:transform .2s}
+.ridecards a:hover .ridepic img{transform:scale(1.04)}
+.ridepic .ridename{font:800 18px/1.15 Fraunces,Georgia,serif;text-align:center}
 .ridepic .ground{stroke:var(--line);stroke-width:2}
 .ridepic .legs line{stroke:var(--c);stroke-width:1.5;opacity:.45}
 .ridepic .rail{fill:none;stroke:var(--c);stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
@@ -168,7 +171,9 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .top10 a:hover .poster{transform:translateY(-4px)}
 .top10 b{font:700 15px/1.2 "Instrument Sans",system-ui,sans-serif}
 .rankbadge{position:absolute;z-index:2;top:-10px;left:-10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--butter);color:var(--plum);font:800 16px/1 Fraunces,Georgia,serif;box-shadow:0 3px 8px rgba(0,0,0,.3)}
-.directors{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:22px}
+.directors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+@media(min-width:700px){.directors{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.directors b{text-wrap:balance}
 .directors>*{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:inherit;text-decoration:none}
 .directors .face{width:100%;max-width:170px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--c);display:grid;place-items:center;transition:transform .2s}
 .directors a:hover .face{transform:scale(1.04)}
@@ -252,6 +257,15 @@ a.pl:hover .cov,a.pl:focus-visible .cov{transform:translateY(-3px);outline:2px s
 .climbpr strong{font:800 44px/1 Fraunces,Georgia,serif;color:var(--coral)}
 .routes .grade{color:var(--coral);margin-right:6px}
 @media(max-width:599px){#diary{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
+.listcard{display:flex;align-items:center;gap:18px;background:var(--soft);border-radius:18px;padding:18px 20px;color:inherit;text-decoration:none}
+a.listcard:hover,a.listcard:focus-visible{outline:2px solid var(--coral)}
+.listcard b{display:block;font:800 20px/1.2 Fraunces,Georgia,serif;margin-bottom:4px}
+.lring{flex:none}
+.lring svg{width:96px;height:96px;display:block}
+.lring .trk{fill:none;stroke:var(--line);stroke-width:9}
+.lring .fill{fill:none;stroke:var(--coral);stroke-width:9;stroke-linecap:round}
+.lring .n{font:800 22px Fraunces,Georgia,serif;fill:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips span{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:14px}
 
@@ -396,7 +410,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="coasters" class="band" data-page="coasters">
   <div class="wrap">
-    <div class="head"><div><h2>Rollercoasters</h2><p class="mute">Synced from my LoopLog rider passport: every credit, my top 5 and every park I’ve stamped.</p></div><a class="src app" id="ll-link" href="#"><img src="img/apps/looplog.png" alt="" width="22" height="22">LoopLog passport<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Rollercoasters</h2><p class="mute">Synced from my LoopLog rider passport: every credit, my favorite five and every park I’ve stamped.</p></div><a class="src app" id="ll-link" href="#"><img src="img/apps/looplog.png" alt="" width="22" height="22">LoopLog passport<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="coasterfigs" style="margin-top:0"></div>
     <div id="toprides" style="margin-top:36px"><h3 style="margin:0 0 16px">Favorite Five Rides</h3><ol class="ridecards" id="coasterlist"></ol></div>
     <h3 style="margin:44px 0 4px">Park stamps</h3><p class="mute" style="margin:0 0 8px">Grouped by who runs the park.</p>
@@ -461,6 +475,12 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </section>
 
+<section id="filmlists" class="band" data-page="films">
+  <div class="wrap">
+    <div class="head"><div><h2>List progress</h2></div></div>
+    <div class="lists" id="listrings"></div>
+  </div>
+</section>
 <section id="tv" class="band" data-page="films">
   <div class="wrap">
     <div class="head"><div><h2>TV</h2></div></div>
@@ -477,7 +497,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="records" class="band" data-page="music">
   <div class="wrap">
-    <div class="head"><div><h2>Record collection</h2><p class="mute" id="recdesc">From Discogs: every record on my shelf, newest additions first.</p></div><a class="src app" id="discogs-link" href="#"><img src="img/apps/discogs.png" alt="" width="22" height="22">Discogs profile<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Record collection</h2><p class="mute" id="recdesc">These are the newest records in my collection.</p></div><a class="src app" id="discogs-link" href="#"><img src="img/apps/discogs.png" alt="" width="22" height="22">Discogs profile<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="recfigs"></div>
     <div class="crates" id="crates"></div>
     <button type="button" class="more" id="recmore" hidden>Show all records</button>
@@ -488,6 +508,12 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </section>
 
+<section id="playlists" class="band" data-page="music">
+  <div class="wrap">
+    <div class="head"><div><h2 id="pltitle">Monthly playlists</h2><p class="mute" id="plline"></p></div></div>
+    <div class="plgrid" id="plgrid"></div>
+  </div>
+</section>
 <section id="music" class="band" data-page="music">
   <div class="wrap">
     <div class="head"><div><h2>On repeat</h2><p class="mute">From Spotify: my most-played artists and songs over the last six months.</p></div><a class="src app" id="sp-link" href="#"><img src="img/apps/spotify.png" alt="" width="22" height="22">Spotify profile<span class="ext" aria-hidden="true">↗</span></a></div>
@@ -501,12 +527,6 @@ footer{background:var(--coral);color:#22142e}
 </section>
 
 
-<section id="playlists" class="band" data-page="music">
-  <div class="wrap">
-    <div class="head"><div><h2 id="pltitle">Monthly playlists</h2><p class="mute" id="plline"></p></div></div>
-    <div class="plgrid" id="plgrid"></div>
-  </div>
-</section>
 <section id="concerts" class="band" data-page="music">
   <div class="wrap">
     <div class="head"><div><h2>Artists I’ve Seen Live</h2></div></div>
@@ -610,24 +630,6 @@ function trackOutline(name) {
 const G0 = `<line class="ground" x1="0" y1="104" x2="210" y2="104"/>`;
 const legs = pts => `<g class="legs">${pts.map(([x, y]) => `<line x1="${x}" y1="${y + 4}" x2="${x}" y2="104"/>`).join("")}</g>`;
 const railOf = d => `<path class="rail" d="${d}"/><path class="tie" d="${d}"/>`;
-const RIDE_SKETCHES = [
-  [/hollywood drift/i, "Launched, with cars that drift and spin",
-    G0 + legs([[100, 18], [150, 52], [192, 62]]) + `<path class="mark" d="M14 92l6 4-6 4M28 92l6 4-6 4M42 92l6 4-6 4"/><path class="mark" d="M165 30a8 8 0 1 1-8-8M157 18l0 4 4 0"/>` +
-    railOf("M4 100L60 100C80 100 82 20 100 18C116 16 118 60 126 70C134 80 140 50 150 52C160 54 160 84 170 84C180 84 182 60 192 62C200 64 202 92 208 96")],
-  [/twisted colossus/i, "Racing hybrid on two intertwined tracks",
-    G0 + legs([[50, 14], [98, 69], [138, 54], [176, 76]]) + `<g class="twin">${railOf("M4 104L14 104L50 14C56 8 62 10 66 22L84 98Q98 40 112 98C118 104 122 80 130 62C134 52 142 52 146 62C150 72 156 98 164 98Q176 54 188 98L208 98")}</g>` +
-    railOf("M4 104L14 104L50 14C56 8 62 10 66 22L84 98Q98 40 112 98C118 104 122 80 130 62C134 52 142 52 146 62C150 72 156 98 164 98Q176 54 188 98L208 98")],
-  [/cosmic rewind/i, "Indoor, with rotating cars and a reverse launch",
-    G0 + `<path class="bldg" d="M18 104V42Q105 4 192 42V104"/><path class="mark" d="M64 88L40 88M46 84L40 88L46 92"/>` +
-    railOf("M30 96L72 96C110 96 122 62 102 52C82 42 70 72 94 78C122 86 150 70 150 50C150 32 124 28 118 44C112 60 150 66 170 60L182 96")],
-  [/mission:? ?breakout/i, "A drop tower inside the Collector’s fortress",
-    G0 + `<path class="bldg" d="M84 104V18H126V104"/><line class="ground" x1="105" y1="18" x2="105" y2="6"/><path class="mark" d="M150 30V80M144 72L150 80L156 72M60 80V30M54 38L60 30L66 38"/>` +
-    `<line class="rail" x1="105" y1="24" x2="105" y2="100"/><rect class="car" x="94" y="38" width="22" height="16" rx="3"/>`],
-  [/^x2$/i, "4th dimension: the seats flip as you ride",
-    G0 + legs([[56, 12], [112, 46], [166, 56]]) + `<path class="mark" d="M70 6a6 6 0 1 1-6-6M64 -4l0 4 4 0" transform="translate(0 8)"/>` +
-    railOf("M4 104L14 104L56 12C60 6 66 6 68 14L68 98C70 104 92 104 100 86C110 64 96 46 112 46C128 46 130 66 118 70C106 74 110 98 130 98C150 98 150 56 166 56C182 56 184 80 172 82C160 84 168 98 186 98L208 98")],
-];
-const rideSketch = name => RIDE_SKETCHES.find(([re]) => re.test(name));
 
 const TRACK_COLOURS = ["#ff6b4a", "#ffd23f", "#4fd8c4", "#6cb4ff", "#ff7ab5", "#c3a2ff"];
 const link = (id, url) => { const a = $(id); if (safeUrl(url)) a.href = url; else a.remove(); };
@@ -674,7 +676,7 @@ function render(M, A) {
     const seenThisYear = F.thisYear ?? new Set(hist.filter(e => String(e.d).startsWith(String(YEAR))).map(e => e.t)).size;
     const total = F.total ?? new Set(hist.map(e => e.t)).size;
     per = {[YEAR]: seenThisYear};
-    $("filmfigs").innerHTML = [[fmt(total), "movies seen"], [fmt(seenThisYear), `movies seen in ${YEAR}`]]
+    $("filmfigs").innerHTML = [[fmt(total), "movies seen"], [fmt(seenThisYear), `movies seen in ${YEAR}`], ...(F.hours ? [[(F.hoursEstimated ? "~" : "") + fmt(F.hours), "hours of movies"]] : [])]
       .map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     if (F.synced && !F.export) $("lbnote").textContent = "Counting my recent diary for now; my full Letterboxd history is on its way.";
     else $("lbnote").remove();
@@ -741,10 +743,12 @@ function render(M, A) {
     $("coasterfigs").innerHTML = [[fmt(C.count), "coaster credits"], C.rides ? [fmt(C.rides), "total rides"] : null, [parkList.length, "parks"]]
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     const tops = (C.top || []).slice(0, 5);
-    // A stylised track outline per ride (drawn from its name, so it never changes); links go to Wikipedia when the sync found the ride there.
+    // Each ride's official logo (saved with the site); links go to Wikipedia when the sync found the ride there.
+    const RIDE_LOGOS = [[/hollywood drift/i, "drift", "#000"], [/twisted colossus/i, "colossus", ""], [/cosmic rewind/i, "cosmic", ""], [/mission.*breakout/i, "breakout", "#fff"], [/^x2$/i, "x2", "#fff"]];
     if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p],i) => {
       const pic = (C.pics || {})[n] || {};
-      const inner = `<div class="ridepic">${(() => { const k = rideSketch(n); return k ? `<svg viewBox="0 0 210 120" aria-hidden="true">${k[2]}</svg>` : trackOutline(n); })()}<span class="rankbadge">${i+1}</span></div><b>${esc(n)}</b><span class="small mute">${esc(p)}</span>${rideSketch(n) ? `<span class="small feat">${esc(rideSketch(n)[1])}</span>` : ""}`;
+      const logo = RIDE_LOGOS.find(([re]) => re.test(n));
+      const inner = `<div class="ridepic"${logo && logo[2] ? ` style="background:${logo[2]}"` : ""}>${logo ? `<img src="img/rides/${logo[1]}.png" alt="${esc(n)} logo">` : `<span class="ridename">${esc(n)}</span>`}<span class="rankbadge">${i+1}</span></div><b>${esc(n)}</b><span class="small mute">${esc(p)}</span>`;
       return `<li style="--c:${TRACK_COLOURS[i % TRACK_COLOURS.length]}">${safeUrl(pic.url) ? `<a href="${safeUrl(pic.url)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
     }).join("");
     else $("toprides").remove();
@@ -784,7 +788,7 @@ function render(M, A) {
     const pin = `<svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 41C17 41 32 25 32 15A15 15 0 0 0 2 15C2 25 17 41 17 41Z" fill="var(--coral)"/><circle cx="17" cy="15" r="6" fill="var(--butter)"/></svg>`;
     const STATE = {AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington, D.C.",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",PR:"Puerto Rico"};
     if (freq.length) $("spots").innerHTML = freq.map(([city, st, food, beli]) => {
-      const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)} <span aria-hidden="true">↗</span></a>` : esc(food);
+      const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)}</a>` : esc(food);
       return `<div class="spot">${pin}<b>${esc(city)}</b><span class="st">${esc(STATE[st] || st)}</span><div class="eat"><strong>${name}</strong></div></div>`;
     }).join("");
     else $("frequentblock").remove();
@@ -893,6 +897,14 @@ function render(M, A) {
         $("mlbparks").innerHTML = parks.map(([team, park, abbr]) => `<div class="park"><img src="img/teams/mlb-${esc(abbr)}.png" alt="" width="40" height="40" loading="lazy"><div><b>${esc(park)}</b><span class="small mute">${esc(team)}</span></div></div>`).join("");
       }
     }
+    // film list progress
+    { const LS = (A.films || {}).lists || [];
+      if (!LS.length) $("filmlists").remove();
+      else $("listrings").innerHTML = LS.map(l => { const pct = l.total ? l.seen / l.total : 0, R = 46, L = 2 * Math.PI * R;
+        const ring = `<svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="trk"/><circle cx="55" cy="55" r="${R}" class="fill" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 55 55)"/><text x="55" y="58" text-anchor="middle" class="n">${Math.round(pct * 100)}%</text></svg>`;
+        const body = `<span class="lring">${ring}</span><span><b>${esc(l.name)}</b><span class="mute">${fmt(l.seen)} of ${fmt(l.total)} seen</span></span>`;
+        return safeUrl(l.url) ? `<a class="listcard" href="${safeUrl(l.url)}">${body}</a>` : `<div class="listcard">${body}</div>`; }).join("");
+    }
     // rock climbing
     { const CL = M.climbing || {}, act = A.activity || {};
       const prs = CL.prs || [], row = (act.sports || []).find(r => /climb/i.test(r[0]));
@@ -947,7 +959,8 @@ function render(M, A) {
       const vinyl = (REC.formats || []).find(([f]) => /vinyl/i.test(f));
       $("recfigs").innerHTML = [[REC.count, "records"], [new Set(recs.flatMap(r => r.a.split(", "))).size, "artists"], ...(vinyl && vinyl[1] !== REC.count ? [[vinyl[1], "on vinyl"]] : [])]
         .map(([n, l]) => `<div><b>${fmt(n)}</b><span class="mute">${l}</span></div>`).join("");
-      if ((REC.artists || []).length && REC.artists[0][1] > 1) $("recartists").innerHTML = bars(REC.artists.filter(a => a[1] > 1).slice(0, 6)); else $("recartists").parentElement.remove();
+      const named = (REC.artists || []).filter(a => !/^various/i.test(a[0]) && a[1] > 1);
+      if (named.length) $("recartists").innerHTML = bars(named.slice(0, 6)); else $("recartists").parentElement.remove();
       if ((REC.decades || []).length > 1) $("recdecades").innerHTML = bars(REC.decades); else $("recdecades").parentElement.remove();
       if (!$("recartists") && !$("recdecades")) $("recstats").remove();
     }

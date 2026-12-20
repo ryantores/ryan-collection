@@ -52,6 +52,20 @@
       "Do the Right Thing",
       "When Harry Met Sally...",
       "Planes, Trains and Automobiles"
+    ],
+    "lists": [
+      {
+        "name": "Oscar Best Picture winners",
+        "url": "https://letterboxd.com/oscars/list/oscar-winning-films-best-picture/"
+      },
+      {
+        "name": "Letterboxd Top 500",
+        "url": "https://letterboxd.com/official/list/letterboxds-top-500-films/"
+      },
+      {
+        "name": "IMDb Top 250",
+        "url": "https://letterboxd.com/dave/list/imdb-top-250/"
+      }
     ]
   },
   "running": {
