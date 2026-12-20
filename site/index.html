@@ -757,7 +757,7 @@ const SPORT_ICONS = [
   [/hiit|interval|treadmill|crossfit/i, '<circle cx="12" cy="14" r="7.5"/><path d="M10 2.5h4M12 2.5v4"/><path d="m18.2 7.6 1.6-1.6"/><path d="M12 14V9.5"/><path d="m12 14 3 2"/><path d="M12 7.5v.01M18.5 14h-.01M12 20.5v.01M5.5 14h.01"/>', "#e4572e"],
   [/weight|strength|lift/i, '<path d="M6.5 6.5v11M3.5 9v6M17.5 6.5v11M20.5 9v6M6.5 12h11"/>', "#7a4fd0"],
   [/yoga|pilates|stretch/i, '<circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6M4.5 9.5 12 11l7.5-1.5M7 21l5-8 5 8M9 18h6"/>', "#2f9e8f"],
-  [/climb|boulder/i, '<path d="M4.6 14.8C3.4 11.6 5 8 8.4 6.6c2.2-.9 3.6-2.6 6.4-1.8 3.3.9 5.3 3.9 4.6 7.1-.5 2.4-2 3.4-3.2 5.3-1.4 2.3-3.9 3.6-6.6 2.7-2.3-.8-4-2.4-5-5.1z"/><circle cx="12" cy="12.4" r="2"/><path d="M8 10.2v.01M16 9v.01M15.4 15.6v.01M8.6 16.2v.01"/>', "#b5651d"],
+  [/climb|boulder/i, '<path d="M5 3h10.5l3.5 18H5z"/><circle cx="8.6" cy="6.8" r="1.2"/><path d="M12.2 8.4l1.9-.7.4 1.6-1.8.6z"/><circle cx="9.6" cy="12.4" r="1.4"/><path d="M14 13.6l2.1-.1.1 1.9-2 .1z"/><circle cx="8.4" cy="17.6" r="1.1"/><path d="M13.4 18.6h2.4"/>', "#b5651d"],
   [/hike/i, '<path d="M2 20 9 8l4 6 3-4 6 10z"/><path d="M7.6 10.4 9 12l1.5-1.6"/>', "#4f8a3c"],
   [/walk/i, '<circle cx="13" cy="4" r="1.8"/><path d="m13 6.5-2 6 3 3 1 5.5M11 12.5l-2.5 8M12.2 8.4 8.5 10.5v3M13 8l2.8 3.2H19"/>', "#3d7ea6"],
   [/run/i, '<circle cx="15.5" cy="4" r="1.8"/><path d="m14.5 6.8-4.5 3 2.5 4-3 7M12.5 13.8l4 1.7 1 5.5M10 9.8H6M14.5 6.8l2.5 4H21"/>', "#ff6b4a"],
@@ -1415,6 +1415,10 @@ $("subnav").addEventListener("click", e => {
 addEventListener("scroll", () => requestAnimationFrame(markSub), {passive: true});
 new ResizeObserver(() => document.documentElement.style.setProperty("--navh", document.querySelector("nav").offsetHeight + "px")).observe(document.querySelector("nav"));
 addEventListener("hashchange", showPage);
+// Every link to another site opens in a new tab; page links (#…) and downloads stay put.
+document.addEventListener("click", e => { const a = e.target.closest?.("a[href]"); if (!a || a.hasAttribute("download")) return;
+  const h = a.getAttribute("href") || ""; if (!h || h.startsWith("#") || /^(mailto|tel):/i.test(h)) return;
+  a.target = "_blank"; a.rel = "noopener"; }, true);
 
 
 // Home: every app badge used on the site, gathered from the pages (Been's download and game stats links left out)
