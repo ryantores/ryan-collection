@@ -136,7 +136,12 @@ section.alt{background:var(--soft)}
 .rfilms{margin:0;padding:4px 14px 12px 40px;font-size:13.5px;line-height:1.7;max-height:320px;overflow:auto}
 .rfilms li span{color:var(--mute);margin-left:6px;font-size:12px}
 .rfilms + a{display:block;padding:0 14px 12px;font-size:13px;font-weight:700}
-.calbox{margin-top:30px}
+.calbox{margin-top:30px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
+.bowls{display:flex;flex-wrap:wrap;gap:3px;margin-top:14px}
+.bowls svg{width:15px;height:11px;flex:none}
+.bowls.go svg{animation:bowlpop .35s backwards}
+@keyframes bowlpop{from{opacity:0;transform:translateY(-6px) scale(.4)}}
+@media(prefers-reduced-motion:reduce){.bowls.go svg{animation:none}}
 .calbox b.big{font:800 40px/1 Fraunces,Georgia,serif;color:var(--coral)}
 .calline{margin:0;color:var(--mute);font-size:15px}
 .calline .big{margin-right:4px}
@@ -308,6 +313,10 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .rankbadge{position:absolute;z-index:2;top:-10px;left:-10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--butter);color:var(--plum);font:800 16px/1 Fraunces,Georgia,serif;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .ico{flex:none;display:grid;place-items:center;border-radius:12px;background:var(--c);color:#fff}
 .ico svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stretch{position:absolute;inset:0;border-radius:inherit;z-index:1}
+.sport,#recentruns li{position:relative}
+.sport:has(.stretch):hover{border-color:var(--c,var(--coral))}
+#recentruns li:has(.stretch):hover{background:var(--soft)}
 .sports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 @media(min-width:900px){.sports{grid-template-columns:repeat(5,minmax(0,1fr))}}
 .sport{background:var(--bg);border:1px solid var(--line);border-radius:18px;padding:16px;display:grid;grid-template-columns:auto 1fr;gap:2px 14px;align-items:center}
@@ -561,7 +570,9 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="head"><div><h2>Activity</h2></div><a class="src app" id="strava-link" href="#"><img src="img/apps/strava.png" alt="" width="22" height="22">Strava<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="cols">
       <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month</p><div class="figs" id="runfigs"></div>
-        <div class="calbox" id="calbox" hidden><p class="calline"><b class="big" id="caltotal"></b> calories burnt from activities this year</p><p class="calline cereal">which is <b id="calbowls"></b> bowls of cereal</p></div></div>
+        <div class="calbox" id="calbox" hidden><p class="calline"><b class="big" id="caltotal"></b> calories burnt from activities this year</p><p class="calline cereal">which is <b id="calbowls"></b> bowls of cereal</p>
+          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bowl" viewBox="0 0 30 22"><circle cx="9" cy="8" r="2.6" fill="#e9b949"/><circle cx="15" cy="6.5" r="2.6" fill="#ef7b5a"/><circle cx="21" cy="8" r="2.6" fill="#e9b949"/><circle cx="12" cy="9" r="2.2" fill="#b86bd6"/><circle cx="18" cy="9" r="2.2" fill="#6aaa64"/><path d="M2 10h26a13 11 0 0 1-26 0z" fill="#f4efe6"/><path d="M10 21h10" stroke="#f4efe6" stroke-width="2" stroke-linecap="round"/></symbol></svg>
+          <div class="bowls" id="bowls" aria-hidden="true"></div></div></div>
       <div><h3 style="margin-bottom:4px">Latest Activities:</h3><ul class="plain" id="recentruns"></ul>
         <div id="prblock"><h3 style="margin:28px 0 4px">Running Personal Bests</h3><ul class="plain" id="prs"></ul></div></div>
     </div>
@@ -669,7 +680,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 </section>
 
 
-<section id="rankings" class="band nodata" data-page="media">
+<section id="rankings" class="band nodata" data-page="media" style="padding-top:8px">
   <div class="wrap">
     <div class="head"><div><h2>Personal Lists</h2></div><a class="src app" id="rankprofile" href="#"><img src="img/apps/letterboxd.png" alt="" width="22" height="22">Letterboxd<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="ranksort small"><label for="ranksort">Sort lists by</label>
@@ -939,7 +950,11 @@ function render(M, A) {
     // calories burnt this year, and how many average bowls of cereal (with milk, about 250 calories) that is
     if (R.synced && R.calories) {
       $("caltotal").textContent = fmt(R.calories);
-      $("calbowls").textContent = fmt(Math.round(R.calories / 250));
+      const nb = Math.round(R.calories / 250);
+      $("calbowls").textContent = fmt(nb);
+      $("bowls").innerHTML = Array.from({length: Math.min(nb, 2000)}, (_, i) => `<svg style="animation-delay:${Math.min(i * 4, 1600)}ms"><use href="#bowl"/></svg>`).join("");
+      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { $("bowls").classList.add("go"); io.disconnect(); } });
+      io.observe($("bowls"));
       $("calbox").hidden = false;
     }
     // weekly relative effort line, with a readout on hover or tap
@@ -968,10 +983,10 @@ function render(M, A) {
         $("effortchart").querySelector("svg").addEventListener("mouseleave", () => $("ereadout").setAttribute("visibility", "hidden"));
         $("effortblock").hidden = false;
       } }
-    $("sports").innerHTML = sports.slice(0, 10).map(([name, n, h, km]) => `
-      <div class="sport" style="--c:${sportColour(name)}">${sportIcon(name)}<b>${esc(name)}</b><strong>${fmt(h)}<small>hours</small></strong>
+    $("sports").innerHTML = sports.slice(0, 10).map(([name, n, h, km, raw]) => `
+      <div class="sport" style="--c:${sportColour(name)}">${raw ? `<a class="stretch" href="https://www.strava.com/athlete/training?activity_type=${encodeURIComponent(raw)}" aria-label="My ${esc(name)} activities on Strava"></a>` : ""}${sportIcon(name)}<b>${esc(name)}</b><strong>${fmt(h)}<small>hours</small></strong>
         <span class="mute small">${fmt(n)} session${n === 1 ? "" : "s"}${km ? ` · ${fmt(mi(km))} mi` : ""}</span></div>`).join("");
-    $("recentruns").innerHTML = (R.recent || []).map(r => `<li style="--c:${sportColour(r.type)}">${sportIcon(r.type, "ico")}<span>${esc(r.name)}<br><span class="small mute">${day(r.d)}${r.hr ? ` · avg HR ${fmt(r.hr)} bpm` : ""}${r.cal ? ` · ${fmt(r.cal)} cal` : ""}</span></span><span style="text-align:end">${r.km ? `<b>${mi1(r.km)} mi</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc((r.pace || "").replace(/^(\d+):(\d\d)\/km$/, (_, m, sec) => { const t = (+m * 60 + +sec) * 1.609344; return `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}/mi`; }) || r.time) : ""}</span></span></li>`).join("");
+    $("recentruns").innerHTML = (R.recent || []).map(r => `<li style="--c:${sportColour(r.type)}">${/^\d+$/.test(String(r.id || "")) ? `<a class="stretch" href="https://www.strava.com/activities/${r.id}" aria-label="${esc(r.name)} on Strava"></a>` : ""}${sportIcon(r.type, "ico")}<span>${esc(r.name)}<br><span class="small mute">${day(r.d)}${r.hr ? ` · avg HR ${fmt(r.hr)} bpm` : ""}${r.cal ? ` · ${fmt(r.cal)} cal` : ""}</span></span><span style="text-align:end">${r.km ? `<b>${mi1(r.km)} mi</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc((r.pace || "").replace(/^(\d+):(\d\d)\/km$/, (_, m, sec) => { const t = (+m * 60 + +sec) * 1.609344; return `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}/mi`; }) || r.time) : ""}</span></span></li>`).join("");
     const prs = M.running?.prs || [];
     if (prs.length) $("prs").innerHTML = prs.map(([d,t]) => `<li><span></span><span>${esc(d)}</span><b style="font:800 22px/1 Fraunces,Georgia,serif">${esc(t)}</b></li>`).join("");
     else $("prblock").remove();
@@ -1012,12 +1027,22 @@ function render(M, A) {
       if (!groups.has(op)) groups.set(op, []);
       groups.get(op).push(park);
     }
+    const PARK_STATE = {"Disney California Adventure": "California", "Disneyland Park": "California", "Knott's Berry Farm": "California", "Legoland California": "California",
+      "SeaWorld San Diego": "California", "Six Flags Magic Mountain": "California", "Universal Studios Hollywood": "California", "Disney's Animal Kingdom": "Florida",
+      "Disney's Hollywood Studios": "Florida", "Disney's Magic Kingdom": "Florida", "EPCOT": "Florida", "Universal Islands of Adventure": "Florida", "Universal Studios Florida": "Florida",
+      "Universal Epic Universe": "Florida", "Busch Gardens Tampa Bay": "Florida", "SeaWorld Orlando": "Florida", "Dorney Park": "Pennsylvania", "Hersheypark": "Pennsylvania",
+      "Kennywood": "Pennsylvania", "Six Flags Great Adventure": "New Jersey", "Six Flags New England": "Massachusetts", "Six Flags Over Georgia": "Georgia",
+      "Cedar Point": "Ohio", "Kings Island": "Ohio", "Busch Gardens Williamsburg": "Virginia", "Kings Dominion": "Virginia", "Carowinds": "North Carolina",
+      "Six Flags Over Texas": "Texas", "Six Flags Fiesta Texas": "Texas", "California's Great America": "California", "Six Flags Discovery Kingdom": "California",
+      "Dollywood": "Tennessee", "Silver Dollar City": "Missouri", "Lake Compounce": "Connecticut", "Quassy Amusement & Waterpark": "Connecticut"};
+    const countryOf = {}; if (!Array.isArray(C.parks)) for (const [c, ps] of Object.entries(C.parks || {})) for (const p of ps) countryOf[p] = c;
+    const whereIs = p => countryOf[p] && countryOf[p] !== "United States" ? countryOf[p] : PARK_STATE[p] || countryOf[p] || "";
     const STAMP_TILT = false;  // set true to bring back the slightly tilted stamps
     const tilt = [-3, 2, -1.5, 3, -2.5, 1.5, 0, -2];
     let k = 0;
     $("parks").innerHTML = [...groups].sort((a, b) => (a[0] === OTHER) - (b[0] === OTHER) || b[1].length - a[1].length).map(([[name, , colour], parks]) => `
       <div class="stampgroup" style="--c:${colour}"><h4>${esc(name)} <span>${parks.length}</span></h4><div class="stamps">${
-        parks.sort().map(p => `<div class="stamp${p.length > 22 ? " long" : ""}" style="--r:${STAMP_TILT ? tilt[k++ % tilt.length] : 0}deg"><div><b>${esc(p)}</b><small>${esc(name === "Other" ? ownerOf(p) : name)}</small></div></div>`).join("")
+        parks.sort().map(p => `<div class="stamp${p.length > 22 ? " long" : ""}" style="--r:${STAMP_TILT ? tilt[k++ % tilt.length] : 0}deg"><div><b>${esc(p)}</b><small>${esc(whereIs(p))}</small></div></div>`).join("")
       }</div></div>`).join("");
   } catch (e) { console.error("coasters section:", e); }
 
@@ -1173,7 +1198,7 @@ function render(M, A) {
         return `<h4 class="continent">${esc(t)}</h4>${minis.length ? `<div class="vminis">${minis.map(mini).join("")}</div>` : ""}${full.length ? `<div class="vgames${full.every(g => !((VGA[g.name] || {}).stats || g.stats || []).some(([, v]) => v !== "" && v != null)) ? " compact" : ""}">${full.map(g => {
         const live = VGA[g.name] || {}, stats = (live.stats || g.stats || []).filter(([, v]) => v !== "" && v != null);
         const url = safeUrl(g.url) || safeUrl((PROFILE[g.name] || (() => ""))(g));
-        return `<div class="vgame"><div class="vtop">${g.logo ? `<img class="vlogo" src="img/apps/${esc(g.logo)}.png" alt="${esc(g.name)}">` : `${g.icon ? `<img src="img/apps/${esc(g.icon)}.png" alt="" width="52" height="52">` : ""}`}<span>${g.logo ? "" : `<b${g.name.length > 22 ? ' class="long"' : ""}>${esc(g.name)}</b>`}${live.player ? `<span class="small mute">${esc(live.player)}</span>` : ""}</span></div>
+        return `<div class="vgame"><div class="vtop">${g.logo ? `<img class="vlogo" src="img/apps/${esc(g.logo)}.png" alt="${esc(g.name)}">` : `${g.icon ? `<img src="img/apps/${esc(g.icon)}.png" alt="" width="52" height="52">` : ""}`}${g.logo && !live.player ? "" : "<span>"}${g.logo ? "" : `<b${g.name.length > 22 ? ' class="long"' : ""}>${esc(g.name)}</b>`}${live.player ? `<span class="small mute">${esc(live.player)}</span>` : ""}${g.logo && !live.player ? "" : "</span>"}</div>
           ${stats.length ? `<dl>${stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${typeof v === "number" ? fmt(v) : esc(v)}</dd></div>`).join("")}</dl>` : ""}
           ${url || safeUrl(g.friend) ? `<div class="vlinks">${url ? `<a class="src app" href="${url}">Stats<span class="ext" aria-hidden="true">↗</span></a>` : ""}${safeUrl(g.friend) ? `<a class="src app" href="${safeUrl(g.friend)}">Friend<span class="ext" aria-hidden="true">↗</span></a>` : ""}</div>` : ""}</div>`;
       }).join("")}</div>` : ""}`; }).join("");

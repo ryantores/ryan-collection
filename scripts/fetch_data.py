@@ -584,7 +584,7 @@ def strava(old):
         h, d = a.get("moving_time", 0) / 3600, a.get("distance", 0) / 1000
         hours[m] += h
         km[m] += d
-        s = sports.setdefault(sport_label(a.get("sport_type") or a.get("type") or "Workout"), {"n": 0, "h": 0.0, "km": 0.0})
+        s = sports.setdefault(sport_label(a.get("sport_type") or a.get("type") or "Workout"), {"n": 0, "h": 0.0, "km": 0.0, "raw": a.get("sport_type") or a.get("type") or ""})
         s["n"] += 1; s["h"] += h; s["km"] += d
         lbl = sport_label(a.get("sport_type") or a.get("type") or "Workout")
         msports[m][lbl] = msports[m].get(lbl, 0) + h
@@ -634,8 +634,8 @@ def strava(old):
         "calCover": [sum(1 for a in year if str(a["id"]) in cal), len(year)],
         "hours": round(sum(hours)),
         "ytdKm": round(sum(km)),
-        "sports": sorted(([k, v["n"], round(v["h"], 1), round(v["km"])] for k, v in sports.items()), key=lambda r: -r[2]),
-        "recent": [{"name": a.get("name", "Activity"), "type": sport_label(a.get("sport_type") or a.get("type") or ""),
+        "sports": sorted(([k, v["n"], round(v["h"], 1), round(v["km"]), v["raw"]] for k, v in sports.items()), key=lambda r: -r[2]),
+        "recent": [{"id": a.get("id"), "name": a.get("name", "Activity"), "type": sport_label(a.get("sport_type") or a.get("type") or ""),
                     "d": a["start_date_local"][:10], "km": round(a.get("distance", 0) / 1000, 1),
                     "time": duration(a.get("moving_time", 0)), "pace": pace(a),
                     "hr": round(a["average_heartrate"]) if a.get("average_heartrate") else None,
