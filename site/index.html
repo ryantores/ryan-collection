@@ -531,6 +531,9 @@ a.nowbook:hover{transform:translateY(-3px)}
 .bgames a:hover .boxart{transform:translateY(-4px)}
 .shuffle{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;transition:border-color .15s}
 .shuffle:hover{border-color:var(--coral)}
+#rfshuffle,#rrshuffle,.shuffle{border:2px solid var(--coral);color:var(--coral);transition:background .15s,color .15s}
+#rfshuffle:hover,#rrshuffle:hover,.shuffle:hover{background:var(--coral);color:#22142e;border-color:var(--coral)}
+#rfshuffle:focus-visible,#rrshuffle:focus-visible,.shuffle:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
 .shuffle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bigstar{font-size:.55em;vertical-align:.45em;margin-left:3px;color:var(--yellow)}
 .top10.books .bstars{color:var(--yellow);font-size:12px;letter-spacing:1px}
