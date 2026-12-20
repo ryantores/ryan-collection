@@ -30,12 +30,18 @@ img{max-width:100%}
 
 #hero{background:var(--coral);color:#22142e;padding-bottom:0}
 #hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:clamp(16px,4vw,48px);align-items:end}
-#hero p{font-size:clamp(17px,2vw,20px);max-width:34ch;margin:18px 0 0}
+#hero h1{margin:0 0 clamp(24px,4vw,56px)}
 #hero .note{font-size:14px;margin:14px 0 clamp(24px,4vw,56px);opacity:.8}
 #hero svg{display:block;width:100%;height:auto}
 @media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#hero .note{margin-bottom:8px}}
 
 nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
+.subnav{position:sticky;top:var(--navh,44px);z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.subbar{display:flex;flex-wrap:wrap;gap:4px 22px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+.subbar button{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);padding:4px 0;border-bottom:2px solid transparent}
+.subbar button:hover,.subbar button:focus-visible{color:var(--ink)}
+.subbar button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+.subbar button[aria-current]{color:var(--ink);border-bottom-color:var(--coral)}
 .navbar{display:flex;align-items:center;gap:12px;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 nav .scroll{display:flex;gap:4px;flex:1;min-width:0}
 nav a{flex:none;text-decoration:none;padding:12px;min-height:44px;font-weight:600;font-size:15px}
@@ -48,17 +54,15 @@ section[data-page]:not([data-page=home]){min-height:calc(100vh - 160px)}
 
 #stats{background:var(--plum);color:#fff;padding-top:28px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.pagegrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
-@media(min-width:820px){.pagegrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}}
-.pagegrid a{display:flex;flex-direction:column;gap:6px;padding:20px 20px 22px;border-radius:18px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);color:inherit;text-decoration:none;transition:transform .18s,background .18s,border-color .18s;min-height:150px}
-.pagegrid a:hover,.pagegrid a:focus-visible{transform:translateY(-4px);background:rgba(255,255,255,.1);border-color:var(--coral);outline:none}
-.pgicon{width:48px;height:48px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--coral) 18%,transparent);color:var(--coral);margin-bottom:8px}
-.pgicon svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.pgname{font:800 clamp(21px,2.2vw,26px)/1.1 Fraunces,Georgia,serif;display:flex;justify-content:space-between;align-items:baseline;gap:8px}
-.pgname .arrow{color:var(--butter);font:700 20px/1 "Instrument Sans",system-ui,sans-serif;transition:transform .18s}
-.pagegrid a:hover .arrow{transform:translateX(4px)}
-.pgstat{font-size:14.5px;line-height:1.35;color:var(--butter)}
-@media(max-width:480px){.pagegrid a{padding:16px;min-height:132px}.pgicon{width:40px;height:40px}.pgicon svg{width:22px;height:22px}}
+.pagegrid{display:grid;grid-template-columns:minmax(0,1fr);column-gap:56px;border-bottom:1px solid var(--line)}
+@media(min-width:820px){.pagegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.pagegrid a{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:4px 14px;padding:22px 0 24px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.pgnum{grid-row:span 3;font:600 14px/1.9 "Instrument Sans",system-ui,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.pgname{font:800 clamp(26px,2.6vw,32px)/1.1 Fraunces,Georgia,serif;transition:color .15s}
+.pgsub{font-size:15.5px;line-height:1.45;color:var(--ink);opacity:.85}
+.pgstat{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-top:6px}
+.pagegrid a:hover .pgname,.pagegrid a:focus-visible .pgname{color:var(--coral)}
+.pagegrid a:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
 
 section.alt{background:var(--soft)}
 .head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:8px 24px;margin-bottom:28px}
@@ -147,6 +151,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .ridepic{background:var(--soft);display:grid;place-items:center;padding:10px}
 .ridepic img{width:100%;height:100%;object-fit:contain;transition:transform .2s}
 .ridecards a:hover .ridepic img{transform:scale(1.04)}
+@media(prefers-color-scheme:light){.ridepic img.inv{filter:invert(1)}}
 .ridepic .ridename{font:800 18px/1.15 Fraunces,Georgia,serif;text-align:center}
 .ridepic .ground{stroke:var(--line);stroke-width:2}
 .ridepic .legs line{stroke:var(--c);stroke-width:1.5;opacity:.45}
@@ -226,8 +231,8 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .parkring svg{width:86px;height:86px;display:block}
 .parkring .trk{fill:none;stroke:var(--line);stroke-width:7}
 .parkring .fill{fill:none;stroke:var(--coral);stroke-width:7;stroke-linecap:round}
-.parkring .n{font:800 22px Fraunces,Georgia,serif;fill:var(--ink)}
-.parkring .d{font-size:10.5px;fill:var(--mute)}
+.parkring .n{font:800 28px Fraunces,Georgia,serif;fill:var(--ink)}
+.parkring .d{font-size:12px;fill:var(--mute)}
 .parks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
 .park{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .park img{width:42px;height:42px;object-fit:contain;flex:none;background:#fff;border-radius:50%;padding:6px}
@@ -265,7 +270,7 @@ a.listcard:hover,a.listcard:focus-visible{outline:2px solid var(--coral)}
 .lring svg{width:96px;height:96px;display:block}
 .lring .trk{fill:none;stroke:var(--line);stroke-width:9}
 .lring .fill{fill:none;stroke:var(--coral);stroke-width:9;stroke-linecap:round}
-.lring .n{font:800 22px Fraunces,Georgia,serif;fill:var(--ink)}
+.lring .n{font:800 29px Fraunces,Georgia,serif;fill:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips span{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:14px}
 
@@ -329,12 +334,11 @@ footer{background:var(--coral);color:#22142e}
 <body>
 
 <nav aria-label="Sections"><div class="navbar"><div class="scroll" id="navlinks"></div></div></nav>
+<div class="subnav" id="subnav" hidden><div class="subbar" role="navigation" aria-label="On this page"></div></div>
 <header id="hero" class="band" data-page="home">
   <div class="wrap">
     <div>
-      <h1>Everything I’ve been logging</h1>
-      <p>Films, miles, meals, coasters, countries, books, shows and songs: the running tally of what I love, kept in one place.</p>
-      <p class="note" id="note"></p>
+      <h1>Everything I Track, Collect, and Enjoy</h1>
     </div>
     <svg viewBox="0 0 640 420" role="img" aria-label="Illustration of a rollercoaster loop over hills at sunset">
       <defs>
@@ -374,7 +378,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="films" class="band" data-page="films">
   <div class="wrap">
-    <div class="head"><div><h2>Media</h2><p class="mute">Movies, TV and live theatre. Films come from my Letterboxd: everything I’ve watched, my all-time top 10 and my favourite directors.</p></div><a class="src app" id="lb-link" href="#"><img src="img/apps/letterboxd.png" alt="" width="22" height="22">Letterboxd profile<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Media</h2><p class="mute">Movies, TV and live theatre. Films come from my Letterboxd: everything I’ve watched, my all-time top 10 and my favourite directors.</p></div><a class="src app" id="lb-link" href="#"><img src="img/apps/letterboxd.png" alt="" width="22" height="22">Letterboxd<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="filmfigs" style="margin-top:0"></div>
     <p class="mute small" id="lbnote" style="margin:10px 0 0"></p>
     <h3 id="favhead" style="margin-top:36px">Four favourites</h3>
@@ -387,10 +391,10 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="running" class="band" data-page="running">
   <div class="wrap">
-    <div class="head"><div><h2>Activity</h2><p class="mute">Every workout synced from Strava (my Garmin uploads there): hours moving each month this year, and what I spent them on.</p></div><a class="src app" id="strava-link" href="#"><img src="img/apps/strava.png" alt="" width="22" height="22">Strava profile<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Activity</h2><p class="mute">Every workout synced from Strava (my Garmin uploads there): hours moving each month this year, and what I spent them on.</p></div><a class="src app" id="strava-link" href="#"><img src="img/apps/strava.png" alt="" width="22" height="22">Strava<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="cols">
       <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours moving per month</p><div class="figs" id="runfigs"></div></div>
-      <div><h3 style="margin-bottom:4px">Latest activities</h3><ul class="plain" id="recentruns"></ul>
+      <div><h3 style="margin-bottom:4px">Latest activities:</h3><ul class="plain" id="recentruns"></ul>
         <div id="prblock"><h3 style="margin:28px 0 4px">Running personal bests</h3><ul class="plain" id="prs"></ul></div></div>
     </div>
     <h3 style="margin:44px 0 14px">This year, by sport</h3><div class="sports" id="sports"></div><p class="mute small" id="sportsmore" style="margin:14px 0 0"></p>
@@ -399,18 +403,17 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="climbing" class="band" data-page="running">
   <div class="wrap">
-    <div class="head"><div><h2>Rock climbing</h2></div></div>
+    <div class="head"><div><h2>Rock Climbing</h2></div></div>
     <div class="climbtop">
-      <div><h3 style="margin:0 0 14px">Personal records</h3><div class="climbprs" id="climbprs"></div><div class="figs" id="climbfigs" style="margin-top:22px"></div></div>
-      <div id="climbrecentblock"><h3 style="margin:0 0 4px">Recent sessions</h3><ul class="plain" id="climbrecent"></ul></div>
+      <div><h3 style="margin:0 0 14px">Personal Records</h3><div class="climbprs" id="climbprs"></div><div class="figs" id="climbfigs" style="margin-top:22px"></div></div>
     </div>
-    <div id="routeblock"><h3 style="margin:40px 0 4px">Recent top rope climbs</h3><ul class="plain routes" id="routes"></ul></div>
+    <div id="routeblock"><h3 style="margin:40px 0 4px">Recent Top Rope climbs</h3><ul class="plain routes" id="routes"></ul></div>
   </div>
 </section>
 
 <section id="coasters" class="band" data-page="coasters">
   <div class="wrap">
-    <div class="head"><div><h2>Rollercoasters</h2><p class="mute">Synced from my LoopLog rider passport: every credit, my favorite five and every park I’ve stamped.</p></div><a class="src app" id="ll-link" href="#"><img src="img/apps/looplog.png" alt="" width="22" height="22">LoopLog passport<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Rollercoasters</h2><p class="mute">Synced from my LoopLog rider passport: every credit, my favorite five and every park I’ve stamped.</p></div><a class="src app" id="ll-link" href="#"><img src="img/apps/looplog.png" alt="" width="22" height="22">LoopLog<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="coasterfigs" style="margin-top:0"></div>
     <div id="toprides" style="margin-top:36px"><h3 style="margin:0 0 16px">Favorite Five Rides</h3><ol class="ridecards" id="coasterlist"></ol></div>
     <h3 style="margin:44px 0 4px">Park stamps</h3><p class="mute" style="margin:0 0 8px">Grouped by who runs the park.</p>
@@ -420,14 +423,14 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="been" class="band" data-page="been">
   <div class="wrap">
-    <div class="head"><div><h2>Places I’ve been</h2><p class="mute" id="beendesc">From the Been app.</p></div></div>
+    <div class="head"><div><h2>Places I’ve been</h2><p class="mute" id="beendesc">From the Been app.</p></div><a class="src app" href="files/CompareStats.been" download="CompareStats.been" title="Download my Been stats to compare in the Been app"><img src="img/apps/been.png" alt="" width="22" height="22">Compare on Been<span class="ext" aria-hidden="true">↓</span></a></div>
     <div class="travelrow">
       <div><h3 class="travelh">US states</h3><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><p class="small mute" id="statecount"></p></div>
     </div>
-    <h3 class="travelh" style="margin-top:56px"><span class="big" id="countrycount"></span> countries</h3>
+    <h3 class="travelh" id="countries" style="margin-top:56px"><span class="big" id="countrycount"></span> countries</h3>
     <div id="continents"></div>
     <div id="frequentblock">
-      <div class="head" style="margin:48px 0 20px;align-items:center"><h3 style="margin:0;font-size:28px">Frequent Places and Restaurants</h3><a class="src app" id="beli-link" href="#"><img src="img/apps/beli.png" alt="" width="22" height="22">Beli profile<span class="ext" aria-hidden="true">↗</span></a></div>
+      <div class="head" style="margin:48px 0 20px;align-items:center"><h3 style="margin:0;font-size:28px">Frequent Places and Restaurants</h3><a class="src app" id="beli-link" href="#"><img src="img/apps/beli.png" alt="" width="22" height="22">Beli<span class="ext" aria-hidden="true">↗</span></a></div>
       <div class="spots" id="spots"></div>
     </div>
   </div>
@@ -466,7 +469,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="books" class="band" data-page="books">
   <div class="wrap">
-    <div class="head"><div><h2>Books</h2><p class="mute">From my Goodreads library: this year’s reading challenge and the shelf so far.</p></div><a class="src app" id="gr-link" href="#"><img src="img/apps/goodreads.png" alt="" width="22" height="22">Goodreads profile<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Books</h2><p class="mute">From my Goodreads library: this year’s reading challenge and the shelf so far.</p></div><a class="src app" id="gr-link" href="#"><img src="img/apps/goodreads.png" alt="" width="22" height="22">Goodreads<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="cols">
       <div><p><span class="big" id="bookdone"></span> <span class="mute" id="booksof"></span></p><div class="progress"><i id="bookbar"></i></div><p class="small mute" id="bookpace"></p>
         <h3 style="margin:24px 0 4px">Currently reading</h3><ul class="plain" id="reading"></ul></div>
@@ -497,7 +500,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="records" class="band" data-page="music">
   <div class="wrap">
-    <div class="head"><div><h2>Record collection</h2><p class="mute" id="recdesc">These are the newest records in my collection.</p></div><a class="src app" id="discogs-link" href="#"><img src="img/apps/discogs.png" alt="" width="22" height="22">Discogs profile<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Record collection</h2><p class="mute" id="recdesc">These are the newest records in my collection.</p></div><a class="src app" id="discogs-link" href="#"><img src="img/apps/discogs.png" alt="" width="22" height="22">Discogs<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="recfigs"></div>
     <div class="crates" id="crates"></div>
     <button type="button" class="more" id="recmore" hidden>Show all records</button>
@@ -516,7 +519,7 @@ footer{background:var(--coral);color:#22142e}
 </section>
 <section id="music" class="band" data-page="music">
   <div class="wrap">
-    <div class="head"><div><h2>On repeat</h2><p class="mute">From Spotify: my most-played artists and songs over the last six months.</p></div><a class="src app" id="sp-link" href="#"><img src="img/apps/spotify.png" alt="" width="22" height="22">Spotify profile<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>On repeat</h2><p class="mute">From Spotify: my most-played artists and songs over the last six months.</p></div><a class="src app" id="sp-link" href="#"><img src="img/apps/spotify.png" alt="" width="22" height="22">Spotify<span class="ext" aria-hidden="true">↗</span></a></div>
     <h3 style="margin:0 0 18px">Top artists right now</h3>
     <div class="artists" id="artists" style="margin-bottom:44px"></div>
     <h3 style="margin-bottom:2px">Top songs right now</h3><p class="mute small" style="margin:0 0 6px">My most-played songs at the moment (the last six months), updated every few hours.</p>
@@ -728,7 +731,7 @@ function render(M, A) {
     const rest = sports.slice(8);
     if (rest.length) $("sportsmore").textContent = "Also: " + rest.map(([name, , h]) => `${name} (${fmt(h)} h)`).join(", ") + ".";
     else $("sportsmore").remove();
-    $("recentruns").innerHTML = (R.recent || []).map(r => `<li style="--c:${sportColour(r.type)}">${sportIcon(r.type, "ico")}<span>${esc(r.name)}<br><span class="small mute">${day(r.d)} · ${esc(r.type)}</span></span><span style="text-align:end">${r.km ? `<b>${mi1(r.km)} mi</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc((r.pace || "").replace(/^(\d+):(\d\d)\/km$/, (_, m, sec) => { const t = (+m * 60 + +sec) * 1.609344; return `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}/mi`; }) || r.time) : ""}</span></span></li>`).join("");
+    $("recentruns").innerHTML = (R.recent || []).map(r => `<li style="--c:${sportColour(r.type)}">${sportIcon(r.type, "ico")}<span>${esc(r.name)}<br><span class="small mute">${day(r.d)} · ${esc(r.type)}${r.hr ? ` · avg HR ${fmt(r.hr)} bpm` : ""}${r.cal ? ` · ${fmt(r.cal)} cal` : ""}</span></span><span style="text-align:end">${r.km ? `<b>${mi1(r.km)} mi</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc((r.pace || "").replace(/^(\d+):(\d\d)\/km$/, (_, m, sec) => { const t = (+m * 60 + +sec) * 1.609344; return `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}/mi`; }) || r.time) : ""}</span></span></li>`).join("");
     const prs = M.running?.prs || [];
     if (prs.length) $("prs").innerHTML = prs.map(([d,t]) => `<li><span></span><span>${esc(d)}</span><b style="font:800 22px/1 Fraunces,Georgia,serif">${esc(t)}</b></li>`).join("");
     else $("prblock").remove();
@@ -744,11 +747,11 @@ function render(M, A) {
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     const tops = (C.top || []).slice(0, 5);
     // Each ride's official logo (saved with the site); links go to Wikipedia when the sync found the ride there.
-    const RIDE_LOGOS = [[/hollywood drift/i, "drift", "#000"], [/twisted colossus/i, "colossus", ""], [/cosmic rewind/i, "cosmic", ""], [/mission.*breakout/i, "breakout", "#fff"], [/^x2$/i, "x2", "#fff"]];
+    const RIDE_LOGOS = [[/hollywood drift/i, "drift", "inv"], [/twisted colossus/i, "colossus"], [/cosmic rewind/i, "cosmic"], [/mission.*breakout/i, "breakout"], [/^x2$/i, "x2"]];
     if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p],i) => {
       const pic = (C.pics || {})[n] || {};
       const logo = RIDE_LOGOS.find(([re]) => re.test(n));
-      const inner = `<div class="ridepic"${logo && logo[2] ? ` style="background:${logo[2]}"` : ""}>${logo ? `<img src="img/rides/${logo[1]}.png" alt="${esc(n)} logo">` : `<span class="ridename">${esc(n)}</span>`}<span class="rankbadge">${i+1}</span></div><b>${esc(n)}</b><span class="small mute">${esc(p)}</span>`;
+      const inner = `<div class="ridepic">${logo ? `<img src="img/rides/${logo[1]}.png" alt="${esc(n)} logo"${logo[2] ? ' class="inv"' : ""}>` : `<span class="ridename">${esc(n)}</span>`}<span class="rankbadge">${i+1}</span></div><b>${esc(n)}</b><span class="small mute">${esc(p)}</span>`;
       return `<li style="--c:${TRACK_COLOURS[i % TRACK_COLOURS.length]}">${safeUrl(pic.url) ? `<a href="${safeUrl(pic.url)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
     }).join("");
     else $("toprides").remove();
@@ -883,7 +886,7 @@ function render(M, A) {
         const url = safeUrl(g.url) || safeUrl((PROFILE[g.name] || (() => ""))(g));
         return `<div class="vgame"><div class="vtop">${g.icon ? `<img src="img/apps/${esc(g.icon)}.png" alt="" width="52" height="52">` : ""}<span><b>${esc(g.name)}</b>${live.player ? `<span class="small mute">${esc(live.player)}</span>` : ""}</span></div>
           ${stats.length ? `<dl>${stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${typeof v === "number" ? fmt(v) : esc(v)}</dd></div>`).join("")}</dl>` : ""}
-          ${url ? `<a class="src app" href="${url}">Profile<span class="ext" aria-hidden="true">↗</span></a>` : ""}</div>`;
+          ${url ? `<a class="src app" href="${url}">${/royaleapi/.test(url) ? "RoyaleAPI" : /brawlify/.test(url) ? "Brawlify" : /fortnite/.test(url) ? "Fortnite Tracker" : "Stats"}<span class="ext" aria-hidden="true">↗</span></a>` : ""}</div>`;
       }).join("")}</div>` : ""}`; }).join("");
     }
     // sports
@@ -893,7 +896,7 @@ function render(M, A) {
         $("teams").innerHTML = teams.map(t => { const r = SA[t.name] || {};
           return `<div class="team"><img src="img/teams/${esc(t.logo)}.png" alt="" width="56" height="56"><div><b>${esc(t.name)}</b><span class="small mute">${esc(t.league)}</span></div><div class="rec"><strong>${esc(r.record || "–")}</strong><span class="small mute">${esc(r.note || (r.record ? "this season" : ""))}</span></div></div>`; }).join("");
         const pct = parks.length / total, R = 34, L = 2 * Math.PI * R;
-        $("parkring").innerHTML = `<svg viewBox="0 0 80 80" role="img" aria-label="${parks.length} of ${total} ballparks"><circle cx="40" cy="40" r="${R}" class="trk"/><circle cx="40" cy="40" r="${R}" class="fill" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="38" text-anchor="middle" class="n">${parks.length}</text><text x="40" y="53" text-anchor="middle" class="d">of ${total}</text></svg>`;
+        $("parkring").innerHTML = `<svg viewBox="0 0 80 80" role="img" aria-label="${parks.length} of ${total} ballparks"><circle cx="40" cy="40" r="${R}" class="trk"/><circle cx="40" cy="40" r="${R}" class="fill" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="42" text-anchor="middle" class="n">${parks.length}</text><text x="40" y="57" text-anchor="middle" class="d">of ${total}</text></svg>`;
         $("mlbparks").innerHTML = parks.map(([team, park, abbr]) => `<div class="park"><img src="img/teams/mlb-${esc(abbr)}.png" alt="" width="40" height="40" loading="lazy"><div><b>${esc(park)}</b><span class="small mute">${esc(team)}</span></div></div>`).join("");
       }
     }
@@ -901,7 +904,7 @@ function render(M, A) {
     { const LS = (A.films || {}).lists || [];
       if (!LS.length) $("filmlists").remove();
       else $("listrings").innerHTML = LS.map(l => { const pct = l.total ? l.seen / l.total : 0, R = 46, L = 2 * Math.PI * R;
-        const ring = `<svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="trk"/><circle cx="55" cy="55" r="${R}" class="fill" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 55 55)"/><text x="55" y="58" text-anchor="middle" class="n">${Math.round(pct * 100)}%</text></svg>`;
+        const ring = `<svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="trk"/><circle cx="55" cy="55" r="${R}" class="fill" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 55 55)"/><text x="55" y="56" text-anchor="middle" dominant-baseline="central" class="n">${Math.round(pct * 100)}%</text></svg>`;
         const body = `<span class="lring">${ring}</span><span><b>${esc(l.name)}</b><span class="mute">${fmt(l.seen)} of ${fmt(l.total)} seen</span></span>`;
         return safeUrl(l.url) ? `<a class="listcard" href="${safeUrl(l.url)}">${body}</a>` : `<div class="listcard">${body}</div>`; }).join("");
     }
@@ -914,8 +917,6 @@ function render(M, A) {
         $("climbprs").innerHTML = prs.map(([k, g]) => `<div class="climbpr"><span class="small mute">${esc(k)}</span><strong>${esc(g)}</strong></div>`).join("");
         $("climbfigs").innerHTML = row ? `<div><span class="big">${fmt(row[1])}</span><span class="small mute">sessions this year</span></div><div><span class="big">${fmt(Math.round(row[2]))}</span><span class="small mute">hours on the wall</span></div>` : "";
         const md = d => new Date(d + "T12:00").toLocaleDateString("en-US", {month: "short", day: "numeric"});
-        if (recent.length) $("climbrecent").innerHTML = recent.slice(0, 6).map(r => `<li><span>${esc(r.name)}<span class="small mute" style="display:block">${md(r.d)}</span></span><span class="mute">${esc(r.time)}</span></li>`).join("");
-        else $("climbrecentblock").remove();
         const routes = CL.routes || [];
         if (routes.length) $("routes").innerHTML = routes.slice(0, 10).map(r => `<li><span><b class="grade">${esc(r.grade)}</b> ${esc(r.name || "")}<span class="small mute" style="display:block">${md(r.d)}${r.gym ? " · " + esc(r.gym) : ""}</span></span><span class="mute">${esc(r.result || "")}</span></li>`).join("");
         else $("routeblock").remove();
@@ -990,12 +991,14 @@ function render(M, A) {
       ["lived", "Homes", '<path d="m3 11 9-8 9 8"/><path d="M5 9.5V21h14V9.5"/><path d="M10 21v-6h4v6"/>', [places ? `${places} places since ${String((M.homes || {}).born || "").slice(0, 4)}` : ""]],
       ["games", "Games", '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>', [gamesN ? `${n(gamesN)} board games` : "", (M.sports?.ballparks || []).length ? `${(M.sports.ballparks).length}/${M.sports.ballparksTotal || 30} ballparks` : ""]],
     ];
-    $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines]) => `<a href="#${id}"><span class="pgicon" aria-hidden="true"><svg viewBox="0 0 24 24">${icon}</svg></span><span class="pgname">${name}<span class="arrow" aria-hidden="true">→</span></span><span class="pgstat">${lines.filter(Boolean).join(" · ")}</span></a>`).join("");
+    const SUBS = {running: "Workouts & Rock Climbing", been: "States, Countries, & Frequent Places", music: "Record Collection, Monthly Playlists, Recent Listening, & Concerts",
+      films: "Movies, TV, & Plays", coasters: "Favorite Five Rides & Park Stamps", books: "This Year's Reading & Shelf", lived: "Every Month, Colour-Coded", games: "Board Games, Video Games, & Sports"};
+    $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines], i) => `<a href="#${id}"><span class="pgnum" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="pgname">${name}</span><span class="pgsub">${SUBS[id] || ""}</span><span class="pgstat">${lines.filter(Boolean).join(" · ")}</span></a>`).join("");
   } catch (e) { console.error("headline section:", e); }
 
   try {
     // notes
-    $("note").textContent = M.sample ? "Some entries are still samples while I fill in my real logs." :
+    if ($("note")) $("note").textContent = M.sample ? "Some entries are still samples while I fill in my real logs." :
       samples.length ? "Sections marked “sample data” aren’t connected yet." : "";
     const synced = Object.values(A).map(s => s && s.synced).filter(Boolean).sort().pop();
     $("updated").textContent = synced ? `Last synced ${new Date(synced).toLocaleString("en-US", {month:"long", day:"numeric", year:"numeric", hour:"numeric", minute:"2-digit"})}.` : (M.updated ? `Updated ${M.updated}.` : "");
@@ -1012,14 +1015,43 @@ function showPage() {
   document.querySelectorAll("#navlinks a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + page));
   document.querySelector("#navlinks a[aria-current]")?.scrollIntoView({block: "nearest", inline: "nearest"});
   document.title = page === "home" ? "My logbook" : `${document.querySelector(`#navlinks a[href="#${page}"]`)?.textContent || ""} · My logbook`;
+  const SUB = {
+    running: [["running", "Workouts"], ["climbing", "Rock Climbing"]],
+    been: [["been", "US States"], ["countries", "Countries"], ["frequentblock", "Frequent Places"]],
+    music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
+    films: [["films", "Movies"], ["filmlists", "List Progress"], ["tv", "TV"], ["plays", "Plays"]],
+    games: [["games", "Board Games"], ["videogames", "Video Games"], ["teamsports", "Sports"]],
+  };
+  const items = (SUB[page] || []).filter(([id]) => document.getElementById(id));
+  const sn = $("subnav");
+  sn.hidden = items.length < 2;
+  sn.firstElementChild.innerHTML = items.map(([id, label]) => `<button type="button" data-go="${id}">${label}</button>`).join("");
   scrollTo({top: 0, behavior: "instant"});
+  markSub();
 }
+const subOffset = () => document.querySelector("nav").offsetHeight + ($("subnav").hidden ? 0 : $("subnav").offsetHeight) + 8;
+let subLock = 0;
+function markSub() {
+  if (Date.now() < subLock) return;
+  const btns = [...document.querySelectorAll("#subnav button")];
+  let cur = btns[0];
+  for (const b of btns) if (document.getElementById(b.dataset.go).getBoundingClientRect().top <= subOffset() + 40) cur = b;
+  if (innerHeight + scrollY >= document.documentElement.scrollHeight - 24) cur = btns[btns.length - 1];
+  btns.forEach(b => b.toggleAttribute("aria-current", b === cur));
+}
+$("subnav").addEventListener("click", e => {
+  const id = e.target.closest("button")?.dataset.go, el = id && document.getElementById(id);
+  if (el) { subLock = Date.now() + 900; document.querySelectorAll("#subnav button").forEach(b => b.toggleAttribute("aria-current", b.dataset.go === id)); }
+  if (el) scrollTo({top: id === document.querySelector("#subnav button")?.dataset.go ? 0 : el.getBoundingClientRect().top + scrollY - subOffset(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
+});
+addEventListener("scroll", () => requestAnimationFrame(markSub), {passive: true});
+new ResizeObserver(() => document.documentElement.style.setProperty("--navh", document.querySelector("nav").offsetHeight + "px")).observe(document.querySelector("nav"));
 addEventListener("hashchange", showPage);
 
 
 Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => { render(M, A); showPage(); }).catch(e => {
   console.error(e);
-  $("note").textContent = "Something went wrong loading my logs. Try refreshing.";
+  document.querySelector("#hero h1").insertAdjacentHTML("afterend", '<p>Something went wrong loading my logs. Try refreshing.</p>');
 });
 }
 </script>

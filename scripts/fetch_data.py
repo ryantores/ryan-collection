@@ -403,6 +403,13 @@ def strava(old):
     if len(latest) < 6:
         latest = getjson(f"{api}/athlete/activities?per_page=6", headers=auth)
 
+    # Calories are only in each activity's full record, so fetch those six (heart rate is in the summary).
+    def calories(a):
+        try:
+            return round(getjson(f"{api}/activities/{a['id']}", headers=auth).get("calories") or 0)
+        except Exception:
+            return 0
+
     out = {
         "year": YEAR,
         "months": [round(h, 1) for h in hours],
@@ -413,7 +420,9 @@ def strava(old):
         "sports": sorted(([k, v["n"], round(v["h"], 1), round(v["km"])] for k, v in sports.items()), key=lambda r: -r[2]),
         "recent": [{"name": a.get("name", "Activity"), "type": sport_label(a.get("sport_type") or a.get("type") or ""),
                     "d": a["start_date_local"][:10], "km": round(a.get("distance", 0) / 1000, 1),
-                    "time": duration(a.get("moving_time", 0)), "pace": pace(a)} for a in latest],
+                    "time": duration(a.get("moving_time", 0)), "pace": pace(a),
+                    "hr": round(a["average_heartrate"]) if a.get("average_heartrate") else None,
+                    "cal": calories(a) or None} for a in latest],
     }
     climbs = sorted((a for a in acts if (a.get("sport_type") or a.get("type")) in ("RockClimbing",)),
                     key=lambda a: a["start_date_local"], reverse=True)[:6]
