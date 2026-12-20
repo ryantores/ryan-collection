@@ -1073,5 +1073,22 @@
   },
   "recommend": {
     "endpoint": "bb2902a5ed3346f21b5301f0411aa26a"
-  }
+  },
+  "socials": [
+    [
+      "Instagram",
+      "https://www.instagram.com/ryantores_/",
+      "instagram.svg"
+    ],
+    [
+      "Twitter",
+      "https://x.com/fieldtripfan99",
+      "twitter.svg"
+    ],
+    [
+      "NYT Games",
+      "https://nytimes.onelink.me/IM32/c2xhbxc4",
+      "nytgames.svg"
+    ]
+  ]
 }

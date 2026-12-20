@@ -90,11 +90,9 @@ section.lastsec{min-height:calc(100vh - 160px)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pagegrid{display:grid;grid-template-columns:minmax(0,1fr);column-gap:56px;border-bottom:1px solid var(--line)}
 @media(min-width:820px){.pagegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.pagegrid a{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:4px 14px;padding:22px 0 24px;border-top:1px solid var(--line);color:inherit;text-decoration:none}
-.pgnum{grid-row:span 3;font:600 14px/1.9 "Instrument Sans",system-ui,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
+.pagegrid a{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:4px 14px;align-items:center;padding:20px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
+.pgnum{align-self:center;font:600 14px/1 "Instrument Sans",system-ui,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
 .pgname{font:800 clamp(26px,2.6vw,32px)/1.1 Fraunces,Georgia,serif;transition:color .15s}
-.pgsub{font-size:15.5px;line-height:1.45;color:var(--ink);opacity:.85}
-.pgstat{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--coral);margin-top:6px}
 .pagegrid a:hover .pgname,.pagegrid a:focus-visible .pgname{color:var(--coral)}
 .pagegrid a:focus-visible{outline:2px solid var(--coral);outline-offset:4px}
 
@@ -105,6 +103,8 @@ section.alt{background:var(--soft)}
 .src.app{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;color:var(--ink);font-weight:600;white-space:nowrap;transition:border-color .15s,background .15s}
 .src.app img{width:22px;height:22px;border-radius:6px;flex:none}
 .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+#mysocials + .socials.apps{margin-top:0;padding-top:18px}
+#mysocials:not(:empty){padding-bottom:18px;margin-bottom:0;border-bottom:1px solid var(--line)}
 .socials:empty{display:none}
 .src.app .ext{color:var(--mute);font-weight:400}
 .src.app:hover,.src.app:focus-visible{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,transparent);outline:none}
@@ -286,6 +286,18 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .crates .nosleeve{padding:10px}
 .crates b{display:block;font-size:14px;line-height:1.25;margin-top:10px}
 .crates span.small{display:block}
+.randfilm{display:flex;gap:22px;align-items:center;max-width:560px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.rfposter{flex:none;width:110px;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:var(--line);display:block}
+.rfposter img{width:100%;height:100%;object-fit:cover;display:block}
+.rfbody{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rfbody b{font:800 24px/1.15 Fraunces,Georgia,serif;color:var(--ink);text-decoration:none}
+.rfbody a b:hover{color:var(--coral)}
+.rfscores{display:flex;gap:28px;margin-top:12px}
+.rfscores small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
+.rfscores span{font:800 22px/1 Fraunces,Georgia,serif;color:var(--coral)}
+.rfscores span.none{font:600 15px/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--mute)}
+.randfilm .more{margin-top:14px;align-self:flex-start}
+@media(max-width:500px){.randfilm{gap:16px;padding:14px}.rfposter{width:88px}.rfbody b{font-size:20px}.rfscores{gap:20px}}
 .more{margin-top:24px;background:none;border:2px solid var(--line);color:inherit;border-radius:999px;padding:10px 20px;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;min-height:44px}
 .more:hover{border-color:var(--coral)}
 .vgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;align-items:start}
@@ -478,7 +490,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 </header>
 
 
-<section id="stats" class="band" data-page="home"><div class="wrap"><h2 class="sr">Pages</h2><div class="pagegrid" id="statgrid"></div><div class="socials" id="socials"></div></div></section>
+<section id="stats" class="band" data-page="home"><div class="wrap"><h2 class="sr">Pages</h2><div class="pagegrid" id="statgrid"></div><div class="socials" id="mysocials"></div><div class="socials apps" id="socials"></div></div></section>
 
 <section id="films" class="band" data-page="media">
   <div class="wrap">
@@ -489,6 +501,10 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="posters" id="fav4" style="margin:14px 0 0"></div>
     <div id="filmtopblock" style="margin-top:40px"><h3 style="margin:0 0 16px">Top 10 Movies</h3><ol class="top10 filmtop" id="filmtop"></ol></div>
     <h3 style="margin:44px 0 14px">Recently Watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(var(--dn,8),minmax(0,1fr))"></div>
+    <div id="randfilmblock" hidden><h3 style="margin:44px 0 14px">Random Movie I’ve Seen</h3>
+      <div class="randfilm"><a id="rfposter" class="rfposter"></a><div class="rfbody"><b id="rftitle"></b><span id="rfyear" class="mute"></span>
+        <div class="rfscores"><div><small>Letterboxd average</small><span id="rfavg"></span></div><div><small>Ryan’s rating</small><span id="rfmine"></span></div></div>
+        <button type="button" class="more" id="rfshuffle">Shuffle</button></div></div></div>
   </div>
 </section>
 
@@ -637,9 +653,9 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   <div class="wrap">
     <div class="head"><div><h2>Recent Listening</h2></div><a class="src app" id="sp-link" href="#"><img src="img/apps/spotify.png" alt="" width="22" height="22">Spotify<span class="ext" aria-hidden="true">↗</span></a></div>
     <a class="nowbox" id="nowbox" hidden></a>
-    <h3 style="margin:0 0 18px">Top Artists (6 Months)</h3>
+    <h3 style="margin:0 0 18px">Top Artists (Past Six Months)</h3>
     <div class="artists" id="artists" style="margin-bottom:44px"></div>
-    <h3 style="margin-bottom:10px">Top Songs (6 Months)</h3>
+    <h3 style="margin-bottom:10px">Top Songs (Past Six Months)</h3>
     <ol class="rank twocol" id="tracks"></ol>
     <p id="minutesline" style="margin-top:36px"><span class="big" id="minutes"></span> <span class="mute" id="minuteslabel">minutes listened</span></p>
     <div id="genreblock"><h3 style="margin:24px 0 12px">Genres I Keep Coming Back To</h3><div class="bars" id="genres"></div></div>
@@ -649,7 +665,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 
 <section id="concerts" class="band" data-page="music">
   <div class="wrap">
-    <div class="head"><div><h2>Artists I’ve Seen Live</h2></div></div>
+    <div class="head"><div><h2>Artists I’ve Seen in Concert</h2></div></div>
     <div class="concerts" id="concertlist"></div>
   </div>
 </section>
@@ -832,6 +848,21 @@ function render(M, A) {
     }
     if (!(TV.scripted || []).length && !(TV.unscripted || []).length) $("tv").remove();
     $("diary").innerHTML = recent.map(e => `<div>${poster(e.t, e.y, e.poster)}<div class="cap"><span class="stars">${stars(e.r)}</span><br><span class="mute">${day(e.d)}</span></div></div>`).join("");
+    { const pool = (F.pool || []).filter(p => p && p[0]);
+      if (pool.length) {
+        const starsTxt = r => r ? "★".repeat(Math.floor(r)) + (r % 1 ? "½" : "") : "";
+        let last = -1;
+        const deal = () => { let i; do { i = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && i === last); last = i;
+          const [t, y, mine, avg, img, url] = pool[i], u = safeUrl(url);
+          $("rfposter").innerHTML = safeUrl(img) ? `<img src="${safeUrl(img)}" alt="${esc(t)} poster">` : "";
+          if (u) $("rfposter").href = u; else $("rfposter").removeAttribute("href");
+          $("rftitle").innerHTML = u ? `<a href="${u}" style="color:inherit;text-decoration:none">${esc(t)}</a>` : esc(t);
+          $("rfyear").textContent = y || "";
+          $("rfavg").className = avg ? "" : "none"; $("rfavg").textContent = avg ? `${Number(avg).toFixed(2)} / 5` : "No average yet";
+          $("rfmine").className = mine ? "" : "none"; $("rfmine").innerHTML = mine ? `${starsTxt(mine)}` : "Not rated"; };
+        deal(); $("rfshuffle").addEventListener("click", deal); $("randfilmblock").hidden = false;
+      }
+    }
   } catch (e) { console.error("films section:", e); }
 
   try {
@@ -1182,7 +1213,7 @@ function render(M, A) {
     ];
     PAGES.unshift(["home", "Home", "", [`${PAGES.length + 1} pages`]]);
     const SUBS = {home: "Everything", activity: "Strava", travel: "Been &amp; Beli", music: "Discogs &amp; Spotify", media: "Letterboxd", coasters: "LoopLog", books: "Goodreads", games: "BGG &amp; Supercell"};
-    $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines], i) => `<a href="#${id}"><span class="pgnum" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="pgname">${name}</span><span class="pgsub">${SUBS[id] || ""}</span><span class="pgstat">${lines.filter(Boolean).join(" · ")}</span></a>`).join("");
+    $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines], i) => `<a href="#${id}"><span class="pgnum" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="pgname">${name}</span></a>`).join("");
   } catch (e) { console.error("headline section:", e); }
 
   try {
@@ -1258,7 +1289,9 @@ const gatherSocials = () => { const seen = new Set(), out = [];
     if (!a.querySelector("img") || seen.has(a.href)) return; seen.add(a.href);
     const c = a.cloneNode(true); c.removeAttribute("id"); out.push(c.outerHTML); });
   $("socials").innerHTML = out.join(""); };
-Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => { render(M, A); try { gatherSocials(); } catch (e) { console.error("socials:", e); } showPage(); }).catch(e => {
+const drawMySocials = M => { $("mysocials").innerHTML = (M.socials || []).filter(x => safeUrl(x[1])).map(([n, u, ic]) =>
+  `<a class="src app" href="${safeUrl(u)}">${ic ? `<img src="img/apps/${encodeURIComponent(ic)}" alt="" width="22" height="22">` : ""}${esc(n)}<span class="ext" aria-hidden="true">↗</span></a>`).join(""); };
+Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => { render(M, A); try { drawMySocials(M); gatherSocials(); } catch (e) { console.error("socials:", e); } showPage(); }).catch(e => {
   console.error(e);
   document.querySelector("#hero h1").insertAdjacentHTML("afterend", '<p>Something went wrong loading my logs. Try refreshing.</p>');
 });
