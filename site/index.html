@@ -562,9 +562,14 @@ a.nowbook:hover{transform:translateY(-3px)}
 #music .bar em{color:#cbb9d8}
 .barbtn{width:100%;background:none;border:0;padding:5px 6px;margin:0 -6px;box-sizing:content-box;color:inherit;font:inherit;text-align:start;cursor:pointer;border-radius:8px;transition:background .15s}
 #recartists .barbtn,#recdecades .bar{height:35px;padding-top:0;padding-bottom:0}
-.barbtn:hover,.barbtn:focus-visible,.barbtn.on{background:rgba(255,255,255,.07);outline:none}
-.barbtn:hover span,.barbtn.on span{color:var(--butter)}
+.barbtn:focus-visible,.barbtn.on{background:rgba(255,255,255,.07);outline:none}
+.barbtn.on span{color:var(--butter)}
+@media(hover:hover){.barbtn:hover{background:rgba(255,255,255,.07)}.barbtn:hover span{color:var(--butter)}.barbtn:hover .chev{background:rgba(255,255,255,.16);color:#fff}}
 .barbtn.on i{background:var(--butter)}
+.barbtn{grid-template-columns:7.5em minmax(0,1fr) 2.2em 1.3em}
+.barbtn .chev{display:grid;place-items:center;width:20px;height:20px;border-radius:50%;background:rgba(255,255,255,.08);color:var(--mute);transition:transform .2s,background .15s,color .15s}
+.barbtn:focus-visible .chev{background:rgba(255,255,255,.16);color:var(--ink,#fff)}
+.barbtn.on .chev{transform:rotate(90deg);background:var(--butter);color:#2a1a10}
 .recpanel{margin-top:28px;padding:20px 22px 24px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
 .recpanelhead{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .recpanelhead h3{margin:0}.recpanelhead h3 .mute{font:500 16px "Instrument Sans",system-ui,sans-serif}
@@ -1425,7 +1430,7 @@ function render(M, A) {
       // clickable artist bars: each opens a panel of that artist's records
       const byArtist = n => recs.filter(r => r.a === n || r.a.split(", ").includes(n));
       const barBtns = (rows, kind) => { const m = Math.max(1, ...rows.map(r => r[1]));
-        return rows.map(([l, v]) => `<button type="button" class="bar barbtn" data-kind="${kind}" data-key="${esc(l)}" aria-expanded="false" title="Show ${esc(l)} records"><span>${esc(l)}</span><i style="width:${v / m * 100}%"></i><em>${fmt(v)}</em></button>`).join(""); };
+        return rows.map(([l, v]) => `<button type="button" class="bar barbtn" data-kind="${kind}" data-key="${esc(l)}" aria-expanded="false" title="Show ${esc(l)} records"><span>${esc(l)}</span><i style="width:${v / m * 100}%"></i><em>${fmt(v)}</em><b class="chev" aria-hidden="true"><svg viewBox="0 0 12 12" width="12" height="12"><path d="M4 2.5 7.5 6 4 9.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></b></button>`).join(""); };
       if (named.length) $("recartists").innerHTML = barBtns(named.slice(0, 6), "artist"); else $("recartists").parentElement.remove();
       if ((REC.decades || []).length > 1) $("recdecades").innerHTML = bars(REC.decades); else $("recdecades").parentElement.remove();
       if (!$("recartists") && !$("recdecades")) $("recstats").remove();
