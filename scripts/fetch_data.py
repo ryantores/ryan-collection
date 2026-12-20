@@ -977,7 +977,9 @@ def bgg(user, old):
                                        "url": f"https://boardgamegeek.com/boardgame/{gid}",
                                        "img": old_img.get(gid) or it.findtext("thumbnail") or "",
                                        "plays": num(it.findtext("numplays"), int) or 0,
-                                       "rating": num(r.get("value")) if r is not None else None, "own": False})
+                                       "rating": num(r.get("value")) if r is not None else None,
+                                       "avg": round(num(r.find("average").get("value")) or 0, 1) or None if r is not None and r.find("average") is not None else None,
+                                       "own": False})
             if st is not None and st.get("own") == "1":
                 g["own"] = True
         time.sleep(2)  # BGG rate-limits

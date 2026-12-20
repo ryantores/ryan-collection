@@ -526,7 +526,8 @@ a.nowbook:hover{transform:translateY(-3px)}
 @media (max-width:599px){.top10.small.bgames{gap:18px 8px}.top10.small.bgames li b{font-size:10.5px;line-height:1.25;letter-spacing:-.01em}}
 .bgames .boxart b{font:800 14px/1.2 Fraunces,Georgia,serif;text-align:center}
 .bgames a:hover .boxart{transform:translateY(-4px)}
-.bgames .gscore{display:block!important;margin-top:5px;font:800 15px/1 Fraunces,Georgia,serif;color:var(--butter);white-space:nowrap}.bgames .gscore small{display:inline!important;font-size:11px;font-weight:600;color:var(--mute)}
+#bggrandom li{display:flex;flex-direction:column}.bgames .gscores{display:flex!important;flex-direction:column;gap:4px;margin-top:auto;padding-top:6px}.bgames .gscore{display:flex!important;align-items:baseline;justify-content:space-between;gap:4px;max-width:96px;font:800 14px/1 Fraunces,Georgia,serif;color:var(--ink);white-space:nowrap}.bgames .gscore.me{color:var(--butter)}.bgames .gscore small{display:inline!important;font-size:10.5px;font-weight:600;line-height:1;font-family:system-ui,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--mute)}
+.bggscale{font-size:12px}
 .shuffle{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;transition:border-color .15s}
 .shuffle:hover{border-color:var(--coral)}
 #rfshuffle,#rrshuffle,#recagain,.shuffle{border:2px solid var(--coral);color:var(--coral);transition:background .15s,color .15s}
@@ -677,7 +678,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="figs" id="gamefigs" style="margin:0 0 32px"></div>
     <div id="bggtopblock"><h3 style="margin:0 0 16px">Top 10 Board Games &ndash; All Time</h3><ol class="top10 small bgames" id="bggtop"></ol></div>
     <div id="bggrecentblock" style="margin-bottom:48px"><h3 style="margin:0 0 16px">Recently Played</h3><ol class="top10 small bgames recentplays" id="bggrecent"></ol></div>
-    <div id="bggrandblock" style="margin-top:48px"><div class="head" style="margin:0 0 16px;align-items:center"><h3 style="margin:0">Randomize 5 Games I&rsquo;ve Played</h3><button type="button" class="shuffle" id="bggshuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div><ol class="top10 small bgames five" id="bggrandom"></ol></div>
+    <div id="bggrandblock" style="margin-top:48px"><div class="head" style="margin:0 0 16px;align-items:center"><div><h3 style="margin:0">Randomize 5 Games I&rsquo;ve Played</h3><p class="small mute bggscale" style="margin:4px 0 0">BGG average vs. my rating, out of 10</p></div><button type="button" class="shuffle" id="bggshuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div><ol class="top10 small bgames five" id="bggrandom"></ol></div>
     <div class="games" id="gamebox"></div>
   </div>
 </section>
@@ -1219,7 +1220,7 @@ function render(M, A) {
       if (rec.length) $("bggrecent").innerHTML = rec.map(g => tile(g)).join(""); else $("bggrecentblock").remove();
       if (coll.length) {
         const deal = () => { const a = coll.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-          $("bggrandom").innerHTML = a.slice(0, 5).map(g => tile(g).replace("</li>", g.rating ? `<span class="gscore" aria-label="My rating ${+g.rating} out of 10">${+(+g.rating).toFixed(1)}<small> / 10</small></span></li>` : "</li>")).join(""); };
+          $("bggrandom").innerHTML = a.slice(0, 5).map(g => tile(g).replace("</li>", `<span class="gscores">${[["BGG", g.avg, "BGG average"], ["Me", g.rating, "My rating"]].map(([l, v, al]) => `<span class="gscore${l === "Me" ? " me" : ""}" aria-label="${al} ${v ? +(+v).toFixed(1) : "none"} out of 10"><small>${l}</small>${v ? (+v).toFixed(1) : "–"}</span>`).join("")}</span></li>`)).join(""); };
         deal(); $("bggshuffle").addEventListener("click", deal);
       } else $("bggrandblock").remove();
     } else {
