@@ -1,4 +1,4 @@
-# My logbook
+# Ryan’s Collection
 
 A personal site that collects everything I log: Letterboxd, Strava/Garmin, favourite restaurants, rollercoasters, Been, homes, BoardGameGeek, cards, Goodreads, plays and Spotify.
 

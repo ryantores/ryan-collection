@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>My logbook</title>
+<title>Ryan’s Collection</title>
 <meta name="description" content="Films, runs, restaurants, rollercoasters, travel, board games, books, plays and music: everything I log, in one place.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
@@ -147,14 +147,15 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .stampgroup h4{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:700 15px/1.2 "Instrument Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
 .stampgroup h4::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .stampgroup h4 span{color:var(--mute);font-weight:500;letter-spacing:0}
-.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:14px}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:16px}
 .stamp{--r:0deg;color:var(--c);border:2.5px solid currentColor;border-radius:14px;padding:5px;transform:rotate(var(--r));transition:transform .2s}
 .stamp:hover{transform:rotate(0) scale(1.04)}
 .stamp{height:100%;box-sizing:border-box}
-.stamp>div{border:1.5px dashed currentColor;border-radius:inherit;min-height:84px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 12px;text-align:center}
+.stamp>div{border:1.5px dashed currentColor;border-radius:inherit;min-height:78px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 12px;text-align:center}
 .stamp small{font:700 9.5px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
-.stamp b{font:800 14px/1.15 Fraunces,Georgia,serif;color:var(--ink);overflow-wrap:anywhere;hyphens:auto}
-.stamp.long b{font-size:12.5px}
+.stamp b{font:800 15px/1.2 Fraunces,Georgia,serif;color:var(--ink);overflow-wrap:normal;hyphens:none}
+.stamp.long b{font-size:14px}
+@media(max-width:600px){.stamps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stamp b,.stamp.long b{font-size:13px}.stamp>div{padding:10px 8px}}
 .stamp.round>div{padding-inline:18px}
 .travelh{font-size:28px;margin:0 0 18px;display:flex;align-items:baseline;gap:12px}
 .travelh .big{font-size:48px}
@@ -165,6 +166,8 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .flags img,.flags .noflag{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:6px;box-shadow:0 0 0 1px rgba(0,0,0,.12)}
 .flags .noflag{display:grid;place-items:center;font-size:34px;background:var(--soft)}
 .flags b{font:600 14.5px/1.2 "Instrument Sans",system-ui,sans-serif}
+.flags div{position:relative}
+.flags .times{position:absolute;right:-6px;top:-8px;background:var(--butter);color:#2a1a10;font:800 14px/1 Fraunces,Georgia,serif;font-style:normal;padding:6px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
 .flags div.next{border:2px dashed var(--butter);background:color-mix(in srgb,var(--butter) 8%,transparent)}
 .flags .namerow{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
 .flags .when{font-size:12.5px;font-weight:700;color:var(--butter);white-space:nowrap}
@@ -799,7 +802,7 @@ function render(M, A) {
     const rest = sports.slice(8);
     if (rest.length) $("sportsmore").textContent = "Also: " + rest.map(([name, , h]) => `${name} (${fmt(h)} h)`).join(", ") + ".";
     else $("sportsmore").remove();
-    $("recentruns").innerHTML = (R.recent || []).map(r => `<li style="--c:${sportColour(r.type)}">${sportIcon(r.type, "ico")}<span>${esc(r.name)}<br><span class="small mute">${day(r.d)} · ${esc(r.type)}${r.hr ? ` · avg HR ${fmt(r.hr)} bpm` : ""}${r.cal ? ` · ${fmt(r.cal)} cal` : ""}</span></span><span style="text-align:end">${r.km ? `<b>${mi1(r.km)} mi</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc((r.pace || "").replace(/^(\d+):(\d\d)\/km$/, (_, m, sec) => { const t = (+m * 60 + +sec) * 1.609344; return `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}/mi`; }) || r.time) : ""}</span></span></li>`).join("");
+    $("recentruns").innerHTML = (R.recent || []).map(r => `<li style="--c:${sportColour(r.type)}">${sportIcon(r.type, "ico")}<span>${esc(r.name)}<br><span class="small mute">${day(r.d)}${r.hr ? ` · avg HR ${fmt(r.hr)} bpm` : ""}${r.cal ? ` · ${fmt(r.cal)} cal` : ""}</span></span><span style="text-align:end">${r.km ? `<b>${mi1(r.km)} mi</b>` : `<b>${esc(r.time)}</b>`}<br><span class="mute small">${r.km ? esc((r.pace || "").replace(/^(\d+):(\d\d)\/km$/, (_, m, sec) => { const t = (+m * 60 + +sec) * 1.609344; return `${Math.floor(t / 60)}:${String(Math.round(t % 60)).padStart(2, "0")}/mi`; }) || r.time) : ""}</span></span></li>`).join("");
     const prs = M.running?.prs || [];
     if (prs.length) $("prs").innerHTML = prs.map(([d,t]) => `<li><span></span><span>${esc(d)}</span><b style="font:800 22px/1 Fraunces,Georgia,serif">${esc(t)}</b></li>`).join("");
     else $("prblock").remove();
@@ -875,7 +878,7 @@ function render(M, A) {
     upcoming.forEach(([, cont]) => { if (cont && !groups[cont]) groups[cont] = []; });
     $("continents").innerHTML = Object.entries(groups).map(([k,v]) => {
       const soon = upcoming.filter(([, cont]) => cont === k);
-      return `<h4 class="continent">${esc(k)}${v.length ? ` <span class="mute">${v.length}</span>` : ""}</h4><div class="flags">${soon.map(([c, , when]) => `<div class="next">${flag(c)}<span class="namerow"><b>${esc(c)}</b><span class="when">✈ ${esc(when)}</span></span></div>`).join("")}${v.map(c => `<div>${flag(c)}<b>${esc(c)}</b></div>`).join("")}</div>`;
+      return `<h4 class="continent">${esc(k)}${v.length ? ` <span class="mute">${v.length}</span>` : ""}</h4><div class="flags">${soon.map(([c, , when]) => `<div class="next">${flag(c)}<span class="namerow"><b>${esc(c)}</b><span class="when">✈ ${esc(when)}</span></span></div>`).join("")}${v.map(c => { const x = +(V.visits || {})[c] || 0; return `<div>${flag(c)}${x > 1 ? `<em class="times" aria-label="visited ${x} times">×${x}</em>` : ""}<b>${esc(c)}</b></div>`; }).join("")}</div>`;
     }).join("");
     // Trips coming up sit at the front of their continent, dashed, and aren't counted.
   } catch (e) { console.error("been section:", e); }
@@ -1115,7 +1118,7 @@ function showPage() {
     books: "Books, covers and ratings from Goodreads.",
     games: "Board games from BoardGameGeek, player stats from Supercell via RoyaleAPI, team logos and records from ESPN, game icons from the App Store and Steam."};
   if ($("credits")) $("credits").textContent = CREDITS[page] || CREDITS.home;
-  document.title = page === "home" ? "My logbook" : `${document.querySelector(`#navlinks a[href="#${page}"]`)?.textContent || ""} · My logbook`;
+  document.title = page === "home" ? "Ryan’s Collection" : `${document.querySelector(`#navlinks a[href="#${page}"]`)?.textContent || ""} · Ryan’s Collection`;
   const SUB = {
     travel: [["been", "US States"], ["countries", "Countries"], ["frequentblock", "Restaurants"], ["lived", "Lived"]],
     music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],

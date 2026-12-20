@@ -371,7 +371,6 @@
       ],
       "Europe": [
         "Belgium",
-        "England",
         "France",
         "Iceland",
         "Italy",
@@ -386,6 +385,12 @@
       "Oceania": [
         "Australia"
       ]
+    },
+    "visits": {
+      "Canada": 2,
+      "Mexico": 5,
+      "United Kingdom": 2,
+      "Spain": 2
     }
   },
   "homes": {
