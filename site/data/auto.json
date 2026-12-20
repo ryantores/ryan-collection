@@ -1750,9 +1750,53 @@
     2
    ]
   ],
-  "synced": "2026-12-19T23:01:19+00:00"
+  "synced": "2026-12-20T01:43:30+00:00"
  },
  "videogames": {
   "synced": "2026-12-19T23:01:19+00:00"
+ },
+ "sports": {
+  "Boston Red Sox": {
+   "record": "87-75",
+   "note": "2026 final record"
+  },
+  "Boston Celtics": {
+   "record": "20-8",
+   "note": ""
+  },
+  "New England Patriots": {
+   "record": "7-6",
+   "note": ""
+  },
+  "Syracuse Football": {
+   "record": "5-7",
+   "note": "14th in ACC"
+  },
+  "Syracuse Basketball": {
+   "record": "10-2",
+   "note": "1st in ACC"
+  },
+  "synced": "2026-12-20T01:43:30+00:00"
+ },
+ "concerts": {
+  "https://open.spotify.com/artist/6zFYqv1mOsgBRQbae3JJ9e": {
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174b34057d59275011032ef8bc8"
+  },
+  "https://open.spotify.com/artist/3PhoLpVuITZKcymswpck5b": {
+   "img": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051740dc33a1c53bb58a84b45d6a7"
+  },
+  "https://open.spotify.com/artist/3eqjTLE0HfPfh78zjh6TqT": {
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab6761610000517481df2fa2f937029ec986bbb8"
+  },
+  "https://open.spotify.com/artist/20vuBdFblWUo2FCOvUzusB": {
+   "img": "https://image-cdn-ak.spotifycdn.com/image/ab67616100005174da1661b56190449e92327438"
+  },
+  "https://open.spotify.com/artist/6zB02lwP6L6ZH32nggQiJT": {
+   "img": "https://image-cdn-fa.spotifycdn.com/image/ab6761610000517458a23d8012a3ae72d73e9d10"
+  },
+  "https://open.spotify.com/artist/3JXh5RaaZipkV08RQK9L3L": {
+   "img": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051744a5987daa4c4e84fe9181339"
+  },
+  "synced": "2026-12-20T01:43:30+00:00"
  }
 }
