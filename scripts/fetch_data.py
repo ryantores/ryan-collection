@@ -413,6 +413,11 @@ def bgg_widgets(user, old):
     for _ in range(3):  # the random widget returns the whole collection when asked for more than it holds
         for g in _bgg_widget(user, "random", 200):
             games[g["id"]] = g
+    for g in top:  # Top 10 games are ones played even when not marked Owned
+        games.setdefault(g["id"], g)
+    for i in range(30):  # small draws sometimes reach games the large draw misses (BGG caches each URL)
+        for g in _bgg_widget(user, "random", 5 + i % 7):
+            games.setdefault(g["id"], g)
     if not top and not games:
         raise RuntimeError("BGG widget returned no games")
     try:
