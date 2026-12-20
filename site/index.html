@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:light dark;
+:root{color-scheme:dark;
 --bg:light-dark(#ffffff,#1a1024);--ink:light-dark(#22142e,#f6eefa);--mute:light-dark(#6d5d78,#b9a8c6);
 --soft:light-dark(#fff0e8,#261734);--line:light-dark(#efdcd2,#3a2748);
 --coral:#ff6b4a;--plum:#2a1838;--butter:#ffd23f}
@@ -205,7 +205,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .tiles div.on{background:var(--coral);color:#22142e}
 .tiles div.home{background:var(--plum);color:var(--butter)}
 .tiles div[title="PR"],.tiles div[title="VI"]{transform:translateX(45%)}
-@media(prefers-color-scheme:dark){.tiles div.home{background:var(--butter);color:var(--plum)}}
+.tiles div.home{background:var(--butter);color:var(--plum)}
 .spots{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:560px){.spots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:900px){.spots{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -239,7 +239,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .maplegend i{width:14px;height:14px;border-radius:3px;display:inline-block;position:relative;flex:none}
 .maplegend .lg-on{background:var(--coral)}.maplegend .lg-off{background:var(--line)}
 .maplegend .lg-home{background:var(--plum)}
-@media(prefers-color-scheme:dark){.maplegend .lg-home{background:var(--butter)}}
+.maplegend .lg-home{background:var(--butter)}
 .maplegend .lg-dot{background:var(--line)}.maplegend .lg-dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 1.5px var(--plum)}
 .tiles div.spot-dot::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 1.5px var(--plum)}
 .tiles div.home.spot-dot::after{background:var(--coral);box-shadow:none}
@@ -259,8 +259,8 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .stamp.round>div{padding-inline:18px}
 .travelh{font-size:28px;margin:0 0 18px;display:flex;align-items:baseline;gap:12px}
 .travelh .big{font-size:48px}
-#countries{align-items:center}
-#countries .big{line-height:1}
+#countries,.travelh:has(#statering){align-items:center}
+#countries .big,#statecount{line-height:1}
 .travelh .worldring{margin-left:6px}.worldring svg{width:64px;height:64px}
 .continent{margin:34px 0 14px;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.1em;text-transform:uppercase}
 .continent span{letter-spacing:0;margin-left:6px}
@@ -282,8 +282,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .ridepic img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;transition:transform .2s}
 .ridecards a:hover .ridepic img{transform:scale(1.04)}
 .ridepic img.big{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}
-@media(prefers-color-scheme:light){.ridepic img.inv{filter:invert(1)}}
-@media(prefers-color-scheme:dark){.ridepic img.glow{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}}
+.ridepic img.glow{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}
 .ridepic .ridename{font:800 18px/1.15 Fraunces,Georgia,serif;text-align:center}
 .ridepic .ground{stroke:var(--line);stroke-width:2}
 .ridepic .legs line{stroke:var(--c);stroke-width:1.5;opacity:.45}
@@ -460,7 +459,7 @@ a.listcard:hover,a.listcard:focus-visible{outline:2px solid var(--coral)}
 .box{border-radius:8px;padding:16px;background:var(--bg);border:2px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-content:start}
 .box > *{grid-column:1}.box .thumb{grid-column:2;grid-row:1/span 3;width:64px;height:64px}
 .box .w{display:flex;gap:3px}.box .w i{width:16px;height:6px;border-radius:3px;background:var(--line)}.box .w i.on{background:var(--plum)}
-@media(prefers-color-scheme:dark){.box .w i.on{background:var(--butter)}}
+.box .w i.on{background:var(--butter)}
 
 
 .progress{height:22px;background:var(--line);border-radius:11px;overflow:hidden;margin:14px 0 6px}
@@ -591,7 +590,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   <div class="wrap">
     <div class="head"><div><h2>Places I’ve Been</h2></div><a class="src app" href="files/CompareStats.been" download="CompareStats.been" title="Download my Been stats to compare in the Been app"><img src="img/apps/been.png" alt="" width="22" height="22">Been<span class="ext" aria-hidden="true">↓</span></a></div>
     <div class="travelrow">
-      <div><h3 class="travelh">US States</h3><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><div class="maplegend" id="maplegend"></div></div>
+      <div><h3 class="travelh"><span class="big" id="statecount"></span> US States<span class="lring worldring" id="statering"></span></h3><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><div class="maplegend" id="maplegend"></div></div>
     </div>
     <h3 class="travelh" id="countries" style="margin-top:56px"><span class="big" id="countrycount"></span> Countries<span class="lring worldring" id="worldring"></span></h3>
     <div id="worldblock" hidden><div class="worldmap" id="worldmap" role="img" aria-label="World map of countries I have been to"></div><div class="maplegend" id="worldlegend"></div><div class="cbubbles" id="cbubbles"></div></div>
@@ -1055,10 +1054,14 @@ function render(M, A) {
     const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
     states = [...been].filter(s => !(s in extraNames)).length;
     const extras = Object.keys(extraNames).filter(k => been.has(k)).map(k => extraNames[k]);
-    $("maplegend").innerHTML = [["on", `Visited · ${states} of 50`], V.home ? ["home", "Home"] : null, freq.length ? ["dot", "Frequent City"] : null, ["off", "Not Yet"]]
+    $("maplegend").innerHTML = [["on", "Visited"], V.home ? ["home", "Home"] : null, freq.length ? ["dot", "Frequent City"] : null, ["off", "Not Yet"]]
       .filter(Boolean).map(([k, l]) => `<span><i class="lg-${k}" aria-hidden="true"></i>${l}</span>`).join("");
     countries = Object.values(V.countries || {}).flat().length;
     $("countrycount").textContent = countries;
+    { const sp = Math.min(1, states / 50), R2 = 46, L2 = 2 * Math.PI * R2;
+      $("statecount").textContent = states;
+      $("statering").setAttribute("aria-label", `${Math.round(sp * 100)}% of the 50 states`); $("statering").setAttribute("title", `${states} of 50 states`);
+      $("statering").innerHTML = `<svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R2}" class="trk"/><circle cx="55" cy="55" r="${R2}" class="fill" stroke-dasharray="${(L2 * sp).toFixed(1)} ${L2.toFixed(1)}" transform="rotate(-90 55 55)"/><text x="55" y="56" text-anchor="middle" dominant-baseline="central" class="n">${Math.round(sp * 100)}%</text></svg>`; }
     const flag = c => { const code = FLAG_CODES[String(c).toLowerCase()]; return code ? `<img src="https://flagcdn.com/w160/${code}.png" alt="" loading="lazy">` : `<span class="noflag">🌍</span>`; };
     const upcoming = V.next || [], groups = {...(V.countries || {})};
     upcoming.forEach(([, cont]) => { if (cont && !groups[cont]) groups[cont] = []; });
