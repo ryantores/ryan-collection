@@ -254,16 +254,13 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .more{margin-top:24px;background:none;border:2px solid var(--line);color:inherit;border-radius:999px;padding:10px 20px;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;min-height:44px}
 .more:hover{border-color:var(--coral)}
 .vgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;align-items:start}
-.rgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:8px}
-.rgame{--rc:var(--coral);display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
-.rgico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--rc) 16%,transparent)}
-.rgame.rg-bigbrother{--rc:#4f8fd6}.rgame.rg-amazingrace{--rc:var(--butter)}
-.rgame svg{width:22px;height:22px;fill:none;stroke:var(--rc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));column-gap:32px;margin-bottom:12px;border-top:1px solid var(--line)}
+.rgame{padding:14px 0 15px;border-bottom:1px solid var(--line)}
 .rgame b{display:block;font:800 18px/1.2 Fraunces,Georgia,serif}
-.rgame b em{font-style:normal;color:var(--rc)}
+.rgame b em{font-style:normal;color:var(--mute);font-weight:600}
 .rgame i{display:block;font-size:14px;margin-top:2px}
 .rgame small{display:block;margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.rgame.soon{background:transparent;border:1.5px dashed var(--line)}
+.rgame.soon{opacity:.6}
 .vgames.compact{display:flex;flex-wrap:wrap}
 .vgames.compact .vgame{flex:0 1 auto;padding:14px 22px 14px 14px}
 .vgame{background:var(--soft);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
@@ -284,6 +281,8 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:52px}
 .team{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;background:var(--soft);border-radius:16px;padding:14px 18px}
 .team img{width:56px;height:56px;object-fit:contain}
+a.team{color:inherit;text-decoration:none;border:1px solid transparent;transition:border-color .15s}
+a.team:hover{border-color:var(--coral)}
 .team b,.park b{display:block;font-weight:700;line-height:1.25}
 .team .rec{text-align:right;display:flex;flex-direction:column}
 .team .rec strong{font:800 24px/1.1 Fraunces,Georgia,serif;color:var(--coral)}
@@ -374,8 +373,10 @@ a.nowbook:hover{transform:translateY(-3px)}
 @media(max-width:759px){.top10.filmtop b{font-size:12px}.top10.filmtop .small{font-size:11px}.top10.filmtop .rankbadge{width:24px;height:24px;font-size:12px;top:-7px;left:-7px}}
 @media(max-width:759px){.top10.filmtop b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
 @media(max-width:420px){.top10.filmtop{gap:18px 8px}.top10.filmtop b{font-size:10.5px}.top10.filmtop .small{display:none}}
-.bgames .boxart{display:grid;place-items:center;aspect-ratio:1;background:var(--soft);border-radius:10px;padding:8px;margin-bottom:8px;transition:transform .2s}
-.bgames .boxart img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.bgames .boxart{display:block;aspect-ratio:1;background:var(--soft);border-radius:8px;overflow:hidden;margin-bottom:8px;transition:transform .2s;box-shadow:0 4px 12px rgba(0,0,0,.25)}
+.bgames .boxart img{display:block;width:100%;height:100%;object-fit:cover}
+.bgames .boxart:has(b){display:grid;place-items:center;padding:8px}
+@media(min-width:960px){.top10.small.bgames.five{grid-template-columns:repeat(10,minmax(0,1fr))}}
 .bgames > li > a > b,.bgames > li > b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .top10.small.bgames li b{overflow-wrap:normal;word-break:normal;hyphens:manual}
 @media (max-width:599px){.top10.small.bgames{gap:18px 8px}.top10.small.bgames li b{font-size:10.5px;line-height:1.25;letter-spacing:-.01em}}
@@ -533,16 +534,15 @@ footer{background:var(--coral);color:#22142e}
   <div class="wrap">
     <div class="head"><div><h2>Board Games</h2></div><a class="src app" id="bgg-link" href="#"><img src="img/apps/bgg.png" alt="" width="22" height="22">BoardGameGeek<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="gamefigs" style="margin:0 0 32px"></div>
-    <div id="bggtopblock"><h3 style="margin:0 0 16px">Top 10</h3><ol class="top10 small bgames" id="bggtop"></ol></div>
+    <div id="bggtopblock"><h3 style="margin:0 0 16px">Top 10 Board Games &ndash; All Time</h3><ol class="top10 small bgames" id="bggtop"></ol></div>
     <div id="bggrecentblock" style="margin-bottom:48px"><h3 style="margin:0 0 16px">Recently Played</h3><ol class="top10 small bgames recentplays" id="bggrecent"></ol></div>
-    <div id="bggrandblock" style="margin-top:48px"><div class="head" style="margin:0 0 16px;align-items:center"><h3 style="margin:0">10 Randomized Games from My Collection</h3><button type="button" class="shuffle" id="bggshuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div><ol class="top10 small bgames" id="bggrandom"></ol></div>
+    <div id="bggrandblock" style="margin-top:48px"><div class="head" style="margin:0 0 16px;align-items:center"><h3 style="margin:0">5 Randomized Games I&rsquo;ve Played</h3><button type="button" class="shuffle" id="bggshuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div><ol class="top10 small bgames five" id="bggrandom"></ol></div>
     <div class="games" id="gamebox"></div>
   </div>
 </section>
 <section id="reality" class="band" data-page="games">
   <div class="wrap">
     <div class="head"><div><h2>Reality Games</h2><p class="mute" id="realityintro"></p></div></div>
-    <div class="figs" id="realityfigs" style="margin:0 0 28px"></div>
     <div id="realitygroups"></div>
   </div>
 </section>
@@ -994,7 +994,7 @@ function render(M, A) {
       if (rec.length) $("bggrecent").innerHTML = rec.map(g => tile(g)).join(""); else $("bggrecentblock").remove();
       if (coll.length) {
         const deal = () => { const a = coll.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-          $("bggrandom").innerHTML = a.slice(0, 10).map(g => tile(g)).join(""); };
+          $("bggrandom").innerHTML = a.slice(0, 5).map(g => tile(g)).join(""); };
         deal(); $("bggshuffle").addEventListener("click", deal);
       } else $("bggrandblock").remove();
     } else {
@@ -1052,25 +1052,18 @@ function render(M, A) {
     if (!RS.length) $("reality").remove();
     else {
       $("realityintro").textContent = RG.intro || "";
-      const done = RS.filter(e => !e.upcoming), byShow = {};
-      done.forEach(e => { const k = e.show.split(":")[0]; byShow[k] = (byShow[k] || 0) + 1; });
-      const yrs = done.map(e => +(String(e.term).match(/\d{4}/) || [0])[0]).filter(Boolean);
-      $("realityfigs").innerHTML = [[fmt(done.length), "seasons produced"], ...Object.entries(byShow).sort((a, b) => b[1] - a[1]).map(([k, v]) => [v, k]), yrs.length ? [Math.min(...yrs), "producing since"] : null]
-        .filter(Boolean).map(([v, l]) => `<div><span class="big">${v}</span><br><span class="small mute">${esc(l)}</span></div>`).join("");
-      const ICON = {"Big Brother": '<circle cx="12" cy="12" r="9"/><path d="M3.5 12s3.2-5 8.5-5 8.5 5 8.5 5-3.2 5-8.5 5-8.5-5-8.5-5z"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/>',
-        "Survivor": '<path d="M12 3c2.5 3 3.5 5 1.5 7.5 3-.5 3.5-3 3.5-3 1.5 3 .5 6-2 7H9c-2.5-1-3.5-4.5-1.5-7.5.5 2 1.5 3 2.5 3-1.5-3 0-5 2-7z"/><path d="M10 14h4l-1 8h-2z"/>',
-        "Amazing Race": '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>'};
       const groups = []; RS.forEach(e => { const k = e.group || e.org, g = groups[groups.length - 1]; if (g && g.org === k) g.items.push(e); else groups.push({org: k, items: [e]}); });
       $("realitygroups").innerHTML = groups.map(g => `<h4 class="continent">${esc((RG.groupTitles || {})[g.org] || g.org)}</h4><div class="rgames">${g.items.map(e => {
         const k = e.show.split(":")[0].replace(/\s+/g, "").toLowerCase();
-        return `<div class="rgame rg-${esc(k)}${e.upcoming ? " soon" : ""}"><span class="rgico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[e.show.split(":")[0]] || ICON.Survivor}</svg></span><span><b>${esc(e.show)}${e.season ? ` <em>S${esc(e.season)}</em>` : ""}</b>${e.theme ? `<i>“${esc(e.theme)}”</i>` : ""}<small>${e.group && e.group !== e.org ? `${esc(e.org)} · ` : ""}${e.upcoming ? `Coming ${esc(e.term)}` : esc(e.term)}${e.cast ? ` · ${e.cast} players` : ""}</small></span></div>`; }).join("")}</div>`).join("");
+        return `<div class="rgame${e.upcoming ? " soon" : ""}"><span><b>${esc(e.show)}${e.season ? ` <em>S${esc(e.season)}</em>` : ""}</b>${e.theme ? `<i>“${esc(e.theme)}”</i>` : ""}<small>${e.group && e.group !== e.org ? `${esc(e.org)} · ` : ""}${e.upcoming ? `Coming ${esc(e.term)}` : esc(e.term)}${e.cast ? ` · ${e.cast} players` : ""}</small></span></div>`; }).join("")}</div>`).join("");
     }
     // sports
     { const SP = M.sports || {}, SA = A.sports || {}, teams = SP.teams || [], parks = SP.ballparks || [], total = SP.ballparksTotal || 30;
       if (!teams.length && !parks.length) $("teamsports").remove();
       else {
         $("teams").innerHTML = teams.map(t => { const r = SA[t.name] || {};
-          return `<div class="team"><img src="img/teams/${esc(t.logo)}.png" alt="" width="56" height="56"><div><b>${esc(t.name)}</b><span class="small mute">${esc(t.league)}</span></div><div class="rec"><strong>${esc(r.record || "–")}</strong><span class="small mute">${esc(r.note || (r.record ? "this season" : ""))}</span></div></div>`; }).join("");
+          const tag = safeUrl(t.url) ? `a href="${safeUrl(t.url)}"` : "div";
+          return `<${tag} class="team"><img src="img/teams/${esc(t.logo)}.png" alt="" width="56" height="56"><div><b>${esc(t.name)}</b><span class="small mute">${esc(t.league)}</span></div><div class="rec"><strong>${esc(r.record || "–")}</strong><span class="small mute">${esc(r.note || (r.record ? "this season" : ""))}</span></div></${tag.split(" ")[0]}>`; }).join("");
         const pct = parks.length / total, R = 34, L = 2 * Math.PI * R;
         $("parkring").innerHTML = `<svg viewBox="0 0 80 80" role="img" aria-label="${parks.length} of ${total} ballparks"><circle cx="40" cy="40" r="${R}" class="trk"/><circle cx="40" cy="40" r="${R}" class="fill" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="42" text-anchor="middle" class="n">${parks.length}</text><text x="40" y="57" text-anchor="middle" class="d">of ${total}</text></svg>`;
         $("mlbparks").innerHTML = parks.map(([team, park, abbr]) => `<div class="park"><img src="img/teams/mlb-${esc(abbr)}.png" alt="" width="40" height="40" loading="lazy"><div><b>${esc(park)}</b><span class="small mute">${esc(team)}</span></div></div>`).join("");

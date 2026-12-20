@@ -792,35 +792,40 @@
         "league": "MLB",
         "espn": "baseball/mlb",
         "id": "bos",
-        "logo": "redsox"
+        "logo": "redsox",
+        "url": "https://www.mlb.com/redsox"
       },
       {
         "name": "Boston Celtics",
         "league": "NBA",
         "espn": "basketball/nba",
         "id": "bos",
-        "logo": "celtics"
+        "logo": "celtics",
+        "url": "https://www.nba.com/celtics"
       },
       {
         "name": "New England Patriots",
         "league": "NFL",
         "espn": "football/nfl",
         "id": "ne",
-        "logo": "patriots"
+        "logo": "patriots",
+        "url": "https://www.patriots.com"
       },
       {
         "name": "Syracuse Football",
         "league": "NCAA Football",
         "espn": "football/college-football",
         "id": "183",
-        "logo": "syracuse"
+        "logo": "syracuse",
+        "url": "https://cuse.com/sports/football"
       },
       {
         "name": "Syracuse Basketball",
         "league": "NCAA Men's Basketball",
         "espn": "basketball/mens-college-basketball",
         "id": "183",
-        "logo": "syracuse"
+        "logo": "syracuse",
+        "url": "https://cuse.com/sports/mens-basketball"
       }
     ],
     "ballparksTotal": 30,
@@ -1006,7 +1011,7 @@
       },
       {
         "org": "WHS",
-        "show": "Amazing Race: Thousand Oaks",
+        "show": "Westlake's Amazing Race",
         "term": "Summer 2021",
         "cast": 36
       },
