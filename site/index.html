@@ -171,6 +171,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .tiles div{aspect-ratio:1;display:grid;place-items:center;font-size:clamp(10px,1.6vw,13px);font-weight:700;border-radius:4px;background:var(--line);color:var(--mute)}
 .tiles div.on{background:var(--coral);color:#22142e}
 .tiles div.home{background:var(--plum);color:var(--butter)}
+.tiles div[title="PR"],.tiles div[title="VI"]{transform:translateX(45%)}
 @media(prefers-color-scheme:dark){.tiles div.home{background:var(--butter);color:var(--plum)}}
 .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
 .spot{background:var(--soft);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px}
