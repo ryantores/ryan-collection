@@ -79,7 +79,8 @@ nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 .recfoot button{font:600 15px/1 "Instrument Sans",system-ui,sans-serif;color:#22142e;background:var(--coral);border:0;border-radius:6px;padding:12px 18px;cursor:pointer}
 .recfoot button:disabled{opacity:.6;cursor:default}
 #recstatus.good{color:#3fae6a}#recstatus.bad{color:var(--coral)}
-.recthanks{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:18px}
+.recthanks{display:flex;flex-direction:column;align-items:flex-start;gap:0;margin-top:14px}
+.recthanks .more{margin-top:14px}
 .recthanks[hidden]{display:none}
 .recthanks b{font:800 22px/1.2 Fraunces,Georgia,serif;color:#3fae6a}
 @media(max-width:600px){#recform{grid-template-columns:1fr}}
@@ -476,7 +477,6 @@ a.listcard:hover,a.listcard:focus-visible{outline:2px solid var(--coral)}
 .chips span{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:14px}
 
 .legend{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0 0 26px}
-#lived .head{justify-content:center;text-align:center}
 #lived .legend{justify-content:space-evenly;gap:14px 40px;max-width:900px;margin-inline:auto}
 @media(max-width:600px){#lived .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;padding:0 4px}}
 #lived .weeks{margin-inline:auto}
@@ -531,9 +531,9 @@ a.nowbook:hover{transform:translateY(-3px)}
 .bgames a:hover .boxart{transform:translateY(-4px)}
 .shuffle{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;transition:border-color .15s}
 .shuffle:hover{border-color:var(--coral)}
-#rfshuffle,#rrshuffle,.shuffle{border:2px solid var(--coral);color:var(--coral);transition:background .15s,color .15s}
-#rfshuffle:hover,#rrshuffle:hover,.shuffle:hover{background:var(--coral);color:#22142e;border-color:var(--coral)}
-#rfshuffle:focus-visible,#rrshuffle:focus-visible,.shuffle:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
+#rfshuffle,#rrshuffle,#recagain,.shuffle{border:2px solid var(--coral);color:var(--coral);transition:background .15s,color .15s}
+#rfshuffle:hover,#rrshuffle:hover,#recagain:hover,.shuffle:hover{background:var(--coral);color:#22142e;border-color:var(--coral)}
+#rfshuffle:focus-visible,#rrshuffle:focus-visible,#recagain:focus-visible,.shuffle:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
 .shuffle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bigstar{font-size:.55em;vertical-align:.45em;margin-left:3px;color:var(--yellow)}
 .top10.books .bstars{color:var(--yellow);font-size:12px;letter-spacing:1px}
@@ -659,7 +659,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <div class="recfoot"><button type="submit">Send Recommendation</button><span id="recstatus" class="small" role="status"></span></div>
       </form>
-      <div id="recthanks" class="recthanks" hidden role="status"><b>Thanks! Got it.</b><span class="small mute" id="recthanksline"></span><button type="button" class="more" id="recagain">Send another</button></div>
+      <div id="recthanks" class="recthanks" hidden role="status"><b>Thanks! Got it.</b><button type="button" class="more" id="recagain">Send Another</button></div>
     </div>
   </div>
 </section>
@@ -1408,7 +1408,7 @@ function render(M, A) {
         // FormSubmit can take several seconds to answer, so confirm right away and finish sending in the background.
         // If it fails, the form comes back with what they typed and a note to try again.
         const saved = {...d};
-        f.hidden = true; st.textContent = ""; $("recthanksline").textContent = `${d.restaurant.trim()} in ${d.city.trim()} is on its way to me.`; $("recthanks").hidden = false;
+        f.hidden = true; st.textContent = ""; $("recthanks").hidden = false;
         const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
         try { const r = await fetch(`https://formsubmit.co/ajax/${ep}`, {method: "POST", keepalive: true, signal: ctl.signal, headers: {"Content-Type": "application/json", Accept: "application/json"},
             body: JSON.stringify({_subject: `Restaurant rec: ${d.restaurant} (${d.city})`, _template: "table", _captcha: "false", Restaurant: d.restaurant, Dish: d.dish || "—", City: d.city, From: d.name || "Anonymous"})});
@@ -1472,7 +1472,7 @@ function showPage() {
   if ($("credits")) $("credits").textContent = CREDITS[page] || CREDITS.home;
   document.title = page === "home" ? "Ryan’s Collection" : `${document.querySelector(`#navlinks a[href="#${page}"]`)?.textContent || ""} · Ryan’s Collection`;
   const SUB = {
-    travel: [["been", "US States"], ["countries", "Countries"], ["frequentblock", "Restaurants"], ["lived", "Lived"]],
+    travel: [["been", "States & Countries"], ["frequentblock", "Restaurants"], ["lived", "Lived"]],
     music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
     media: [["films", "Movies"], ["rankings", "Personal Lists"], ["tv", "TV"]],
     books: [["books", "Books"], ["plays", "Plays"]],
