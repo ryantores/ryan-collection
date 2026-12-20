@@ -1557,9 +1557,9 @@
         "stl"
       ],
       [
-        "Texas Rangers",
-        "Globe Life Field",
-        "tex"
+        "Houston Astros",
+        "Daikin Park",
+        "hou"
       ],
       [
         "Washington Nationals",
@@ -1577,6 +1577,12 @@
       "when": "July 2024"
     },
     {
+      "artist": "David Byrne",
+      "spotify": "https://open.spotify.com/artist/20vuBdFblWUo2FCOvUzusB",
+      "venue": "Radio City Music Hall",
+      "when": "October 2025"
+    },
+    {
       "artist": "Elton John",
       "spotify": "https://open.spotify.com/artist/3PhoLpVuITZKcymswpck5b",
       "venue": "Syracuse Dome",
@@ -1587,12 +1593,6 @@
       "spotify": "https://open.spotify.com/artist/3eqjTLE0HfPfh78zjh6TqT",
       "venue": "Syracuse Dome",
       "when": "April 2024"
-    },
-    {
-      "artist": "David Byrne",
-      "spotify": "https://open.spotify.com/artist/20vuBdFblWUo2FCOvUzusB",
-      "venue": "Radio City Music Hall",
-      "when": "October 2025"
     },
     {
       "artist": "They Might Be Giants",
