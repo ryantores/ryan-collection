@@ -1017,26 +1017,14 @@ def bgg(user, old):
         print("BGG top 10 widget:", e); out["top10"] = old.get("top10", [])
 
     if plays is None:  # keep the last good play stats
-        for k in ("recent", "stats", "mostPlayed"):
+        for k in ("recent",):
             if k in old: out[k] = old[k]
         return out
 
-    year = str(dt.date.today().year)
-    counts, first = {}, {}
-    for pl in plays:
-        counts[pl["id"]] = counts.get(pl["id"], 0) + pl["q"]
-        if pl["d"] and (pl["id"] not in first or pl["d"] < first[pl["id"]]):
-            first[pl["id"]] = pl["d"]
     names = {pl["id"]: pl["n"] for pl in plays}
     card = lambda gid: {"id": gid, "n": games.get(gid, {}).get("n") or names.get(gid, ""),
                         "url": f"https://boardgamegeek.com/boardgame/{gid}",
                         "img": games.get(gid, {}).get("img") or old_img.get(gid, "")}
-    this = [pl for pl in plays if pl["d"].startswith(year)]
-    months = [0] * 12
-    for pl in this:
-        months[int(pl["d"][5:7]) - 1] += pl["q"]
-    ranked = sorted(counts.values(), reverse=True)
-    h = max([k for k in range(1, len(ranked) + 1) if ranked[k - 1] >= k] or [0])
     seen, recent = set(), []
     for pl in sorted(plays, key=lambda p: p["d"], reverse=True):
         if pl["id"] not in seen:
@@ -1044,9 +1032,6 @@ def bgg(user, old):
         if len(recent) == 3:
             break
     out["recent"] = recent
-    out["mostPlayed"] = [{**card(gid), "plays": c} for gid, c in sorted(counts.items(), key=lambda kv: (-kv[1], names.get(kv[0], "")))[:10]]
-    out["stats"] = {"plays": sum(counts.values()), "year": year, "playsYear": sum(pl["q"] for pl in this),
-                    "newYear": sum(1 for d in first.values() if d.startswith(year)), "h": h, "months": months}
     return out
 
 

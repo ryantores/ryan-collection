@@ -676,8 +676,6 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="figs" id="gamefigs" style="margin:0 0 32px"></div>
     <div id="bggtopblock"><h3 style="margin:0 0 16px">Top 10 Board Games &ndash; All Time</h3><ol class="top10 small bgames" id="bggtop"></ol></div>
     <div id="bggrecentblock" style="margin-bottom:48px"><h3 style="margin:0 0 16px">Recently Played</h3><ol class="top10 small bgames recentplays" id="bggrecent"></ol></div>
-    <div id="bggplaysblock" style="margin-bottom:48px"><h3 style="margin:0 0 16px">Plays</h3><div class="figs" id="bggplayfigs" style="margin:0 0 24px"></div><div class="vbars" id="bggmonths"></div><p class="small mute" id="bggmonthsnote"></p>
-      <h3 style="margin:32px 0 16px">Most Played</h3><ol class="top10 small bgames" id="bggmost"></ol></div>
     <div id="bggrandblock" style="margin-top:48px"><div class="head" style="margin:0 0 16px;align-items:center"><h3 style="margin:0">Randomize 5 Games I&rsquo;ve Played</h3><button type="button" class="shuffle" id="bggshuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div><ol class="top10 small bgames five" id="bggrandom"></ol></div>
     <div class="games" id="gamebox"></div>
   </div>
@@ -1218,24 +1216,13 @@ function render(M, A) {
       if (top.length) $("bggtop").innerHTML = top.map(tile).join(""); else $("bggtopblock").remove();
       const rec = G.recent || [];
       if (rec.length) $("bggrecent").innerHTML = rec.map(g => tile(g)).join(""); else $("bggrecentblock").remove();
-      const PS = G.stats;
-      if (PS && PS.plays) {
-        $("bggplayfigs").innerHTML = [[PS.plays, "plays logged"], [PS.playsYear, `plays in ${PS.year}`], [PS.newYear, `new to me in ${PS.year}`], [PS.h, "H-index"]]
-          .map(([n, l]) => `<div><span class="big">${fmt(n || 0)}</span><br><span class="small mute">${l}</span></div>`).join("");
-        const MN = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
-        $("bggmonths").innerHTML = vbars((PS.months || []).map((v, i) => [MN[i], v]));
-        $("bggmonthsnote").textContent = `Plays per month in ${PS.year}`;
-        const most = G.mostPlayed || [];
-        if (most.length) $("bggmost").innerHTML = most.map((g, i) => tile({...g, n: g.n}, i).replace("</li>", `<span class="small mute">${fmt(g.plays)} play${g.plays === 1 ? "" : "s"}</span></li>`)).join("");
-        else $("bggmost").previousElementSibling.remove(), $("bggmost").remove();
-      } else $("bggplaysblock").remove();
       if (coll.length) {
         const deal = () => { const a = coll.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
           $("bggrandom").innerHTML = a.slice(0, 5).map(g => tile(g)).join(""); };
         deal(); $("bggshuffle").addEventListener("click", deal);
       } else $("bggrandblock").remove();
     } else {
-      $("gamefigs").remove(); $("bggtopblock").remove(); $("bggrandblock").remove(); $("bggrecentblock").remove(); $("bggplaysblock").remove();
+      $("gamefigs").remove(); $("bggtopblock").remove(); $("bggrandblock").remove(); $("bggrecentblock").remove();
       gamesN = (G.list || []).length;
     $("gamebox").innerHTML = (G.list || []).slice(0, 24).map(g => `<div class="box"><b style="font:700 19px/1.15 Fraunces,Georgia,serif">${esc(g.n)}</b><span class="small mute">${esc(g.y || "")}${g.w ? ` · weight ${esc(g.w)}` : ""}</span>${g.w ? `<div class="w" aria-label="Weight ${esc(g.w)} of 5">${[1,2,3,4,5].map(k => `<i class="${g.w >= k-.5 ? "on" : ""}"></i>`).join("")}</div>` : ""}<span><b>${fmt(g.plays)}</b> plays</span>${safeUrl(g.img) ? `<img class="thumb" src="${safeUrl(g.img)}" alt="" loading="lazy">` : ""}</div>`).join("");
     }
