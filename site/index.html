@@ -44,7 +44,7 @@ img{max-width:100%}
 nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 @media(min-width:900px){
   .travelrow>div{width:100%}
-  .travelrow .tiles,.travelrow .maplegend{max-width:840px;margin-inline:auto}
+  .travelrow .tiles,.travelrow .maplegend{max-width:740px;margin-inline:auto}
   .travelrow .tiles{gap:6px}
   .travelrow .tiles div{font-size:clamp(12px,1.3vw,17px);border-radius:6px}
   #worldlegend,#cbubbles{justify-content:center}
@@ -81,6 +81,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 .nowbox span.ar{color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .subnav{position:sticky;top:var(--navh,44px);z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .subbar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
+@media(max-width:600px){.subbar.four{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;column-gap:32px}.subbar.four button{text-align:center}}
 .subbar button{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);padding:4px 0;border-bottom:2px solid transparent}
 .subbar button:hover,.subbar button:focus-visible{color:var(--ink)}
 .subbar button:focus-visible{outline:2px solid var(--coral);outline-offset:3px}
@@ -102,7 +103,6 @@ footer{margin-top:auto!important}
 #stats .src.app:hover{border-color:var(--coral)}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .pagegrid{display:grid;grid-template-columns:minmax(0,1fr);column-gap:56px;border-bottom:1px solid var(--line)}
-@media(min-width:820px){.pagegrid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .pagegrid a{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:4px 14px;align-items:center;padding:20px 0;border-top:1px solid var(--line);color:inherit;text-decoration:none}
 .pgnum{align-self:center;font:600 14px/1 "Instrument Sans",system-ui,sans-serif;color:var(--mute);font-variant-numeric:tabular-nums}
 .pgname{font:800 clamp(26px,2.6vw,32px)/1.1 Fraunces,Georgia,serif;transition:color .15s}
@@ -161,6 +161,7 @@ section.alt{background:var(--soft)}
 .randride b{display:block;font:800 24px/1.2 Fraunces,Georgia,serif}
 .randride span{font-size:15px}
 .stamp.upcoming{border-style:dashed}
+.stamp.upcoming>div{border:none}
 .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
 @media(max-width:600px){.socials,.socials.balanced{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));justify-content:stretch}.socials .src.app{min-width:0;overflow:hidden;text-overflow:ellipsis}}
 .socials.balanced{display:grid;grid-template-columns:repeat(var(--cols),max-content);justify-content:start}
@@ -173,6 +174,7 @@ section.alt{background:var(--soft)}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
 .big{font:800 clamp(44px,6vw,64px)/1 Fraunces,Georgia,serif;color:var(--coral)}
 .figs{display:flex;flex-wrap:wrap;gap:16px 32px;margin-top:20px}
+@media(max-width:600px){#bookfigs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}}
 .figs b{display:block;font:800 32px/1 Fraunces,Georgia,serif;color:var(--coral)}
 
 .bars{display:grid;gap:10px}
@@ -415,6 +417,8 @@ a.team:hover{border-color:var(--coral)}
 .parkring .d{font-size:12px;fill:var(--mute)}
 .parks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
 .park{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.park.fav{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 12%,transparent);box-shadow:0 0 0 1px var(--coral),0 6px 22px -8px var(--coral);position:relative}
+.park.fav .favtag{position:absolute;top:-9px;right:10px;background:var(--coral);color:#22142e;font-size:10px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:99px}
 .park img{width:42px;height:42px;object-fit:contain;flex:none;background:#fff;border-radius:50%;padding:6px}
 .concerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:22px 10px}
 .concert{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;color:inherit;text-decoration:none;border-radius:16px;padding:12px 6px}
@@ -569,7 +573,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div id="filmtopblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Top 10 Movies</h3><ol class="top10 filmtop" id="filmtop"></ol></div>
     <div id="randfilmblock" hidden><h3 style="margin:44px 0 14px">Random Movie I’ve Seen</h3>
       <div class="randfilm"><a id="rfposter" class="rfposter"></a><div class="rfbody"><b id="rftitle"></b><span id="rfyear" class="mute"></span>
-        <div class="rfscores"><div><small>Letterboxd average</small><span id="rfavg"></span></div><div><small>Ryan’s rating</small><span id="rfmine"></span></div></div>
+        <div class="rfscores"><div><small>Letterboxd average</small><span id="rfavg"></span></div><div><small>My rating</small><span id="rfmine"></span></div></div>
         <button type="button" class="more" id="rfshuffle">Shuffle</button></div></div></div>
     <h3 style="margin:44px 0 14px">Famous Lists</h3>
     <div class="lists" id="listrings"></div>
@@ -1246,7 +1250,7 @@ function render(M, A) {
             const ls = [...g.lists].sort(g.order === "chron" && how === "default" ? () => 0 : sorters[how] || sorters.default);
             const done = ls.filter(l => l.completed).length, lk = safeUrl(links[g.name]);
             return `<details class="rgrp"><summary><b>${esc(g.name)}</b><span class="mute">${ls.length} list${ls.length === 1 ? "" : "s"}${done ? ` · ${done} completed` : ""}</span></summary>
-              <div class="rlists">${ls.map(l => card(l, g)).join("")}</div>${lk ? `<p class="small" style="margin:-10px 0 20px"><a href="${lk}">All ${esc(g.name.toLowerCase())} on Letterboxd ↗</a></p>` : ""}</details>`; }).join("");
+              <div class="rlists">${ls.map(l => card(l, g)).join("")}</div>${lk ? `<p class="small" style="margin:-10px 0 20px"><a href="${lk}">View on Letterboxd ↗</a></p>` : ""}</details>`; }).join("");
         };
         const openNow = () => [...document.querySelectorAll("#rankgroups .rgrp")].map(d => d.open);
         $("ranksort").addEventListener("change", () => { const o = openNow(); draw(); document.querySelectorAll("#rankgroups .rgrp").forEach((d, i) => d.open = o[i]); });
@@ -1272,7 +1276,7 @@ function render(M, A) {
           return `<${tag} class="team"><img src="img/teams/${esc(t.logo)}.png" alt="" width="56" height="56"><div><b>${esc(t.name)}</b><span class="small mute">${esc(t.league)}</span></div><div class="rec"><strong>${esc(r.record || "–")}</strong><span class="small mute">${esc(r.note || (r.record ? "this season" : ""))}</span></div></${tag.split(" ")[0]}>`; }).join("");
         const pct = parks.length / total, R = 34, L = 2 * Math.PI * R;
         $("parkring").innerHTML = `<svg viewBox="0 0 80 80" role="img" aria-label="${parks.length} of ${total} ballparks"><circle cx="40" cy="40" r="${R}" class="trk"/><circle cx="40" cy="40" r="${R}" class="fill" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="42" text-anchor="middle" class="n">${parks.length}</text><text x="40" y="57" text-anchor="middle" class="d">of ${total}</text></svg>`;
-        $("mlbparks").innerHTML = parks.map(([team, park, abbr]) => `<div class="park"><img src="img/teams/mlb-${esc(abbr)}.png" alt="" width="40" height="40" loading="lazy"><div><b>${esc(park)}</b><span class="small mute">${esc(team)}</span></div></div>`).join("");
+        $("mlbparks").innerHTML = parks.map(([team, park, abbr]) => `<div class="park${/fenway/i.test(park) ? " fav" : ""}">${/fenway/i.test(park) ? `<span class="favtag">♥ Favorite</span>` : ""}<img src="img/teams/mlb-${esc(abbr)}.png" alt="" width="40" height="40" loading="lazy"><div><b>${esc(park)}</b><span class="small mute">${esc(team)}</span></div></div>`).join("");
       }
     }
     // film list progress
@@ -1431,6 +1435,7 @@ function showPage() {
   const items = (SUB[page] || []).filter(([id]) => document.getElementById(id));
   const sn = $("subnav");
   sn.hidden = items.length < 2;
+  sn.firstElementChild.classList.toggle("four", items.length === 4);
   sn.firstElementChild.innerHTML = items.map(([id, label]) => `<button type="button" data-go="${id}">${label}</button>`).join("");
   scrollTo({top: 0, behavior: "instant"});
   markSub();
