@@ -520,14 +520,16 @@ a.nowbook:hover{transform:translateY(-3px)}
 .bgames .boxart{display:block;aspect-ratio:1;background:var(--soft);border-radius:8px;overflow:hidden;margin-bottom:8px;transition:transform .2s;box-shadow:0 4px 12px rgba(0,0,0,.25)}
 .bgames .boxart img{display:block;width:100%;height:100%;object-fit:cover}
 .bgames .boxart:has(b){display:grid;place-items:center;padding:8px}
-@media(min-width:960px){.top10.small.bgames.five{grid-template-columns:repeat(10,minmax(0,1fr))}}
 .bgames > li > a > b,.bgames > li > b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
 .top10.small.bgames li b{overflow-wrap:normal;word-break:normal;hyphens:manual}
 @media (max-width:599px){.top10.small.bgames{gap:18px 8px}.top10.small.bgames li b{font-size:10.5px;line-height:1.25;letter-spacing:-.01em}}
 .bgames .boxart b{font:800 14px/1.2 Fraunces,Georgia,serif;text-align:center}
 .bgames a:hover .boxart{transform:translateY(-4px)}
-#bggrandom li{display:flex;flex-direction:column}.bgames .gscores{display:flex!important;flex-direction:column;gap:4px;margin-top:auto;padding-top:6px}.bgames .gscore{display:flex!important;flex-direction:column;align-items:flex-start;gap:2px;width:100%;min-width:0;font:800 16px/1.1 Fraunces,Georgia,serif;color:var(--ink)}.bgames .gscore.me{color:var(--butter)}.bgames .gscore small{display:inline!important;font-size:10.5px;font-weight:600;line-height:1.2;font-family:system-ui,sans-serif;color:var(--mute);white-space:nowrap}.bgames .gscore > span{white-space:nowrap}.bgames .gscore i{font:600 11px/1 system-ui,sans-serif;font-style:normal;color:var(--mute);margin-left:1px}
-@media(max-width:599px){.bgames .gscore{font-size:14px}.bgames .gscore small{font-size:9px;letter-spacing:0;text-transform:none}.bgames .gscore i{font-size:9.5px}.bgames .gscores{gap:5px}}
+.randgame{max-width:600px}.randgame .rfposter{width:150px;aspect-ratio:1;background:var(--line)}
+.randgame .rgname{text-decoration:none;color:inherit}.randgame #rgname{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.3em}
+.randgame .rfbody{align-self:center}.randgame .rfscores{margin-top:14px}.randgame .rfscores i{font:600 13px/1 "Instrument Sans",system-ui,sans-serif;font-style:normal;color:var(--mute);margin-left:2px}
+#rgmine:not(.none){color:var(--butter)}
+@media(max-width:500px){.randgame .rfposter{width:104px}.randgame .rfscores i{font-size:11px}}
 
 .shuffle{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;transition:border-color .15s}
 .shuffle:hover{border-color:var(--coral)}
@@ -679,7 +681,8 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="figs" id="gamefigs" style="margin:0 0 32px"></div>
     <div id="bggtopblock"><h3 style="margin:0 0 16px">Top 10 Board Games &ndash; All Time</h3><ol class="top10 small bgames" id="bggtop"></ol></div>
     <div id="bggrecentblock" style="margin-bottom:48px"><h3 style="margin:0 0 16px">Recently Played</h3><ol class="top10 small bgames recentplays" id="bggrecent"></ol></div>
-    <div id="bggrandblock" style="margin-top:48px"><div class="head" style="margin:0 0 16px;align-items:center"><h3 style="margin:0">Randomize 5 Games I&rsquo;ve Played</h3><button type="button" class="shuffle" id="bggshuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div><ol class="top10 small bgames five" id="bggrandom"></ol></div>
+    <div id="bggrandblock" style="margin-top:48px"><div class="head" style="margin:0 0 16px;align-items:center"><h3 style="margin:0">Randomize a Game I&rsquo;ve Played</h3><button type="button" class="shuffle" id="bggshuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div><div class="randfilm randgame"><a id="rgart" class="rfposter"></a><div class="rfbody"><a id="rglink" class="rgname"><b id="rgname"></b></a>
+      <div class="rfscores"><div><small>Avg. Rating</small><span id="rgavg"></span></div><div><small>My Rating</small><span id="rgmine"></span></div></div></div></div></div>
     <div class="games" id="gamebox"></div>
   </div>
 </section>
@@ -1220,8 +1223,15 @@ function render(M, A) {
       const rec = G.recent || [];
       if (rec.length) $("bggrecent").innerHTML = rec.map(g => tile(g)).join(""); else $("bggrecentblock").remove();
       if (coll.length) {
-        const deal = () => { const a = coll.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
-          $("bggrandom").innerHTML = a.slice(0, 5).map(g => tile(g).replace("</li>", `<span class="gscores">${[["Avg. Rating", g.avg, ""], ["My Rating", g.rating, " me"]].map(([l, v, c]) => `<span class="gscore${c}" aria-label="${l} ${v ? +(+v).toFixed(1) + " out of 10" : "none"}"><small>${l}</small><span>${v ? `${(+v).toFixed(1)}<i>/10</i>` : "–"}</span></span>`).join("")}</span></li>`)).join(""); };
+        let last = -1;
+        const score = v => v ? `${(+v).toFixed(1)}<i>/10</i>` : "–";
+        const deal = () => { let k; do { k = Math.floor(Math.random() * coll.length); } while (coll.length > 1 && k === last); last = k;
+          const g = coll[k], u = safeUrl(g.url), img = safeUrl(g.img);
+          $("rgart").innerHTML = img ? `<img src="${img}" alt="${esc(g.n)} box art">` : "";
+          $("rgname").textContent = g.n; $("rgname").title = g.n;
+          for (const el of [$("rgart"), $("rglink")]) { if (u) el.href = u; else el.removeAttribute("href"); }
+          $("rgavg").innerHTML = score(g.avg); $("rgavg").className = g.avg ? "" : "none";
+          $("rgmine").innerHTML = score(g.rating); $("rgmine").className = g.rating ? "" : "none"; };
         deal(); $("bggshuffle").addEventListener("click", deal);
       } else $("bggrandblock").remove();
     } else {
