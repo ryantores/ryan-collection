@@ -202,8 +202,33 @@
     }
   ],
   "records": {
-    "hideFolders": [
-      "Mia"
+    "Climbing": [
+      [
+        "Top Rope",
+        "5.11b"
+      ],
+      [
+        "Bouldering",
+        "V5"
+      ]
+    ],
+    "Lifting": [
+      [
+        "Bench Press",
+        "180 lbs"
+      ],
+      [
+        "Pull-Up",
+        "8 reps"
+      ],
+      [
+        "Lat Pulldown",
+        "285 lbs"
+      ],
+      [
+        "Leg Press Machine",
+        "450 lbs"
+      ]
     ]
   },
   "tv": {
@@ -2392,6 +2417,23 @@
       "",
       "Colorado",
       "2027-12"
+    ]
+  ],
+  "podcasts": [
+    [
+      "Unspooled",
+      "https://open.spotify.com/show/3bDde7PbruHlPvyppS0EpC",
+      "img/podcasts/unspooled.jpg"
+    ],
+    [
+      "Rob Has a Podcast",
+      "https://open.spotify.com/show/6mLmgIW9lBPM8bN7Qgv4yg",
+      "img/podcasts/rhap.jpg"
+    ],
+    [
+      "Flick City",
+      "https://open.spotify.com/show/3kq2yJaqTYmT8paBtCqLkb",
+      "img/podcasts/flickcity.jpg"
     ]
   ]
 }

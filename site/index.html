@@ -341,6 +341,19 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .top10 .poster{margin-bottom:8px;transition:transform .2s}
 .top10 a:hover .poster{transform:translateY(-4px)}
 .top10 b{font:700 15px/1.2 "Instrument Sans",system-ui,sans-serif}
+.prgroups{display:grid;gap:36px}
+.prgroup h3{margin:0 0 14px}
+.prtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.prtile{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.prval{font:800 34px/1 Fraunces,Georgia,serif;color:var(--butter)}
+.prval small{font-size:14px;font-weight:600;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--mute);margin-left:5px}
+.prname{font-size:14px;font-weight:600}
+@media(max-width:599px){.prtiles{grid-template-columns:repeat(2,minmax(0,1fr))}.prval{font-size:28px}}
+.pods{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,200px));gap:20px 16px}
+.pods a{position:relative;display:flex;flex-direction:column;gap:6px;color:inherit;text-decoration:none}
+.pods a>img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;display:block;margin-bottom:4px}
+.pods b{font-size:15px;line-height:1.25}
+@media(max-width:599px){.pods{grid-template-columns:repeat(3,minmax(0,1fr));gap:16px 10px}.pods b{font-size:12.5px}.pods .rankbadge{width:24px;height:24px;font-size:12px;top:-7px;left:-7px}}
 .rankbadge{position:absolute;z-index:2;top:-10px;left:-10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--butter);color:var(--plum);font:800 16px/1 Fraunces,Georgia,serif;box-shadow:0 3px 8px rgba(0,0,0,.3)}
 .ico{flex:none;display:grid;place-items:center;border-radius:12px;background:var(--c);color:#fff}
 .ico svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -451,7 +464,7 @@ a.team:hover{border-color:var(--coral)}
 .trip .body b{font-size:15px;margin-top:8px;line-height:1.25}
 .trip .body span{font-size:13px;color:var(--mute)}
 .trip.now .cal{background:var(--butter)}
-.patches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;justify-items:center;max-width:780px}
+.patches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;justify-items:center;max-width:780px;margin-inline:auto}
 @media(min-width:640px){.patches{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .patch{width:100%;max-width:170px;text-align:center}
 .patch svg{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
@@ -467,7 +480,9 @@ a.concert:hover,a.concert:focus-visible{background:var(--soft);outline:none}
 .concert b{font-size:16px}
 .splay{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mute);margin-top:4px}
 .splay img{width:16px;height:16px;border-radius:4px}
-.concertitem{display:flex;flex-direction:column;align-items:center;min-width:0}
+.concertitem{display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:2px;justify-items:center;align-content:start;min-width:0}
+.concertitem .concert{justify-content:flex-start}
+.cvenue{align-self:start}
 .concertitem .concert{width:100%;box-sizing:border-box}
 .cvenue{width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;text-align:center;margin-top:2px;padding:0 4px;box-sizing:border-box}
 .cvenue b{font-size:13.5px;line-height:1.25;font-weight:600}
@@ -665,11 +680,18 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   </div>
 </section>
 
+<section id="prs" class="band" data-page="activity">
+  <div class="wrap">
+    <div class="head"><div><h2>Records</h2></div></div>
+    <div class="prgroups" id="prgroups"></div>
+  </div>
+</section>
+
 <section id="restaurants" class="band" data-page="recreation">
   <div class="wrap">
     <div id="frequentblock">
       <div class="head"><div><h2>Restaurants</h2></div><a class="src app" id="beli-link" href="#"><img src="img/apps/beli.png" alt="" width="22" height="22">Beli<span class="ext" aria-hidden="true">↗</span></a></div>
-      <h3 style="margin:0 0 16px">Go-To Restaurants</h3>
+      <h3 style="margin:0 0 16px">Go-Tos</h3>
       <div class="spots" id="spots"></div>
     </div>
     <div id="recommendblock" class="recbox">
@@ -776,7 +798,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 </section>
 <section id="teamsports" class="band" data-page="games">
   <div class="wrap">
-    <div class="head"><div><h2>Sports</h2></div></div>
+    <div class="head"><div><h2>Sports Teams</h2></div></div>
     <h3 style="margin:0 0 16px">Teams I Follow</h3>
     <div class="teams" id="teams"></div>
   </div>
@@ -814,6 +836,14 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="head"><div><h2>TV</h2></div></div>
     <div id="tvscriptedblock"><h3 style="margin:0 0 16px">Scripted: Top 10</h3><ol class="top10 small" id="tvscripted"></ol></div>
     <div id="tvunscriptedblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Unscripted: Top 5</h3><ol class="top10 small" id="tvunscripted"></ol></div>
+  </div>
+</section>
+
+<section id="podcasts" class="band" data-page="media">
+  <div class="wrap">
+    <div class="head"><div><h2>Podcasts</h2></div></div>
+    <h3 style="margin:0 0 16px">Top 3</h3>
+    <ol class="pods" id="podlist"></ol>
   </div>
 </section>
 
@@ -1025,6 +1055,13 @@ function render(M, A) {
     else $("filmtopblock").remove();
     // TV: names and order from manual.json; posters, years and links from the sync (TVmaze).
     const TV = M.tv || {}, tvInfo = Object.fromEntries(["scripted", "unscripted"].flatMap(g => ((A.tv || {})[g] || []).map(e => [e.n, e])));
+    const PRS = M.records || {};
+    if (!Object.keys(PRS).length) $("prs").remove();
+    else $("prgroups").innerHTML = Object.entries(PRS).map(([g, rows]) => `<div class="prgroup"><h3>${esc(g)}</h3><div class="prtiles">${rows.map(([what, val]) => { const m = String(val).match(/^([\d.,]+)\s+(\S.*)$/);
+        return `<div class="prtile"><span class="prval">${m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(val)}</span><span class="prname">${esc(what)}</span></div>`; }).join("")}</div></div>`).join("");
+    const PODS = M.podcasts || [];
+    if (!PODS.length) $("podcasts").remove();
+    else $("podlist").innerHTML = PODS.map(([n, url, img], i) => `<li><a href="${safeUrl(url)}"><span class="rankbadge">${i+1}</span><img src="${esc(img)}" alt="" loading="lazy"><b>${esc(n)}</b><span class="splay"><img src="img/apps/spotify.png" alt="">Spotify</span></a></li>`).join("");
     for (const g of ["scripted", "unscripted"]) {
       const names = TV[g] || [];
       if (!names.length) { $(`tv${g}block`).remove(); continue; }
@@ -1618,19 +1655,20 @@ function showPage() {
     activity: "Workouts, heart rate and calories from Strava (synced from Garmin).",
     travel: "Places from the Been app, flags from flagcdn.com, world map from Natural Earth.",
     music: "Record sleeves from Discogs; listening, playlists and artist photos from Spotify.",
-    media: "Movies and posters from Letterboxd, TV posters from TVmaze.",
+    media: "Movies and posters from Letterboxd, TV posters from TVmaze, podcast covers from Spotify.",
     recreation: "Restaurants from Beli; credits, rides and park stamps from LoopLog; ride logos from Coasterpedia and Wikipedia.",
     books: "Books, covers and ratings from Goodreads.",
     games: "Board games from BoardGameGeek, player stats from Supercell via RoyaleAPI, team logos and records from ESPN, game icons from the App Store and Steam."};
   if ($("credits")) $("credits").textContent = CREDITS[page] || CREDITS.home;
   document.title = page === "home" ? "Ryan’s Collection" : `${document.querySelector(`#navlinks a[href="#${page}"]`)?.textContent || ""} · Ryan’s Collection`;
   const SUB = {
+    activity: [["running", "Workouts"], ["prs", "Records"]],
     travel: [["been", "States"], ["beencountries", "Countries"], ["trips", "Upcoming Trips"], ["lived", "Lived"]],
     music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
-    media: [["films", "Movies"], ["rankings", "Personal Lists"], ["tv", "TV"]],
+    media: [["films", "Movies"], ["rankings", "Personal Lists"], ["tv", "TV"], ["podcasts", "Podcasts"]],
     recreation: [["restaurants", "Restaurants"], ["coasters", "Theme Parks"], ["natparks", "National Parks"], ["stadiums", "Stadiums"]],
     books: [["books", "Books"], ["plays", "Plays"]],
-    games: [["games", "Board Games"], ["reality", "Reality Games"], ["videogames", "Video Games"], ["teamsports", "Sports"]],
+    games: [["games", "Board Games"], ["reality", "Reality Games"], ["videogames", "Video Games"], ["teamsports", "Sports Teams"]],
   };
   const items = (SUB[page] || []).filter(([id]) => document.getElementById(id));
   const sn = $("subnav");
