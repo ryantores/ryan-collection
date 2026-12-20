@@ -14,34 +14,6 @@
   },
   "films": {
     "favourites": [],
-    "directors": [
-      "Robert Altman",
-      "Joel & Ethan Coen",
-      "David Lynch",
-      "Stanley Kubrick"
-    ],
-    "wikipedia": {
-      "Joel & Ethan Coen": "Coen brothers"
-    },
-    "photos": {
-      "Joel & Ethan Coen": {
-        "img": "https://upload.wikimedia.org/wikipedia/commons/b/be/COEN_Brothers_%28cannesPH%29.jpg",
-        "fit": "contain",
-        "zoom": 1.2,
-        "focus": "45% 18%",
-        "bg": "#dfe8ef"
-      },
-      "David Lynch": {
-        "focus": "50% 30%"
-      },
-      "Stanley Kubrick": {
-        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Stanley_Kubrick_in_Dr._Strangelove_Trailer_%284%29.jpg/500px-Stanley_Kubrick_in_Dr._Strangelove_Trailer_%284%29.jpg",
-        "focus": "54% 40%"
-      },
-      "Robert Altman": {
-        "focus": "50% 0%"
-      }
-    },
     "top10": [
       "Nashville",
       "A Serious Man",

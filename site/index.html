@@ -259,15 +259,6 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .top10 a:hover .poster{transform:translateY(-4px)}
 .top10 b{font:700 15px/1.2 "Instrument Sans",system-ui,sans-serif}
 .rankbadge{position:absolute;z-index:2;top:-10px;left:-10px;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--butter);color:var(--plum);font:800 16px/1 Fraunces,Georgia,serif;box-shadow:0 3px 8px rgba(0,0,0,.3)}
-.directors{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
-@media(min-width:700px){.directors{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.directors b{text-wrap:balance}
-.directors>*{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;color:inherit;text-decoration:none}
-.directors .face{width:100%;max-width:170px;aspect-ratio:1;border-radius:50%;overflow:hidden;background:var(--c);display:grid;place-items:center;transition:transform .2s}
-.directors a:hover .face{transform:scale(1.04)}
-.directors img{width:100%;height:100%;object-fit:cover;object-position:50% 25%}
-.directors span{color:#fff;font:800 40px/1 Fraunces,Georgia,serif}
-.directors b{font:800 21px/1.15 Fraunces,Georgia,serif}
 .ico{flex:none;display:grid;place-items:center;border-radius:12px;background:var(--c);color:#fff}
 .ico svg{width:58%;height:58%;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .sports{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
@@ -507,7 +498,6 @@ body.freak h1,body.freak h2{text-shadow:0 0 18px rgba(160,195,255,.25)}
     <h3 id="favhead" style="margin-top:36px">Four Favorites</h3>
     <div class="posters" id="fav4" style="margin:14px 0 0"></div>
     <div id="filmtopblock" style="margin-top:40px"><h3 style="margin:0 0 16px">Top 10 Movies</h3><ol class="top10 filmtop" id="filmtop"></ol></div>
-    <div id="dirblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Favorite Directors</h3><div class="directors" id="directors"></div></div>
     <h3 style="margin:44px 0 14px">Recently Watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(var(--dn,8),minmax(0,1fr))"></div>
   </div>
 </section>
@@ -870,16 +860,6 @@ function render(M, A) {
       }).join("");
     }
     if (!(TV.scripted || []).length && !(TV.unscripted || []).length) $("tv").remove();
-    // Names come from manual.json; photos and links from the sync (Wikipedia), when it has them.
-    const dirInfo = Object.fromEntries((F.directors || []).map(d => [d.n, d]));
-    const dirs = M.films?.directors || [];
-    if (dirs.length) $("directors").innerHTML = dirs.map(d => {
-      const info = {...(dirInfo[d] || {}), ...(M.films?.photos?.[d] || {})}, initials = d.split(" ").filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join("").slice(0, 3);
-      const face = safeUrl(info.img) ? `<img src="${safeUrl(info.img)}" alt="" style="${info.focus ? `object-position:${esc(info.focus)};transform-origin:${esc(info.focus)};` : ""}${info.zoom ? `transform:scale(${+info.zoom || 1});` : ""}${info.fit === "contain" ? "object-fit:contain;" : ""}">` : `<span aria-hidden="true">${esc(initials)}</span>`;
-      const body = `<div class="face" style="--c:${/^#[0-9a-f]{3,8}$/i.test(info.bg || "") ? info.bg : col(d)}">${face}</div><b>${esc(d)}</b>`;
-      return safeUrl(info.url) ? `<a href="${safeUrl(info.url)}">${body}</a>` : `<div>${body}</div>`;
-    }).join("");
-    else $("dirblock").remove();
     $("diary").innerHTML = recent.map(e => `<div>${poster(e.t, e.y, e.poster)}<div class="cap"><span class="stars">${stars(e.r)}</span><br><span class="mute">${day(e.d)}</span></div></div>`).join("");
   } catch (e) { console.error("films section:", e); }
 
@@ -1266,7 +1246,7 @@ function showPage() {
     activity: "Workouts, heart rate and calories from Strava (synced from Garmin).",
     travel: "Places from the Been app, restaurants from Beli, flags from flagcdn.com, world map from Natural Earth.",
     music: "Record sleeves from Discogs; listening, playlists and artist photos from Spotify.",
-    media: "Movies and posters from Letterboxd, TV posters from TVmaze, director photos from Wikipedia and Wikimedia Commons.",
+    media: "Movies and posters from Letterboxd, TV posters from TVmaze.",
     coasters: "Credits, rides and park stamps from LoopLog; ride logos from Coasterpedia and Wikipedia.",
     books: "Books, covers and ratings from Goodreads.",
     games: "Board games from BoardGameGeek, player stats from Supercell via RoyaleAPI, team logos and records from ESPN, game icons from the App Store and Steam."};
