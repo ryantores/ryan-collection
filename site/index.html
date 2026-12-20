@@ -79,6 +79,9 @@ nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 .recfoot button{font:600 15px/1 "Instrument Sans",system-ui,sans-serif;color:#22142e;background:var(--coral);border:0;border-radius:6px;padding:12px 18px;cursor:pointer}
 .recfoot button:disabled{opacity:.6;cursor:default}
 #recstatus.good{color:#3fae6a}#recstatus.bad{color:var(--coral)}
+.recthanks{display:flex;flex-direction:column;align-items:flex-start;gap:8px;margin-top:18px}
+.recthanks[hidden]{display:none}
+.recthanks b{font:800 22px/1.2 Fraunces,Georgia,serif;color:#3fae6a}
 @media(max-width:600px){#recform{grid-template-columns:1fr}}
 .nowbox{display:flex;align-items:center;gap:16px;max-width:520px;margin:0 0 40px;padding:14px;border:1px solid var(--line);border-radius:10px;background:var(--soft);color:inherit;text-decoration:none;transition:border-color .2s}
 .nowbox:hover{border-color:var(--coral)}
@@ -651,6 +654,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <div class="recfoot"><button type="submit">Send Recommendation</button><span id="recstatus" class="small" role="status"></span></div>
       </form>
+      <div id="recthanks" class="recthanks" hidden role="status"><b>Thanks! Got it.</b><span class="small mute" id="recthanksline"></span><button type="button" class="more" id="recagain">Send another</button></div>
     </div>
   </div>
 </section>
@@ -1396,13 +1400,20 @@ function render(M, A) {
         const d = Object.fromEntries(new FormData(f)); if (d._honey) return;
         if (!d.restaurant.trim() || !d.city.trim()) { st.textContent = "Please fill in the restaurant and city."; st.className = "small bad"; return; }
         if (!/^[A-Za-z0-9]{8,}$/.test(ep)) { st.textContent = "The suggestion box isn’t open yet. Check back soon."; st.className = "small bad"; return; }
-        const btn = f.querySelector("button"); btn.disabled = true; st.textContent = "Sending…"; st.className = "small";
-        try { const r = await fetch(`https://formsubmit.co/ajax/${ep}`, {method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+        // FormSubmit can take several seconds to answer, so confirm right away and finish sending in the background.
+        // If it fails, the form comes back with what they typed and a note to try again.
+        const saved = {...d};
+        f.hidden = true; st.textContent = ""; $("recthanksline").textContent = `${d.restaurant.trim()} in ${d.city.trim()} is on its way to me.`; $("recthanks").hidden = false;
+        const ctl = new AbortController(), timer = setTimeout(() => ctl.abort(), 30000);
+        try { const r = await fetch(`https://formsubmit.co/ajax/${ep}`, {method: "POST", keepalive: true, signal: ctl.signal, headers: {"Content-Type": "application/json", Accept: "application/json"},
             body: JSON.stringify({_subject: `Restaurant rec: ${d.restaurant} (${d.city})`, _template: "table", _captcha: "false", Restaurant: d.restaurant, Dish: d.dish || "—", City: d.city, From: d.name || "Anonymous"})});
           const j = await r.json().catch(() => ({})); if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
-          f.reset(); st.textContent = "Thanks! It’s on its way to me."; st.className = "small good";
-        } catch (e) { st.textContent = "That didn’t send. Please try again in a bit."; st.className = "small bad"; }
-        btn.disabled = false; }); }
+          f.reset();
+        } catch (e) {
+          for (const [k, v] of Object.entries(saved)) if (f.elements[k]) f.elements[k].value = v;
+          $("recthanks").hidden = true; f.hidden = false; st.textContent = "That didn’t send. Please try again in a bit."; st.className = "small bad";
+        } finally { clearTimeout(timer); } });
+      $("recagain").onclick = () => { $("recthanks").hidden = true; f.hidden = false; st.textContent = ""; f.elements.restaurant.focus(); }; }
   } catch (e) { console.error("recommend form:", e); }
 
   try {
