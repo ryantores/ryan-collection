@@ -200,15 +200,15 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .stampgroup h4{display:flex;align-items:center;gap:10px;margin:0 0 12px;font:700 15px/1.2 "Instrument Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--c)}
 .stampgroup h4::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--c)}
 .stampgroup h4 span{color:var(--mute);font-weight:500;letter-spacing:0}
-.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,215px),1fr));gap:16px}
+.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
 .stamp{--r:0deg;color:var(--c);border:2.5px solid currentColor;border-radius:14px;padding:5px;transform:rotate(var(--r));transition:transform .2s}
 .stamp:hover{transform:rotate(0) scale(1.04)}
 .stamp{height:100%;box-sizing:border-box}
-.stamp>div{border:1.5px dashed currentColor;border-radius:inherit;min-height:78px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 12px;text-align:center}
-.stamp small{font:700 9.5px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
-.stamp b{font:800 15px/1.2 Fraunces,Georgia,serif;color:var(--ink);overflow-wrap:normal;hyphens:none}
-.stamp.long b{font-size:14px}
-@media(max-width:600px){.stamps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stamp b,.stamp.long b{font-size:13px}.stamp>div{padding:10px 8px}}
+.stamp>div{border:1.5px dashed currentColor;border-radius:inherit;min-height:100px;height:100%;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:10px 12px;text-align:center}
+.stamp small{font:700 10.5px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.16em;text-transform:uppercase;opacity:.8}
+.stamp b{font:800 17px/1.2 Fraunces,Georgia,serif;color:var(--ink);overflow-wrap:normal;hyphens:none}
+.stamp.long b{font-size:16px}
+@media(max-width:600px){.stamps{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.stamp b,.stamp.long b{font-size:14px}.stamp>div{padding:12px 8px;min-height:88px}}
 .stamp.round>div{padding-inline:18px}
 .travelh{font-size:28px;margin:0 0 18px;display:flex;align-items:baseline;gap:12px}
 .travelh .big{font-size:48px}
@@ -273,7 +273,9 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 #recentruns li{grid-template-columns:40px minmax(0,1fr) auto}
 #recentruns .ico{width:40px;height:40px;border-radius:50%}
 @media(min-width:760px){.rank.twocol{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(5,auto);grid-auto-flow:column;column-gap:48px}}
-.crates{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:22px 16px;margin-top:22px}
+.crates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px;margin-top:22px}
+@media(min-width:600px){.crates{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:1000px){.crates{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .crates a{text-decoration:none;color:inherit;display:block}
 .crates .sleeve{position:relative;aspect-ratio:1;margin-right:14px}
 .crates .sleeve::before{content:"";position:absolute;inset:4%;left:auto;width:92%;right:-14px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,rgba(255,255,255,.07) 3px 4px),radial-gradient(circle,var(--coral) 0 15%,#0d0d0d 16% 18%,#222 19% 100%);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.4);transition:right .25s}
@@ -612,7 +614,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="head"><div><h2>Record Collection</h2><p class="mute" id="recdesc">These are the newest records in my collection.</p></div><a class="src app" id="discogs-link" href="#"><img src="img/apps/discogs.png" alt="" width="22" height="22">Discogs<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="recfigs"></div>
     <div class="crates" id="crates"></div>
-    <button type="button" class="more" id="recmore" hidden>Show all records</button>
+    <button type="button" class="more" id="recmore" hidden>Show All Records</button>
     <div class="cols" id="recstats" style="margin-top:40px">
       <div><h3 style="margin:0 0 12px">Most Collected Artists</h3><div class="bars" id="recartists"></div></div>
       <div><h3 style="margin:0 0 12px">By Decade</h3><div class="bars" id="recdecades"></div></div>
@@ -622,7 +624,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 
 <section id="playlists" class="band" data-page="music">
   <div class="wrap">
-    <div class="head"><div><h2 id="pltitle">Monthly Playlists</h2></div></div>
+    <div class="head"><div><h2 id="pltitle">Monthly Playlists</h2><p class="mute" style="max-width:640px">Every month since 2020, I’ve made a playlist that captures specific memories of that time. These can be songs I discovered that month or songs that have a new memory of the specific month.</p></div></div>
     <div class="plgrid" id="plgrid"></div>
   </div>
 </section>
@@ -1107,11 +1109,11 @@ function render(M, A) {
     const REC = (A.records && A.records.records) ? A.records : null;
     if (!REC) { $("records").remove(); }
     else {
-      const recs = REC.records, shown = 12;
+      const recs = REC.records, shown = 8;
       const sleeve = r => `<a href="${safeUrl(r.url) || "#"}"><div class="sleeve">${safeUrl(r.img) ? `<img src="${safeUrl(r.img)}" alt="" loading="lazy">` : `<span class="nosleeve">${esc(r.t)}</span>`}</div><b>${esc(r.t)}</b><span class="small mute">${esc(r.a)}${r.y ? ` · ${r.y}` : ""}</span></a>`;
       const draw = all => $("crates").innerHTML = (all ? recs : recs.slice(0, shown)).map(sleeve).join("");
       draw(false);
-      if (recs.length > shown) { $("recmore").hidden = false; $("recmore").textContent = `Show all ${fmt(recs.length)} records`; $("recmore").onclick = () => { draw(true); $("recmore").hidden = true; }; }
+      if (recs.length > shown) { $("recmore").hidden = false; $("recmore").textContent = `Show All ${fmt(recs.length)} Records`; $("recmore").onclick = () => { draw(true); $("recmore").hidden = true; }; }
       const vinyl = (REC.formats || []).find(([f]) => /vinyl/i.test(f));
       $("recfigs").innerHTML = [[REC.count, "records"], [new Set(recs.flatMap(r => r.a.split(", "))).size, "artists"], ...(vinyl && vinyl[1] !== REC.count ? [[vinyl[1], "on vinyl"]] : [])]
         .map(([n, l]) => `<div><b>${fmt(n)}</b><span class="mute">${l}</span></div>`).join("");
