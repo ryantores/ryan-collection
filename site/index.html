@@ -165,9 +165,12 @@ section.alt{background:var(--soft)}
 .diarylink{display:block;color:inherit;text-decoration:none;transition:transform .15s}
 .diarylink:hover{transform:translateY(-3px)}
 .diarylink:hover .poster{outline:2px solid var(--coral);outline-offset:2px}
-.randride{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px 22px;max-width:620px}
-.randride b{display:block;font:800 24px/1.2 Fraunces,Georgia,serif}
-.randride span{font-size:15px}
+.randride{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:18px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px 22px;max-width:620px}
+.randride>div{min-width:0}
+.randride b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.4em;font:800 24px/1.2 Fraunces,Georgia,serif}
+.randride span{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:2px}
+.randride button{margin:0}
+@media(max-width:500px){.randride{padding:16px;gap:12px}.randride b{font-size:20px}}
 .stamp.upcoming{border-style:dashed}
 .stamp.upcoming>div{border:none}
 .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
@@ -366,18 +369,20 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .crates .nosleeve{padding:10px}
 .crates b{display:block;font-size:14px;line-height:1.25;margin-top:10px}
 .crates span.small{display:block}
-.randfilm{display:flex;gap:22px;align-items:center;max-width:560px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.randfilm{display:flex;gap:22px;align-items:flex-start;max-width:560px;padding:18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
 .rfposter{flex:none;width:110px;aspect-ratio:2/3;border-radius:6px;overflow:hidden;background:var(--line);display:block}
 .rfposter img{width:100%;height:100%;object-fit:cover;display:block}
-.rfbody{display:flex;flex-direction:column;gap:4px;min-width:0}
+.rfbody{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1}
+#rftitle{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;height:2.3em}
+#rfyear{white-space:nowrap}
 .rfbody b{font:800 24px/1.15 Fraunces,Georgia,serif;color:var(--ink);text-decoration:none}
 .rfbody a b:hover{color:var(--coral)}
 .rfscores{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:12px}
 .rfscores small{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);margin-bottom:4px}
-.rfscores span{font:800 22px/1 Fraunces,Georgia,serif;color:var(--coral);white-space:nowrap}
-.rfscores span.none{font:600 15px/1.4 "Instrument Sans",system-ui,sans-serif;color:var(--mute)}
+.rfscores span{display:block;height:22px;font:800 22px/1 Fraunces,Georgia,serif;color:var(--coral);white-space:nowrap}
+.rfscores span.none{font:600 15px/22px "Instrument Sans",system-ui,sans-serif;color:var(--mute)}
 .randfilm .more{margin-top:14px;align-self:flex-start}
-@media(max-width:500px){.randfilm{gap:16px;padding:14px}.rfposter{width:88px}.rfbody b{font-size:20px}.rfscores{column-gap:14px}.rfscores small{font-size:10.5px;letter-spacing:.05em}.rfscores span{font-size:18px}}
+@media(max-width:500px){.randfilm{gap:16px;padding:14px}.rfposter{width:88px}.rfbody b{font-size:20px}.rfscores{column-gap:14px;flex-wrap:nowrap}.rfscores>div{flex:1 1 0;min-width:0}.rfscores small{font-size:10.5px;letter-spacing:.05em}.rfscores span{font-size:18px;height:18px}.rfscores span.none{font-size:14px;line-height:18px}}
 .more{margin-top:24px;background:none;border:2px solid var(--line);color:inherit;border-radius:999px;padding:10px 20px;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;min-height:44px}
 .more:hover{border-color:var(--coral)}
 .vgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;align-items:start}
@@ -953,7 +958,7 @@ function render(M, A) {
           const [t, y, mine, avg, img, url] = pool[i], u = safeUrl(url);
           $("rfposter").innerHTML = safeUrl(img) ? `<img src="${safeUrl(img)}" alt="${esc(t)} poster">` : "";
           if (u) $("rfposter").href = u; else $("rfposter").removeAttribute("href");
-          $("rftitle").innerHTML = u ? `<a href="${u}" style="color:inherit;text-decoration:none">${esc(t)}</a>` : esc(t);
+          $("rftitle").title = t; $("rftitle").innerHTML = u ? `<a href="${u}" style="color:inherit;text-decoration:none">${esc(t)}</a>` : esc(t);
           $("rfyear").textContent = y || "";
           $("rfavg").className = avg ? "" : "none"; $("rfavg").textContent = avg ? `${Number(avg).toFixed(2)} / 5` : "No average yet";
           $("rfmine").className = mine ? "" : "none"; $("rfmine").textContent = mine ? `${Number(mine).toFixed(1)} / 5` : "Not rated"; };
@@ -1074,7 +1079,7 @@ function render(M, A) {
     if (RIDDEN.length) {
       let last = -1;
       const deal = () => { let k; do k = Math.floor(Math.random() * RIDDEN.length); while (RIDDEN.length > 1 && k === last); last = k;
-        const [nm, park] = RIDDEN[k]; $("rrname").textContent = nm; $("rrwhere").textContent = [park, whereIs(park)].filter(Boolean).join(" · "); };
+        const [nm, park] = RIDDEN[k]; $("rrname").textContent = nm; $("rrname").title = nm; $("rrwhere").textContent = [park, whereIs(park)].filter(Boolean).join(" · "); $("rrwhere").title = $("rrwhere").textContent; };
       $("rrshuffle").onclick = deal; deal(); $("randride").hidden = false;
     }
     // parks coming up soon (manual.json coasters.upcoming: [park, place])
