@@ -125,15 +125,22 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .tiles div.home{background:var(--plum);color:var(--butter)}
 @media(prefers-color-scheme:dark){.tiles div.home{background:var(--butter);color:var(--plum)}}
 .spots{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
-.spot{background:var(--soft);border-radius:14px;padding:20px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 14px;align-items:start;align-content:start}
-.spot svg{grid-row:1/span 2;width:34px;height:42px}
-.spot b{font:800 24px/1.1 Fraunces,Georgia,serif;color:var(--coral)}
+.spot{background:var(--soft);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px}
+.spot svg{grid-row:1;width:30px;height:38px;align-self:center}
+.spot b{font:800 22px/1.15 Fraunces,Georgia,serif;color:var(--coral);min-height:2.3em;display:flex;align-items:center}
 .spot b a{color:inherit;text-decoration:none}.spot b a:hover{text-decoration:underline}
-.spot .st{font-size:14px;color:var(--mute)}
+.spot .st{grid-column:1/-1;align-self:end;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .spot .eat{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
 .spot .eat strong{display:block;font:700 19px/1.2 Fraunces,Georgia,serif;color:var(--coral)}
 .spot .eat a{color:inherit;text-decoration:none}.spot .eat a:hover{text-decoration:underline}
 .tiles div{position:relative}
+.maplegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);max-width:620px}
+.maplegend span{display:inline-flex;align-items:center;gap:7px}
+.maplegend i{width:14px;height:14px;border-radius:3px;display:inline-block;position:relative;flex:none}
+.maplegend .lg-on{background:var(--coral)}.maplegend .lg-off{background:var(--line)}
+.maplegend .lg-home{background:var(--plum)}
+@media(prefers-color-scheme:dark){.maplegend .lg-home{background:var(--butter)}}
+.maplegend .lg-dot{background:var(--line)}.maplegend .lg-dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 1.5px var(--plum)}
 .tiles div.spot-dot::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 1.5px var(--plum)}
 .tiles div.home.spot-dot::after{background:var(--coral);box-shadow:none}
 .stampgroup{margin-top:22px}
@@ -453,9 +460,9 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="been" class="band" data-page="travel">
   <div class="wrap">
-    <div class="head"><div><h2>Places I’ve Been</h2><p class="mute" id="beendesc">From the Been app.</p></div><a class="src app" href="files/CompareStats.been" download="CompareStats.been" title="Download my Been stats to compare in the Been app"><img src="img/apps/been.png" alt="" width="22" height="22">Compare on Been<span class="ext" aria-hidden="true">↓</span></a></div>
+    <div class="head"><div><h2>Places I’ve Been</h2></div><a class="src app" href="files/CompareStats.been" download="CompareStats.been" title="Download my Been stats to compare in the Been app"><img src="img/apps/been.png" alt="" width="22" height="22">Compare on Been<span class="ext" aria-hidden="true">↓</span></a></div>
     <div class="travelrow">
-      <div><h3 class="travelh">US States</h3><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><p class="small mute" id="statecount"></p></div>
+      <div><h3 class="travelh">US States</h3><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><div class="maplegend" id="maplegend"></div></div>
     </div>
     <h3 class="travelh" id="countries" style="margin-top:56px"><span class="big" id="countrycount"></span> Countries</h3>
     <div id="continents"></div>
@@ -577,7 +584,7 @@ footer{background:var(--coral);color:#22142e}
 <footer class="band">
   <div class="wrap">
     <p style="margin:0" id="updated"></p>
-    <p class="small" style="margin:8px 0 0;opacity:.7">Posters from Letterboxd and TVmaze, record sleeves from Discogs, team logos and records from ESPN; director, ride and flag pictures from Wikipedia, Wikimedia Commons and flagcdn.com.</p>
+    <p class="small" style="margin:8px 0 0;opacity:.7" id="credits"></p>
   </div>
 </footer>
 
@@ -840,8 +847,8 @@ function render(M, A) {
     const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
     states = [...been].filter(s => !(s in extraNames)).length;
     const extras = Object.keys(extraNames).filter(k => been.has(k)).map(k => extraNames[k]);
-    $("statecount").textContent = `${states} of 50 states`;
-    $("beendesc").textContent = `From the Been app: places I’ve been in coral${V.home ? ", home state highlighted" : ""}${freq.length ? ", dots on my frequent spots" : ""}.`;
+    $("maplegend").innerHTML = [["on", `Visited · ${states} of 50`], V.home ? ["home", "Home state"] : null, freq.length ? ["dot", "Frequent city"] : null, ["off", "Not yet"]]
+      .filter(Boolean).map(([k, l]) => `<span><i class="lg-${k}" aria-hidden="true"></i>${l}</span>`).join("");
     countries = Object.values(V.countries || {}).flat().length;
     $("countrycount").textContent = countries;
     const flag = c => { const code = FLAG_CODES[String(c).toLowerCase()]; return code ? `<img src="https://flagcdn.com/w160/${code}.png" alt="" loading="lazy">` : `<span class="noflag">🌍</span>`; };
@@ -1036,8 +1043,7 @@ function render(M, A) {
       ["books", "Books", '<path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/>', [`${n(booksRead)} books read`]],
       ["games", "Games", '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>', [gamesN ? `${n(gamesN)} board games` : "", (M.sports?.ballparks || []).length ? `${(M.sports.ballparks).length}/${M.sports.ballparksTotal || 30} ballparks` : ""]],
     ];
-    const SUBS = {activity: "Workouts & Rock Climbing", travel: "States, Countries, Go-To Restaurants, & Places Lived", music: "Record Collection, Monthly Playlists, Recent Listening, & Concerts",
-      media: "Movies & TV", coasters: "Five Favorite Coasters & Park Stamps", books: "Currently Reading, Recently Read, Favorites, & Plays", games: "Board Games, Video Games, & Sports"};
+    const SUBS = {activity: "Strava", travel: "Been &amp; Beli", music: "Discogs &amp; Spotify", media: "Letterboxd", coasters: "LoopLog", books: "Goodreads", games: "BGG &amp; Supercell"};
     $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines], i) => `<a href="#${id}"><span class="pgnum" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="pgname">${name}</span><span class="pgsub">${SUBS[id] || ""}</span><span class="pgstat">${lines.filter(Boolean).join(" · ")}</span></a>`).join("");
   } catch (e) { console.error("headline section:", e); }
 
@@ -1062,9 +1068,19 @@ function showPage() {
   if (page !== "home" && shown.length) shown[shown.length - 1].classList.add("lastsec");
   document.querySelectorAll("#navlinks a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + page));
   document.querySelector("#navlinks a[aria-current]")?.scrollIntoView({block: "nearest", inline: "nearest"});
+  const CREDITS = {
+    home: "Data from Strava, Been, Beli, Discogs, Spotify, Letterboxd, TVmaze, LoopLog, Goodreads, BoardGameGeek, Supercell and ESPN.",
+    activity: "Workouts, heart rate and calories from Strava (synced from Garmin).",
+    travel: "Places from the Been app, restaurants from Beli, flags from flagcdn.com.",
+    music: "Record sleeves from Discogs; listening, playlists and artist photos from Spotify.",
+    media: "Movies and posters from Letterboxd, TV posters from TVmaze, director photos from Wikipedia and Wikimedia Commons.",
+    coasters: "Credits, rides and park stamps from LoopLog; ride logos from Coasterpedia and Wikipedia.",
+    books: "Books, covers and ratings from Goodreads.",
+    games: "Board games from BoardGameGeek, player stats from Supercell via RoyaleAPI, team logos and records from ESPN, game icons from the App Store and Steam."};
+  if ($("credits")) $("credits").textContent = CREDITS[page] || CREDITS.home;
   document.title = page === "home" ? "My logbook" : `${document.querySelector(`#navlinks a[href="#${page}"]`)?.textContent || ""} · My logbook`;
   const SUB = {
-    travel: [["been", "US States"], ["countries", "Countries"], ["frequentblock", "Go-To Restaurants"], ["lived", "Lived"]],
+    travel: [["been", "US States"], ["countries", "Countries"], ["frequentblock", "Restaurants"], ["lived", "Lived"]],
     music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
     media: [["films", "Movies"], ["tv", "TV"]],
     books: [["books", "Reading"], ["favbooks", "Favorites"], ["plays", "Plays"]],
