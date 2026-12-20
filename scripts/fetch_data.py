@@ -591,11 +591,30 @@ def spotify(old, playlist_cfg=None):
     for a in artists:
         for g in a.get("genres", []):
             genres[g] = genres.get(g, 0) + 1
+    # What I'm playing (needs user-read-currently-playing) or, failing that, the last thing I played.
+    track_out = lambda t: {"n": t["name"], "a": ", ".join(x["name"] for x in t.get("artists", [])),
+                           "img": pic(t.get("album", {}).get("images", [])), "url": t.get("external_urls", {}).get("spotify", "")}
+    now = None
+    try:
+        cur = get("me/player/currently-playing")
+        if cur and cur.get("is_playing") and (cur.get("item") or {}).get("type") == "track":
+            now = {**track_out(cur["item"]), "playing": True,
+                   "at": dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")}
+    except Exception:
+        pass
+    if not now:
+        try:
+            items = get("me/player/recently-played?limit=1").get("items", [])
+            if items:
+                now = {**track_out(items[0]["track"]), "playing": False, "at": items[0].get("played_at", "")}
+        except Exception:
+            now = old.get("now")
     playlists = old.get("playlists", [])
     if playlist_cfg:
         playlists = monthly_playlists(get, playlist_cfg.get("baseYear", 2020), playlists)
     return {
         "playlists": playlists,
+        "now": now,
         "artists": [{"n": a["name"], "img": pic(a.get("images", [])), "url": a.get("external_urls", {}).get("spotify", "")}
                     for a in artists[:14]],
         "genres": sorted(genres.items(), key=lambda kv: -kv[1])[:6],
