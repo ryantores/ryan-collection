@@ -13,6 +13,7 @@
 --soft:light-dark(#fff0e8,#261734);--line:light-dark(#efdcd2,#3a2748);
 --coral:#ff6b4a;--plum:#2a1838;--butter:#ffd23f}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 html{scroll-behavior:smooth;scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
@@ -36,6 +37,38 @@ img{max-width:100%}
 @media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#hero .note{margin-bottom:8px}}
 
 nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
+.freaktoggle{flex:none;display:inline-flex;align-items:center;gap:7px;background:none;border:0;color:#fff;opacity:.75;cursor:pointer;font:600 12px/1 "Instrument Sans",system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:6px 0}
+.freaktoggle:hover{opacity:1}
+.freaktoggle .knob{position:relative;width:28px;height:16px;border-radius:999px;background:rgba(255,255,255,.25);transition:background .2s}
+.freaktoggle .knob::after{content:"";position:absolute;top:2px;left:2px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .2s}
+.freaktoggle[aria-pressed="true"] .knob{background:var(--coral)}
+.freaktoggle[aria-pressed="true"] .knob::after{transform:translateX(12px)}
+@media(max-width:759px){.freaktoggle .lbl{display:none}}
+.recbox{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);max-width:760px}
+.recbox h3{font-size:24px;margin:0 0 4px}
+#recform{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:18px}
+#recform label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
+#recform label.wide{grid-column:1/-1}
+#recform input,#recform textarea{font:inherit;font-size:15px;font-weight:400;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:10px 12px;resize:vertical}
+#recform input:focus,#recform textarea:focus{outline:none;border-color:var(--coral)}
+#recform .hp{position:absolute;left:-9999px;width:1px;height:1px;opacity:0}
+.recfoot{grid-column:1/-1;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.recfoot button{font:600 15px/1 "Instrument Sans",system-ui,sans-serif;color:#22142e;background:var(--coral);border:0;border-radius:6px;padding:12px 18px;cursor:pointer}
+.recfoot button:disabled{opacity:.6;cursor:default}
+#recstatus.good{color:#3fae6a}#recstatus.bad{color:var(--coral)}
+@media(max-width:600px){#recform{grid-template-columns:1fr}}
+.quiz{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:22px 0 18px;margin-bottom:44px;max-width:760px}
+.quiz .q{font:600 22px/1.3 Fraunces,Georgia,serif;margin:0 0 16px}
+.quiz .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.quiz .opts button{font:600 16px/1.2 "Instrument Sans",system-ui,sans-serif;text-align:left;color:var(--ink);background:transparent;border:1px solid var(--line);border-radius:6px;padding:13px 14px;cursor:pointer}
+.quiz .opts button:hover:not(:disabled){border-color:var(--ink)}
+.quiz .opts button:disabled{cursor:default;opacity:.45}
+.quiz .opts button.is-top{opacity:1;border-color:#3fae6a;box-shadow:inset 3px 0 0 #3fae6a}
+.quiz .opts button.is-wrong{opacity:1;border-color:var(--coral);text-decoration:line-through;text-decoration-thickness:1px}
+.quiz .qres{margin:14px 0 0;font-weight:600;min-height:1.5em}
+.quiz .qres.right{color:#3fae6a}.quiz .qres.wrong{color:var(--coral)}
+.quiz .qskip{margin-top:6px;background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+@media(max-width:500px){.quiz .opts{grid-template-columns:1fr}}
 .subnav{position:sticky;top:var(--navh,44px);z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .subbar{display:flex;flex-wrap:wrap;gap:4px 22px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
 .subbar button{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);padding:4px 0;border-bottom:2px solid transparent}
@@ -412,18 +445,61 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,16px) 26px;color:va
 #credits{margin:6px 0 0;max-width:760px;opacity:.8}
 #credits:empty{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#train{display:none}}
+
+/* ---------- FREAK MODE ---------- */
+body.freak{--bg:#f4ff3a;--ink:#0a0a0a;--mute:#222;--soft:#fff;--line:#0a0a0a;--coral:#ff1fbf;--plum:#0026ff;--butter:#00ff85;
+  background:#f4ff3a repeating-linear-gradient(45deg,transparent 0 22px,rgba(255,0,170,.09) 22px 44px);color:#0a0a0a;
+  font-family:"Times New Roman",Times,serif;cursor:crosshair}
+body.freak h1,body.freak h2{font-family:Impact,"Arial Black","Helvetica Neue",sans-serif;font-weight:900;text-transform:uppercase;letter-spacing:-.02em;
+  color:#ff1fbf;-webkit-text-stroke:2px #0a0a0a;text-shadow:5px 5px 0 #0026ff,10px 10px 0 #0a0a0a;transform:rotate(-2deg);display:inline-block}
+body.freak h3{font-family:"Courier New",Courier,monospace;font-weight:700;text-transform:uppercase;background:#0a0a0a;color:#00ff85;display:inline-block;padding:2px 8px;transform:rotate(1deg)}
+body.freak h4{font-family:"Comic Sans MS","Comic Sans","Chalkboard SE",cursive}
+body.freak a{color:#0026ff}
+body.freak a:hover{background:#0a0a0a;color:#f4ff3a}
+body.freak nav{background:#ff1fbf;border-bottom:4px solid #0a0a0a}
+body.freak nav a{font-family:"Courier New",monospace;font-weight:700;color:#0a0a0a;text-transform:uppercase}
+body.freak nav a[aria-current]{background:#0a0a0a;color:#f4ff3a}
+body.freak .freaktoggle{color:#0a0a0a;opacity:1}
+body.freak .subnav{background:#00ff85;border-bottom:3px dashed #0a0a0a}
+body.freak .subnav a{font-family:"Comic Sans MS","Chalkboard SE",cursive;color:#0a0a0a}
+body.freak .band:nth-of-type(even){background:#fff}
+body.freak .band:nth-of-type(3n){background:#00ff85}
+body.freak #hero{background:#0026ff}
+body.freak #hero h1{color:#f4ff3a}
+body.freak #hero svg{filter:hue-rotate(160deg) saturate(2.4) contrast(1.3);transform:rotate(3deg);border:6px double #0a0a0a}
+body.freak .big,body.freak strong{font-family:Impact,"Arial Black",sans-serif;color:#0026ff}
+body.freak img{filter:contrast(1.25) saturate(1.6)}
+body.freak .box,body.freak .sport,body.freak .team,body.freak .park,body.freak .listcard,body.freak .stamp,body.freak .spot,body.freak .rgame,body.freak .pagegrid>*,body.freak .vgame,body.freak .cbubble{
+  border:3px solid #0a0a0a!important;border-radius:0!important;background:#fff!important;box-shadow:6px 6px 0 #0a0a0a!important}
+body.freak .sport:nth-child(odd),body.freak .team:nth-child(odd),body.freak .park:nth-child(3n),body.freak .stamp:nth-child(odd),body.freak .pagegrid>*:nth-child(odd){transform:rotate(-1.5deg)}
+body.freak .sport:nth-child(even),body.freak .team:nth-child(even),body.freak .park:nth-child(3n+1),body.freak .stamp:nth-child(even),body.freak .pagegrid>*:nth-child(even){transform:rotate(1.2deg)}
+body.freak .poster,body.freak .boxart,body.freak .pic{border-radius:0!important;outline:3px solid #0a0a0a;box-shadow:5px 5px 0 #ff1fbf}
+body.freak .top10 li:nth-child(odd){transform:rotate(-3deg)}body.freak .top10 li:nth-child(even){transform:rotate(2deg) translateY(6px)}
+body.freak .rankbadge{background:#ff1fbf!important;color:#fff!important;border-radius:0!important;font-family:Impact,sans-serif}
+body.freak .src.app{border:2px solid #0a0a0a;border-radius:0;background:#f4ff3a;font-family:"Courier New",monospace}
+body.freak button:not(.freaktoggle){font-family:"Comic Sans MS","Chalkboard SE",cursive!important;border:3px solid #0a0a0a!important;border-radius:0!important;background:#ff1fbf!important;color:#fff!important;box-shadow:4px 4px 0 #0a0a0a}
+body.freak input,body.freak textarea{border:3px inset #888!important;border-radius:0!important;background:#fff!important;font-family:"Courier New",monospace!important}
+body.freak footer{background:#0a0a0a;color:#00ff85;font-family:"Courier New",monospace}
+body.freak footer .foot-mark{color:#ff1fbf;font-family:Impact,sans-serif;font-size:22px}
+@media(prefers-reduced-motion:no-preference){
+  body.freak h2{animation:freakwobble 3s ease-in-out infinite alternate}
+  body.freak .rankbadge{animation:freakspin 6s linear infinite}
+}
+@keyframes freakwobble{from{transform:rotate(-2deg)}to{transform:rotate(1.5deg) skewX(-4deg)}}
+@keyframes freakspin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
+<script>try{if(localStorage.getItem("freak")==="1")document.body.classList.add("freak")}catch(e){}</script>
 
-<nav aria-label="Sections"><div class="navbar"><div class="scroll" id="navlinks"></div></div></nav>
+<nav aria-label="Sections"><div class="navbar"><div class="scroll" id="navlinks"></div><button type="button" class="freaktoggle" id="freaktoggle" aria-pressed="false" title="Freak mode"><span class="knob" aria-hidden="true"></span><span class="lbl">Freak</span></button></div></nav>
 <div class="subnav" id="subnav" hidden><div class="subbar" role="navigation" aria-label="On this page"></div></div>
 <header id="hero" class="band" data-page="home">
   <div class="wrap">
     <div>
       <h1>Everything I Track, Collect, and Enjoy</h1>
     </div>
-    <svg viewBox="0 0 640 420" role="img" aria-label="Illustration of a rollercoaster loop over hills at sunset">
+    <svg viewBox="0 0 640 420" role="img" aria-label="Illustration of hills and a town at sunset">
       <defs>
         <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff8a5c"/><stop offset="1" stop-color="#ffd23f"/></linearGradient>
         <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5a2d5f"/><stop offset="1" stop-color="#2a1838"/></linearGradient>
@@ -437,21 +513,7 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,16px) 26px;color:va
         <path d="M128 306 V236 L146 220 L164 236 V306Z"/><rect x="560" y="226" width="22" height="80"/><rect x="586" y="246" width="34" height="60"/>
       </g>
       <path d="M0 330 Q160 270 320 320 T640 300 V420 H0Z" fill="#a0436a"/>
-      <g stroke="#2a1838" stroke-width="4">
-        <line x1="210" y1="200" x2="210" y2="350"/><line x1="290" y1="270" x2="290" y2="350"/>
-        <line x1="420" y1="230" x2="420" y2="350"/><line x1="500" y1="160" x2="500" y2="350"/>
-        <line x1="130" y1="140" x2="130" y2="350"/><line x1="560" y1="250" x2="560" y2="350"/>
-      </g>
-      <path id="track" d="M20 300 C70 300 90 110 130 110 C175 110 180 230 240 250 C300 270 330 260 360 230 C400 180 430 120 380 110 C330 100 330 190 380 210 C440 235 470 140 500 130 C540 120 560 250 640 260" fill="none" stroke="#2a1838" stroke-width="9" stroke-linecap="round"/>
-      <path d="M20 300 C70 300 90 110 130 110 C175 110 180 230 240 250 C300 270 330 260 360 230 C400 180 430 120 380 110 C330 100 330 190 380 210 C440 235 470 140 500 130 C540 120 560 250 640 260" fill="none" stroke="#ffd23f" stroke-width="2" stroke-dasharray="2 10"/>
-      <g id="train">
-        <rect x="-26" y="-14" width="22" height="14" rx="4" fill="#ff6b4a" stroke="#2a1838" stroke-width="3"/>
-        <rect x="0" y="-14" width="22" height="14" rx="4" fill="#ff6b4a" stroke="#2a1838" stroke-width="3"/>
-        <animateMotion dur="9s" repeatCount="indefinite" rotate="auto"><mpath href="#track"/></animateMotion>
-      </g>
       <path d="M0 370 Q200 330 400 365 T640 350 V420 H0Z" fill="url(#hill)"/>
-      <path d="M560 352 v-46" stroke="#2a1838" stroke-width="3"/><path d="M561 306 l28 9 -28 9Z" fill="#ffd23f"/>
-      <text x="572" y="300" font-family="Instrument Sans, sans-serif" font-size="13" font-weight="700" fill="#2a1838" text-anchor="middle">next stop</text>
     </svg>
   </div>
 </header>
@@ -506,6 +568,18 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,16px) 26px;color:va
     <div id="frequentblock">
       <div class="head" style="margin:48px 0 20px;align-items:center"><h3 style="margin:0;font-size:28px">Go-To Restaurants at Frequent Cities</h3><a class="src app" id="beli-link" href="#"><img src="img/apps/beli.png" alt="" width="22" height="22">Beli<span class="ext" aria-hidden="true">↗</span></a></div>
       <div class="spots" id="spots"></div>
+    </div>
+    <div id="recommendblock" class="recbox">
+      <h3>Recommend a Restaurant</h3>
+      <p class="mute small">Know a place I should try? Send it my way.</p>
+      <form id="recform" novalidate>
+        <label><span>Restaurant</span><input name="restaurant" required maxlength="120" autocomplete="off"></label>
+        <label><span>City</span><input name="city" required maxlength="80" autocomplete="off"></label>
+        <label class="wide"><span>Why I should go</span><textarea name="recommendation" required maxlength="1200" rows="3"></textarea></label>
+        <label><span>Your name</span><input name="name" maxlength="80" autocomplete="name"></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <div class="recfoot"><button type="submit">Send recommendation</button><span id="recstatus" class="small" role="status"></span></div>
+      </form>
     </div>
   </div>
 </section>
@@ -613,6 +687,12 @@ footer{border-top:1px solid var(--line);padding:22px max(5vw,16px) 26px;color:va
   <div class="wrap">
     <div class="head"><div><h2>Recent Listening</h2></div><a class="src app" id="sp-link" href="#"><img src="img/apps/spotify.png" alt="" width="22" height="22">Spotify<span class="ext" aria-hidden="true">↗</span></a></div>
     <h3 style="margin:0 0 18px">Top Artists Right Now</h3>
+    <div class="quiz" id="artistquiz" hidden>
+      <p class="q">Before you look: who has been my most-played artist over the last six months?</p>
+      <div class="opts" id="quizopts"></div>
+      <p class="qres" id="quizres" role="status"></p>
+      <button type="button" class="qskip" id="quizskip">Skip and show the list</button>
+    </div>
     <div class="artists" id="artists" style="margin-bottom:44px"></div>
     <h3 style="margin-bottom:10px">Top Songs Right Now</h3>
     <ol class="rank twocol" id="tracks"></ol>
@@ -642,6 +722,10 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const safeUrl = u => /^https:\/\//.test(u || "") ? esc(u) : "";
 const fmt = n => Number(n || 0).toLocaleString("en-US");
+// freak mode toggle
+{ const t = $("freaktoggle"), set = on => { document.body.classList.toggle("freak", on); t.setAttribute("aria-pressed", on); try { localStorage.setItem("freak", on ? "1" : "0"); } catch (e) {} };
+  t.setAttribute("aria-pressed", document.body.classList.contains("freak"));
+  t.addEventListener("click", () => set(!document.body.classList.contains("freak"))); }
 const stars = r => r ? "★".repeat(Math.floor(r)) + (r % 1 ? "½" : "") : "";
 const PAL = ["#c2563f","#3d7ea6","#c9577a","#3c5a3a","#b3762b","#6a3d6a","#2b6d8f","#5a4a3a"];
 const col = s => PAL[[...String(s)].reduce((a,c) => a + c.charCodeAt(0), 0) % PAL.length];
@@ -1113,11 +1197,43 @@ function render(M, A) {
     // music
     const P = pick("spotify", "music");
     $("artists").innerHTML = (P.artists || []).slice(0, 14).map((a,i) => { const pic = safeUrl(a.img) ? `<img class="pic" src="${safeUrl(a.img)}" alt="" loading="lazy">` : `<span class="pic">${i+1}</span>`; return safeUrl(a.url) ? `<a href="${safeUrl(a.url)}">${pic}${esc(a.n)}</a>` : `<div>${pic}${esc(a.n)}</div>`; }).join("");
+    { const arts = (P.artists || []).filter(a => a && a.n), Q = $("artistquiz");
+      let done = false; try { done = sessionStorage.getItem("artistquiz") === "1"; } catch (e) {}
+      if (arts.length >= 4 && !done) {
+        const top = arts[0], pool = arts.slice(1, 9).sort(() => Math.random() - .5).slice(0, 3);
+        const opts = [top, ...pool].sort(() => Math.random() - .5);
+        $("artists").hidden = true; Q.hidden = false;
+        $("quizopts").innerHTML = opts.map(a => `<button type="button" data-n="${esc(a.n)}">${esc(a.n)}</button>`).join("");
+        const reveal = () => { $("artists").hidden = false; $("quizskip").remove(); try { sessionStorage.setItem("artistquiz", "1"); } catch (e) {} };
+        $("quizopts").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || Q.classList.contains("answered")) return;
+          Q.classList.add("answered"); const right = b.dataset.n === top.n;
+          $("quizopts").querySelectorAll("button").forEach(x => { x.disabled = true; if (x.dataset.n === top.n) x.classList.add("is-top"); else if (x === b) x.classList.add("is-wrong"); });
+          $("quizres").innerHTML = right ? `Correct. It&rsquo;s ${esc(top.n)}.` : `Not quite. It&rsquo;s ${esc(top.n)}.`;
+          $("quizres").className = "qres " + (right ? "right" : "wrong"); reveal(); });
+        $("quizskip").addEventListener("click", () => { Q.hidden = true; reveal(); });
+      }
+    }
     $("tracks").innerHTML = (P.tracks || []).map((t,i) => `<li><span class="n">${i+1}</span><span><b>${esc(t.n)}</b><br><span class="small mute">${esc(t.a)}</span></span>${safeUrl(t.img) ? `<img class="thumb" src="${safeUrl(t.img)}" alt="" loading="lazy">` : "<span></span>"}</li>`).join("");
     if ((P.genres || []).length) $("genres").innerHTML = bars(P.genres); else $("genreblock").remove();
     if (M.spotify?.minutes) { $("minutes").textContent = fmt(M.spotify.minutes); $("minuteslabel").textContent = `minutes listened${M.spotify.minutesNote ? `, ${M.spotify.minutesNote}` : ""}`; }
     else $("minutesline").remove();
   } catch (e) { console.error("music section:", e); }
+
+  try {
+    // restaurant recommendations (sent through FormSubmit to my inbox)
+    { const f = $("recform"), st = $("recstatus"), ep = ((M.recommend || {}).endpoint || "").trim();
+      f.addEventListener("submit", async ev => { ev.preventDefault();
+        const d = Object.fromEntries(new FormData(f)); if (d._honey) return;
+        if (!d.restaurant.trim() || !d.city.trim() || !d.recommendation.trim()) { st.textContent = "Please fill in the restaurant, city and why."; st.className = "small bad"; return; }
+        if (!/^[A-Za-z0-9]{8,}$/.test(ep)) { st.textContent = "The suggestion box isn’t open yet. Check back soon."; st.className = "small bad"; return; }
+        const btn = f.querySelector("button"); btn.disabled = true; st.textContent = "Sending…"; st.className = "small";
+        try { const r = await fetch(`https://formsubmit.co/ajax/${ep}`, {method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
+            body: JSON.stringify({_subject: `Restaurant rec: ${d.restaurant} (${d.city})`, _template: "table", _captcha: "false", Restaurant: d.restaurant, City: d.city, Recommendation: d.recommendation, From: d.name || "Anonymous"})});
+          const j = await r.json().catch(() => ({})); if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
+          f.reset(); st.textContent = "Thanks! It’s on its way to me."; st.className = "small good";
+        } catch (e) { st.textContent = "That didn’t send. Please try again in a bit."; st.className = "small bad"; }
+        btn.disabled = false; }); }
+  } catch (e) { console.error("recommend form:", e); }
 
   try {
     // headline numbers

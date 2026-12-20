@@ -1098,5 +1098,8 @@
   "boardgames": {
     "played": 71,
     "owned": 19
+  },
+  "recommend": {
+    "endpoint": ""
   }
 }
