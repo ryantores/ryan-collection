@@ -103,7 +103,18 @@
           "Islands beaten",
           ""
         ]
-      ]
+      ],
+      "logo": "poptropica_logo"
+    },
+    {
+      "type": "Computer",
+      "name": "Sporcle",
+      "icon": "sporcle"
+    },
+    {
+      "type": "Computer",
+      "name": "Sploder",
+      "logo": "sploder_logo"
     },
     {
       "type": "Xbox",

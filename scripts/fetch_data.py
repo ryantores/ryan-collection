@@ -378,7 +378,7 @@ def strava(old):
         page += 1
     year = [a for a in acts if a.get("start_date_local", "").startswith(str(YEAR))]
 
-    hours, km, sports = [0.0] * 12, [0.0] * 12, {}
+    hours, km, sports, msports = [0.0] * 12, [0.0] * 12, {}, [{} for _ in range(12)]
     for a in year:
         m = int(a["start_date_local"][5:7]) - 1
         h, d = a.get("moving_time", 0) / 3600, a.get("distance", 0) / 1000
@@ -386,6 +386,8 @@ def strava(old):
         km[m] += d
         s = sports.setdefault(sport_label(a.get("sport_type") or a.get("type") or "Workout"), {"n": 0, "h": 0.0, "km": 0.0})
         s["n"] += 1; s["h"] += h; s["km"] += d
+        lbl = sport_label(a.get("sport_type") or a.get("type") or "Workout")
+        msports[m][lbl] = msports[m].get(lbl, 0) + h
 
     def duration(sec):
         h, m = divmod(round(sec / 60), 60)
@@ -414,6 +416,7 @@ def strava(old):
         "year": YEAR,
         "months": [round(h, 1) for h in hours],
         "monthsKm": [round(k, 1) for k in km],
+        "monthSports": [sorted(([k, round(v, 1)] for k, v in ms.items() if v >= 0.05), key=lambda r: -r[1]) for ms in msports],
         "count": len(year),
         "hours": round(sum(hours)),
         "ytdKm": round(sum(km)),

@@ -1138,13 +1138,13 @@
   "rides": 169,
   "top": [
    [
-    "Fast & Furious: Hollywood Drift",
-    "Universal Studios Hollywood",
+    "Twisted Colossus",
+    "Six Flags Magic Mountain",
     5.0
    ],
    [
-    "Twisted Colossus",
-    "Six Flags Magic Mountain",
+    "Fast & Furious: Hollywood Drift",
+    "Universal Studios Hollywood",
     5.0
    ],
    [
@@ -1153,36 +1153,36 @@
     null
    ],
    [
-    "Guardians of the Galaxy - Mission: Breakout!",
-    "Disney California Adventure",
+    "X2",
+    "Six Flags Magic Mountain",
     null
    ],
    [
-    "X2",
-    "Six Flags Magic Mountain",
+    "Hydra",
+    "Dorney Park",
     null
    ]
   ],
   "pics": {
-   "Fast & Furious: Hollywood Drift": {
-    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Fast_and_Furious_Hollywood_Drift_poster.jpg/330px-Fast_and_Furious_Hollywood_Drift_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "url": "https://en.wikipedia.org/wiki/Fast_%26_Furious%3A_Hollywood_Drift"
-   },
    "Twisted Colossus": {
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/SFMM-_Twisted_Colossus.jpg/330px-SFMM-_Twisted_Colossus.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "url": "https://en.wikipedia.org/wiki/Twisted_Colossus"
+   },
+   "Fast & Furious: Hollywood Drift": {
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/90/Fast_and_Furious_Hollywood_Drift_poster.jpg/330px-Fast_and_Furious_Hollywood_Drift_poster.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/Fast_%26_Furious%3A_Hollywood_Drift"
    },
    "Guardians of the Galaxy: Cosmic Rewind": {
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f6/Guardians_of_the_Galaxy_Cosmic_Rewind-Cast_Preview_%2852030963400%29_%28cropped%29.jpg/330px-Guardians_of_the_Galaxy_Cosmic_Rewind-Cast_Preview_%2852030963400%29_%28cropped%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy%3A_Cosmic_Rewind"
    },
-   "Guardians of the Galaxy - Mission: Breakout!": {
-    "img": "https://thumb.wikimedia.org/wikipedia/en/thumb/1/10/Guardians_of_the_Galaxy_%E2%80%93_Mission_Breakout%21_Logo.jpg/330px-Guardians_of_the_Galaxy_%E2%80%93_Mission_Breakout%21_Logo.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
-    "url": "https://en.wikipedia.org/wiki/Guardians_of_the_Galaxy_%E2%80%93_Mission%3A_Breakout!"
-   },
    "X2": {
     "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/75/X2-firstdrop.jpg/330px-X2-firstdrop.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
     "url": "https://en.wikipedia.org/wiki/X2_(roller_coaster)"
+   },
+   "Hydra": {
+    "img": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/42/Hydra_the_Revenge_%28Dorney_Park_%26_Wildwater_Kingdom%29_02.JPG/330px-Hydra_the_Revenge_%28Dorney_Park_%26_Wildwater_Kingdom%29_02.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
+    "url": "https://en.wikipedia.org/wiki/Hydra_the_Revenge"
    }
   },
   "parks": {
