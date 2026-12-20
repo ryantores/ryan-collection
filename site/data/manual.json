@@ -32,11 +32,14 @@
         "bg": "#dfe8ef"
       },
       "David Lynch": {
-        "focus": "50% 8%"
+        "focus": "50% 30%"
       },
       "Stanley Kubrick": {
         "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Stanley_Kubrick_in_Dr._Strangelove_Trailer_%284%29.jpg/500px-Stanley_Kubrick_in_Dr._Strangelove_Trailer_%284%29.jpg",
         "focus": "54% 40%"
+      },
+      "Robert Altman": {
+        "focus": "50% 0%"
       }
     },
     "top10": [
@@ -120,7 +123,7 @@
     },
     {
       "type": "Xbox",
-      "name": "RollerCoaster Tycoon 3",
+      "name": "RollerCoaster Tycoon",
       "icon": "rct3"
     },
     {
@@ -916,5 +919,148 @@
       ]
     ],
     "routes": []
+  },
+  "reality": {
+    "intro": "Since 2018, I’ve almost always been producing some sort of online or live reality game. Each season of any show lasts a few months and brings a cast from around 20 players to one winner at the end. This is every season I’ve been a producer for.",
+    "seasons": [
+      {
+        "org": "WHS",
+        "show": "Big Brother",
+        "season": "1",
+        "term": "Fall 2018"
+      },
+      {
+        "org": "WHS",
+        "show": "Big Brother",
+        "season": "2",
+        "term": "Spring 2019"
+      },
+      {
+        "org": "WHS",
+        "show": "Survivor",
+        "season": "1",
+        "term": "Summer 2019"
+      },
+      {
+        "org": "WHS",
+        "show": "Big Brother",
+        "season": "3",
+        "term": "Fall 2019"
+      },
+      {
+        "org": "WHS",
+        "show": "Big Brother",
+        "season": "4",
+        "term": "Spring 2020"
+      },
+      {
+        "org": "WHS",
+        "show": "Survivor",
+        "season": "2",
+        "theme": "Game Changers",
+        "term": "Summer 2020"
+      },
+      {
+        "org": "WHS",
+        "show": "Survivor",
+        "season": "3",
+        "term": "Summer 2020"
+      },
+      {
+        "org": "WHS",
+        "show": "Big Brother",
+        "season": "5",
+        "term": "Fall 2020"
+      },
+      {
+        "org": "WHS",
+        "show": "Big Brother",
+        "season": "6",
+        "theme": "All Stars",
+        "term": "Winter 2021"
+      },
+      {
+        "org": "WHS",
+        "show": "Amazing Race",
+        "term": "Summer 2021"
+      },
+      {
+        "org": "Syrvivor Syracuse",
+        "show": "Survivor",
+        "season": "7",
+        "theme": "Fresh vs. The Rest",
+        "term": "Spring 2022"
+      },
+      {
+        "org": "Syrvivor Syracuse",
+        "show": "Survivor",
+        "season": "8",
+        "theme": "Nowhere to Hide",
+        "term": "Fall 2022"
+      },
+      {
+        "org": "Syrvivor Syracuse",
+        "show": "Survivor",
+        "season": "9",
+        "theme": "Blood vs. Water",
+        "term": "Spring 2023"
+      },
+      {
+        "org": "Syrvivor Syracuse",
+        "show": "Survivor",
+        "season": "10",
+        "theme": "Bright vs. Bold vs. Bubbly",
+        "term": "Fall 2023"
+      },
+      {
+        "org": "Syrvivor Syracuse",
+        "show": "Survivor",
+        "season": "11",
+        "theme": "Redemption Island",
+        "term": "Spring 2024"
+      },
+      {
+        "org": "Syrvivor Syracuse",
+        "show": "Survivor",
+        "season": "12",
+        "theme": "All Stars",
+        "term": "Fall 2024"
+      },
+      {
+        "org": "Syrvivor Syracuse",
+        "show": "Survivor",
+        "season": "13",
+        "theme": "Do or Die",
+        "term": "Spring 2025"
+      },
+      {
+        "org": "BLP",
+        "show": "Survivor",
+        "season": "1",
+        "term": "Fall 2025",
+        "group": "BLP & IS"
+      },
+      {
+        "org": "BLP",
+        "show": "Survivor",
+        "season": "2",
+        "term": "Spring 2026",
+        "group": "BLP & IS"
+      },
+      {
+        "org": "IS",
+        "show": "Survivor",
+        "term": "Fall 2026",
+        "group": "BLP & IS"
+      },
+      {
+        "org": "BLP",
+        "show": "Survivor",
+        "season": "3",
+        "term": "Winter 2027",
+        "upcoming": true,
+        "group": "BLP & IS"
+      }
+    ]
   }
 }
