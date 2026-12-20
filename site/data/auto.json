@@ -1069,8 +1069,35 @@
     "pace": ""
    }
   ],
+  "climbs": [
+   {
+    "name": "Lunch Rock Climb",
+    "d": "2026-12-12",
+    "time": "1h 20m"
+   },
+   {
+    "name": "Lunch Rock Climb",
+    "d": "2026-11-21",
+    "time": "1h 39m"
+   },
+   {
+    "name": "Afternoon Rock Climb",
+    "d": "2026-11-14",
+    "time": "1h 08m"
+   },
+   {
+    "name": "Afternoon Rock Climb",
+    "d": "2026-09-20",
+    "time": "43 min"
+   },
+   {
+    "name": "Afternoon Rock Climb",
+    "d": "2026-07-25",
+    "time": "1h 53m"
+   }
+  ],
   "allTimeKm": 415,
-  "synced": "2026-12-19T19:45:30+00:00"
+  "synced": "2026-12-20T02:18:25+00:00"
  },
  "coasters": {
   "count": 70,
@@ -2340,7 +2367,7 @@
     2
    ]
   ],
-  "synced": "2026-12-20T01:59:15+00:00"
+  "synced": "2026-12-20T02:18:25+00:00"
  },
  "videogames": {
   "Brawl Stars": {
@@ -2429,6 +2456,9 @@
   "https://open.spotify.com/artist/3JXh5RaaZipkV08RQK9L3L": {
    "img": "https://image-cdn-fa.spotifycdn.com/image/ab676161000051744a5987daa4c4e84fe9181339"
   },
-  "synced": "2026-12-20T01:43:30+00:00"
+  "https://open.spotify.com/artist/1dy5WNgIKQU6ezkpZs4y8z": {
+   "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174fe9486c9ef6d86b4f39805c8"
+  },
+  "synced": "2026-12-20T02:18:25+00:00"
  }
 }
