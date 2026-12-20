@@ -313,13 +313,6 @@ a.concert:hover,a.concert:focus-visible{background:var(--soft);outline:none}
 .pl .cov img{width:100%;height:100%;object-fit:cover;display:block}
 a.pl:hover .cov,a.pl:focus-visible .cov{transform:translateY(-3px);outline:2px solid var(--coral)}
 .pl.empty{opacity:.35}
-.climbtop{display:grid;gap:36px}
-@media(min-width:820px){.climbtop{grid-template-columns:1fr 1fr;gap:60px}}
-.climbprs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.climbpr{background:var(--soft);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
-#climbfigs>div{display:flex;flex-direction:column}
-.climbpr strong{font:800 44px/1 Fraunces,Georgia,serif;color:var(--coral)}
-.routes .grade{color:var(--coral);margin-right:6px}
 @media(max-width:599px){#diary{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .listcard{display:flex;align-items:center;gap:18px;background:var(--soft);border-radius:18px;padding:18px 20px;color:inherit;text-decoration:none}
@@ -482,16 +475,6 @@ footer{background:var(--coral);color:#22142e}
         <div id="prblock"><h3 style="margin:28px 0 4px">Running Personal Bests</h3><ul class="plain" id="prs"></ul></div></div>
     </div>
     <h3 style="margin:44px 0 14px">This Year, by Sport</h3><div class="sports" id="sports"></div><p class="mute small" id="sportsmore" style="margin:14px 0 0"></p>
-  </div>
-</section>
-
-<section id="climbing" class="band" data-page="activity">
-  <div class="wrap">
-    <div class="head"><div><h2>Rock Climbing</h2></div></div>
-    <div class="climbtop">
-      <div><h3 style="margin:0 0 14px">Personal Records</h3><div class="climbprs" id="climbprs"></div><div class="figs" id="climbfigs" style="margin-top:22px"></div></div>
-    </div>
-    <div id="routeblock"><h3 style="margin:40px 0 4px">Recent Top Rope Climbs</h3><ul class="plain routes" id="routes"></ul></div>
   </div>
 </section>
 
@@ -1044,7 +1027,7 @@ function render(M, A) {
         const url = safeUrl(g.url) || safeUrl((PROFILE[g.name] || (() => ""))(g));
         return `<div class="vgame"><div class="vtop">${g.logo ? `<img class="vlogo" src="img/apps/${esc(g.logo)}.png" alt="${esc(g.name)}">` : `${g.icon ? `<img src="img/apps/${esc(g.icon)}.png" alt="" width="52" height="52">` : ""}`}<span>${g.logo ? "" : `<b${g.name.length > 22 ? ' class="long"' : ""}>${esc(g.name)}</b>`}${live.player ? `<span class="small mute">${esc(live.player)}</span>` : ""}</span></div>
           ${stats.length ? `<dl>${stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${typeof v === "number" ? fmt(v) : esc(v)}</dd></div>`).join("")}</dl>` : ""}
-          ${url ? `<a class="src app" href="${url}">${/royaleapi/.test(url) ? "RoyaleAPI" : /brawlify/.test(url) ? "Brawlify" : /fortnite/.test(url) ? "Fortnite Tracker" : "Stats"}<span class="ext" aria-hidden="true">↗</span></a>` : ""}</div>`;
+          ${url ? `<a class="src app" href="${url}">Stats<span class="ext" aria-hidden="true">↗</span></a>` : ""}</div>`;
       }).join("")}</div>` : ""}`; }).join("");
     }
     // reality games: every season produced, from manual.json
@@ -1055,7 +1038,7 @@ function render(M, A) {
       const groups = []; RS.forEach(e => { const k = e.group || e.org, g = groups[groups.length - 1]; if (g && g.org === k) g.items.push(e); else groups.push({org: k, items: [e]}); });
       $("realitygroups").innerHTML = groups.map(g => `<h4 class="continent">${esc((RG.groupTitles || {})[g.org] || g.org)}</h4><div class="rgames">${g.items.map(e => {
         const k = e.show.split(":")[0].replace(/\s+/g, "").toLowerCase();
-        return `<div class="rgame${e.upcoming ? " soon" : ""}"><span><b>${esc(e.show)}${e.season ? ` <em>S${esc(e.season)}</em>` : ""}</b>${e.theme ? `<i>“${esc(e.theme)}”</i>` : ""}<small>${e.group && e.group !== e.org ? `${esc(e.org)} · ` : ""}${e.upcoming ? `Coming ${esc(e.term)}` : esc(e.term)}${e.cast ? ` · ${e.cast} players` : ""}</small></span></div>`; }).join("")}</div>`).join("");
+        return `<div class="rgame${e.upcoming ? " soon" : ""}"><span><b>${esc(/westlake/i.test(e.show) ? e.show : `${e.org} ${e.show}`)}${e.season ? ` <em>S${esc(e.season)}</em>` : ""}</b>${e.theme ? `<i>“${esc(e.theme)}”</i>` : ""}<small>${e.upcoming ? `Coming ${esc(e.term)}` : esc(e.term)}${e.cast ? ` · ${e.cast} players` : ""}</small></span></div>`; }).join("")}</div>`).join("");
     }
     // sports
     { const SP = M.sports || {}, SA = A.sports || {}, teams = SP.teams || [], parks = SP.ballparks || [], total = SP.ballparksTotal || 30;
@@ -1076,20 +1059,6 @@ function render(M, A) {
         const ring = `<svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="trk"/><circle cx="55" cy="55" r="${R}" class="fill" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 55 55)"/><text x="55" y="56" text-anchor="middle" dominant-baseline="central" class="n">${Math.round(pct * 100)}%</text></svg>`;
         const body = `<span class="lring">${ring}</span><span><b>${esc(l.name)}</b><span class="mute">${fmt(l.seen)} of ${fmt(l.total)} seen</span></span>`;
         return safeUrl(l.url) ? `<a class="listcard" href="${safeUrl(l.url)}">${body}</a>` : `<div class="listcard">${body}</div>`; }).join("");
-    }
-    // rock climbing
-    { const CL = M.climbing || {}, act = A.activity || {};
-      const prs = CL.prs || [], row = (act.sports || []).find(r => /climb/i.test(r[0]));
-      let recent = act.climbs || (act.recent || []).filter(r => /climb/i.test(r.type));
-      if (!prs.length && !row && !recent.length) $("climbing").remove();
-      else {
-        $("climbprs").innerHTML = prs.map(([k, g]) => `<div class="climbpr"><span class="small mute">${esc(k)}</span><strong>${esc(g)}</strong></div>`).join("");
-        $("climbfigs").innerHTML = row ? `<div><span class="big">${fmt(row[1])}</span><span class="small mute">sessions this year</span></div><div><span class="big">${fmt(Math.round(row[2]))}</span><span class="small mute">hours on the wall</span></div>` : "";
-        const md = d => new Date(d + "T12:00").toLocaleDateString("en-US", {month: "short", day: "numeric"});
-        const routes = CL.routes || [];
-        if (routes.length) $("routes").innerHTML = routes.slice(0, 10).map(r => `<li><span><b class="grade">${esc(r.grade)}</b> ${esc(r.name || "")}<span class="small mute" style="display:block">${md(r.d)}${r.gym ? " · " + esc(r.gym) : ""}</span></span><span class="mute">${esc(r.result || "")}</span></li>`).join("");
-        else $("routeblock").remove();
-      }
     }
     // monthly playlists
     { const PL = A.spotify?.playlists || [], cfg = M.spotify?.playlists || {};
