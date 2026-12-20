@@ -1412,13 +1412,12 @@ function render(M, A) {
       $("recfigs").innerHTML = [[REC.count, "records"], [new Set(recs.flatMap(r => r.a.split(", "))).size, "artists"], ...((REC.genres || []).length ? [[REC.genres.length, "genres"]] : [])]
         .map(([n, l]) => `<div><b>${fmt(n)}</b><span class="mute">${l}</span></div>`).join("");
       const named = (REC.artists || []).filter(a => !/^various/i.test(a[0]) && a[1] > 1);
-      // clickable bars: each opens a panel of the matching records
+      // clickable artist bars: each opens a panel of that artist's records
       const byArtist = n => recs.filter(r => r.a === n || r.a.split(", ").includes(n));
-      const byDecade = d => recs.filter(r => r.y && `${Math.floor(r.y / 10) * 10}s` === d);
       const barBtns = (rows, kind) => { const m = Math.max(1, ...rows.map(r => r[1]));
         return rows.map(([l, v]) => `<button type="button" class="bar barbtn" data-kind="${kind}" data-key="${esc(l)}" aria-expanded="false" title="Show ${esc(l)} records"><span>${esc(l)}</span><i style="width:${v / m * 100}%"></i><em>${fmt(v)}</em></button>`).join(""); };
       if (named.length) $("recartists").innerHTML = barBtns(named.slice(0, 6), "artist"); else $("recartists").parentElement.remove();
-      if ((REC.decades || []).length > 1) $("recdecades").innerHTML = barBtns(REC.decades, "decade"); else $("recdecades").parentElement.remove();
+      if ((REC.decades || []).length > 1) $("recdecades").innerHTML = bars(REC.decades); else $("recdecades").parentElement.remove();
       if (!$("recartists") && !$("recdecades")) $("recstats").remove();
       else {
         const panel = $("recpanel"); let openKey = "";
@@ -1427,7 +1426,7 @@ function render(M, A) {
           const id = b.dataset.kind + ":" + b.dataset.key;
           if (openKey === id) return close();
           close(); openKey = id; b.classList.add("on"); b.setAttribute("aria-expanded", "true");
-          const list = b.dataset.kind === "artist" ? byArtist(b.dataset.key) : byDecade(b.dataset.key);
+          const list = byArtist(b.dataset.key);
           $("recpaneltitle").innerHTML = `${esc(b.dataset.key)} <span class="mute">· ${fmt(list.length)} record${list.length === 1 ? "" : "s"}</span>`;
           $("recpanellist").innerHTML = list.map(sleeve).join("");
           panel.hidden = false; panel.scrollIntoView({block: "nearest", behavior: "smooth"}); }));
