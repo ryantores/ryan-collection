@@ -2,6 +2,8 @@
 
 A personal site that collects everything I log: Letterboxd, Strava/Garmin, favourite restaurants, rollercoasters, Been, homes, BoardGameGeek, cards, Goodreads, plays and Spotify.
 
+Live at **https://ryantores.com** (domain registered with Cloudflare, DNS pointing at GitHub Pages).
+
 It's hosted free on **GitHub Pages**. A **GitHub Actions** job runs every 6 hours, pulls fresh data from the connected services into `site/data/auto.json`, and redeploys the site.
 
 ```
