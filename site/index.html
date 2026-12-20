@@ -404,7 +404,12 @@ a.nowbook:hover{transform:translateY(-3px)}
 .artists a,.artists div{text-decoration:none;font-size:14px;font-weight:600;text-align:center;line-height:1.25}
 .artists .pic{width:100%;aspect-ratio:1;border-radius:50%;object-fit:cover;background:#47305a;display:grid;place-items:center;margin-bottom:6px;font:800 28px Fraunces,Georgia,serif;color:var(--butter)}
 
-footer{background:var(--coral);color:#22142e}
+footer{border-top:1px solid var(--line);padding:22px max(5vw,16px) 26px;color:var(--mute);font-size:13px;line-height:1.5}
+.foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 18px}
+.foot-mark{font:700 16px/1.2 Fraunces,Georgia,serif;color:var(--ink);letter-spacing:-.01em}
+#updated{font-variant-numeric:tabular-nums}
+#credits{margin:6px 0 0;max-width:760px;opacity:.8}
+#credits:empty{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#train{display:none}}
 </style>
 </head>
@@ -519,7 +524,7 @@ footer{background:var(--coral);color:#22142e}
     <div class="figs" id="gamefigs" style="margin:0 0 32px"></div>
     <div id="bggtopblock"><h3 style="margin:0 0 16px">Top 10 Board Games &ndash; All Time</h3><ol class="top10 small bgames" id="bggtop"></ol></div>
     <div id="bggrecentblock" style="margin-bottom:48px"><h3 style="margin:0 0 16px">Recently Played</h3><ol class="top10 small bgames recentplays" id="bggrecent"></ol></div>
-    <div id="bggrandblock" style="margin-top:48px"><div class="head" style="margin:0 0 16px;align-items:center"><h3 style="margin:0">5 Randomized Games I&rsquo;ve Played</h3><button type="button" class="shuffle" id="bggshuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div><ol class="top10 small bgames five" id="bggrandom"></ol></div>
+    <div id="bggrandblock" style="margin-top:48px"><div class="head" style="margin:0 0 16px;align-items:center"><h3 style="margin:0">Randomize 5 Games I&rsquo;ve Played</h3><button type="button" class="shuffle" id="bggshuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div><ol class="top10 small bgames five" id="bggrandom"></ol></div>
     <div class="games" id="gamebox"></div>
   </div>
 </section>
@@ -623,10 +628,10 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </section>
 
-<footer class="band">
+<footer>
   <div class="wrap">
-    <p style="margin:0" id="updated"></p>
-    <p class="small" style="margin:8px 0 0;opacity:.7" id="credits"></p>
+    <div class="foot-top"><span class="foot-mark">Ryan&rsquo;s Collection</span><span id="updated"></span></div>
+    <p id="credits"></p>
   </div>
 </footer>
 
