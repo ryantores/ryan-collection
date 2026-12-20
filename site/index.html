@@ -370,6 +370,16 @@ a.nowbook:hover{transform:translateY(-3px)}
 .nowbook b{display:block;font:800 17px/1.2 Fraunces,Georgia,serif}
 .nowbook .small{display:block;margin-top:4px}
 .top10.books .poster{aspect-ratio:2/3}
+.bgames .boxart{display:grid;place-items:center;aspect-ratio:1;background:var(--soft);border-radius:10px;padding:8px;margin-bottom:8px;transition:transform .2s}
+.bgames .boxart img{max-width:100%;max-height:100%;object-fit:contain;border-radius:4px;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.bgames > li > a > b,.bgames > li > b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.top10.small.bgames li b{overflow-wrap:normal;word-break:normal;hyphens:manual}
+@media (max-width:599px){.top10.small.bgames{gap:18px 8px}.top10.small.bgames li b{font-size:10.5px;line-height:1.25;letter-spacing:-.01em}}
+.bgames .boxart b{font:800 14px/1.2 Fraunces,Georgia,serif;text-align:center}
+.bgames a:hover .boxart{transform:translateY(-4px)}
+.shuffle{display:inline-flex;align-items:center;gap:7px;padding:7px 14px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:600 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;transition:border-color .15s}
+.shuffle:hover{border-color:var(--coral)}
+.shuffle svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .bigstar{font-size:.55em;vertical-align:.45em;margin-left:3px;color:var(--yellow)}
 .top10.books .bstars{color:var(--yellow);font-size:12px;letter-spacing:1px}
 .covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
@@ -517,7 +527,10 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="games" class="band" data-page="games">
   <div class="wrap">
-    <div class="head"><div><h2>Board Games</h2><p class="mute">My BoardGameGeek collection, sorted by plays. Bars show the BGG weight, from light to heavy.</p></div><a class="src app" id="bgg-link" href="#"><img src="img/apps/bgg.png" alt="" width="22" height="22">BoardGameGeek<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Board Games</h2></div><a class="src app" id="bgg-link" href="#"><img src="img/apps/bgg.png" alt="" width="22" height="22">BoardGameGeek<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="figs" id="gamefigs" style="margin:0 0 32px"></div>
+    <div id="bggtopblock"><h3 style="margin:0 0 16px">Top 10</h3><ol class="top10 small bgames" id="bggtop"></ol></div>
+    <div id="bggrandblock" style="margin-top:48px"><div class="head" style="margin:0 0 16px;align-items:center"><h3 style="margin:0">10 Randomized Games from My Collection</h3><button type="button" class="shuffle" id="bggshuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div><ol class="top10 small bgames" id="bggrandom"></ol></div>
     <div class="games" id="gamebox"></div>
   </div>
 </section>
@@ -961,8 +974,25 @@ function render(M, A) {
 
   try {
     // games
-    const G = pick("games", "games"); gamesN = (G.list || []).length;
+    const G = pick("games", "games");
+    if (G.source === "widgets") {
+      const coll = G.collection || [], top = G.top10 || [];
+      gamesN = coll.length; $("gamebox").remove();
+      $("gamefigs").innerHTML = `<div><span class="big">${fmt(coll.length)}</span><br><span class="small mute">games in my collection</span></div>`;
+      const short = t => String(t);
+      const tile = (g, i) => { const inner = `${i != null ? `<span class="rankbadge">${i + 1}</span>` : ""}<span class="boxart">${safeUrl(g.img) ? `<img src="${safeUrl(g.img)}" alt="" loading="lazy">` : `<b>${esc(short(g.n))}</b>`}</span><b>${esc(short(g.n))}</b>`;
+        return `<li>${safeUrl(g.url) ? `<a href="${safeUrl(g.url)}" title="${esc(g.n)}">${inner}</a>` : inner}</li>`; };
+      if (top.length) $("bggtop").innerHTML = top.map(tile).join(""); else $("bggtopblock").remove();
+      if (coll.length) {
+        const deal = () => { const a = coll.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+          $("bggrandom").innerHTML = a.slice(0, 10).map(g => tile(g)).join(""); };
+        deal(); $("bggshuffle").addEventListener("click", deal);
+      } else $("bggrandblock").remove();
+    } else {
+      $("gamefigs").remove(); $("bggtopblock").remove(); $("bggrandblock").remove();
+      gamesN = (G.list || []).length;
     $("gamebox").innerHTML = (G.list || []).slice(0, 24).map(g => `<div class="box"><b style="font:700 19px/1.15 Fraunces,Georgia,serif">${esc(g.n)}</b><span class="small mute">${esc(g.y || "")}${g.w ? ` · weight ${esc(g.w)}` : ""}</span>${g.w ? `<div class="w" aria-label="Weight ${esc(g.w)} of 5">${[1,2,3,4,5].map(k => `<i class="${g.w >= k-.5 ? "on" : ""}"></i>`).join("")}</div>` : ""}<span><b>${fmt(g.plays)}</b> plays</span>${safeUrl(g.img) ? `<img class="thumb" src="${safeUrl(g.img)}" alt="" loading="lazy">` : ""}</div>`).join("");
+    }
   } catch (e) { console.error("games section:", e); }
 
 

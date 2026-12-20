@@ -387,6 +387,37 @@ def goodreads_widgets(uid, old):
             "recent": newest[:12], "current": current, "favorites": favs}
 
 
+def _bgg_widget(user, show, n):
+    url = "https://boardgamegeek.com/jswidget.php?" + urllib.parse.urlencode({
+        "username": user, "numitems": n, "header": 0, "text": "title", "images": "medium", "show": show,
+        "imagesonly": 1, "imagepos": "right", "domains[]": "boardgame"})
+    body = http(url, headers={"User-Agent": "Mozilla/5.0"}).decode("utf-8", "replace")
+    body = body.replace('\\"', '"').replace("\\'", "'").replace("\\/", "/")
+    out, seen = [], set()
+    for blk in body.split('class="BGGitem"')[1:]:
+        link = re.search(r'href="(https://boardgamegeek.com/boardgame/(\d+)/[^"?]+)', blk)
+        name = re.search(r'utm_medium=gamelink[^"]*"\s*>([^<]+)</a>', blk)
+        img = re.search(r'srcset="[^"]*?,\s*(https://cf.geekdo-images.com/[^"\s]+)\s+2x', blk) or re.search(r'src="(https://cf.geekdo-images.com/[^"]+)"', blk)
+        if not (link and name) or link.group(2) in seen:
+            continue
+        seen.add(link.group(2))
+        out.append({"id": link.group(2), "n": html.unescape(name.group(1).strip()), "url": link.group(1),
+                    "img": img.group(1) if img else ""})
+    return out
+
+
+def bgg_widgets(user, old):
+    """Read the public BoardGameGeek widgets (Top 10 and collection): no API token needed."""
+    top = _bgg_widget(user, "top10", 10)
+    games = {}
+    for _ in range(3):  # the random widget returns the whole collection when asked for more than it holds
+        for g in _bgg_widget(user, "random", 200):
+            games[g["id"]] = g
+    if not top and not games:
+        raise RuntimeError("BGG widget returned no games")
+    return {"source": "widgets", "top10": top, "collection": sorted(games.values(), key=lambda g: g["n"].lower())}
+
+
 def goodreads_csv(old):
     """Read the file from Goodreads → My Books → Import and export → Export library."""
     clean = lambda s: re.sub(r'^="?|"$', "", (s or "").strip())  # ISBNs come as ="978..."
@@ -777,7 +808,7 @@ def main():
         "sports": (manual.get("sports", {}).get("teams"), lambda old: sports(manual["sports"]["teams"], old)),
         "concerts": (manual.get("concerts"), lambda old: concerts(manual["concerts"], old)),
         "videogames": (manual.get("videogames"), lambda old: videogames(manual["videogames"], old)),
-        "games": (acc.get("bgg"), lambda old: bgg(acc["bgg"].strip(), old)),
+        "games": (acc.get("bgg"), lambda old: bgg(acc["bgg"].strip(), old) if os.environ.get("BGG_TOKEN") else bgg_widgets(acc["bgg"].strip(), old)),
         "coasters": (acc.get("looplog"), lambda old: looplog(acc["looplog"].strip(), old)),
     }
     auto.pop("running", None)  # replaced by "activity" (all Strava sports)
