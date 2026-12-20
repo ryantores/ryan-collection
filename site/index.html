@@ -49,7 +49,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 .freaktoggle[aria-pressed="true"] .knob::after{transform:translateX(12px)}
 @media(max-width:759px){.freaktoggle .lbl{display:none}}
 .recbox{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);max-width:760px}
-.recbox h3{font-size:24px;margin:0 0 4px}
+.recbox h3{font-size:24px;margin:0}
 #recform{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:18px}
 #recform label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--mute)}
 #recform label.wide{grid-column:1/-1}
@@ -574,11 +574,9 @@ body.freak footer .foot-mark{color:#ff1fbf;font-family:Impact,sans-serif;font-si
     </div>
     <div id="recommendblock" class="recbox">
       <h3>Recommend a Restaurant</h3>
-      <p class="mute small">Know a place I should try? Send it my way.</p>
       <form id="recform" novalidate>
         <label><span>Restaurant</span><input name="restaurant" required maxlength="120" autocomplete="off"></label>
         <label><span>City</span><input name="city" required maxlength="80" autocomplete="off"></label>
-        <label class="wide"><span>Why I should go</span><textarea name="recommendation" required maxlength="1200" rows="3"></textarea></label>
         <label><span>Your name</span><input name="name" maxlength="80" autocomplete="name"></label>
         <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
         <div class="recfoot"><button type="submit">Send recommendation</button><span id="recstatus" class="small" role="status"></span></div>
@@ -1230,11 +1228,11 @@ function render(M, A) {
     { const f = $("recform"), st = $("recstatus"), ep = ((M.recommend || {}).endpoint || "").trim();
       f.addEventListener("submit", async ev => { ev.preventDefault();
         const d = Object.fromEntries(new FormData(f)); if (d._honey) return;
-        if (!d.restaurant.trim() || !d.city.trim() || !d.recommendation.trim()) { st.textContent = "Please fill in the restaurant, city and why."; st.className = "small bad"; return; }
+        if (!d.restaurant.trim() || !d.city.trim()) { st.textContent = "Please fill in the restaurant and city."; st.className = "small bad"; return; }
         if (!/^[A-Za-z0-9]{8,}$/.test(ep)) { st.textContent = "The suggestion box isn’t open yet. Check back soon."; st.className = "small bad"; return; }
         const btn = f.querySelector("button"); btn.disabled = true; st.textContent = "Sending…"; st.className = "small";
         try { const r = await fetch(`https://formsubmit.co/ajax/${ep}`, {method: "POST", headers: {"Content-Type": "application/json", Accept: "application/json"},
-            body: JSON.stringify({_subject: `Restaurant rec: ${d.restaurant} (${d.city})`, _template: "table", _captcha: "false", Restaurant: d.restaurant, City: d.city, Recommendation: d.recommendation, From: d.name || "Anonymous"})});
+            body: JSON.stringify({_subject: `Restaurant rec: ${d.restaurant} (${d.city})`, _template: "table", _captcha: "false", Restaurant: d.restaurant, City: d.city, From: d.name || "Anonymous"})});
           const j = await r.json().catch(() => ({})); if (!r.ok || String(j.success) === "false") throw new Error(j.message || r.status);
           f.reset(); st.textContent = "Thanks! It’s on its way to me."; st.className = "small good";
         } catch (e) { st.textContent = "That didn’t send. Please try again in a bit."; st.className = "small bad"; }
