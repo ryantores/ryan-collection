@@ -437,9 +437,8 @@ MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", 
 def monthly_playlists(get, base_year, old):
     """Playlists named JAN..DEC (first year), then JAN1..DEC1 (next year), and so on."""
     try:
-        # Public playlists need no extra permission; /me/playlists would need the playlist-read scope.
-        uid = get("me").get("id", "")
-        found, url = [], f"users/{urllib.parse.quote(uid)}/playlists?limit=50"
+        # Needs the playlist-read-private permission (run scripts/get_token.py spotify again to grant it).
+        found, url = [], "me/playlists?limit=50"
         while url:
             d = get(url)
             found += d.get("items", [])

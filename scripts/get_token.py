@@ -30,7 +30,7 @@ SERVICES = {
     "spotify": {
         "authorize": "https://accounts.spotify.com/authorize",
         "token": "https://accounts.spotify.com/api/token",
-        "params": {"scope": "user-top-read user-read-recently-played"},
+        "params": {"scope": "user-top-read user-read-recently-played playlist-read-private"},
     },
 }
 
