@@ -104,6 +104,8 @@ section.alt{background:var(--soft)}
 .src{font-size:14px;color:var(--mute);text-decoration:none;border-bottom:1px solid currentColor}
 .src.app{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;color:var(--ink);font-weight:600;white-space:nowrap;transition:border-color .15s,background .15s}
 .src.app img{width:22px;height:22px;border-radius:6px;flex:none}
+.socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.socials:empty{display:none}
 .src.app .ext{color:var(--mute);font-weight:400}
 .src.app:hover,.src.app:focus-visible{border-color:var(--coral);background:color-mix(in srgb,var(--coral) 10%,transparent);outline:none}
 .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:32px}
@@ -469,7 +471,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 </header>
 
 
-<section id="stats" class="band" data-page="home"><div class="wrap"><h2 class="sr">Pages</h2><div class="pagegrid" id="statgrid"></div></div></section>
+<section id="stats" class="band" data-page="home"><div class="wrap"><h2 class="sr">Pages</h2><div class="pagegrid" id="statgrid"></div><div class="socials" id="socials"></div></div></section>
 
 <section id="films" class="band" data-page="media">
   <div class="wrap">
@@ -577,17 +579,10 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 
 <section id="books" class="band" data-page="books">
   <div class="wrap">
-    <div class="head"><div><h2>Literature</h2></div><a class="src app" id="gr-link" href="#"><img src="img/apps/goodreads.png" alt="" width="22" height="22">Goodreads<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Books</h2></div><a class="src app" id="gr-link" href="#"><img src="img/apps/goodreads.png" alt="" width="22" height="22">Goodreads<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="bookfigs" style="margin:0 0 36px"></div>
     <div id="readingblock"><h3 style="margin:0 0 16px">Currently Reading</h3><div class="nowreading" id="reading"></div></div>
     <div id="recentblock" style="margin-top:48px"><h3 style="margin:0 0 16px">Recently Read</h3><ol class="top10 small books" id="recentbooks"></ol></div>
-  </div>
-</section>
-
-<section id="favbooks" class="band" data-page="books">
-  <div class="wrap">
-    <div class="head"><div><h2>Favorite Books</h2></div></div>
-    <ol class="top10 small books" id="favoritebooks"></ol>
   </div>
 </section>
 
@@ -1030,8 +1025,6 @@ function render(M, A) {
       return `<li>${safeUrl(b.url) ? `<a href="${safeUrl(b.url)}">${inner}</a>` : inner}</li>`; };
     const rec = (K.recent || []).slice(0, 10);
     if (rec.length) $("recentbooks").innerHTML = rec.map(item).join(""); else $("recentblock").remove();
-    const fav = K.favorites || [];
-    if (fav.length) $("favoritebooks").innerHTML = fav.map(item).join(""); else $("favbooks").remove();
   } catch (e) { console.error("books section:", e); }
 
   try {
@@ -1221,7 +1214,7 @@ function showPage() {
     travel: [["been", "US States"], ["countries", "Countries"], ["frequentblock", "Restaurants"], ["lived", "Lived"]],
     music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
     media: [["films", "Movies"], ["tv", "TV"]],
-    books: [["books", "Reading"], ["favbooks", "Favorites"], ["plays", "Plays"]],
+    books: [["books", "Books"], ["plays", "Plays"]],
     games: [["games", "Board Games"], ["reality", "Reality Games"], ["videogames", "Video Games"], ["teamsports", "Sports"]],
   };
   const items = (SUB[page] || []).filter(([id]) => document.getElementById(id));
@@ -1252,7 +1245,13 @@ new ResizeObserver(() => document.documentElement.style.setProperty("--navh", do
 addEventListener("hashchange", showPage);
 
 
-Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => { render(M, A); showPage(); }).catch(e => {
+// Home: every app badge used on the site, gathered from the pages (Been's download and game stats links left out)
+const gatherSocials = () => { const seen = new Set(), out = [];
+  document.querySelectorAll('section:not([data-page="home"]) a.src.app[href^="http"]').forEach(a => {
+    if (!a.querySelector("img") || seen.has(a.href)) return; seen.add(a.href);
+    const c = a.cloneNode(true); c.removeAttribute("id"); out.push(c.outerHTML); });
+  $("socials").innerHTML = out.join(""); };
+Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => { render(M, A); try { gatherSocials(); } catch (e) { console.error("socials:", e); } showPage(); }).catch(e => {
   console.error(e);
   document.querySelector("#hero h1").insertAdjacentHTML("afterend", '<p>Something went wrong loading my logs. Try refreshing.</p>');
 });
