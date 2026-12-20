@@ -243,6 +243,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 @media(min-width:900px){.spots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .spot{background:var(--soft);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px}
 .spot svg{grid-row:1;width:30px;height:38px;align-self:center}
+.spot .spotlogo{grid-row:1;width:46px;height:46px;border-radius:10px;object-fit:cover;align-self:center;display:block}
 .spot b{font:800 22px/1.15 Fraunces,Georgia,serif;color:var(--coral);min-height:2.3em;display:flex;align-items:center}
 .spot b a{color:inherit;text-decoration:none}.spot b a:hover{text-decoration:underline}
 .spot .st{grid-column:1/-1;align-self:end;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
@@ -345,6 +346,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .prgroup h3{margin:0 0 14px}
 .prtiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
 .prtile{display:flex;flex-direction:column;gap:6px;padding:16px 18px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.pricon{width:32px;height:32px;color:var(--coral);margin-bottom:6px}
 .prval{font:800 34px/1 Fraunces,Georgia,serif;color:var(--butter)}
 .prval small{font-size:14px;font-weight:600;font-family:"Instrument Sans",system-ui,sans-serif;color:var(--mute);margin-left:5px}
 .prname{font-size:14px;font-weight:600}
@@ -456,14 +458,6 @@ a.team:hover{border-color:var(--coral)}
 .park{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .park img,.park .parkico{width:54px;height:54px;object-fit:contain;flex:none;background:#fff;border-radius:50%;padding:6px;box-sizing:border-box}
 .park .parkico{display:grid;place-items:center}.park .parkico svg{width:26px;height:26px}
-.trips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
-.trip{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--soft);display:flex;flex-direction:column}
-.trip .cal{background:var(--coral);color:#22142e;font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;padding:6px 12px;display:flex;justify-content:space-between}
-.trip .body{padding:12px 12px 14px;display:flex;flex-direction:column;gap:2px}
-.trip .body strong{font:800 30px/1 Fraunces,Georgia,serif}
-.trip .body b{font-size:15px;margin-top:8px;line-height:1.25}
-.trip .body span{font-size:13px;color:var(--mute)}
-.trip.now .cal{background:var(--butter)}
 .patches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;justify-items:center;max-width:780px;margin-inline:auto}
 @media(min-width:640px){.patches{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .patch{width:100%;max-width:170px;text-align:center}
@@ -666,7 +660,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 
 <section id="running" class="band" data-page="activity">
   <div class="wrap">
-    <div class="head"><div><h2>Activity</h2></div><a class="src app" id="strava-link" href="#"><img src="img/apps/strava.png" alt="" width="22" height="22">Strava<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Workouts</h2></div><a class="src app" id="strava-link" href="#"><img src="img/apps/strava.png" alt="" width="22" height="22">Strava<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="cols">
       <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month</p><div class="figs" id="runfigs"></div>
         <div class="calbox" id="calbox" hidden><p class="calline"><b class="big" id="caltotal"></b> calories burnt from activities this year</p><p class="calline cereal">which is <b id="calbowls"></b> bowls of cereal</p></div></div>
@@ -756,13 +750,6 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   </div>
 </section>
 
-<section id="trips" class="band" data-page="travel">
-  <div class="wrap">
-    <div class="head"><div><h2>Upcoming Trips</h2></div></div>
-    <ol class="trips" id="triplist"></ol>
-  </div>
-</section>
-
 <section id="lived" class="band" data-page="travel">
   <div class="wrap">
     <div class="head"><div><h2>Lived</h2></div></div>
@@ -798,7 +785,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 </section>
 <section id="teamsports" class="band" data-page="games">
   <div class="wrap">
-    <div class="head"><div><h2>Sports Teams</h2></div></div>
+    <div class="head"><div><h2>Sports</h2></div></div>
     <h3 style="margin:0 0 16px">Teams I Follow</h3>
     <div class="teams" id="teams"></div>
   </div>
@@ -1055,10 +1042,18 @@ function render(M, A) {
     else $("filmtopblock").remove();
     // TV: names and order from manual.json; posters, years and links from the sync (TVmaze).
     const TV = M.tv || {}, tvInfo = Object.fromEntries(["scripted", "unscripted"].flatMap(g => ((A.tv || {})[g] || []).map(e => [e.n, e])));
-    const PRS = M.records || {};
+    const PRICON = what => { const k = what.toLowerCase(), I = d => `<svg class="pricon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+      if (k.includes("rope")) return I('<path d="M4 3h16"/><path d="M12 3v7"/><circle cx="12" cy="12.5" r="2.5"/><path d="M12 15v6"/><path d="M9 21h6"/>');
+      if (k.includes("boulder")) return I('<path d="M3 20 6 11l5-4 6 2 4 5-1 6z"/><circle cx="9" cy="13" r=".9" fill="currentColor"/><circle cx="14" cy="11.5" r=".9" fill="currentColor"/><circle cx="16" cy="16" r=".9" fill="currentColor"/>');
+      if (k.includes("bench")) return I('<path d="M2 9h20"/><path d="M5 6v6M19 6v6"/><path d="M3 7.5v3M21 7.5v3"/><path d="M7 17h10"/><path d="M9 17v3M15 17v3"/>');
+      if (k.includes("pull-up") || k.includes("pullup")) return I('<path d="M3 4h18"/><path d="M8 4v5M16 4v5"/><circle cx="12" cy="11" r="2"/><path d="M12 13v5"/><path d="M8 9l4 4 4-4"/><path d="M10 21l2-3 2 3"/>');
+      if (k.includes("pulldown")) return I('<path d="M6 3v18M18 3v18"/><path d="M6 4h12"/><path d="M12 4v5"/><path d="M8 9h8"/><rect x="9" y="15" width="6" height="5" rx="1"/>');
+      if (k.includes("leg")) return I('<path d="M4 20h16"/><path d="M6 20 13 7"/><rect x="12" y="4" width="7" height="6" rx="1" transform="rotate(25 15.5 7)"/><path d="M8 20v-4"/>');
+      return I('<path d="M6 9V5h12v4a6 6 0 0 1-12 0z"/><path d="M12 15v4M8 21h8"/>'); };
+    const PRS = M.prs || {};
     if (!Object.keys(PRS).length) $("prs").remove();
     else $("prgroups").innerHTML = Object.entries(PRS).map(([g, rows]) => `<div class="prgroup"><h3>${esc(g)}</h3><div class="prtiles">${rows.map(([what, val]) => { const m = String(val).match(/^([\d.,]+)\s+(\S.*)$/);
-        return `<div class="prtile"><span class="prval">${m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(val)}</span><span class="prname">${esc(what)}</span></div>`; }).join("")}</div></div>`).join("");
+        return `<div class="prtile">${PRICON(what)}<span class="prval">${m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(val)}</span><span class="prname">${esc(what)}</span></div>`; }).join("")}</div></div>`).join("");
     const PODS = M.podcasts || [];
     if (!PODS.length) $("podcasts").remove();
     else $("podlist").innerHTML = PODS.map(([n, url, img], i) => `<li><a href="${safeUrl(url)}"><span class="rankbadge">${i+1}</span><img src="${esc(img)}" alt="" loading="lazy"><b>${esc(n)}</b><span class="splay"><img src="img/apps/spotify.png" alt="">Spotify</span></a></li>`).join("");
@@ -1222,9 +1217,9 @@ function render(M, A) {
     document.querySelectorAll("#usmap div").forEach(t => { if (freqStates.has(t.title)) t.classList.add("spot-dot"); });
     const pin = `<svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 41C17 41 32 25 32 15A15 15 0 0 0 2 15C2 25 17 41 17 41Z" fill="var(--coral)"/><circle cx="17" cy="15" r="6" fill="var(--butter)"/></svg>`;
     const STATE = {AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington, D.C.",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",PR:"Puerto Rico"};
-    if (freq.length) $("spots").innerHTML = freq.map(([city, st, food, beli]) => {
+    if (freq.length) $("spots").innerHTML = freq.map(([city, st, food, beli, img]) => {
       const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)}</a>` : esc(food);
-      return `<div class="spot">${pin}<b>${name}</b><span class="st">${esc(city)}, ${esc(STATE[st] || st)}</span></div>`;
+      return `<div class="spot">${img ? `<img class="spotlogo" src="${esc(img)}" alt="" loading="lazy">` : pin}<b>${name}</b><span class="st">${esc(city)}, ${esc(STATE[st] || st)}</span></div>`;
     }).join("");
     else $("frequentblock").remove();
     const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
@@ -1455,13 +1450,6 @@ function render(M, A) {
         else $("otherstadiumsblock").remove();
       }
     }
-    // upcoming trips (manual.json trips: [city, state or country, "YYYY-MM"]); past months drop off on their own
-    { const now = new Date(), cur = `${now.getFullYear()}-${String(now.getMonth() + 1).padStart(2, "0")}`;
-      const T = (M.trips || []).filter(t => t[2] >= cur).sort((a, b) => a[2].localeCompare(b[2]));
-      if (!T.length) $("trips").remove();
-      else $("triplist").innerHTML = T.map(([city, where, ym]) => { const d = new Date(+ym.slice(0, 4), +ym.slice(5, 7) - 1, 1);
-        return `<li class="trip${ym === cur ? " now" : ""}"><div class="cal"><span>${ym === cur ? "This month" : d.getFullYear()}</span></div><div class="body"><strong>${d.toLocaleString("en-US", {month: "short"})}</strong><b>${esc(city || where)}</b>${city ? `<span>${esc(where)}</span>` : ""}</div></li>`; }).join("");
-    }
     // national parks: all 63, visited ones highlighted (manual.json nationalParks)
     { const NP = M.nationalParks || {}, all = NP.all || [], seen = new Set((NP.visited || []).map(v => v.toLowerCase()));
       if (!all.length) $("natparks").remove();
@@ -1663,12 +1651,12 @@ function showPage() {
   document.title = page === "home" ? "Ryan’s Collection" : `${document.querySelector(`#navlinks a[href="#${page}"]`)?.textContent || ""} · Ryan’s Collection`;
   const SUB = {
     activity: [["running", "Workouts"], ["prs", "Records"]],
-    travel: [["been", "States"], ["beencountries", "Countries"], ["trips", "Upcoming Trips"], ["lived", "Lived"]],
+    travel: [["been", "States"], ["beencountries", "Countries"], ["lived", "Lived"]],
     music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
     media: [["films", "Movies"], ["rankings", "Personal Lists"], ["tv", "TV"], ["podcasts", "Podcasts"]],
     recreation: [["restaurants", "Restaurants"], ["coasters", "Theme Parks"], ["natparks", "National Parks"], ["stadiums", "Stadiums"]],
     books: [["books", "Books"], ["plays", "Plays"]],
-    games: [["games", "Board Games"], ["reality", "Reality Games"], ["videogames", "Video Games"], ["teamsports", "Sports Teams"]],
+    games: [["games", "Board Games"], ["reality", "Reality Games"], ["videogames", "Video Games"], ["teamsports", "Sports"]],
   };
   const items = (SUB[page] || []).filter(([id]) => document.getElementById(id));
   const sn = $("subnav");

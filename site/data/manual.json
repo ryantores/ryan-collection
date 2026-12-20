@@ -202,33 +202,8 @@
     }
   ],
   "records": {
-    "Climbing": [
-      [
-        "Top Rope",
-        "5.11b"
-      ],
-      [
-        "Bouldering",
-        "V5"
-      ]
-    ],
-    "Lifting": [
-      [
-        "Bench Press",
-        "180 lbs"
-      ],
-      [
-        "Pull-Up",
-        "8 reps"
-      ],
-      [
-        "Lat Pulldown",
-        "285 lbs"
-      ],
-      [
-        "Leg Press Machine",
-        "450 lbs"
-      ]
+    "hideFolders": [
+      "Mia"
     ]
   },
   "tv": {
@@ -994,37 +969,43 @@
         "Thousand Oaks",
         "CA",
         "The Melting Pot",
-        "https://beliapp.co/4FENRyvtcRb"
+        "https://beliapp.co/4FENRyvtcRb",
+        "img/restaurants/meltingpot.jpg"
       ],
       [
         "Syracuse",
         "NY",
         "Dinosaur Bar-B-Que",
-        "https://beliapp.co/GhiKJjVDNEb"
+        "https://beliapp.co/GhiKJjVDNEb",
+        "img/restaurants/dinosaur.jpg"
       ],
       [
         "Stamford",
         "CT",
         "Sally’s Apizza",
-        "https://beliapp.co/xk4yGCJjFNb"
+        "https://beliapp.co/xk4yGCJjFNb",
+        "img/restaurants/sallys.jpg"
       ],
       [
         "Westport",
         "CT",
         "Kawa Ni",
-        "https://beliapp.co/4K1SMzE3vKb"
+        "https://beliapp.co/4K1SMzE3vKb",
+        "img/restaurants/kawani.jpg"
       ],
       [
         "Tucson",
         "AZ",
         "Sweet Tomatoes",
-        "https://beliapp.co/G4CRHDJQLPb"
+        "https://beliapp.co/G4CRHDJQLPb",
+        "img/restaurants/sweettomatoes.jpg"
       ],
       [
         "New York City",
         "NY",
         "Ruby’s Cafe",
-        "https://beliapp.co/LJOhwaCngDb"
+        "https://beliapp.co/LJOhwaCngDb",
+        "img/restaurants/rubys.jpg"
       ]
     ],
     "states": [
@@ -2387,38 +2368,6 @@
       "Zion"
     ]
   },
-  "trips": [
-    [
-      "Tucson",
-      "Arizona",
-      "2026-12"
-    ],
-    [
-      "Seattle",
-      "Washington",
-      "2027-01"
-    ],
-    [
-      "",
-      "New Hampshire",
-      "2027-01"
-    ],
-    [
-      "",
-      "Japan",
-      "2027-05"
-    ],
-    [
-      "Newport",
-      "California",
-      "2027-07"
-    ],
-    [
-      "",
-      "Colorado",
-      "2027-12"
-    ]
-  ],
   "podcasts": [
     [
       "Unspooled",
@@ -2435,5 +2384,35 @@
       "https://open.spotify.com/show/3kq2yJaqTYmT8paBtCqLkb",
       "img/podcasts/flickcity.jpg"
     ]
-  ]
+  ],
+  "prs": {
+    "Climbing": [
+      [
+        "Top Rope",
+        "5.11b"
+      ],
+      [
+        "Bouldering",
+        "V5"
+      ]
+    ],
+    "Lifting": [
+      [
+        "Bench Press",
+        "180 lbs"
+      ],
+      [
+        "Pull-Up",
+        "8 reps"
+      ],
+      [
+        "Lat Pulldown",
+        "285 lbs"
+      ],
+      [
+        "Leg Press Machine",
+        "450 lbs"
+      ]
+    ]
+  }
 }
