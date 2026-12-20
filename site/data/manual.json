@@ -1572,35 +1572,50 @@
     {
       "artist": "Billy Joel",
       "times": 5,
-      "spotify": "https://open.spotify.com/artist/6zFYqv1mOsgBRQbae3JJ9e"
+      "spotify": "https://open.spotify.com/artist/6zFYqv1mOsgBRQbae3JJ9e",
+      "venue": "Madison Square Garden",
+      "when": "July 2024"
     },
     {
       "artist": "Elton John",
-      "spotify": "https://open.spotify.com/artist/3PhoLpVuITZKcymswpck5b"
+      "spotify": "https://open.spotify.com/artist/3PhoLpVuITZKcymswpck5b",
+      "venue": "Syracuse Dome",
+      "when": "September 2022"
     },
     {
       "artist": "Bruce Springsteen",
-      "spotify": "https://open.spotify.com/artist/3eqjTLE0HfPfh78zjh6TqT"
+      "spotify": "https://open.spotify.com/artist/3eqjTLE0HfPfh78zjh6TqT",
+      "venue": "Syracuse Dome",
+      "when": "April 2024"
     },
     {
       "artist": "David Byrne",
-      "spotify": "https://open.spotify.com/artist/20vuBdFblWUo2FCOvUzusB"
+      "spotify": "https://open.spotify.com/artist/20vuBdFblWUo2FCOvUzusB",
+      "venue": "Radio City Music Hall",
+      "when": "October 2025"
     },
     {
       "artist": "They Might Be Giants",
-      "spotify": "https://open.spotify.com/artist/6zB02lwP6L6ZH32nggQiJT"
+      "spotify": "https://open.spotify.com/artist/6zB02lwP6L6ZH32nggQiJT",
+      "venue": "Brooklyn Steel",
+      "when": "May 2026"
     },
     {
       "artist": "Willi Carlisle",
-      "spotify": "https://open.spotify.com/artist/3JXh5RaaZipkV08RQK9L3L"
+      "spotify": "https://open.spotify.com/artist/3JXh5RaaZipkV08RQK9L3L",
+      "venue": "Assembly, Kingston, NY"
     },
     {
       "artist": "Role Model",
-      "spotify": "https://open.spotify.com/artist/1dy5WNgIKQU6ezkpZs4y8z"
+      "spotify": "https://open.spotify.com/artist/1dy5WNgIKQU6ezkpZs4y8z",
+      "venue": "Syracuse Dome",
+      "when": "April 2025"
     },
     {
       "artist": "Melanie MacLaren",
-      "spotify": "https://open.spotify.com/artist/2R1li8gWj9IYRHBAHzylbF"
+      "spotify": "https://open.spotify.com/artist/2R1li8gWj9IYRHBAHzylbF",
+      "venue": "Centennial Park, Nashville",
+      "when": "June 2024"
     }
   ],
   "reality": {

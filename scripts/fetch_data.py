@@ -780,6 +780,8 @@ def spotify(old, playlist_cfg=None):
                   headers={"Authorization": f"Basic {basic}"})
     save_rotated("SPOTIFY_REFRESH_TOKEN", tok.get("refresh_token"))
     auth = {"Authorization": f"Bearer {tok['access_token']}"}
+    global SPOTIFY_AUTH
+    SPOTIFY_AUTH = auth  # reused by concerts() for artist popularity
     get = lambda path: getjson(f"https://api.spotify.com/v1/{path}", headers=auth)
     pic = lambda imgs: (imgs[1] if len(imgs) > 1 else imgs[0])["url"] if imgs else ""
 
@@ -936,18 +938,37 @@ def sports(teams, old):
 
 
 # ---------- Concerts: artist photos from Spotify's public link previews ----------
+SPOTIFY_AUTH = None
+
+
 def concerts(shows, old):
+    """Artist photos (Spotify's public oEmbed) and, when the Spotify step has logged in this run,
+    each artist's Spotify popularity (0-100) and follower count, used to order the section."""
     out = {}
     for c in shows:
         url = c.get("spotify", "")
         if url in old:
-            out[url] = old[url]
+            out[url] = dict(old[url])
             continue
         try:
             d = getjson("https://open.spotify.com/oembed?url=" + urllib.parse.quote(url, safe=""))
             out[url] = {"img": d.get("thumbnail_url", "")}
         except Exception as e:
             print(f"::warning::concerts: {c.get('artist')}: {e}")
+    if SPOTIFY_AUTH:
+        for url, info in out.items():
+            m = re.search(r"/artist/([A-Za-z0-9]+)", url)
+            if not m:
+                continue
+            try:
+                a = getjson(f"https://api.spotify.com/v1/artists/{m.group(1)}", headers=SPOTIFY_AUTH)
+                if a.get("popularity") is not None:
+                    info["pop"] = a["popularity"]
+                if (a.get("followers") or {}).get("total") is not None:
+                    info["fans"] = a["followers"]["total"]
+            except Exception as e:
+                print(f"concerts popularity: {e}")
+                break
     return out
 
 
