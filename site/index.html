@@ -73,7 +73,8 @@ nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 .quiz .opts button.is-wrong{opacity:1;border-color:var(--coral);text-decoration:line-through;text-decoration-thickness:1px}
 .quiz .qres{margin:14px 0 0;font-weight:600;min-height:1.5em}
 .quiz .qres.right{color:#3fae6a}.quiz .qres.wrong{color:var(--coral)}
-.quiz .qskip{margin-top:6px;background:none;border:0;padding:0;color:var(--mute);font:inherit;font-size:13px;text-decoration:underline;cursor:pointer}
+.quiz{transition:opacity .6s ease}
+.quiz.leaving{opacity:0}
 @media(max-width:500px){.quiz .opts{grid-template-columns:1fr}}
 .subnav{position:sticky;top:var(--navh,44px);z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
 .subbar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
@@ -655,10 +656,9 @@ body.freak h1,body.freak h2{text-shadow:0 0 18px rgba(160,195,255,.25)}
     <div class="head"><div><h2>Recent Listening</h2></div><a class="src app" id="sp-link" href="#"><img src="img/apps/spotify.png" alt="" width="22" height="22">Spotify<span class="ext" aria-hidden="true">↗</span></a></div>
     <h3 style="margin:0 0 18px">Top Artists Right Now</h3>
     <div class="quiz" id="artistquiz" hidden>
-      <p class="q">Before you look: who has been my most-played artist over the last six months?</p>
+      <p class="q">Quiz: Who has been my most-played artist over the last six months?</p>
       <div class="opts" id="quizopts"></div>
       <p class="qres" id="quizres" role="status"></p>
-      <button type="button" class="qskip" id="quizskip">Skip and show the list</button>
     </div>
     <div class="artists" id="artists" style="margin-bottom:44px"></div>
     <h3 style="margin-bottom:10px">Top Songs Right Now</h3>
@@ -1179,13 +1179,13 @@ function render(M, A) {
         const opts = [top, ...pool].sort(() => Math.random() - .5);
         $("artists").hidden = true; Q.hidden = false;
         $("quizopts").innerHTML = opts.map(a => `<button type="button" data-n="${esc(a.n)}">${esc(a.n)}</button>`).join("");
-        const reveal = () => { $("artists").hidden = false; $("quizskip").remove(); try { sessionStorage.setItem("artistquiz", "1"); } catch (e) {} };
+        const reveal = () => { $("artists").hidden = false; try { sessionStorage.setItem("artistquiz", "1"); } catch (e) {} };
         $("quizopts").addEventListener("click", ev => { const b = ev.target.closest("button"); if (!b || Q.classList.contains("answered")) return;
           Q.classList.add("answered"); const right = b.dataset.n === top.n;
           $("quizopts").querySelectorAll("button").forEach(x => { x.disabled = true; if (x.dataset.n === top.n) x.classList.add("is-top"); else if (x === b) x.classList.add("is-wrong"); });
           $("quizres").innerHTML = right ? `Correct. It&rsquo;s ${esc(top.n)}.` : `Not quite. It&rsquo;s ${esc(top.n)}.`;
-          $("quizres").className = "qres " + (right ? "right" : "wrong"); reveal(); });
-        $("quizskip").addEventListener("click", () => { Q.hidden = true; reveal(); });
+          $("quizres").className = "qres " + (right ? "right" : "wrong"); reveal();
+          setTimeout(() => { Q.classList.add("leaving"); setTimeout(() => Q.remove(), 650); }, 3500); });
       }
     }
     $("tracks").innerHTML = (P.tracks || []).map((t,i) => `<li><span class="n">${i+1}</span><span><b>${esc(t.n)}</b><br><span class="small mute">${esc(t.a)}</span></span>${safeUrl(t.img) ? `<img class="thumb" src="${safeUrl(t.img)}" alt="" loading="lazy">` : "<span></span>"}</li>`).join("");
