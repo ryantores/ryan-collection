@@ -525,13 +525,13 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="head"><div><h2>Activity</h2></div><a class="src app" id="strava-link" href="#"><img src="img/apps/strava.png" alt="" width="22" height="22">Strava<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="cols">
       <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month</p><div class="figs" id="runfigs"></div>
-        <div id="zoneblock" hidden><h3 style="margin:34px 0 14px">Time in Heart-Rate Zones</h3><div class="zonepie"><svg id="zonesvg" viewBox="0 0 120 120" role="img" aria-label="Time in each heart-rate zone"></svg><ul class="plain zonelegend" id="zonelegend"></ul></div><p class="small mute" id="zonenote"></p></div></div>
+        <div id="zoneblock" hidden><h3 style="margin:34px 0 14px">Time in Heart-Rate Zones 2–5</h3><div class="zonepie"><svg id="zonesvg" viewBox="0 0 120 120" role="img" aria-label="Time in heart-rate zones 2 to 5"></svg><ul class="plain zonelegend" id="zonelegend"></ul></div><p class="small mute" id="zonenote"></p></div></div>
       <div><h3 style="margin-bottom:4px">Latest Activities:</h3><ul class="plain" id="recentruns"></ul>
         <div id="prblock"><h3 style="margin:28px 0 4px">Running Personal Bests</h3><ul class="plain" id="prs"></ul></div></div>
     </div>
     <h3 style="margin:44px 0 14px">This Year, by Sport</h3><div class="sports" id="sports"></div>
-    <div id="effortblock" hidden><h3 style="margin:48px 0 6px">Relative Effort &amp; Fitness, Week by Week</h3>
-      <div class="effortkey small"><span><i class="line" style="background:var(--coral)"></i>Weekly Relative Effort</span><span><i class="line"></i>Fitness (estimated)</span></div>
+    <div id="effortblock" hidden><h3 style="margin:48px 0 6px">Relative Effort, Week by Week</h3>
+      <div class="effortkey small"><span><i class="line" style="background:var(--coral)"></i>Weekly Relative Effort</span></div>
       <div class="effortchart" id="effortchart"></div><p class="small mute" id="effortnote"></p></div>
   </div>
 </section>
@@ -866,7 +866,6 @@ function render(M, A) {
     $("diary").innerHTML = recent.map(e => `<div>${poster(e.t, e.y, e.poster)}<div class="cap"><span class="stars">${stars(e.r)}</span><br><span class="mute">${day(e.d)}</span></div></div>`).join("");
     { const pool = (F.pool || []).filter(p => p && p[0]);
       if (pool.length) {
-        const starsTxt = r => r ? "★".repeat(Math.floor(r)) + (r % 1 ? "½" : "") : "";
         let last = -1;
         const deal = () => { let i; do { i = Math.floor(Math.random() * pool.length); } while (pool.length > 1 && i === last); last = i;
           const [t, y, mine, avg, img, url] = pool[i], u = safeUrl(url);
@@ -875,7 +874,7 @@ function render(M, A) {
           $("rftitle").innerHTML = u ? `<a href="${u}" style="color:inherit;text-decoration:none">${esc(t)}</a>` : esc(t);
           $("rfyear").textContent = y || "";
           $("rfavg").className = avg ? "" : "none"; $("rfavg").textContent = avg ? `${Number(avg).toFixed(2)} / 5` : "No average yet";
-          $("rfmine").className = mine ? "" : "none"; $("rfmine").innerHTML = mine ? `${starsTxt(mine)}` : "Not rated"; };
+          $("rfmine").className = mine ? "" : "none"; $("rfmine").textContent = mine ? `${Number(mine).toFixed(1)} / 5` : "Not rated"; };
         deal(); $("rfshuffle").addEventListener("click", deal); $("randfilmblock").hidden = false;
       }
     }
@@ -899,38 +898,46 @@ function render(M, A) {
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     const sports = R.sports || [];
     // heart-rate zones donut
-    { const Z = R.zones || [], tot = Z.reduce((a, b) => a + b, 0);
+    { const Z = (R.zones || []).slice(1), tot = Z.reduce((a, b) => a + b, 0);
       if (R.synced && tot > 0) {
-        const cols = ["#7fb3d5", "#6aaa64", "#e9c46a", "#f08a5d", "#d1495b"], names = ["Recovery", "Endurance", "Tempo", "Threshold", "Anaerobic"];
+        const cols = ["#6aaa64", "#e9c46a", "#f08a5d", "#d1495b"], names = ["Endurance", "Tempo", "Threshold", "Anaerobic"];
         let a0 = -Math.PI / 2, arcs = "";
         Z.forEach((v, i) => { if (!v) return; const a1 = a0 + v / tot * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0,
           p = (a, r) => `${(60 + r * Math.cos(a)).toFixed(2)} ${(60 + r * Math.sin(a)).toFixed(2)}`;
           arcs += v === tot ? `<circle cx="60" cy="60" r="44" fill="none" stroke="${cols[i]}" stroke-width="28"/>`
-            : `<path d="M${p(a0, 58)} A58 58 0 ${big} 1 ${p(a1, 58)} L${p(a1, 30)} A30 30 0 ${big} 0 ${p(a0, 30)} Z" fill="${cols[i]}"><title>Zone ${i + 1}: ${v} hours</title></path>`;
+            : `<path d="M${p(a0, 58)} A58 58 0 ${big} 1 ${p(a1, 58)} L${p(a1, 30)} A30 30 0 ${big} 0 ${p(a0, 30)} Z" fill="${cols[i]}"><title>Zone ${i + 2}: ${v} hours</title></path>`;
           a0 = a1; });
         $("zonesvg").innerHTML = arcs;
-        $("zonelegend").innerHTML = Z.map((v, i) => `<li><i style="background:${cols[i]}"></i>Zone ${i + 1} · ${names[i]}<em>${Math.round(v / tot * 100)}% · ${v < 1 ? Math.round(v * 60) + "m" : Math.round(v) + "h"}</em></li>`).join("");
+        $("zonelegend").innerHTML = Z.map((v, i) => `<li><i style="background:${cols[i]}"></i>Zone ${i + 2} · ${names[i]}<em>${Math.round(v / tot * 100)}% · ${v < 1 ? Math.round(v * 60) + "m" : Math.round(v) + "h"}</em></li>`).join("");
         const [c, n] = R.zonesCover || [0, 0];
         $("zonenote").textContent = c < n ? `This year so far, from ${fmt(c)} of ${fmt(n)} workouts with heart rate (the rest fill in over the next day).` : "All workouts this year with heart rate.";
         $("zoneblock").hidden = false;
       } }
-    // weekly relative effort bars + fitness line
+    // weekly relative effort line, with a readout on hover or tap
     { const W = R.weeks || [];
       if (R.synced && W.length > 2 && W.some(w => w[1] > 0)) {
-        const w = 760, h = 220, pl = 34, pr = 34, pt = 10, pb = 26, cw = w - pl - pr, ch = h - pt - pb;
-        const maxE = Math.max(...W.map(x => x[1])) || 1, maxF = Math.max(...W.map(x => x[2])) || 1, bw = cw / W.length;
-        const ePts = W.map((x, i) => `${(pl + i * bw + bw / 2).toFixed(1)},${(pt + ch - x[1] / maxE * ch).toFixed(1)}`);
-        const bars = `<polygon points="${pl + bw / 2},${pt + ch} ${ePts.join(" ")} ${(pl + (W.length - .5) * bw).toFixed(1)},${pt + ch}" fill="var(--coral)" opacity=".14"/><polyline points="${ePts.join(" ")}" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`
-          + W.map((x, i) => `<circle cx="${(pl + i * bw + bw / 2).toFixed(1)}" cy="${(pt + ch - x[1] / maxE * ch).toFixed(1)}" r="7" fill="transparent"><title>Week of ${x[0]}: effort ${x[1]}, fitness ${Math.round(x[2])}</title></circle>`).join("");
-        const pts = W.map((x, i) => `${(pl + i * bw + bw / 2).toFixed(1)},${(pt + ch - x[2] / maxF * ch * .9).toFixed(1)}`).join(" ");
+        const w = 760, h = 220, pl = 34, pr = 12, pt = 26, pb = 26, cw = w - pl - pr, ch = h - pt - pb;
+        const maxE = Math.max(...W.map(x => x[1])) || 1, bw = cw / W.length;
+        const X = i => pl + i * bw + bw / 2, Y = v => pt + ch - v / maxE * ch;
+        const pts = W.map((x, i) => `${X(i).toFixed(1)},${Y(x[1]).toFixed(1)}`).join(" ");
         const mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"]; let lastM = -1, labels = "";
         W.forEach((x, i) => { const m = +x[0].slice(5, 7) - 1; if (x[0].slice(0, 4) == R.year && m !== lastM) { lastM = m; labels += `<text x="${(pl + i * bw).toFixed(1)}" y="${h - 6}">${mons[m]}</text>`; } });
-        $("effortchart").innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Weekly relative effort and estimated fitness">
+        const hits = W.map((x, i) => `<rect class="ehit" data-i="${i}" x="${(pl + i * bw).toFixed(1)}" y="0" width="${bw.toFixed(1)}" height="${h - pb}" fill="transparent"/>`).join("");
+        $("effortchart").innerHTML = `<svg viewBox="0 0 ${w} ${h}" role="img" aria-label="Weekly relative effort">
           <line x1="${pl}" x2="${w - pr}" y1="${pt + ch}" y2="${pt + ch}" stroke="var(--line)"/>
-          <text x="${pl - 6}" y="${pt + 10}" text-anchor="end">${fmt(maxE)}</text><text x="${w - pr + 6}" y="${pt + ch * .1 + 4}">${Math.round(maxF)}</text>
-          ${bars}<polyline points="${pts}" fill="none" stroke="var(--butter)" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>${labels}</svg>`;
-        const last = W[W.length - 1];
-        $("effortnote").textContent = `Fitness now: ${Math.round(last[2])}. Strava doesn't share its Fitness score, so this one is rebuilt the same way: a six-week weighted average of daily Relative Effort.`;
+          <text x="${pl - 6}" y="${pt + 4}" text-anchor="end">${fmt(maxE)}</text>
+          <polygon points="${X(0).toFixed(1)},${pt + ch} ${pts} ${X(W.length - 1).toFixed(1)},${pt + ch}" fill="var(--coral)" opacity=".14"/>
+          <polyline points="${pts}" fill="none" stroke="var(--coral)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          ${labels}<g id="ereadout" visibility="hidden"><line id="eline" y1="${pt}" y2="${pt + ch}" stroke="var(--mute)" stroke-dasharray="3 3"/><circle id="edot" r="5" fill="var(--coral)" stroke="var(--bg)" stroke-width="2"/>
+          <text id="etext" text-anchor="middle" style="fill:var(--ink);font-weight:700;font-size:13px"></text></g>${hits}</svg>`;
+        const show = i => { const x = W[i], cx = X(i), cy = Y(x[1]), d = new Date(x[0] + "T12:00:00");
+          $("eline").setAttribute("x1", cx); $("eline").setAttribute("x2", cx); $("edot").setAttribute("cx", cx); $("edot").setAttribute("cy", cy);
+          const t = $("etext"); t.textContent = `Week of ${mons[d.getMonth()]} ${d.getDate()}: ${x[1]}`;
+          t.setAttribute("x", Math.min(Math.max(cx, pl + 70), w - pr - 70)); t.setAttribute("y", 14);
+          $("ereadout").setAttribute("visibility", "visible"); };
+        $("effortchart").querySelectorAll(".ehit").forEach(r => { r.addEventListener("mouseenter", () => show(+r.dataset.i)); r.addEventListener("click", () => show(+r.dataset.i)); });
+        $("effortchart").querySelector("svg").addEventListener("mouseleave", () => $("ereadout").setAttribute("visibility", "hidden"));
+        $("effortnote").textContent = "Hover or tap a week to see its Relative Effort from Strava.";
         $("effortblock").hidden = false;
       } }
     $("sports").innerHTML = sports.slice(0, 10).map(([name, n, h, km]) => `
