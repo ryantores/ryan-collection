@@ -970,8 +970,8 @@ def bgg(user, old):
     # 1. collection: played games and owned games (expansions left out)
     old_img = {g["id"]: g.get("img") for g in (old.get("collection") or []) + (old.get("top10") or []) if g.get("img")}
     games = {}
-    for flt in ("played=1", "own=1"):
-        for it in xml(f"{base}/collection?username={q}&{flt}&stats=1&excludesubtype=boardgameexpansion").iter("item"):
+    for flt in ("",):  # the whole collection, like the widget used
+        for it in xml(f"{base}/collection?username={q}&stats=1&excludesubtype=boardgameexpansion").iter("item"):
             gid = it.get("objectid"); st = it.find("status"); r = it.find("stats/rating")
             g = games.setdefault(gid, {"id": gid, "n": html.unescape(it.findtext("name") or ""),
                                        "url": f"https://boardgamegeek.com/boardgame/{gid}",
@@ -980,8 +980,6 @@ def bgg(user, old):
                                        "rating": num(r.get("value")) if r is not None else None, "own": False})
             if st is not None and st.get("own") == "1":
                 g["own"] = True
-            if flt == "played=1":
-                g["pl"] = True
         time.sleep(2)  # BGG rate-limits
     if not games:
         raise RuntimeError("BGG returned an empty collection")
@@ -1007,10 +1005,10 @@ def bgg(user, old):
         print("BGG plays:", e)
         plays = None
 
-    played = [{k: v for k, v in g.items() if k != "pl"} for g in games.values() if g.get("pl")]
-    out = {"source": "api", "top10": [], "played": len(played) or None,
-           "owned": sum(1 for g in games.values() if g["own"]),
-           "collection": sorted(played, key=lambda g: g["n"].lower())}
+    # games played / owned stay as you set them in manual.json; the log shows what BGG reports
+    print(f"BGG: {len(games)} games in collection, {sum(g['own'] for g in games.values())} marked owned, "
+          f"{sum(1 for g in games.values() if g['plays'])} with logged plays")
+    out = {"source": "api", "top10": [], "collection": sorted(games.values(), key=lambda g: g["n"].lower())}
     try:
         out["top10"] = _bgg_widget(user, "top10", 10)
     except Exception as e:
