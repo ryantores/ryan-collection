@@ -255,14 +255,15 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .more:hover{border-color:var(--coral)}
 .vgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;align-items:start}
 .rgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:12px;margin-bottom:8px}
-.rgame{--rc:var(--coral);display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:14px 16px;border-left:4px solid var(--rc)}
+.rgame{--rc:var(--coral);display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:14px 16px;border:1px solid var(--line)}
+.rgico{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;flex:none;background:color-mix(in srgb,var(--rc) 16%,transparent)}
 .rgame.rg-bigbrother{--rc:#4f8fd6}.rgame.rg-amazingrace{--rc:var(--butter)}
-.rgame svg{width:26px;height:26px;flex:none;fill:none;stroke:var(--rc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;margin-top:2px}
+.rgame svg{width:22px;height:22px;fill:none;stroke:var(--rc);stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .rgame b{display:block;font:800 18px/1.2 Fraunces,Georgia,serif}
 .rgame b em{font-style:normal;color:var(--rc)}
 .rgame i{display:block;font-size:14px;margin-top:2px}
 .rgame small{display:block;margin-top:4px;font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
-.rgame.soon{background:transparent;border:2px dashed var(--line);border-left:4px dashed var(--rc)}
+.rgame.soon{background:transparent;border:1.5px dashed var(--line)}
 .vgames.compact{display:flex;flex-wrap:wrap}
 .vgames.compact .vgame{flex:0 1 auto;padding:14px 22px 14px 14px}
 .vgame{background:var(--soft);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
@@ -1013,7 +1014,7 @@ function render(M, A) {
     else {
       $("realityintro").textContent = RG.intro || "";
       const done = RS.filter(e => !e.upcoming), byShow = {};
-      done.forEach(e => byShow[e.show] = (byShow[e.show] || 0) + 1);
+      done.forEach(e => { const k = e.show.split(":")[0]; byShow[k] = (byShow[k] || 0) + 1; });
       const yrs = done.map(e => +(String(e.term).match(/\d{4}/) || [0])[0]).filter(Boolean);
       $("realityfigs").innerHTML = [[fmt(done.length), "seasons produced"], ...Object.entries(byShow).sort((a, b) => b[1] - a[1]).map(([k, v]) => [v, k]), yrs.length ? [Math.min(...yrs), "producing since"] : null]
         .filter(Boolean).map(([v, l]) => `<div><span class="big">${v}</span><br><span class="small mute">${esc(l)}</span></div>`).join("");
@@ -1021,9 +1022,9 @@ function render(M, A) {
         "Survivor": '<path d="M12 3c2.5 3 3.5 5 1.5 7.5 3-.5 3.5-3 3.5-3 1.5 3 .5 6-2 7H9c-2.5-1-3.5-4.5-1.5-7.5.5 2 1.5 3 2.5 3-1.5-3 0-5 2-7z"/><path d="M10 14h4l-1 8h-2z"/>',
         "Amazing Race": '<path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/>'};
       const groups = []; RS.forEach(e => { const k = e.group || e.org, g = groups[groups.length - 1]; if (g && g.org === k) g.items.push(e); else groups.push({org: k, items: [e]}); });
-      $("realitygroups").innerHTML = groups.map(g => `<h4 class="continent">${esc(g.org)}</h4><div class="rgames">${g.items.map(e => {
-        const k = e.show.replace(/\s+/g, "").toLowerCase();
-        return `<div class="rgame rg-${esc(k)}${e.upcoming ? " soon" : ""}"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[e.show] || ICON.Survivor}</svg><span><b>${esc(e.show)}${e.season ? ` <em>S${esc(e.season)}</em>` : ""}</b>${e.theme ? `<i>“${esc(e.theme)}”</i>` : ""}<small>${e.group && e.group !== e.org ? `${esc(e.org)} · ` : ""}${e.upcoming ? `Coming ${esc(e.term)}` : esc(e.term)}</small></span></div>`; }).join("")}</div>`).join("");
+      $("realitygroups").innerHTML = groups.map(g => `<h4 class="continent">${esc((RG.groupTitles || {})[g.org] || g.org)}</h4><div class="rgames">${g.items.map(e => {
+        const k = e.show.split(":")[0].replace(/\s+/g, "").toLowerCase();
+        return `<div class="rgame rg-${esc(k)}${e.upcoming ? " soon" : ""}"><span class="rgico"><svg viewBox="0 0 24 24" aria-hidden="true">${ICON[e.show.split(":")[0]] || ICON.Survivor}</svg></span><span><b>${esc(e.show)}${e.season ? ` <em>S${esc(e.season)}</em>` : ""}</b>${e.theme ? `<i>“${esc(e.theme)}”</i>` : ""}<small>${e.group && e.group !== e.org ? `${esc(e.org)} · ` : ""}${e.upcoming ? `Coming ${esc(e.term)}` : esc(e.term)}${e.cast ? ` · ${e.cast} players` : ""}</small></span></div>`; }).join("")}</div>`).join("");
     }
     // sports
     { const SP = M.sports || {}, SA = A.sports || {}, teams = SP.teams || [], parks = SP.ballparks || [], total = SP.ballparksTotal || 30;
@@ -1119,14 +1120,15 @@ function render(M, A) {
     const n = v => fmt(v || 0), places = Object.keys((M.homes || {}).colours || {}).length, recs = (A.records || {}).count;
     const PAGES = [
       ["activity", "Activity", '<path d="M2 12h4l3-8 5 16 3-8h5"/>', [`${n(R.count)} workouts this year`]],
-      ["travel", "Travel", '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>', [`${n(countries)} countries`, `${n(states)} states`, places ? `${places} places lived` : ""]],
+      ["travel", "Travel", '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>', [`${n(countries)} countries`, `${n(states)} states`]],
       ["music", "Music", '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5"/>', [recs ? `${n(recs)} records` : "", (A.spotify?.playlists || []).length ? `${n(A.spotify.playlists.length)} monthly playlists` : ""]],
       ["media", "Media", '<rect x="2" y="6" width="20" height="14" rx="2.5"/><path d="m8 2 4 4 4-4"/>', [`${n(per[YEAR])} films this year`, `${n((M.plays || []).length)} shows seen`]],
       ["coasters", "Coasters", '<path d="M2 20c4 0 5-13 9.5-13S15 14 18 14c2 0 3-3 4-5"/><path d="M7.5 20v-6M12 20V8M17.5 20v-6"/>', [`${n(C.count)} coaster credits`, C.rides ? `${n(C.rides)} rides ridden` : ""]],
       ["books", "Literature", '<path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/>', [`${n(booksRead)} books read`]],
       ["games", "Games", '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>', [gamesN ? `${n(gamesN)} board games` : ""]],
     ];
-    const SUBS = {activity: "Strava", travel: "Been &amp; Beli", music: "Discogs &amp; Spotify", media: "Letterboxd", coasters: "LoopLog", books: "Goodreads", games: "BGG &amp; Supercell"};
+    PAGES.unshift(["home", "Home", "", [`${PAGES.length + 1} pages`]]);
+    const SUBS = {home: "Everything", activity: "Strava", travel: "Been &amp; Beli", music: "Discogs &amp; Spotify", media: "Letterboxd", coasters: "LoopLog", books: "Goodreads", games: "BGG &amp; Supercell"};
     $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines], i) => `<a href="#${id}"><span class="pgnum" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="pgname">${name}</span><span class="pgsub">${SUBS[id] || ""}</span><span class="pgstat">${lines.filter(Boolean).join(" · ")}</span></a>`).join("");
   } catch (e) { console.error("headline section:", e); }
 

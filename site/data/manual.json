@@ -943,111 +943,128 @@
         "org": "WHS",
         "show": "Big Brother",
         "season": "1",
-        "term": "Fall 2018"
+        "term": "Fall 2018",
+        "cast": 16
       },
       {
         "org": "WHS",
         "show": "Big Brother",
         "season": "2",
-        "term": "Spring 2019"
+        "term": "Spring 2019",
+        "cast": 16
       },
       {
         "org": "WHS",
         "show": "Survivor",
         "season": "1",
-        "term": "Summer 2019"
+        "term": "Summer 2019",
+        "cast": 21
       },
       {
         "org": "WHS",
         "show": "Big Brother",
         "season": "3",
-        "term": "Fall 2019"
+        "term": "Fall 2019",
+        "cast": 16
       },
       {
         "org": "WHS",
         "show": "Big Brother",
         "season": "4",
-        "term": "Spring 2020"
+        "term": "Spring 2020",
+        "cast": 16
       },
       {
         "org": "WHS",
         "show": "Survivor",
         "season": "2",
         "theme": "Game Changers",
-        "term": "Summer 2020"
+        "term": "Summer 2020",
+        "cast": 21
       },
       {
         "org": "WHS",
         "show": "Survivor",
         "season": "3",
-        "term": "Summer 2020"
+        "term": "Summer 2020",
+        "cast": 20
       },
       {
         "org": "WHS",
         "show": "Big Brother",
         "season": "5",
-        "term": "Fall 2020"
+        "term": "Fall 2020",
+        "cast": 16
       },
       {
         "org": "WHS",
         "show": "Big Brother",
         "season": "6",
         "theme": "All Stars",
-        "term": "Winter 2021"
+        "term": "Winter 2021",
+        "cast": 16
       },
       {
         "org": "WHS",
-        "show": "Amazing Race",
-        "term": "Summer 2021"
+        "show": "Amazing Race: Thousand Oaks",
+        "term": "Summer 2021",
+        "cast": 36
       },
       {
         "org": "Syrvivor Syracuse",
         "show": "Survivor",
         "season": "7",
         "theme": "Fresh vs. The Rest",
-        "term": "Spring 2022"
+        "term": "Spring 2022",
+        "cast": 19
       },
       {
         "org": "Syrvivor Syracuse",
         "show": "Survivor",
         "season": "8",
         "theme": "Nowhere to Hide",
-        "term": "Fall 2022"
+        "term": "Fall 2022",
+        "cast": 14
       },
       {
         "org": "Syrvivor Syracuse",
         "show": "Survivor",
         "season": "9",
         "theme": "Blood vs. Water",
-        "term": "Spring 2023"
+        "term": "Spring 2023",
+        "cast": 16
       },
       {
         "org": "Syrvivor Syracuse",
         "show": "Survivor",
         "season": "10",
         "theme": "Bright vs. Bold vs. Bubbly",
-        "term": "Fall 2023"
+        "term": "Fall 2023",
+        "cast": 18
       },
       {
         "org": "Syrvivor Syracuse",
         "show": "Survivor",
         "season": "11",
         "theme": "Redemption Island",
-        "term": "Spring 2024"
+        "term": "Spring 2024",
+        "cast": 20
       },
       {
         "org": "Syrvivor Syracuse",
         "show": "Survivor",
         "season": "12",
         "theme": "All Stars",
-        "term": "Fall 2024"
+        "term": "Fall 2024",
+        "cast": 18
       },
       {
         "org": "Syrvivor Syracuse",
         "show": "Survivor",
         "season": "13",
         "theme": "Do or Die",
-        "term": "Spring 2025"
+        "term": "Spring 2025",
+        "cast": 19
       },
       {
         "org": "BLP",
@@ -1077,6 +1094,10 @@
         "upcoming": true,
         "group": "BLP & IS"
       }
-    ]
+    ],
+    "groupTitles": {
+      "WHS": "Westlake Reality TV",
+      "BLP & IS": "Work Survivors"
+    }
   }
 }
