@@ -167,142 +167,6 @@
   "synced": "2026-12-19T21:01:47+00:00"
  },
  "spotify": {
-  "artists": [
-   {
-    "n": "Billy Joel",
-    "img": "https://i.scdn.co/image/ab67616100005174b34057d59275011032ef8bc8",
-    "url": "https://open.spotify.com/artist/6zFYqv1mOsgBRQbae3JJ9e"
-   },
-   {
-    "n": "Willi Carlisle",
-    "img": "https://i.scdn.co/image/ab676161000051744a5987daa4c4e84fe9181339",
-    "url": "https://open.spotify.com/artist/3JXh5RaaZipkV08RQK9L3L"
-   },
-   {
-    "n": "Paul McCartney",
-    "img": "https://i.scdn.co/image/ab6761610000517414c00beb3fb84781144246f6",
-    "url": "https://open.spotify.com/artist/4STHEaNw4mPZ2tzheohgXB"
-   },
-   {
-    "n": "They Might Be Giants",
-    "img": "https://i.scdn.co/image/ab6761610000517458a23d8012a3ae72d73e9d10",
-    "url": "https://open.spotify.com/artist/6zB02lwP6L6ZH32nggQiJT"
-   },
-   {
-    "n": "Olivia Rodrigo",
-    "img": "https://i.scdn.co/image/ab67616100005174b14eb4dcfd2f3858bed06e44",
-    "url": "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG"
-   },
-   {
-    "n": "Stars On 45",
-    "img": "https://i.scdn.co/image/ab676161000051740c3459deb1f2525c5747e7a2",
-    "url": "https://open.spotify.com/artist/4r8b3Hr0AMhzhAg75le0Gx"
-   },
-   {
-    "n": "Steely Dan",
-    "img": "https://i.scdn.co/image/067bf3caa525edb4e97e19b2a630ccf361897350",
-    "url": "https://open.spotify.com/artist/6P7H3ai06vU1sGvdpBwDmE"
-   },
-   {
-    "n": "Talking Heads",
-    "img": "https://i.scdn.co/image/ab67616100005174bb4de17ec7fc20b1c489e4ff",
-    "url": "https://open.spotify.com/artist/2x9SpqnPi8rlE9pjHBwmSC"
-   },
-   {
-    "n": "The Beatles",
-    "img": "https://i.scdn.co/image/ab67616100005174357fdaf56c64a36a36741538",
-    "url": "https://open.spotify.com/artist/3WrFJ7ztbogyGnTHbHJFl2"
-   },
-   {
-    "n": "Pink Floyd",
-    "img": "https://i.scdn.co/image/ab67616100005174c424aa2c2ffe2c2a1b1f4837",
-    "url": "https://open.spotify.com/artist/0k17h0D3J5VfsdmQ1iZtE9"
-   },
-   {
-    "n": "ABBA",
-    "img": "https://i.scdn.co/image/ab67616100005174144d2bd5d672fcb0f38be00b",
-    "url": "https://open.spotify.com/artist/0LcJLqbBmaGUft1e9Mm8HV"
-   },
-   {
-    "n": "Nick Shoulders",
-    "img": "https://i.scdn.co/image/ab67616100005174fa8c2bf534adc9238a03c1b0",
-    "url": "https://open.spotify.com/artist/4Vydw38lzh6aKIGqzZdwRS"
-   },
-   {
-    "n": "Bob Dylan",
-    "img": "https://i.scdn.co/image/ab67616100005174791742524609864273747ef5",
-    "url": "https://open.spotify.com/artist/74ASZWbe4lXaubB36ztrGX"
-   },
-   {
-    "n": "Simon & Garfunkel",
-    "img": "https://i.scdn.co/image/3bffe5e67788e9e64a4f8368f1010f20c269d518",
-    "url": "https://open.spotify.com/artist/70cRZdQywnSFp9pnc2WTCE"
-   }
-  ],
-  "genres": [],
-  "tracks": [
-   {
-    "n": "Party All The Time",
-    "a": "Johnny Blue Skies",
-    "img": "https://i.scdn.co/image/ab67616d00001e0293fc0d07a15d2a4e8c5c9647",
-    "url": "https://open.spotify.com/track/3y1Ed8G0OdsFqqnutW8ET4"
-   },
-   {
-    "n": "The Mason Jar at the Center of the World",
-    "a": "Willi Carlisle",
-    "img": "https://i.scdn.co/image/ab67616d00001e021a569c3dd62869885de5fffb",
-    "url": "https://open.spotify.com/track/3t9b3cJNcHcTfOhnZwqRPd"
-   },
-   {
-    "n": "Critterland",
-    "a": "Willi Carlisle",
-    "img": "https://i.scdn.co/image/ab67616d00001e023242e929243cf6469abf99f8",
-    "url": "https://open.spotify.com/track/6BzJigGu37BKBElI9soPpJ"
-   },
-   {
-    "n": "Cheap Cocaine",
-    "a": "Willi Carlisle",
-    "img": "https://i.scdn.co/image/ab67616d00001e02eb446d8914af2509c1e1bad9",
-    "url": "https://open.spotify.com/track/217rrEULoEhwza1PIJKT71"
-   },
-   {
-    "n": "Golden Dragon Buffet",
-    "a": "Willi Carlisle",
-    "img": "https://i.scdn.co/image/ab67616d00001e021a569c3dd62869885de5fffb",
-    "url": "https://open.spotify.com/track/0p7PeZG0rkJxrewvBcltE2"
-   },
-   {
-    "n": "The Obvious Child",
-    "a": "Paul Simon",
-    "img": "https://i.scdn.co/image/ab67616d00001e023e58e72de9d125c263eb55a3",
-    "url": "https://open.spotify.com/track/1deWgqhgAzI6dY35TbKKh7"
-   },
-   {
-    "n": "Summer, Highland Falls - Live at The Palmer Auditorium, New London, CT - December 5, 1976",
-    "a": "Billy Joel",
-    "img": "https://i.scdn.co/image/ab67616d00001e02fe5fe1dc63714fa5c776f3cc",
-    "url": "https://open.spotify.com/track/4a49AltVa3AV7KQbbg17KU"
-   },
-   {
-    "n": "Monkberry Moon Delight - Remastered 2012",
-    "a": "Paul McCartney, Linda McCartney",
-    "img": "https://i.scdn.co/image/ab67616d00001e0236e259c002cc8746178f5a64",
-    "url": "https://open.spotify.com/track/7afDukwRRDs0rmg3leQ8ti"
-   },
-   {
-    "n": "take me home (4 christmas)",
-    "a": "Olivia Rodrigo",
-    "img": "https://i.scdn.co/image/ab67616d00001e02046e076b1fba2bac0770f65f",
-    "url": "https://open.spotify.com/track/4UjYZS6Jbt3lee27qmiNOu"
-   },
-   {
-    "n": "All You Wanna Do Is Dance - Band Demo, February 7, 1975",
-    "a": "Billy Joel",
-    "img": "https://i.scdn.co/image/ab67616d00001e02fe5fe1dc63714fa5c776f3cc",
-    "url": "https://open.spotify.com/track/1Eb51Zwyuf5tITT9dRziI3"
-   }
-  ],
-  "synced": "2026-12-19T21:01:47+00:00",
   "playlists": [
    {
     "y": 2026,
@@ -892,7 +756,143 @@
     "id": "2YlULy89ukGW7omWOMKfrW",
     "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000d72c90c85f0b7c59a906b1b239e7"
    }
-  ]
+  ],
+  "artists": [
+   {
+    "n": "Billy Joel",
+    "img": "https://i.scdn.co/image/ab67616100005174b34057d59275011032ef8bc8",
+    "url": "https://open.spotify.com/artist/6zFYqv1mOsgBRQbae3JJ9e"
+   },
+   {
+    "n": "Willi Carlisle",
+    "img": "https://i.scdn.co/image/ab676161000051744a5987daa4c4e84fe9181339",
+    "url": "https://open.spotify.com/artist/3JXh5RaaZipkV08RQK9L3L"
+   },
+   {
+    "n": "Paul McCartney",
+    "img": "https://i.scdn.co/image/ab6761610000517414c00beb3fb84781144246f6",
+    "url": "https://open.spotify.com/artist/4STHEaNw4mPZ2tzheohgXB"
+   },
+   {
+    "n": "They Might Be Giants",
+    "img": "https://i.scdn.co/image/ab6761610000517458a23d8012a3ae72d73e9d10",
+    "url": "https://open.spotify.com/artist/6zB02lwP6L6ZH32nggQiJT"
+   },
+   {
+    "n": "Olivia Rodrigo",
+    "img": "https://i.scdn.co/image/ab67616100005174b14eb4dcfd2f3858bed06e44",
+    "url": "https://open.spotify.com/artist/1McMsnEElThX1knmY4oliG"
+   },
+   {
+    "n": "Stars On 45",
+    "img": "https://i.scdn.co/image/ab676161000051740c3459deb1f2525c5747e7a2",
+    "url": "https://open.spotify.com/artist/4r8b3Hr0AMhzhAg75le0Gx"
+   },
+   {
+    "n": "Steely Dan",
+    "img": "https://i.scdn.co/image/067bf3caa525edb4e97e19b2a630ccf361897350",
+    "url": "https://open.spotify.com/artist/6P7H3ai06vU1sGvdpBwDmE"
+   },
+   {
+    "n": "Talking Heads",
+    "img": "https://i.scdn.co/image/ab67616100005174bb4de17ec7fc20b1c489e4ff",
+    "url": "https://open.spotify.com/artist/2x9SpqnPi8rlE9pjHBwmSC"
+   },
+   {
+    "n": "The Beatles",
+    "img": "https://i.scdn.co/image/ab67616100005174357fdaf56c64a36a36741538",
+    "url": "https://open.spotify.com/artist/3WrFJ7ztbogyGnTHbHJFl2"
+   },
+   {
+    "n": "Pink Floyd",
+    "img": "https://i.scdn.co/image/ab67616100005174c424aa2c2ffe2c2a1b1f4837",
+    "url": "https://open.spotify.com/artist/0k17h0D3J5VfsdmQ1iZtE9"
+   },
+   {
+    "n": "ABBA",
+    "img": "https://i.scdn.co/image/ab67616100005174144d2bd5d672fcb0f38be00b",
+    "url": "https://open.spotify.com/artist/0LcJLqbBmaGUft1e9Mm8HV"
+   },
+   {
+    "n": "Nick Shoulders",
+    "img": "https://i.scdn.co/image/ab67616100005174fa8c2bf534adc9238a03c1b0",
+    "url": "https://open.spotify.com/artist/4Vydw38lzh6aKIGqzZdwRS"
+   },
+   {
+    "n": "Bob Dylan",
+    "img": "https://i.scdn.co/image/ab67616100005174791742524609864273747ef5",
+    "url": "https://open.spotify.com/artist/74ASZWbe4lXaubB36ztrGX"
+   },
+   {
+    "n": "Simon & Garfunkel",
+    "img": "https://i.scdn.co/image/3bffe5e67788e9e64a4f8368f1010f20c269d518",
+    "url": "https://open.spotify.com/artist/70cRZdQywnSFp9pnc2WTCE"
+   }
+  ],
+  "genres": [],
+  "tracks": [
+   {
+    "n": "Party All The Time",
+    "a": "Johnny Blue Skies",
+    "img": "https://i.scdn.co/image/ab67616d00001e0293fc0d07a15d2a4e8c5c9647",
+    "url": "https://open.spotify.com/track/3y1Ed8G0OdsFqqnutW8ET4"
+   },
+   {
+    "n": "The Mason Jar at the Center of the World",
+    "a": "Willi Carlisle",
+    "img": "https://i.scdn.co/image/ab67616d00001e021a569c3dd62869885de5fffb",
+    "url": "https://open.spotify.com/track/3t9b3cJNcHcTfOhnZwqRPd"
+   },
+   {
+    "n": "Critterland",
+    "a": "Willi Carlisle",
+    "img": "https://i.scdn.co/image/ab67616d00001e023242e929243cf6469abf99f8",
+    "url": "https://open.spotify.com/track/6BzJigGu37BKBElI9soPpJ"
+   },
+   {
+    "n": "Cheap Cocaine",
+    "a": "Willi Carlisle",
+    "img": "https://i.scdn.co/image/ab67616d00001e02eb446d8914af2509c1e1bad9",
+    "url": "https://open.spotify.com/track/217rrEULoEhwza1PIJKT71"
+   },
+   {
+    "n": "Golden Dragon Buffet",
+    "a": "Willi Carlisle",
+    "img": "https://i.scdn.co/image/ab67616d00001e021a569c3dd62869885de5fffb",
+    "url": "https://open.spotify.com/track/0p7PeZG0rkJxrewvBcltE2"
+   },
+   {
+    "n": "The Obvious Child",
+    "a": "Paul Simon",
+    "img": "https://i.scdn.co/image/ab67616d00001e023e58e72de9d125c263eb55a3",
+    "url": "https://open.spotify.com/track/1deWgqhgAzI6dY35TbKKh7"
+   },
+   {
+    "n": "Summer, Highland Falls - Live at The Palmer Auditorium, New London, CT - December 5, 1976",
+    "a": "Billy Joel",
+    "img": "https://i.scdn.co/image/ab67616d00001e02fe5fe1dc63714fa5c776f3cc",
+    "url": "https://open.spotify.com/track/4a49AltVa3AV7KQbbg17KU"
+   },
+   {
+    "n": "Monkberry Moon Delight - Remastered 2012",
+    "a": "Paul McCartney, Linda McCartney",
+    "img": "https://i.scdn.co/image/ab67616d00001e0236e259c002cc8746178f5a64",
+    "url": "https://open.spotify.com/track/7afDukwRRDs0rmg3leQ8ti"
+   },
+   {
+    "n": "take me home (4 christmas)",
+    "a": "Olivia Rodrigo",
+    "img": "https://i.scdn.co/image/ab67616d00001e02046e076b1fba2bac0770f65f",
+    "url": "https://open.spotify.com/track/4UjYZS6Jbt3lee27qmiNOu"
+   },
+   {
+    "n": "All You Wanna Do Is Dance - Band Demo, February 7, 1975",
+    "a": "Billy Joel",
+    "img": "https://i.scdn.co/image/ab67616d00001e02fe5fe1dc63714fa5c776f3cc",
+    "url": "https://open.spotify.com/track/1Eb51Zwyuf5tITT9dRziI3"
+   }
+  ],
+  "synced": "2026-12-19T21:01:47+00:00"
  },
  "activity": {
   "year": 2026,
@@ -2340,10 +2340,52 @@
     2
    ]
   ],
-  "synced": "2026-12-20T01:43:30+00:00"
+  "synced": "2026-12-20T01:59:15+00:00"
  },
  "videogames": {
-  "synced": "2026-12-19T23:01:19+00:00"
+  "Brawl Stars": {
+   "player": "Appleseed",
+   "stats": [
+    [
+     "Trophies",
+     42120
+    ],
+    [
+     "Best",
+     42120
+    ],
+    [
+     "3v3 wins",
+     7162
+    ],
+    [
+     "Brawlers",
+     108
+    ]
+   ]
+  },
+  "Clash Royale": {
+   "player": "Appleseed",
+   "stats": [
+    [
+     "Trophies",
+     11062
+    ],
+    [
+     "Best",
+     11242
+    ],
+    [
+     "Wins",
+     2921
+    ],
+    [
+     "Arena",
+     "Musketeer Street"
+    ]
+   ]
+  },
+  "synced": "2026-12-20T01:59:15+00:00"
  },
  "sports": {
   "Boston Red Sox": {
