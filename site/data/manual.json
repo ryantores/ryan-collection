@@ -39,7 +39,12 @@
         "name": "IMDb Top 250",
         "url": "https://letterboxd.com/dave/list/imdb-top-250/"
       }
-    ]
+    ],
+    "hoursRef": {
+      "hours": 2358,
+      "asOf": "2026-12-20",
+      "source": "https://letterboxd.com/yarnstore/stats/"
+    }
   },
   "running": {
     "prs": []

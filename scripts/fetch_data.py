@@ -243,7 +243,7 @@ def lb_csv(name):
         return [r for r in csv.DictReader(fh) if r.get("Name")]
 
 
-def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None, lists=(), runtime_batch=200, info_batch=350):
+def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None, lists=(), runtime_batch=200, info_batch=350, hours_ref=None):
     fkey = lambda t, y: f"{t}|{y or ''}"
     cache = json.loads(LB_CACHE.read_text(encoding="utf-8")) if LB_CACHE.exists() else {}
     diary = cache.get("diary") or {f'{fkey(e["t"], e.get("y"))}|{e.get("d")}': e for e in old.get("history", [])}
@@ -358,6 +358,18 @@ def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None, lis
     timed = [runtimes[f["uri"]] for f in films.values() if runtimes.get(f["uri"])]
     untimed = sum(1 for f in films.values() if f["uri"] not in runtimes)
     minutes = sum(timed) + (round(sum(timed) / len(timed)) * untimed if timed else 0)
+    # Exact hours: Letterboxd's stats page (read by hand, in manual.json films.hoursRef) is the anchor;
+    # films logged after it add their own runtime (or the average runtime until it's looked up).
+    hours_exact = False
+    if hours_ref and hours_ref.get("hours"):
+        base = cache.get("hoursBase") or {}
+        if base.get("asOf") != hours_ref.get("asOf"):
+            base = {"asOf": hours_ref.get("asOf"), "keys": sorted(films)}
+        cache["hoursBase"] = base
+        avg_rt = round(sum(timed) / len(timed)) if timed else 105
+        known = set(base["keys"])
+        extra = sum(runtimes.get(f["uri"]) or avg_rt for k, f in films.items() if k not in known)
+        minutes, hours_exact = hours_ref["hours"] * 60 + extra, True
 
     if not DRY:
         LB_CACHE.parent.mkdir(exist_ok=True)
@@ -371,8 +383,8 @@ def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None, lis
         "fiveStars": len([v for v in ratings.values() if v[0] == 5]),
         "thisYear": len(this_year),
         "perYear": per_year,
-        "hours": round(minutes / 60) if timed else None,
-        "hoursEstimated": bool(untimed),
+        "hours": round(minutes / 60) if (timed or hours_exact) else None,
+        "hoursEstimated": bool(untimed) and not hours_exact,
         "lists": list_out,
         "pool": pool,
         "top": [{**film_out(k), "r": ratings.get(k, (None,))[0], "poster": posters.get(films[k]["uri"], "")} for k in top_keys],
@@ -568,7 +580,9 @@ def strava(old):
     api = "https://www.strava.com/api/v3"
 
     # 100 days before New Year, so the Fitness line is warmed up by January.
-    after = int(dt.datetime(YEAR, 1, 1, tzinfo=dt.timezone.utc).timestamp()) - 100 * 86400
+    # ...and at least a full year back, for the "Past Year, by Sport" tiles.
+    year_ago = dt.datetime.now(dt.timezone.utc) - dt.timedelta(days=365)
+    after = min(int(dt.datetime(YEAR, 1, 1, tzinfo=dt.timezone.utc).timestamp()) - 100 * 86400, int(year_ago.timestamp()))
     acts, page = [], 1
     while True:
         batch = getjson(f"{api}/athlete/activities?after={after}&per_page=200&page={page}", headers=auth)
@@ -584,10 +598,17 @@ def strava(old):
         h, d = a.get("moving_time", 0) / 3600, a.get("distance", 0) / 1000
         hours[m] += h
         km[m] += d
-        s = sports.setdefault(sport_label(a.get("sport_type") or a.get("type") or "Workout"), {"n": 0, "h": 0.0, "km": 0.0, "raw": a.get("sport_type") or a.get("type") or ""})
-        s["n"] += 1; s["h"] += h; s["km"] += d
         lbl = sport_label(a.get("sport_type") or a.get("type") or "Workout")
         msports[m][lbl] = msports[m].get(lbl, 0) + h
+
+    # sport tiles: the past 365 days, so January isn't empty
+    cutoff = year_ago.strftime("%Y-%m-%dT%H:%M:%S")
+    for a in acts:
+        if (a.get("start_date") or "") < cutoff:
+            continue
+        h, d = a.get("moving_time", 0) / 3600, a.get("distance", 0) / 1000
+        s = sports.setdefault(sport_label(a.get("sport_type") or a.get("type") or "Workout"), {"n": 0, "h": 0.0, "km": 0.0, "raw": a.get("sport_type") or a.get("type") or ""})
+        s["n"] += 1; s["h"] += h; s["km"] += d
 
     def duration(sec):
         h, m = divmod(round(sec / 60), 60)
@@ -780,8 +801,6 @@ def spotify(old, playlist_cfg=None):
                   headers={"Authorization": f"Basic {basic}"})
     save_rotated("SPOTIFY_REFRESH_TOKEN", tok.get("refresh_token"))
     auth = {"Authorization": f"Bearer {tok['access_token']}"}
-    global SPOTIFY_AUTH
-    SPOTIFY_AUTH = auth  # reused by concerts() for artist popularity
     get = lambda path: getjson(f"https://api.spotify.com/v1/{path}", headers=auth)
     pic = lambda imgs: (imgs[1] if len(imgs) > 1 else imgs[0])["url"] if imgs else ""
 
@@ -938,12 +957,8 @@ def sports(teams, old):
 
 
 # ---------- Concerts: artist photos from Spotify's public link previews ----------
-SPOTIFY_AUTH = None
-
-
 def concerts(shows, old):
-    """Artist photos (Spotify's public oEmbed) and, when the Spotify step has logged in this run,
-    each artist's Spotify popularity (0-100) and follower count, used to order the section."""
+    """Artist photos from Spotify's public oEmbed."""
     out = {}
     for c in shows:
         url = c.get("spotify", "")
@@ -955,20 +970,6 @@ def concerts(shows, old):
             out[url] = {"img": d.get("thumbnail_url", "")}
         except Exception as e:
             print(f"::warning::concerts: {c.get('artist')}: {e}")
-    if SPOTIFY_AUTH:
-        for url, info in out.items():
-            m = re.search(r"/artist/([A-Za-z0-9]+)", url)
-            if not m:
-                continue
-            try:
-                a = getjson(f"https://api.spotify.com/v1/artists/{m.group(1)}", headers=SPOTIFY_AUTH)
-                if a.get("popularity") is not None:
-                    info["pop"] = a["popularity"]
-                if (a.get("followers") or {}).get("total") is not None:
-                    info["fans"] = a["followers"]["total"]
-            except Exception as e:
-                print(f"concerts popularity: {e}")
-                break
     return out
 
 
@@ -1107,7 +1108,7 @@ def main():
     env = lambda *keys: all(os.environ.get(k) for k in keys)
 
     jobs = {
-        "films": (acc.get("letterboxd"), lambda old: letterboxd(acc["letterboxd"].strip(), old, (manual.get("films") or {}).get("top10") or [], (manual.get("films") or {}).get("directors") or [], (manual.get("films") or {}).get("wikipedia") or {}, (manual.get("films") or {}).get("lists") or [])),
+        "films": (acc.get("letterboxd"), lambda old: letterboxd(acc["letterboxd"].strip(), old, (manual.get("films") or {}).get("top10") or [], (manual.get("films") or {}).get("directors") or [], (manual.get("films") or {}).get("wikipedia") or {}, (manual.get("films") or {}).get("lists") or [], hours_ref=(manual.get("films") or {}).get("hoursRef"))),
         "bookchallenge": ((manual.get("books") or {}).get("challenge"), lambda old: goodreads_challenge(manual["books"]["challenge"])),
         "books": (acc.get("goodreads_profile"), lambda old: goodreads_widgets(re.search(r"/user/show/(\d+)", acc["goodreads_profile"]).group(1), old)),
         "activity": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),
