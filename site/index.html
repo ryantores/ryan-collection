@@ -244,7 +244,11 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .worldmap svg{display:block;width:100%;height:auto}
 .worldmap path{fill:color-mix(in srgb,var(--mute) 38%,var(--bg));stroke:var(--bg);stroke-width:.35;transition:opacity .15s}
 .worldmap path.w-been{fill:var(--w-been)}.worldmap path.w-lived{fill:var(--w-lived)}.worldmap path.w-soon{fill:var(--w-soon)}
-.worldmap path[class]:hover{opacity:.75}
+.worldmap{position:relative}
+.worldmap path:hover,.worldmap path.w-tap{opacity:.75}
+.worldmap path{cursor:pointer}
+.wtip{position:absolute;pointer-events:none;transform:translate(-50%,calc(-100% - 10px));background:var(--ink);color:var(--bg);font-size:13px;font-weight:700;padding:5px 10px;border-radius:8px;white-space:nowrap;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.wtip[hidden]{display:none}
 #worldlegend{max-width:none}
 #worldlegend .wl-been{background:var(--w-been)}#worldlegend .wl-lived{background:var(--w-lived)}#worldlegend .wl-soon{background:var(--w-soon)}#worldlegend .wl-off{background:color-mix(in srgb,var(--mute) 38%,var(--bg))}
 .cbubbles{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
@@ -1120,7 +1124,18 @@ function render(M, A) {
       fetch("img/world.svg").then(r => r.text()).then(svg => {
         const box = $("worldmap"); box.innerHTML = svg;
         box.querySelectorAll("path[data-name]").forEach(p => { const n = p.dataset.name, st = status[n];
-          if (st) { p.classList.add("w-" + st); const t = document.createElementNS("http://www.w3.org/2000/svg", "title"); t.textContent = n.replace("United States of America", "United States").replace("Dominican Rep.", "Dominican Republic"); p.append(t); } });
+          if (st) p.classList.add("w-" + st); });
+        const tip = document.createElement("div"); tip.className = "wtip"; tip.hidden = true; box.append(tip);
+        const NICE = {"United States of America": "United States", "Dominican Rep.": "Dominican Republic", "Bosnia and Herz.": "Bosnia and Herzegovina", "Central African Rep.": "Central African Republic", "S. Sudan": "South Sudan", "Macedonia": "North Macedonia"};
+        let tapped = null;
+        const show = (p, x, y) => { const b = box.getBoundingClientRect(); tip.textContent = NICE[p.dataset.name] || p.dataset.name;
+          tip.style.left = Math.min(Math.max(x - b.left, 60), b.width - 60) + "px"; tip.style.top = (y - b.top) + "px"; tip.hidden = false; };
+        const hide = () => { tip.hidden = true; tapped?.classList.remove("w-tap"); tapped = null; };
+        box.addEventListener("pointermove", e => { if (e.pointerType !== "mouse") return; const p = e.target.closest("path[data-name]"); p ? show(p, e.clientX, e.clientY) : hide(); });
+        box.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hide(); });
+        box.addEventListener("click", e => { const p = e.target.closest("path[data-name]");
+          if (!p || p === tapped) return hide(); tapped?.classList.remove("w-tap"); tapped = p; p.classList.add("w-tap"); show(p, e.clientX, e.clientY); });
+        document.addEventListener("click", e => { if (!box.contains(e.target)) hide(); });
       }).catch(e => console.error("world map:", e));
       $("worldlegend").innerHTML = [["been", "Been"], lived.size ? ["lived", "Lived"] : null, upcoming.length ? ["soon", "Next"] : null, ["off", "Not Yet"]]
         .filter(Boolean).map(([k, l]) => `<span><i class="wl-${k}" aria-hidden="true"></i>${l}</span>`).join("");
