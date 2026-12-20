@@ -1,7 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<script>try{if(localStorage.getItem("theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Ryan’s Collection</title>
@@ -10,7 +9,6 @@
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Instrument+Sans:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;}
-:root[data-theme="light"]{color-scheme:light;}
 :root{
 --bg:light-dark(#ffffff,#1a1024);--ink:light-dark(#22142e,#f6eefa);--mute:light-dark(#6d5d78,#b9a8c6);
 --soft:light-dark(#fff0e8,#261734);--line:light-dark(#efdcd2,#3a2748);
@@ -222,7 +220,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .tiles div.on{background:var(--coral);color:#22142e}
 .tiles div.home{background:var(--plum);color:var(--butter)}
 .tiles div[title="PR"],.tiles div[title="VI"]{transform:translateX(45%)}
-:root:not([data-theme="light"]) .tiles div.home{background:var(--butter);color:var(--plum)}
+.tiles div.home{background:var(--butter);color:var(--plum)}
 .spots{display:grid;grid-template-columns:1fr;gap:16px}
 @media(min-width:560px){.spots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:900px){.spots{grid-template-columns:repeat(3,minmax(0,1fr))}}
@@ -256,7 +254,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .maplegend i{width:14px;height:14px;border-radius:3px;display:inline-block;position:relative;flex:none}
 .maplegend .lg-on{background:var(--coral)}.maplegend .lg-off{background:var(--line)}
 .maplegend .lg-home{background:var(--plum)}
-:root:not([data-theme="light"]) .maplegend .lg-home{background:var(--butter)}
+.maplegend .lg-home{background:var(--butter)}
 .maplegend .lg-dot{background:var(--line)}.maplegend .lg-dot::after{content:"";position:absolute;inset:3px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 1.5px var(--plum)}
 .tiles div.spot-dot::after{content:"";position:absolute;top:3px;right:3px;width:7px;height:7px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 1.5px var(--plum)}
 .tiles div.home.spot-dot::after{background:var(--coral);box-shadow:none}
@@ -299,8 +297,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .ridepic img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;transition:transform .2s}
 .ridecards a:hover .ridepic img{transform:scale(1.04)}
 .ridepic img.big{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}
-:root:not([data-theme="light"]) .ridepic img.glow{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}
-:root[data-theme="light"] .ridepic img.inv{filter:invert(1)}
+.ridepic img.glow{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}
 .ridepic .ridename{font:800 18px/1.15 Fraunces,Georgia,serif;text-align:center}
 .ridepic .ground{stroke:var(--line);stroke-width:2}
 .ridepic .legs line{stroke:var(--c);stroke-width:1.5;opacity:.45}
@@ -477,7 +474,7 @@ a.listcard:hover,a.listcard:focus-visible{outline:2px solid var(--coral)}
 .box{border-radius:8px;padding:16px;background:var(--bg);border:2px solid var(--line);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;align-content:start}
 .box > *{grid-column:1}.box .thumb{grid-column:2;grid-row:1/span 3;width:64px;height:64px}
 .box .w{display:flex;gap:3px}.box .w i{width:16px;height:6px;border-radius:3px;background:var(--line)}.box .w i.on{background:var(--plum)}
-:root:not([data-theme="light"]) .box .w i.on{background:var(--butter)}
+.box .w i.on{background:var(--butter)}
 
 
 .progress{height:22px;background:var(--line);border-radius:11px;overflow:hidden;margin:14px 0 6px}
@@ -539,9 +536,6 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 .foot-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:4px 18px}
 .foot-mark{font:700 16px/1.2 Fraunces,Georgia,serif;color:var(--ink);letter-spacing:-.01em}
 #updated{font-variant-numeric:tabular-nums}
-.themetoggle{position:relative;width:40px;height:22px;border-radius:99px;border:1px solid var(--line);background:var(--bg);cursor:pointer;padding:0;align-self:center}
-.themetoggle span{position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:var(--butter);box-shadow:inset -5px -2px 0 0 var(--bg);transition:transform .2s,box-shadow .2s}
-:root[data-theme="light"] .themetoggle span{transform:translateX(18px);box-shadow:none;background:var(--coral)}
 #credits{margin:6px 0 0;max-width:760px;opacity:.8}
 #credits:empty{display:none}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}#train{display:none}}
@@ -756,7 +750,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 
 <footer>
   <div class="wrap">
-    <div class="foot-top"><span class="foot-mark">Ryan&rsquo;s Collection</span><span class="foot-right"><span id="updated"></span><a href="#top" id="totop">↑ Back to top</a><button type="button" class="themetoggle" id="themetoggle" aria-label="Switch to light mode"><span></span></button></span></div>
+    <div class="foot-top"><span class="foot-mark">Ryan&rsquo;s Collection</span><span class="foot-right"><span id="updated"></span><a href="#top" id="totop">↑ Back to top</a></span></div>
     <p id="credits"></p>
   </div>
 </footer>
@@ -1460,11 +1454,6 @@ $("subnav").addEventListener("click", e => {
 addEventListener("scroll", () => requestAnimationFrame(markSub), {passive: true});
 new ResizeObserver(() => document.documentElement.style.setProperty("--navh", document.querySelector("nav").offsetHeight + "px")).observe(document.querySelector("nav"));
 addEventListener("hashchange", showPage);
-$("themetoggle").addEventListener("click", () => { const light = document.documentElement.dataset.theme !== "light";
-  if (light) document.documentElement.dataset.theme = "light"; else delete document.documentElement.dataset.theme;
-  try { localStorage.setItem("theme", light ? "light" : "dark"); } catch (e) {}
-  $("themetoggle").setAttribute("aria-label", light ? "Switch to dark mode" : "Switch to light mode"); });
-if (document.documentElement.dataset.theme === "light") $("themetoggle").setAttribute("aria-label", "Switch to dark mode");
 // Every link to another site opens in a new tab; page links (#…) and downloads stay put.
 document.addEventListener("click", e => { const a = e.target.closest?.("a[href]"); if (!a || a.hasAttribute("download")) return;
   const h = a.getAttribute("href") || ""; if (!h || h.startsWith("#") || /^(mailto|tel):/i.test(h)) return;
