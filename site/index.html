@@ -507,11 +507,9 @@ a.nowbook:hover{transform:translateY(-3px)}
 .nowbook b{display:block;font:800 17px/1.2 Fraunces,Georgia,serif}
 .nowbook .small{display:block;margin-top:4px}
 .top10.books .poster{aspect-ratio:2/3}
-.top10.small.favbooks{--t:6;--g:8px;grid-template-columns:repeat(var(--c,6),calc((100% - (var(--t) - 1) * var(--g)) / var(--t)));gap:16px var(--g)}
-.top10.small.favbooks b{font-size:12px}
-@media(min-width:960px){.top10.small.favbooks{--t:12}}
-@media(min-width:700px) and (max-width:959px){.top10.small.favbooks{--t:7}}
-@media(max-width:599px){.top10.small.favbooks{--g:6px;row-gap:14px}.top10.small.favbooks b{font-size:9.5px;line-height:1.25;overflow-wrap:normal;word-break:normal;hyphens:manual;letter-spacing:-.01em}}
+.top10.small.favbooks{grid-template-columns:repeat(var(--c,5),minmax(0,1fr));gap:16px 8px}
+.top10.small.favbooks b{font-size:var(--fs,12px);line-height:1.25;overflow-wrap:normal;word-break:normal;hyphens:manual}
+@media(max-width:599px){.top10.small.favbooks{gap:14px 6px}.top10.small.favbooks b{letter-spacing:-.01em}}
 .top10.filmtop{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 12px}
 @media(min-width:980px){.top10.filmtop{grid-template-columns:repeat(10,minmax(0,1fr));gap:20px 10px}.top10.filmtop b{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.top10.filmtop .small{font-size:11px}.top10.filmtop .rankbadge{width:24px;height:24px;font-size:12px;top:-7px;left:-7px}}
 @media(max-width:759px){.top10.filmtop b{font-size:12px}.top10.filmtop .small{font-size:11px}.top10.filmtop .rankbadge{width:24px;height:24px;font-size:12px;top:-7px;left:-7px}}
@@ -1247,11 +1245,16 @@ function render(M, A) {
     const rec = (K.recent || []).slice(0, 10);
     if (rec.length) $("recentbooks").innerHTML = rec.map(item).join(""); else $("recentblock").remove();
     { const fav = K.favorites || []; if (fav.length) { const el = $("favoritebooks"); el.innerHTML = fav.map(item).join("");
-        // even rows: the most columns, up to the target, that split the books into equal rows
-        const even = () => { const t = +getComputedStyle(el).getPropertyValue("--t") || 6, n = fav.length;
-          let c = t; for (let k = Math.min(t, n); k > 1; k--) if (n % k === 0) { c = k; break; }
-          if (c < t / 2) c = Math.min(t, Math.ceil(n / Math.ceil(n / t))); el.style.setProperty("--c", c); };
-        even(); addEventListener("resize", even); } else $("favbookblock").remove(); }
+        // even rows that fill the width: pick the column count that divides the books evenly
+        // and comes closest to a comfortable cover size for the space available
+        const even = () => { const n = fav.length, w = el.clientWidth; if (!w) return;
+          const gap = parseFloat(getComputedStyle(el).columnGap) || 8, ideal = innerWidth < 600 ? 56 : 84;
+          const fit = (w + gap) / (ideal + gap), divs = [];
+          for (let k = 2; k <= n; k++) if (n % k === 0 && (w - (k - 1) * gap) / k >= ideal * 0.72) divs.push(k);
+          const c = divs.length ? divs.reduce((a, b) => Math.abs(b - fit) <= Math.abs(a - fit) ? b : a) : Math.max(1, Math.floor(fit));
+          const cell = (w - (c - 1) * gap) / c; el.style.setProperty("--c", c);
+          el.style.setProperty("--fs", (cell < 70 ? 9.5 : cell < 85 ? 11 : 12) + "px"); };
+        even(); new ResizeObserver(even).observe(el); } else $("favbookblock").remove(); }
   } catch (e) { console.error("books section:", e); }
 
   try {
