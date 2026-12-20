@@ -138,8 +138,10 @@ section.alt{background:var(--soft)}
 .rfilms + a{display:block;padding:0 14px 12px;font-size:13px;font-weight:700}
 .calbox{margin-top:30px}
 .calbox b.big{font:800 40px/1 Fraunces,Georgia,serif;color:var(--coral)}
-.calspark{display:flex;align-items:flex-end;gap:4px;height:46px;margin-top:12px}
-.calspark i{flex:1;background:var(--coral);opacity:.55;border-radius:2px 2px 0 0;min-height:2px}
+.calline{margin:0;color:var(--mute);font-size:15px}
+.calline .big{margin-right:4px}
+.calline.cereal{margin-top:8px}
+.calline.cereal b{color:var(--butter);font:800 22px/1 Fraunces,Georgia,serif}
 .diarylink{display:block;color:inherit;text-decoration:none;transition:transform .15s}
 .diarylink:hover{transform:translateY(-3px)}
 .diarylink:hover .poster{outline:2px solid var(--coral);outline-offset:2px}
@@ -566,7 +568,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="head"><div><h2>Activity</h2></div><a class="src app" id="strava-link" href="#"><img src="img/apps/strava.png" alt="" width="22" height="22">Strava<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="cols">
       <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month</p><div class="figs" id="runfigs"></div>
-        <div class="calbox" id="calbox" hidden><b class="big" id="caltotal"></b> <span class="mute">calories burned this year</span><div class="calspark" id="calspark" aria-hidden="true"></div><p class="small mute" id="calnote" style="margin-top:6px"></p></div></div>
+        <div class="calbox" id="calbox" hidden><p class="calline"><b class="big" id="caltotal"></b> calories burnt from activities this year</p><p class="calline cereal">which is <b id="calbowls"></b> bowls of cereal</p></div></div>
       <div><h3 style="margin-bottom:4px">Latest Activities:</h3><ul class="plain" id="recentruns"></ul>
         <div id="prblock"><h3 style="margin:28px 0 4px">Running Personal Bests</h3><ul class="plain" id="prs"></ul></div></div>
     </div>
@@ -943,13 +945,10 @@ function render(M, A) {
     $("runfigs").innerHTML = [[fmt(R.count), "activities this year"], [fmt(R.hours), "hours this year"], [fmt(mi(R.ytdKm || 0)), "miles this year"], R.allTimeKm ? [fmt(mi(R.allTimeKm)), "miles all time"] : null]
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     const sports = R.sports || [];
-    // calories burned this year, with a monthly sparkline
+    // calories burnt this year, and how many average bowls of cereal (with milk, about 250 calories) that is
     if (R.synced && R.calories) {
-      const CM = R.calMonths || [], top = Math.max(...CM, 1), mons = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
       $("caltotal").textContent = fmt(R.calories);
-      $("calspark").innerHTML = CM.map((v, i) => `<i style="height:${Math.max(4, v / top * 100)}%" title="${mons[i]}: ${fmt(v)} cal"></i>`).join("");
-      const [c, n] = R.calCover || [0, 0];
-      $("calnote").textContent = c < n ? `From ${fmt(c)} of ${fmt(n)} workouts so far; the rest fill in over the next day.` : "";
+      $("calbowls").textContent = fmt(Math.round(R.calories / 250));
       $("calbox").hidden = false;
     }
     // weekly relative effort line, with a readout on hover or tap
