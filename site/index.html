@@ -128,7 +128,8 @@ section.alt{background:var(--soft)}
 .rstack span{width:30px;height:45px;border-radius:3px;background:var(--line) center/cover no-repeat;box-shadow:0 0 0 2px var(--soft)}
 .rstack span+span{margin-left:-12px}
 .rmeta{min-width:0;flex:1}
-.rmeta b{display:block;font-size:15.5px;line-height:1.25}
+.rmeta b{display:block;font-size:15.5px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rmeta b.long{font-size:13.5px}
 .rmeta small{color:var(--mute);font-size:12.5px}
 .rdone{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:#6aaa64;border:1px solid currentColor;border-radius:999px;padding:2px 7px;flex:none}
 .rdone.prog{color:var(--butter)}
@@ -1184,10 +1185,10 @@ function render(M, A) {
         const links = Object.fromEntries((cfg.groups || []).map(g => [g.name, g.link]));
         const sorters = { default: (a, b) => (b.completed - a.completed) || ((b.avg || 0) - (a.avg || 0)),
           avg: (a, b) => (b.avg || 0) - (a.avg || 0), n: (a, b) => b.n - a.n, az: (a, b) => a.label.localeCompare(b.label) };
-        const card = l => { const u = safeUrl(l.url);
+        const card = (l, g) => { const u = safeUrl(l.url), showProg = /director/i.test(g.name);
           return `<details class="rlist"><summary><span class="rstack">${[0, 1, 2].map(k => `<span${safeUrl(l.top?.[k]) ? ` style="background-image:url('${safeUrl(l.top[k])}')"` : ""}></span>`).join("")}</span>
-            <span class="rmeta"><b>${esc(l.label)}</b><small>${l.n} film${l.n === 1 ? "" : "s"}${l.avg ? ` · ${Number(l.avg).toFixed(2)} / 5 avg` : ""}</small></span>
-            ${l.completed ? '<span class="rdone">Completed</span>' : l.inProgress ? '<span class="rdone prog">In progress</span>' : ""}</summary>
+            <span class="rmeta"><b${l.label.length > 12 ? ' class="long"' : ""}>${esc(l.label)}</b><small>${l.n} film${l.n === 1 ? "" : "s"}${l.avg ? ` · ${Number(l.avg).toFixed(2)} / 5 avg` : ""}</small></span>
+            ${l.completed ? '<span class="rdone">Completed</span>' : l.inProgress && showProg ? '<span class="rdone prog">In progress</span>' : ""}</summary>
             <ol class="rfilms">${(l.films || []).map(([t, , r]) => `<li>${esc(t)}${r ? `<span>${Number(r).toFixed(1)}</span>` : ""}</li>`).join("")}</ol>
             ${u ? `<a href="${u}">View on Letterboxd ↗</a>` : ""}</details>`; };
         const draw = () => { const how = $("ranksort").value;
@@ -1195,7 +1196,7 @@ function render(M, A) {
             const ls = [...g.lists].sort(g.order === "chron" && how === "default" ? () => 0 : sorters[how] || sorters.default);
             const done = ls.filter(l => l.completed).length, lk = safeUrl(links[g.name]);
             return `<details class="rgrp"><summary><b>${esc(g.name)}</b><span class="mute">${ls.length} list${ls.length === 1 ? "" : "s"}${done ? ` · ${done} completed` : ""}</span></summary>
-              <div class="rlists">${ls.map(card).join("")}</div>${lk ? `<p class="small" style="margin:-10px 0 20px"><a href="${lk}">All ${esc(g.name.toLowerCase())} on Letterboxd ↗</a></p>` : ""}</details>`; }).join("");
+              <div class="rlists">${ls.map(l => card(l, g)).join("")}</div>${lk ? `<p class="small" style="margin:-10px 0 20px"><a href="${lk}">All ${esc(g.name.toLowerCase())} on Letterboxd ↗</a></p>` : ""}</details>`; }).join("");
         };
         const openNow = () => [...document.querySelectorAll("#rankgroups .rgrp")].map(d => d.open);
         $("ranksort").addEventListener("change", () => { const o = openNow(); draw(); document.querySelectorAll("#rankgroups .rgrp").forEach((d, i) => d.open = o[i]); });

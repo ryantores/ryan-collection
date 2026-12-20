@@ -1188,6 +1188,84 @@
         ]
       },
       {
+        "name": "Top 10 of Each Decade",
+        "order": "chron",
+        "link": "https://letterboxd.com/yarnstore/tag/decade/lists/",
+        "lists": [
+          [
+            "1940s",
+            "https://letterboxd.com/yarnstore/list/top-10-1940s/"
+          ],
+          [
+            "1950s",
+            "https://letterboxd.com/yarnstore/list/top-10-1950s/"
+          ],
+          [
+            "1960s",
+            "https://letterboxd.com/yarnstore/list/top-10-1960s/"
+          ],
+          [
+            "1970s",
+            "https://letterboxd.com/yarnstore/list/top-10-1970s/"
+          ],
+          [
+            "1980s",
+            "https://letterboxd.com/yarnstore/list/top-10-1980s/"
+          ],
+          [
+            "1990s",
+            "https://letterboxd.com/yarnstore/list/top-10-1990s/"
+          ],
+          [
+            "2000s",
+            "https://letterboxd.com/yarnstore/list/top-10-2000s/"
+          ],
+          [
+            "2010s",
+            "https://letterboxd.com/yarnstore/list/top-10-2010s/"
+          ],
+          [
+            "2020s",
+            "https://letterboxd.com/yarnstore/list/top-10-2020s/"
+          ]
+        ]
+      },
+      {
+        "name": "Year Rankings",
+        "lists": [
+          [
+            "2020",
+            "https://letterboxd.com/yarnstore/list/2020-ranked/"
+          ],
+          [
+            "2021",
+            "https://letterboxd.com/yarnstore/list/2021-ranked-1/"
+          ],
+          [
+            "2022",
+            "https://letterboxd.com/yarnstore/list/2022-ranked/"
+          ],
+          [
+            "2023",
+            "https://letterboxd.com/yarnstore/list/2023-ranked/"
+          ],
+          [
+            "2024",
+            "https://letterboxd.com/yarnstore/list/2024-ranked/"
+          ],
+          [
+            "2025",
+            "https://letterboxd.com/yarnstore/list/2025-ranked/"
+          ],
+          [
+            "2026",
+            "https://letterboxd.com/yarnstore/list/2026-ranked/"
+          ]
+        ],
+        "link": "https://letterboxd.com/yarnstore/tag/ranked-year/lists/",
+        "order": "chron"
+      },
+      {
         "name": "Writer Rankings",
         "link": "https://letterboxd.com/yarnstore/tag/ranked-writer/lists/",
         "lists": [
@@ -1232,41 +1310,6 @@
         ]
       },
       {
-        "name": "Year Rankings",
-        "lists": [
-          [
-            "2020",
-            "https://letterboxd.com/yarnstore/list/2020-ranked/"
-          ],
-          [
-            "2021",
-            "https://letterboxd.com/yarnstore/list/2021-ranked-1/"
-          ],
-          [
-            "2022",
-            "https://letterboxd.com/yarnstore/list/2022-ranked/"
-          ],
-          [
-            "2023",
-            "https://letterboxd.com/yarnstore/list/2023-ranked/"
-          ],
-          [
-            "2024",
-            "https://letterboxd.com/yarnstore/list/2024-ranked/"
-          ],
-          [
-            "2025",
-            "https://letterboxd.com/yarnstore/list/2025-ranked/"
-          ],
-          [
-            "2026",
-            "https://letterboxd.com/yarnstore/list/2026-ranked/"
-          ]
-        ],
-        "link": "https://letterboxd.com/yarnstore/tag/ranked-year/lists/",
-        "order": "chron"
-      },
-      {
         "name": "Award Rankings",
         "link": "https://letterboxd.com/yarnstore/tag/ranked-award/lists/",
         "lists": [
@@ -1295,49 +1338,6 @@
           [
             "A24",
             "https://letterboxd.com/yarnstore/list/a24-ranked/"
-          ]
-        ]
-      },
-      {
-        "name": "Top 10 of Each Decade",
-        "order": "chron",
-        "link": "https://letterboxd.com/yarnstore/tag/decade/lists/",
-        "lists": [
-          [
-            "1940s",
-            "https://letterboxd.com/yarnstore/list/top-10-1940s/"
-          ],
-          [
-            "1950s",
-            "https://letterboxd.com/yarnstore/list/top-10-1950s/"
-          ],
-          [
-            "1960s",
-            "https://letterboxd.com/yarnstore/list/top-10-1960s/"
-          ],
-          [
-            "1970s",
-            "https://letterboxd.com/yarnstore/list/top-10-1970s/"
-          ],
-          [
-            "1980s",
-            "https://letterboxd.com/yarnstore/list/top-10-1980s/"
-          ],
-          [
-            "1990s",
-            "https://letterboxd.com/yarnstore/list/top-10-1990s/"
-          ],
-          [
-            "2000s",
-            "https://letterboxd.com/yarnstore/list/top-10-2000s/"
-          ],
-          [
-            "2010s",
-            "https://letterboxd.com/yarnstore/list/top-10-2010s/"
-          ],
-          [
-            "2020s",
-            "https://letterboxd.com/yarnstore/list/top-10-2020s/"
           ]
         ]
       }

@@ -16456,547 +16456,46 @@
     ]
    },
    {
-    "name": "Writer Rankings",
-    "order": "rank",
+    "name": "Top 10 of Each Decade",
+    "order": "chron",
     "lists": [
      {
-      "label": "King",
-      "url": "https://letterboxd.com/yarnstore/list/king-ranked-1/",
-      "title": "King Ranked",
+      "label": "1940s",
+      "url": "https://letterboxd.com/yarnstore/list/top-10-1940s/",
+      "title": "Top 10 - 1940s",
       "completed": false,
       "inProgress": false,
-      "avg": 3.68,
-      "n": 11,
+      "avg": 3.8,
+      "n": 10,
       "films": [
        [
-        "The Shawshank Redemption (1994)",
-        "the-shawshank-redemption",
-        5.0
-       ],
-       [
-        "The Green Mile (1999)",
-        "the-green-mile",
+        "The Great Dictator (1940)",
+        "the-great-dictator",
         4.5
        ],
        [
-        "Carrie (1976)",
-        "carrie-1976",
+        "It's a Wonderful Life (1946)",
+        "its-a-wonderful-life",
         4.5
        ],
        [
-        "The Shining (1980)",
-        "the-shining",
+        "Citizen Kane (1941)",
+        "citizen-kane",
         4.0
        ],
        [
-        "Misery (1990)",
-        "misery",
+        "Rope (1948)",
+        "rope",
         4.0
        ],
        [
-        "Stand by Me (1986)",
-        "stand-by-me",
+        "Double Indemnity (1944)",
+        "double-indemnity",
         4.0
-       ],
-       [
-        "The Mist (2007)",
-        "the-mist",
-        3.5
-       ],
-       [
-        "Gerald's Game (2017)",
-        "geralds-game",
-        3.0
-       ],
-       [
-        "Doctor Sleep (2019)",
-        "doctor-sleep",
-        3.0
-       ],
-       [
-        "The Running Man (2025)",
-        "the-running-man-2025",
-        2.5
-       ],
-       [
-        "It (2017)",
-        "it-2017",
-        2.5
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/sm/upload/7l/hn/46/uz/zGINvGjdlO6TJRu9wESQvWlOKVT-0-230-0-345-crop.jpg?v=8736d1c395",
-       "https://a.ltrbxd.com/resized/film-poster/5/1/6/1/3/51613-the-green-mile-0-230-0-345-crop.jpg?v=fff3d0bd1f",
-       "https://a.ltrbxd.com/resized/sm/upload/2c/5d/69/bc/uc3OvgmbnYaS5Y0BOjSmC1EmSz1-0-230-0-345-crop.jpg?v=52ac29973c"
-      ]
-     },
-     {
-      "label": "Dahl",
-      "url": "https://letterboxd.com/yarnstore/list/dahl-ranked/",
-      "title": "Dahl Ranked",
-      "completed": false,
-      "inProgress": false,
-      "avg": 3.33,
-      "n": 9,
-      "films": [
-       [
-        "Willy Wonka & the Chocolate Factory (1971)",
-        "willy-wonka-the-chocolate-factory",
-        4.0
-       ],
-       [
-        "Fantastic Mr. Fox (2009)",
-        "fantastic-mr-fox",
-        4.0
-       ],
-       [
-        "The Wonderful Story of Henry Sugar (2023)",
-        "the-wonderful-story-of-henry-sugar",
-        3.5
-       ],
-       [
-        "James and the Giant Peach (1996)",
-        "james-and-the-giant-peach",
-        3.5
-       ],
-       [
-        "Roald Dahl's Matilda the Musical (2022)",
-        "roald-dahls-matilda-the-musical",
-        3.5
-       ],
-       [
-        "Matilda (1996)",
-        "matilda",
-        3.0
-       ],
-       [
-        "Charlie and the Chocolate Factory (2005)",
-        "charlie-and-the-chocolate-factory",
-        3.0
-       ],
-       [
-        "Wonka (2023)",
-        "wonka",
-        3.0
-       ],
-       [
-        "Roald Dahl's The Witches (2020)",
-        "roald-dahls-the-witches",
-        2.5
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/film-poster/5/1/8/0/4/51804-willy-wonka-the-chocolate-factory-0-230-0-345-crop.jpg?v=df80e8be28",
-       "https://a.ltrbxd.com/resized/film-poster/4/6/3/4/4/46344-fantastic-mr-fox-0-230-0-345-crop.jpg?v=3a2a858065",
-       "https://a.ltrbxd.com/resized/film-poster/8/2/9/3/6/4/829364-the-wonderful-story-of-henry-sugar-0-230-0-345-crop.jpg?v=887a913aa6"
-      ]
-     },
-     {
-      "label": "Hughes",
-      "url": "https://letterboxd.com/yarnstore/list/hughes-ranked-1/",
-      "title": "Hughes Ranked",
-      "completed": false,
-      "inProgress": false,
-      "avg": 3.27,
-      "n": 13,
-      "films": [
-       [
-        "Planes, Trains and Automobiles (1987)",
-        "planes-trains-and-automobiles",
-        5.0
-       ],
-       [
-        "Ferris Bueller's Day Off (1986)",
-        "ferris-buellers-day-off",
-        4.0
-       ],
-       [
-        "Home Alone (1990)",
-        "home-alone",
-        4.0
-       ],
-       [
-        "The Breakfast Club (1985)",
-        "the-breakfast-club",
-        3.5
-       ],
-       [
-        "Home Alone 2: Lost in New York (1992)",
-        "home-alone-2-lost-in-new-york",
-        3.5
-       ],
-       [
-        "National Lampoon's Vacation (1983)",
-        "national-lampoons-vacation",
-        3.5
-       ],
-       [
-        "Uncle Buck (1989)",
-        "uncle-buck",
-        3.5
-       ],
-       [
-        "National Lampoon's European Vacation (1985)",
-        "national-lampoons-european-vacation",
-        3.0
-       ],
-       [
-        "The Great Outdoors (1988)",
-        "the-great-outdoors",
-        3.0
-       ],
-       [
-        "National Lampoon's Christmas Vacation (1989)",
-        "national-lampoons-christmas-vacation",
-        3.0
-       ],
-       [
-        "Sixteen Candles (1984)",
-        "sixteen-candles",
-        2.5
-       ],
-       [
-        "Home Alone 3 (1997)",
-        "home-alone-3",
-        2.5
-       ],
-       [
-        "Pretty in Pink (1986)",
-        "pretty-in-pink",
-        1.5
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/film-poster/5/0/1/9/3/50193-planes-trains-and-automobiles-0-230-0-345-crop.jpg?v=f36141cb58",
-       "https://a.ltrbxd.com/resized/film-poster/4/7/2/1/9/47219-ferris-bueller-s-day-off-0-230-0-345-crop.jpg?v=5c27745153",
-       "https://a.ltrbxd.com/resized/sm/upload/e6/mn/oi/ky/8IWPBT1rkAaI8Kpk5V3WfQRklJ7-0-230-0-345-crop.jpg?v=cb22d36a0e"
-      ]
-     },
-     {
-      "label": "Kaufman",
-      "url": "https://letterboxd.com/yarnstore/list/kaufman-ranked-1/",
-      "title": "Kaufman Ranked",
-      "completed": false,
-      "inProgress": true,
-      "avg": 3.64,
-      "n": 7,
-      "films": [
-       [
-        "Eternal Sunshine of the Spotless Mind (2004)",
-        "eternal-sunshine-of-the-spotless-mind",
-        4.5
-       ],
-       [
-        "I'm Thinking of Ending Things (2020)",
-        "im-thinking-of-ending-things",
-        4.5
-       ],
-       [
-        "Adaptation. (2002)",
-        "adaptation",
-        4.0
-       ],
-       [
-        "Anomalisa (2015)",
-        "anomalisa",
-        4.0
-       ],
-       [
-        "Synecdoche, New York (2008)",
-        "synecdoche-new-york",
-        3.5
-       ],
-       [
-        "Being John Malkovich (1999)",
-        "being-john-malkovich",
-        2.5
-       ],
-       [
-        "Human Nature (2001)",
-        "human-nature",
-        2.5
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/sm/upload/ay/bp/kl/1y/uBfQ7IGpi0jXSP3GPCzp9Pzm10v-0-230-0-345-crop.jpg?v=116621c401",
-       "https://a.ltrbxd.com/resized/film-poster/4/3/0/8/0/6/430806-i-m-thinking-of-ending-things-0-230-0-345-crop.jpg?v=16bd3ec573",
-       "https://a.ltrbxd.com/resized/film-poster/5/0/1/1/2/50112-adaptation--0-230-0-345-crop.jpg?v=5bf5496cc7"
-      ]
-     }
-    ]
-   },
-   {
-    "name": "Animation Rankings",
-    "order": "rank",
-    "lists": [
-     {
-      "label": "Pixar",
-      "url": "https://letterboxd.com/yarnstore/list/pixar-ranked/",
-      "title": "Pixar Ranked",
-      "completed": false,
-      "inProgress": false,
-      "avg": 3.52,
-      "n": 31,
-      "films": [
-       [
-        "Coco (2017)",
-        "coco-2017",
-        4.5
-       ],
-       [
-        "The Incredibles (2004)",
-        "the-incredibles",
-        4.5
-       ],
-       [
-        "Up (2009)",
-        "up",
-        4.5
-       ],
-       [
-        "Finding Nemo (2003)",
-        "finding-nemo",
-        4.5
-       ],
-       [
-        "Monsters, Inc. (2001)",
-        "monsters-inc",
-        4.0
-       ],
-       [
-        "Toy Story 3 (2010)",
-        "toy-story-3",
-        4.0
-       ],
-       [
-        "Ratatouille (2007)",
-        "ratatouille",
-        4.0
-       ],
-       [
-        "WALL·E (2008)",
-        "walle",
-        4.0
-       ],
-       [
-        "Monsters University (2013)",
-        "monsters-university",
-        4.0
-       ],
-       [
-        "Cars (2006)",
-        "cars",
-        4.0
-       ],
-       [
-        "Hoppers (2026)",
-        "hoppers",
-        4.0
-       ],
-       [
-        "Onward (2020)",
-        "onward-2020",
-        4.0
-       ],
-       [
-        "Inside Out (2015)",
-        "inside-out-2015",
-        3.5
-       ],
-       [
-        "Toy Story (1995)",
-        "toy-story",
-        3.5
-       ],
-       [
-        "Elio (2025)",
-        "elio",
-        3.5
-       ],
-       [
-        "Toy Story 4 (2019)",
-        "toy-story-4",
-        3.5
-       ],
-       [
-        "The Good Dinosaur (2015)",
-        "the-good-dinosaur",
-        3.5
-       ],
-       [
-        "Inside Out 2 (2024)",
-        "inside-out-2-2024",
-        3.5
-       ],
-       [
-        "Cars 2 (2011)",
-        "cars-2",
-        3.5
-       ],
-       [
-        "Soul (2020)",
-        "soul-2020",
-        3.5
-       ],
-       [
-        "Toy Story 5 (2026)",
-        "toy-story-5",
-        3.5
-       ],
-       [
-        "Turning Red (2022)",
-        "turning-red",
-        3.0
-       ],
-       [
-        "Elemental (2023)",
-        "elemental-2023",
-        3.0
-       ],
-       [
-        "Incredibles 2 (2018)",
-        "incredibles-2",
-        3.0
-       ],
-       [
-        "A Bug's Life (1998)",
-        "a-bugs-life",
-        3.0
-       ],
-       [
-        "Luca (2021)",
-        "luca-2021",
-        3.0
-       ],
-       [
-        "Finding Dory (2016)",
-        "finding-dory",
-        3.0
-       ],
-       [
-        "Toy Story 2 (1999)",
-        "toy-story-2",
-        3.0
-       ],
-       [
-        "Cars 3 (2017)",
-        "cars-3",
-        2.5
-       ],
-       [
-        "Brave (2012)",
-        "brave-2012",
-        2.0
-       ],
-       [
-        "Lightyear (2022)",
-        "lightyear-2022",
-        2.0
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/sm/upload/3p/mh/wq/v9/6Ryitt95xrO8KXuqRGm1fUuNwqF-0-230-0-345-crop.jpg?v=2a90bd6512",
-       "https://a.ltrbxd.com/resized/film-poster/4/6/8/0/6/46806-the-incredibles-0-230-0-345-crop.jpg?v=dce597a185",
-       "https://a.ltrbxd.com/resized/film-poster/4/3/3/0/2/43302-up-0-230-0-345-crop.jpg?v=eac6a19a4c"
-      ]
-     },
-     {
-      "label": "Disney",
-      "url": "https://letterboxd.com/yarnstore/list/disney-ranked/",
-      "title": "Disney Ranked",
-      "completed": false,
-      "inProgress": false,
-      "avg": 3.16,
-      "n": 44,
-      "films": [
-       [
-        "Alice in Wonderland (1951)",
-        "alice-in-wonderland-1951",
-        5.0
-       ],
-       [
-        "The Jungle Book (1967)",
-        "the-jungle-book",
-        4.5
-       ],
-       [
-        "Encanto (2021)",
-        "encanto",
-        4.5
-       ],
-       [
-        "Hercules (1997)",
-        "hercules-1997",
-        4.5
-       ],
-       [
-        "Meet the Robinsons (2007)",
-        "meet-the-robinsons",
-        4.0
-       ],
-       [
-        "The Emperor's New Groove (2000)",
-        "the-emperors-new-groove",
-        4.0
-       ],
-       [
-        "The Little Mermaid (1989)",
-        "the-little-mermaid",
-        4.0
-       ],
-       [
-        "Mulan (1998)",
-        "mulan",
-        4.0
-       ],
-       [
-        "The Lion King (1994)",
-        "the-lion-king",
-        4.0
-       ],
-       [
-        "Tangled (2010)",
-        "tangled-2010",
-        4.0
-       ],
-       [
-        "Aladdin (1992)",
-        "aladdin",
-        4.0
-       ],
-       [
-        "Wreck-It Ralph (2012)",
-        "wreck-it-ralph",
-        4.0
-       ],
-       [
-        "Frozen (2013)",
-        "frozen-2013",
-        3.5
-       ],
-       [
-        "Lilo & Stitch (2002)",
-        "lilo-stitch",
-        3.5
-       ],
-       [
-        "Beauty and the Beast (1991)",
-        "beauty-and-the-beast-1991",
-        3.5
-       ],
-       [
-        "Cinderella (1950)",
-        "cinderella",
-        3.5
        ],
        [
         "Fantasia (1940)",
         "fantasia",
-        3.5
-       ],
-       [
-        "Moana (2016)",
-        "moana-2016",
         3.5
        ],
        [
@@ -17005,337 +16504,553 @@
         3.5
        ],
        [
-        "Zootopia (2016)",
-        "zootopia",
-        3.0
+        "Rebecca (1940)",
+        "rebecca",
+        3.5
        ],
        [
-        "Big Hero 6 (2014)",
-        "big-hero-6",
-        3.0
-       ],
-       [
-        "Robin Hood (1973)",
-        "robin-hood",
-        3.0
-       ],
-       [
-        "The Princess and the Frog (2009)",
-        "the-princess-and-the-frog",
-        3.0
-       ],
-       [
-        "Oliver & Company (1988)",
-        "oliver-company",
-        3.0
-       ],
-       [
-        "Tarzan (1999)",
-        "tarzan",
-        3.0
-       ],
-       [
-        "Peter Pan (1953)",
-        "peter-pan",
-        3.0
-       ],
-       [
-        "Snow White and the Seven Dwarfs (1937)",
-        "snow-white-and-the-seven-dwarfs",
-        3.0
-       ],
-       [
-        "One Hundred and One Dalmatians (1961)",
-        "one-hundred-and-one-dalmatians",
-        3.0
-       ],
-       [
-        "Strange World (2022)",
-        "strange-world-2022",
-        3.0
+        "Casablanca (1942)",
+        "casablanca",
+        3.5
        ],
        [
         "The Adventures of Ichabod and Mr. Toad (1949)",
         "the-adventures-of-ichabod-and-mr-toad",
         3.0
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/film-poster/5/1/2/3/8/51238-the-great-dictator-0-230-0-345-crop.jpg?v=77c9151f10",
+       "https://a.ltrbxd.com/resized/film-poster/5/0/9/4/9/50949-it-s-a-wonderful-life-0-230-0-345-crop.jpg?v=64b72dd083",
+       "https://a.ltrbxd.com/resized/film-poster/2/7/0/2/2702-citizen-kane-0-230-0-345-crop.jpg?v=56bbc53dfd"
+      ]
+     },
+     {
+      "label": "1950s",
+      "url": "https://letterboxd.com/yarnstore/list/top-10-1950s/",
+      "title": "Top 10 - 1950s",
+      "completed": false,
+      "inProgress": false,
+      "avg": 4.25,
+      "n": 10,
+      "films": [
+       [
+        "Alice in Wonderland (1951)",
+        "alice-in-wonderland-1951",
+        5.0
        ],
        [
-        "Fantasia 2000 (1999)",
-        "fantasia-2000",
-        3.0
+        "12 Angry Men (1957)",
+        "12-angry-men",
+        5.0
        ],
        [
-        "The Fox and the Hound (1981)",
-        "the-fox-and-the-hound",
-        3.0
+        "Paths of Glory (1957)",
+        "paths-of-glory",
+        4.5
        ],
        [
-        "Raya and the Last Dragon (2021)",
-        "raya-and-the-last-dragon",
-        3.0
+        "The Killing (1956)",
+        "the-killing",
+        4.5
        ],
        [
-        "Ralph Breaks the Internet (2018)",
-        "ralph-breaks-the-internet",
-        2.5
+        "Some Like It Hot (1959)",
+        "some-like-it-hot",
+        4.0
        ],
        [
-        "Lady and the Tramp (1955)",
-        "lady-and-the-tramp",
-        2.5
+        "Rear Window (1954)",
+        "rear-window",
+        4.0
        ],
        [
-        "Chicken Little (2005)",
-        "chicken-little-2005",
-        2.5
+        "Singin' in the Rain (1952)",
+        "singin-in-the-rain",
+        4.0
        ],
        [
-        "Dumbo (1941)",
-        "dumbo",
-        2.5
+        "Vertigo (1958)",
+        "vertigo",
+        4.0
        ],
        [
-        "The Aristocats (1970)",
-        "the-aristocats",
-        2.5
+        "It's Always Fair Weather (1955)",
+        "its-always-fair-weather",
+        4.0
        ],
        [
-        "Winnie the Pooh (2011)",
-        "winnie-the-pooh",
-        2.0
-       ],
-       [
-        "Saludos Amigos (1942)",
-        "saludos-amigos",
-        2.0
-       ],
-       [
-        "Frozen II (2019)",
-        "frozen-2",
-        1.5
-       ],
-       [
-        "Bolt (2008)",
-        "bolt",
-        1.5
-       ],
-       [
-        "The Three Caballeros (1944)",
-        "the-three-caballeros",
-        1.5
-       ],
-       [
-        "Wish (2023)",
-        "wish-2023",
-        1.0
+        "Ace in the Hole (1951)",
+        "ace-in-the-hole",
+        3.5
        ]
       ],
       "top": [
        "https://a.ltrbxd.com/resized/sm/upload/p5/63/wj/c3/AdwfqyNiH8UqeYKFYoiKhwTtjAb-0-230-0-345-crop.jpg?v=f9c56785d4",
-       "https://a.ltrbxd.com/resized/film-poster/4/7/2/6/9/47269-the-jungle-book-0-230-0-345-crop.jpg?v=c3ac83a81f",
-       "https://a.ltrbxd.com/resized/film-poster/4/9/6/5/9/2/496592-encanto-0-230-0-345-crop.jpg?v=3fbb07bf26"
+       "https://a.ltrbxd.com/resized/film-poster/5/1/7/0/0/51700-12-angry-men-0-230-0-345-crop.jpg?v=b8aaf291a9",
+       "https://a.ltrbxd.com/resized/film-poster/5/1/1/9/4/51194-paths-of-glory-0-230-0-345-crop.jpg?v=fc010f50d8"
       ]
      },
      {
-      "label": "Ghibli",
-      "url": "https://letterboxd.com/yarnstore/list/ghibli-ranked/",
-      "title": "Ghibli Ranked",
+      "label": "1960s",
+      "url": "https://letterboxd.com/yarnstore/list/top-10-1960s/",
+      "title": "Top 10 - 1960s",
       "completed": false,
-      "inProgress": true,
-      "avg": 3.38,
-      "n": 8,
+      "inProgress": false,
+      "avg": 4.35,
+      "n": 10,
       "films": [
        [
-        "My Neighbor Totoro (1988)",
-        "my-neighbor-totoro",
+        "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
+        "dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb",
+        5.0
+       ],
+       [
+        "The Good, the Bad and the Ugly (1966)",
+        "the-good-the-bad-and-the-ugly",
+        5.0
+       ],
+       [
+        "The Jungle Book (1967)",
+        "the-jungle-book",
         4.5
        ],
        [
-        "Spirited Away (2001)",
-        "spirited-away",
+        "The Apartment (1960)",
+        "the-apartment",
+        4.5
+       ],
+       [
+        "The Graduate (1967)",
+        "the-graduate",
+        4.5
+       ],
+       [
+        "2001: A Space Odyssey (1968)",
+        "2001-a-space-odyssey",
         4.0
        ],
        [
-        "Porco Rosso (1992)",
-        "porco-rosso",
+        "The Birds (1963)",
+        "the-birds",
         4.0
        ],
        [
-        "Grave of the Fireflies (1988)",
-        "grave-of-the-fireflies",
+        "Lolita (1962)",
+        "lolita",
         4.0
        ],
        [
-        "Kiki's Delivery Service (1989)",
-        "kikis-delivery-service",
-        3.0
+        "Psycho (1960)",
+        "psycho",
+        4.0
        ],
        [
-        "The Cat Returns (2002)",
-        "the-cat-returns",
-        2.5
-       ],
-       [
-        "Ponyo (2008)",
-        "ponyo",
-        2.5
-       ],
-       [
-        "Princess Mononoke (1997)",
-        "princess-mononoke",
-        2.5
+        "Spartacus (1960)",
+        "spartacus",
+        4.0
        ]
       ],
       "top": [
-       "https://a.ltrbxd.com/resized/film-poster/4/7/7/5/6/47756-my-neighbor-totoro-0-230-0-345-crop.jpg?v=749abe71ad",
-       "https://a.ltrbxd.com/resized/film-poster/5/1/9/2/1/51921-spirited-away-0-230-0-345-crop.jpg?v=a3ad463c55",
-       "https://a.ltrbxd.com/resized/sm/upload/pf/lk/cj/4e/nCx0EESDNxwXGn7rkCU6cvXTpIB-0-230-0-345-crop.jpg?v=67361260f7"
+       "https://a.ltrbxd.com/resized/film-poster/5/1/2/1/8/51218-dr-strangelove-or-how-i-learned-to-stop-worrying-and-love--0-230-0-345-crop.jpg?v=c814dfbae0",
+       "https://a.ltrbxd.com/resized/film-poster/5/1/6/6/6/51666-the-good-the-bad-and-the-ugly-0-230-0-345-crop.jpg?v=9474a84e63",
+       "https://a.ltrbxd.com/resized/film-poster/4/7/2/6/9/47269-the-jungle-book-0-230-0-345-crop.jpg?v=c3ac83a81f"
       ]
      },
      {
-      "label": "DreamWorks",
-      "url": "https://letterboxd.com/yarnstore/list/dreamworks-ranked/",
-      "title": "Dreamworks Ranked",
+      "label": "1970s",
+      "url": "https://letterboxd.com/yarnstore/list/top-10-1970s/",
+      "title": "Top 10 - 1970s",
       "completed": false,
       "inProgress": false,
-      "avg": 2.48,
-      "n": 26,
+      "avg": 4.65,
+      "n": 10,
       "films": [
        [
-        "The Prince of Egypt (1998)",
-        "the-prince-of-egypt",
-        4.0
+        "Nashville (1975)",
+        "nashville",
+        5.0
        ],
        [
-        "Shrek 2 (2004)",
-        "shrek-2",
-        3.5
+        "Brewster McCloud (1970)",
+        "brewster-mccloud",
+        5.0
        ],
        [
-        "Megamind (2010)",
-        "megamind",
-        3.5
+        "What's Up, Doc? (1972)",
+        "whats-up-doc-1972",
+        5.0
        ],
        [
-        "Captain Underpants: The First Epic Movie (2017)",
-        "captain-underpants-the-first-epic-movie",
-        3.5
+        "One Flew Over the Cuckoo's Nest (1975)",
+        "one-flew-over-the-cuckoos-nest",
+        4.5
        ],
        [
-        "Shrek (2001)",
-        "shrek",
-        3.5
+        "Dog Day Afternoon (1975)",
+        "dog-day-afternoon",
+        4.5
        ],
        [
-        "Puss in Boots: The Last Wish (2022)",
-        "puss-in-boots-the-last-wish",
-        3.5
+        "Paper Moon (1973)",
+        "paper-moon",
+        4.5
        ],
        [
-        "The Croods (2013)",
-        "the-croods",
-        3.5
+        "The Long Goodbye (1973)",
+        "the-long-goodbye",
+        4.5
        ],
        [
-        "Mr. Peabody & Sherman (2014)",
-        "mr-peabody-sherman",
-        3.5
+        "Serpico (1973)",
+        "serpico",
+        4.5
        ],
        [
-        "Madagascar 3: Europe's Most Wanted (2012)",
-        "madagascar-3-europes-most-wanted",
-        3.5
+        "A Clockwork Orange (1971)",
+        "a-clockwork-orange",
+        4.5
        ],
        [
-        "Bee Movie (2007)",
-        "bee-movie",
-        3.0
-       ],
-       [
-        "Madagascar (2005)",
-        "madagascar",
-        3.0
-       ],
-       [
-        "Shark Tale (2004)",
-        "shark-tale",
-        3.0
-       ],
-       [
-        "Flushed Away (2006)",
-        "flushed-away",
-        3.0
-       ],
-       [
-        "Madagascar: Escape 2 Africa (2008)",
-        "madagascar-escape-2-africa",
-        3.0
-       ],
-       [
-        "Monsters vs Aliens (2009)",
-        "monsters-vs-aliens",
-        2.5
-       ],
-       [
-        "Kung Fu Panda (2008)",
-        "kung-fu-panda",
-        2.0
-       ],
-       [
-        "Shrek Forever After (2010)",
-        "shrek-forever-after",
-        2.0
-       ],
-       [
-        "The Bad Guys (2022)",
-        "the-bad-guys-2022",
-        2.0
-       ],
-       [
-        "Home (2015)",
-        "home-2015",
-        1.5
-       ],
-       [
-        "Shrek the Third (2007)",
-        "shrek-the-third",
-        1.5
-       ],
-       [
-        "Kung Fu Panda 2 (2011)",
-        "kung-fu-panda-2",
-        1.5
-       ],
-       [
-        "How to Train Your Dragon (2010)",
-        "how-to-train-your-dragon",
-        1.0
-       ],
-       [
-        "How to Train Your Dragon 2 (2014)",
-        "how-to-train-your-dragon-2",
-        1.0
-       ],
-       [
-        "Turbo (2013)",
-        "turbo",
-        1.0
-       ],
-       [
-        "The Boss Baby (2017)",
-        "the-boss-baby",
-        1.0
-       ],
-       [
-        "Rise of the Guardians (2012)",
-        "rise-of-the-guardians",
-        0.5
+        "Carrie (1976)",
+        "carrie-1976",
+        4.5
        ]
       ],
       "top": [
-       "https://a.ltrbxd.com/resized/film-poster/4/6/7/7/8/46778-the-prince-of-egypt-0-230-0-345-crop.jpg?v=b29fc0a633",
-       "https://a.ltrbxd.com/resized/sm/upload/g4/4m/0c/6s/rD8SvOTCCJ2VIpIV7GUwUKD1Kzc-0-230-0-345-crop.jpg?v=e780d1b7d3",
-       "https://a.ltrbxd.com/resized/film-poster/2/6/4/7/6/26476-megamind-0-230-0-345-crop.jpg?v=d1296fb9f9"
+       "https://a.ltrbxd.com/resized/film-poster/4/9/8/5/2/49852-nashville-0-230-0-345-crop.jpg?v=339e3726c5",
+       "https://a.ltrbxd.com/resized/film-poster/3/5/2/5/5/35255-brewster-mccloud-0-230-0-345-crop.jpg?v=d0d0febfce",
+       "https://a.ltrbxd.com/resized/film-poster/4/8/1/6/5/48165-what-s-up-doc--0-230-0-345-crop.jpg?v=9db118f9d8"
+      ]
+     },
+     {
+      "label": "1980s",
+      "url": "https://letterboxd.com/yarnstore/list/top-10-1980s/",
+      "title": "Top 10 - 1980s",
+      "completed": false,
+      "inProgress": false,
+      "avg": 4.8,
+      "n": 10,
+      "films": [
+       [
+        "Planes, Trains and Automobiles (1987)",
+        "planes-trains-and-automobiles",
+        5.0
+       ],
+       [
+        "Do the Right Thing (1989)",
+        "do-the-right-thing",
+        5.0
+       ],
+       [
+        "When Harry Met Sally... (1989)",
+        "when-harry-met-sally",
+        5.0
+       ],
+       [
+        "After Hours (1985)",
+        "after-hours",
+        5.0
+       ],
+       [
+        "The Naked Gun: From the Files of Police Squad! (1988)",
+        "the-naked-gun-from-the-files-of-police-squad",
+        5.0
+       ],
+       [
+        "Clue (1985)",
+        "clue",
+        5.0
+       ],
+       [
+        "Paris, Texas (1984)",
+        "paris-texas",
+        4.5
+       ],
+       [
+        "Stop Making Sense (1984)",
+        "stop-making-sense",
+        4.5
+       ],
+       [
+        "Cinema Paradiso (1988)",
+        "cinema-paradiso",
+        4.5
+       ],
+       [
+        "Brazil (1985)",
+        "brazil",
+        4.5
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/film-poster/5/0/1/9/3/50193-planes-trains-and-automobiles-0-230-0-345-crop.jpg?v=f36141cb58",
+       "https://a.ltrbxd.com/resized/sm/upload/zm/fz/vn/ie/obNQLtdeJy3IiKnExWoWBJH8V67-0-230-0-345-crop.jpg?v=b4926532f8",
+       "https://a.ltrbxd.com/resized/film-poster/5/1/4/8/5/51485-when-harry-met-sally--0-230-0-345-crop.jpg?v=2f277e2fe7"
+      ]
+     },
+     {
+      "label": "1990s",
+      "url": "https://letterboxd.com/yarnstore/list/top-10-1990s/",
+      "title": "Top 10 - 1990s",
+      "completed": false,
+      "inProgress": false,
+      "avg": 4.65,
+      "n": 10,
+      "films": [
+       [
+        "Eyes Wide Shut (1999)",
+        "eyes-wide-shut",
+        5.0
+       ],
+       [
+        "Fargo (1996)",
+        "fargo",
+        5.0
+       ],
+       [
+        "The Shawshank Redemption (1994)",
+        "the-shawshank-redemption",
+        5.0
+       ],
+       [
+        "Magnolia (1999)",
+        "magnolia",
+        4.5
+       ],
+       [
+        "The Green Mile (1999)",
+        "the-green-mile",
+        4.5
+       ],
+       [
+        "The Silence of the Lambs (1991)",
+        "the-silence-of-the-lambs",
+        4.5
+       ],
+       [
+        "Before Sunrise (1995)",
+        "before-sunrise",
+        4.5
+       ],
+       [
+        "The Player (1992)",
+        "the-player",
+        4.5
+       ],
+       [
+        "Happiness (1998)",
+        "happiness",
+        4.5
+       ],
+       [
+        "Short Cuts (1993)",
+        "short-cuts",
+        4.5
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/film-poster/5/1/7/1/7/51717-eyes-wide-shut-0-230-0-345-crop.jpg?v=7010402aeb",
+       "https://a.ltrbxd.com/resized/film-poster/5/1/7/8/1/51781-fargo-0-230-0-345-crop.jpg?v=44835e3b35",
+       "https://a.ltrbxd.com/resized/sm/upload/7l/hn/46/uz/zGINvGjdlO6TJRu9wESQvWlOKVT-0-230-0-345-crop.jpg?v=8736d1c395"
+      ]
+     },
+     {
+      "label": "2000s",
+      "url": "https://letterboxd.com/yarnstore/list/top-10-2000s/",
+      "title": "Top 10 - 2000s",
+      "completed": false,
+      "inProgress": false,
+      "avg": 4.75,
+      "n": 10,
+      "films": [
+       [
+        "A Serious Man (2009)",
+        "a-serious-man",
+        5.0
+       ],
+       [
+        "Mulholland Drive (2001)",
+        "mulholland-drive",
+        5.0
+       ],
+       [
+        "Oldboy (2003)",
+        "oldboy",
+        5.0
+       ],
+       [
+        "Dear Zachary: A Letter to a Son About His Father (2008)",
+        "dear-zachary-a-letter-to-a-son-about-his-father",
+        5.0
+       ],
+       [
+        "Amélie (2001)",
+        "amelie",
+        5.0
+       ],
+       [
+        "Inglourious Basterds (2009)",
+        "inglourious-basterds",
+        4.5
+       ],
+       [
+        "Eternal Sunshine of the Spotless Mind (2004)",
+        "eternal-sunshine-of-the-spotless-mind",
+        4.5
+       ],
+       [
+        "Irreversible (2002)",
+        "irreversible",
+        4.5
+       ],
+       [
+        "Punch-Drunk Love (2002)",
+        "punch-drunk-love",
+        4.5
+       ],
+       [
+        "There Will Be Blood (2007)",
+        "there-will-be-blood",
+        4.5
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/sm/upload/2u/48/o1/04/kCl9WXR7LOqDTEU3XUX8ssUETQR-0-230-0-345-crop.jpg?v=c73ded0855",
+       "https://a.ltrbxd.com/resized/sm/upload/kv/7n/p8/tv/fMC8JBWx2VjsJ53JopAcFjqmlYv-0-230-0-345-crop.jpg?v=3d69c00608",
+       "https://a.ltrbxd.com/resized/film-poster/5/1/4/5/4/51454-oldboy-0-230-0-345-crop.jpg?v=294dbcadef"
+      ]
+     },
+     {
+      "label": "2010s",
+      "url": "https://letterboxd.com/yarnstore/list/top-10-2010s/",
+      "title": "Top 10 - 2010s",
+      "completed": false,
+      "inProgress": false,
+      "avg": 4.75,
+      "n": 10,
+      "films": [
+       [
+        "Parasite (2019)",
+        "parasite-2019",
+        5.0
+       ],
+       [
+        "Twin Peaks: The Return (2017)",
+        "twin-peaks-the-return",
+        5.0
+       ],
+       [
+        "A Ghost Story (2017)",
+        "a-ghost-story-2017",
+        5.0
+       ],
+       [
+        "Uncut Gems (2019)",
+        "uncut-gems",
+        5.0
+       ],
+       [
+        "First Reformed (2017)",
+        "first-reformed",
+        5.0
+       ],
+       [
+        "Knives Out (2019)",
+        "knives-out-2019",
+        4.5
+       ],
+       [
+        "Climax (2018)",
+        "climax-2018",
+        4.5
+       ],
+       [
+        "Incendies (2010)",
+        "incendies",
+        4.5
+       ],
+       [
+        "Coco (2017)",
+        "coco-2017",
+        4.5
+       ],
+       [
+        "It's Such a Beautiful Day (2012)",
+        "its-such-a-beautiful-day",
+        4.5
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/film-poster/4/2/6/4/0/6/426406-parasite-0-230-0-345-crop.jpg?v=8f5653f710",
+       "https://a.ltrbxd.com/resized/sm/upload/lw/ov/gp/bp/show_05a97018a0f211322ea43b839a1dce82-0-230-0-345-crop.jpg?v=3e428bc912",
+       "https://a.ltrbxd.com/resized/sm/upload/zx/51/yo/oc/ydENrBUenr4khaP6tj4JZn1CpMs-0-230-0-345-crop.jpg?v=8a56a47391"
+      ]
+     },
+     {
+      "label": "2020s",
+      "url": "https://letterboxd.com/yarnstore/list/top-10-2020s/",
+      "title": "Top 10 - 2020s",
+      "completed": false,
+      "inProgress": false,
+      "avg": 4.7,
+      "n": 10,
+      "films": [
+       [
+        "Kajillionaire (2020)",
+        "kajillionaire",
+        5.0
+       ],
+       [
+        "You Can See Everything (2026)",
+        "you-can-see-everything",
+        5.0
+       ],
+       [
+        "Problemista (2023)",
+        "problemista",
+        5.0
+       ],
+       [
+        "Hamilton (2020)",
+        "hamilton-2020",
+        5.0
+       ],
+       [
+        "Beau Is Afraid (2023)",
+        "beau-is-afraid",
+        4.5
+       ],
+       [
+        "Past Lives (2023)",
+        "past-lives",
+        4.5
+       ],
+       [
+        "Anora (2024)",
+        "anora",
+        4.5
+       ],
+       [
+        "The Fabelmans (2022)",
+        "the-fabelmans",
+        4.5
+       ],
+       [
+        "The Drama (2026)",
+        "the-drama",
+        4.5
+       ],
+       [
+        "May December (2023)",
+        "may-december",
+        4.5
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/film-poster/4/7/0/3/6/9/470369-kajillionaire-0-230-0-345-crop.jpg?v=25d122300c",
+       "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-230-0-345-crop.jpg?v=84f6724d74",
+       "https://a.ltrbxd.com/resized/film-poster/7/6/6/7/5/9/766759-problemista-0-230-0-345-crop.jpg?v=b6387840bc"
       ]
      }
     ]
@@ -18569,6 +18284,891 @@
     ]
    },
    {
+    "name": "Writer Rankings",
+    "order": "rank",
+    "lists": [
+     {
+      "label": "King",
+      "url": "https://letterboxd.com/yarnstore/list/king-ranked-1/",
+      "title": "King Ranked",
+      "completed": false,
+      "inProgress": false,
+      "avg": 3.68,
+      "n": 11,
+      "films": [
+       [
+        "The Shawshank Redemption (1994)",
+        "the-shawshank-redemption",
+        5.0
+       ],
+       [
+        "The Green Mile (1999)",
+        "the-green-mile",
+        4.5
+       ],
+       [
+        "Carrie (1976)",
+        "carrie-1976",
+        4.5
+       ],
+       [
+        "The Shining (1980)",
+        "the-shining",
+        4.0
+       ],
+       [
+        "Misery (1990)",
+        "misery",
+        4.0
+       ],
+       [
+        "Stand by Me (1986)",
+        "stand-by-me",
+        4.0
+       ],
+       [
+        "The Mist (2007)",
+        "the-mist",
+        3.5
+       ],
+       [
+        "Gerald's Game (2017)",
+        "geralds-game",
+        3.0
+       ],
+       [
+        "Doctor Sleep (2019)",
+        "doctor-sleep",
+        3.0
+       ],
+       [
+        "The Running Man (2025)",
+        "the-running-man-2025",
+        2.5
+       ],
+       [
+        "It (2017)",
+        "it-2017",
+        2.5
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/sm/upload/7l/hn/46/uz/zGINvGjdlO6TJRu9wESQvWlOKVT-0-230-0-345-crop.jpg?v=8736d1c395",
+       "https://a.ltrbxd.com/resized/film-poster/5/1/6/1/3/51613-the-green-mile-0-230-0-345-crop.jpg?v=fff3d0bd1f",
+       "https://a.ltrbxd.com/resized/sm/upload/2c/5d/69/bc/uc3OvgmbnYaS5Y0BOjSmC1EmSz1-0-230-0-345-crop.jpg?v=52ac29973c"
+      ]
+     },
+     {
+      "label": "Dahl",
+      "url": "https://letterboxd.com/yarnstore/list/dahl-ranked/",
+      "title": "Dahl Ranked",
+      "completed": false,
+      "inProgress": false,
+      "avg": 3.33,
+      "n": 9,
+      "films": [
+       [
+        "Willy Wonka & the Chocolate Factory (1971)",
+        "willy-wonka-the-chocolate-factory",
+        4.0
+       ],
+       [
+        "Fantastic Mr. Fox (2009)",
+        "fantastic-mr-fox",
+        4.0
+       ],
+       [
+        "The Wonderful Story of Henry Sugar (2023)",
+        "the-wonderful-story-of-henry-sugar",
+        3.5
+       ],
+       [
+        "James and the Giant Peach (1996)",
+        "james-and-the-giant-peach",
+        3.5
+       ],
+       [
+        "Roald Dahl's Matilda the Musical (2022)",
+        "roald-dahls-matilda-the-musical",
+        3.5
+       ],
+       [
+        "Matilda (1996)",
+        "matilda",
+        3.0
+       ],
+       [
+        "Charlie and the Chocolate Factory (2005)",
+        "charlie-and-the-chocolate-factory",
+        3.0
+       ],
+       [
+        "Wonka (2023)",
+        "wonka",
+        3.0
+       ],
+       [
+        "Roald Dahl's The Witches (2020)",
+        "roald-dahls-the-witches",
+        2.5
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/film-poster/5/1/8/0/4/51804-willy-wonka-the-chocolate-factory-0-230-0-345-crop.jpg?v=df80e8be28",
+       "https://a.ltrbxd.com/resized/film-poster/4/6/3/4/4/46344-fantastic-mr-fox-0-230-0-345-crop.jpg?v=3a2a858065",
+       "https://a.ltrbxd.com/resized/film-poster/8/2/9/3/6/4/829364-the-wonderful-story-of-henry-sugar-0-230-0-345-crop.jpg?v=887a913aa6"
+      ]
+     },
+     {
+      "label": "Hughes",
+      "url": "https://letterboxd.com/yarnstore/list/hughes-ranked-1/",
+      "title": "Hughes Ranked",
+      "completed": false,
+      "inProgress": false,
+      "avg": 3.27,
+      "n": 13,
+      "films": [
+       [
+        "Planes, Trains and Automobiles (1987)",
+        "planes-trains-and-automobiles",
+        5.0
+       ],
+       [
+        "Ferris Bueller's Day Off (1986)",
+        "ferris-buellers-day-off",
+        4.0
+       ],
+       [
+        "Home Alone (1990)",
+        "home-alone",
+        4.0
+       ],
+       [
+        "The Breakfast Club (1985)",
+        "the-breakfast-club",
+        3.5
+       ],
+       [
+        "Home Alone 2: Lost in New York (1992)",
+        "home-alone-2-lost-in-new-york",
+        3.5
+       ],
+       [
+        "National Lampoon's Vacation (1983)",
+        "national-lampoons-vacation",
+        3.5
+       ],
+       [
+        "Uncle Buck (1989)",
+        "uncle-buck",
+        3.5
+       ],
+       [
+        "National Lampoon's European Vacation (1985)",
+        "national-lampoons-european-vacation",
+        3.0
+       ],
+       [
+        "The Great Outdoors (1988)",
+        "the-great-outdoors",
+        3.0
+       ],
+       [
+        "National Lampoon's Christmas Vacation (1989)",
+        "national-lampoons-christmas-vacation",
+        3.0
+       ],
+       [
+        "Sixteen Candles (1984)",
+        "sixteen-candles",
+        2.5
+       ],
+       [
+        "Home Alone 3 (1997)",
+        "home-alone-3",
+        2.5
+       ],
+       [
+        "Pretty in Pink (1986)",
+        "pretty-in-pink",
+        1.5
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/film-poster/5/0/1/9/3/50193-planes-trains-and-automobiles-0-230-0-345-crop.jpg?v=f36141cb58",
+       "https://a.ltrbxd.com/resized/film-poster/4/7/2/1/9/47219-ferris-bueller-s-day-off-0-230-0-345-crop.jpg?v=5c27745153",
+       "https://a.ltrbxd.com/resized/sm/upload/e6/mn/oi/ky/8IWPBT1rkAaI8Kpk5V3WfQRklJ7-0-230-0-345-crop.jpg?v=cb22d36a0e"
+      ]
+     },
+     {
+      "label": "Kaufman",
+      "url": "https://letterboxd.com/yarnstore/list/kaufman-ranked-1/",
+      "title": "Kaufman Ranked",
+      "completed": false,
+      "inProgress": true,
+      "avg": 3.64,
+      "n": 7,
+      "films": [
+       [
+        "Eternal Sunshine of the Spotless Mind (2004)",
+        "eternal-sunshine-of-the-spotless-mind",
+        4.5
+       ],
+       [
+        "I'm Thinking of Ending Things (2020)",
+        "im-thinking-of-ending-things",
+        4.5
+       ],
+       [
+        "Adaptation. (2002)",
+        "adaptation",
+        4.0
+       ],
+       [
+        "Anomalisa (2015)",
+        "anomalisa",
+        4.0
+       ],
+       [
+        "Synecdoche, New York (2008)",
+        "synecdoche-new-york",
+        3.5
+       ],
+       [
+        "Being John Malkovich (1999)",
+        "being-john-malkovich",
+        2.5
+       ],
+       [
+        "Human Nature (2001)",
+        "human-nature",
+        2.5
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/sm/upload/ay/bp/kl/1y/uBfQ7IGpi0jXSP3GPCzp9Pzm10v-0-230-0-345-crop.jpg?v=116621c401",
+       "https://a.ltrbxd.com/resized/film-poster/4/3/0/8/0/6/430806-i-m-thinking-of-ending-things-0-230-0-345-crop.jpg?v=16bd3ec573",
+       "https://a.ltrbxd.com/resized/film-poster/5/0/1/1/2/50112-adaptation--0-230-0-345-crop.jpg?v=5bf5496cc7"
+      ]
+     }
+    ]
+   },
+   {
+    "name": "Animation Rankings",
+    "order": "rank",
+    "lists": [
+     {
+      "label": "Pixar",
+      "url": "https://letterboxd.com/yarnstore/list/pixar-ranked/",
+      "title": "Pixar Ranked",
+      "completed": false,
+      "inProgress": false,
+      "avg": 3.52,
+      "n": 31,
+      "films": [
+       [
+        "Coco (2017)",
+        "coco-2017",
+        4.5
+       ],
+       [
+        "The Incredibles (2004)",
+        "the-incredibles",
+        4.5
+       ],
+       [
+        "Up (2009)",
+        "up",
+        4.5
+       ],
+       [
+        "Finding Nemo (2003)",
+        "finding-nemo",
+        4.5
+       ],
+       [
+        "Monsters, Inc. (2001)",
+        "monsters-inc",
+        4.0
+       ],
+       [
+        "Toy Story 3 (2010)",
+        "toy-story-3",
+        4.0
+       ],
+       [
+        "Ratatouille (2007)",
+        "ratatouille",
+        4.0
+       ],
+       [
+        "WALL·E (2008)",
+        "walle",
+        4.0
+       ],
+       [
+        "Monsters University (2013)",
+        "monsters-university",
+        4.0
+       ],
+       [
+        "Cars (2006)",
+        "cars",
+        4.0
+       ],
+       [
+        "Hoppers (2026)",
+        "hoppers",
+        4.0
+       ],
+       [
+        "Onward (2020)",
+        "onward-2020",
+        4.0
+       ],
+       [
+        "Inside Out (2015)",
+        "inside-out-2015",
+        3.5
+       ],
+       [
+        "Toy Story (1995)",
+        "toy-story",
+        3.5
+       ],
+       [
+        "Elio (2025)",
+        "elio",
+        3.5
+       ],
+       [
+        "Toy Story 4 (2019)",
+        "toy-story-4",
+        3.5
+       ],
+       [
+        "The Good Dinosaur (2015)",
+        "the-good-dinosaur",
+        3.5
+       ],
+       [
+        "Inside Out 2 (2024)",
+        "inside-out-2-2024",
+        3.5
+       ],
+       [
+        "Cars 2 (2011)",
+        "cars-2",
+        3.5
+       ],
+       [
+        "Soul (2020)",
+        "soul-2020",
+        3.5
+       ],
+       [
+        "Toy Story 5 (2026)",
+        "toy-story-5",
+        3.5
+       ],
+       [
+        "Turning Red (2022)",
+        "turning-red",
+        3.0
+       ],
+       [
+        "Elemental (2023)",
+        "elemental-2023",
+        3.0
+       ],
+       [
+        "Incredibles 2 (2018)",
+        "incredibles-2",
+        3.0
+       ],
+       [
+        "A Bug's Life (1998)",
+        "a-bugs-life",
+        3.0
+       ],
+       [
+        "Luca (2021)",
+        "luca-2021",
+        3.0
+       ],
+       [
+        "Finding Dory (2016)",
+        "finding-dory",
+        3.0
+       ],
+       [
+        "Toy Story 2 (1999)",
+        "toy-story-2",
+        3.0
+       ],
+       [
+        "Cars 3 (2017)",
+        "cars-3",
+        2.5
+       ],
+       [
+        "Brave (2012)",
+        "brave-2012",
+        2.0
+       ],
+       [
+        "Lightyear (2022)",
+        "lightyear-2022",
+        2.0
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/sm/upload/3p/mh/wq/v9/6Ryitt95xrO8KXuqRGm1fUuNwqF-0-230-0-345-crop.jpg?v=2a90bd6512",
+       "https://a.ltrbxd.com/resized/film-poster/4/6/8/0/6/46806-the-incredibles-0-230-0-345-crop.jpg?v=dce597a185",
+       "https://a.ltrbxd.com/resized/film-poster/4/3/3/0/2/43302-up-0-230-0-345-crop.jpg?v=eac6a19a4c"
+      ]
+     },
+     {
+      "label": "Disney",
+      "url": "https://letterboxd.com/yarnstore/list/disney-ranked/",
+      "title": "Disney Ranked",
+      "completed": false,
+      "inProgress": false,
+      "avg": 3.16,
+      "n": 44,
+      "films": [
+       [
+        "Alice in Wonderland (1951)",
+        "alice-in-wonderland-1951",
+        5.0
+       ],
+       [
+        "The Jungle Book (1967)",
+        "the-jungle-book",
+        4.5
+       ],
+       [
+        "Encanto (2021)",
+        "encanto",
+        4.5
+       ],
+       [
+        "Hercules (1997)",
+        "hercules-1997",
+        4.5
+       ],
+       [
+        "Meet the Robinsons (2007)",
+        "meet-the-robinsons",
+        4.0
+       ],
+       [
+        "The Emperor's New Groove (2000)",
+        "the-emperors-new-groove",
+        4.0
+       ],
+       [
+        "The Little Mermaid (1989)",
+        "the-little-mermaid",
+        4.0
+       ],
+       [
+        "Mulan (1998)",
+        "mulan",
+        4.0
+       ],
+       [
+        "The Lion King (1994)",
+        "the-lion-king",
+        4.0
+       ],
+       [
+        "Tangled (2010)",
+        "tangled-2010",
+        4.0
+       ],
+       [
+        "Aladdin (1992)",
+        "aladdin",
+        4.0
+       ],
+       [
+        "Wreck-It Ralph (2012)",
+        "wreck-it-ralph",
+        4.0
+       ],
+       [
+        "Frozen (2013)",
+        "frozen-2013",
+        3.5
+       ],
+       [
+        "Lilo & Stitch (2002)",
+        "lilo-stitch",
+        3.5
+       ],
+       [
+        "Beauty and the Beast (1991)",
+        "beauty-and-the-beast-1991",
+        3.5
+       ],
+       [
+        "Cinderella (1950)",
+        "cinderella",
+        3.5
+       ],
+       [
+        "Fantasia (1940)",
+        "fantasia",
+        3.5
+       ],
+       [
+        "Moana (2016)",
+        "moana-2016",
+        3.5
+       ],
+       [
+        "Pinocchio (1940)",
+        "pinocchio",
+        3.5
+       ],
+       [
+        "Zootopia (2016)",
+        "zootopia",
+        3.0
+       ],
+       [
+        "Big Hero 6 (2014)",
+        "big-hero-6",
+        3.0
+       ],
+       [
+        "Robin Hood (1973)",
+        "robin-hood",
+        3.0
+       ],
+       [
+        "The Princess and the Frog (2009)",
+        "the-princess-and-the-frog",
+        3.0
+       ],
+       [
+        "Oliver & Company (1988)",
+        "oliver-company",
+        3.0
+       ],
+       [
+        "Tarzan (1999)",
+        "tarzan",
+        3.0
+       ],
+       [
+        "Peter Pan (1953)",
+        "peter-pan",
+        3.0
+       ],
+       [
+        "Snow White and the Seven Dwarfs (1937)",
+        "snow-white-and-the-seven-dwarfs",
+        3.0
+       ],
+       [
+        "One Hundred and One Dalmatians (1961)",
+        "one-hundred-and-one-dalmatians",
+        3.0
+       ],
+       [
+        "Strange World (2022)",
+        "strange-world-2022",
+        3.0
+       ],
+       [
+        "The Adventures of Ichabod and Mr. Toad (1949)",
+        "the-adventures-of-ichabod-and-mr-toad",
+        3.0
+       ],
+       [
+        "Fantasia 2000 (1999)",
+        "fantasia-2000",
+        3.0
+       ],
+       [
+        "The Fox and the Hound (1981)",
+        "the-fox-and-the-hound",
+        3.0
+       ],
+       [
+        "Raya and the Last Dragon (2021)",
+        "raya-and-the-last-dragon",
+        3.0
+       ],
+       [
+        "Ralph Breaks the Internet (2018)",
+        "ralph-breaks-the-internet",
+        2.5
+       ],
+       [
+        "Lady and the Tramp (1955)",
+        "lady-and-the-tramp",
+        2.5
+       ],
+       [
+        "Chicken Little (2005)",
+        "chicken-little-2005",
+        2.5
+       ],
+       [
+        "Dumbo (1941)",
+        "dumbo",
+        2.5
+       ],
+       [
+        "The Aristocats (1970)",
+        "the-aristocats",
+        2.5
+       ],
+       [
+        "Winnie the Pooh (2011)",
+        "winnie-the-pooh",
+        2.0
+       ],
+       [
+        "Saludos Amigos (1942)",
+        "saludos-amigos",
+        2.0
+       ],
+       [
+        "Frozen II (2019)",
+        "frozen-2",
+        1.5
+       ],
+       [
+        "Bolt (2008)",
+        "bolt",
+        1.5
+       ],
+       [
+        "The Three Caballeros (1944)",
+        "the-three-caballeros",
+        1.5
+       ],
+       [
+        "Wish (2023)",
+        "wish-2023",
+        1.0
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/sm/upload/p5/63/wj/c3/AdwfqyNiH8UqeYKFYoiKhwTtjAb-0-230-0-345-crop.jpg?v=f9c56785d4",
+       "https://a.ltrbxd.com/resized/film-poster/4/7/2/6/9/47269-the-jungle-book-0-230-0-345-crop.jpg?v=c3ac83a81f",
+       "https://a.ltrbxd.com/resized/film-poster/4/9/6/5/9/2/496592-encanto-0-230-0-345-crop.jpg?v=3fbb07bf26"
+      ]
+     },
+     {
+      "label": "Ghibli",
+      "url": "https://letterboxd.com/yarnstore/list/ghibli-ranked/",
+      "title": "Ghibli Ranked",
+      "completed": false,
+      "inProgress": true,
+      "avg": 3.38,
+      "n": 8,
+      "films": [
+       [
+        "My Neighbor Totoro (1988)",
+        "my-neighbor-totoro",
+        4.5
+       ],
+       [
+        "Spirited Away (2001)",
+        "spirited-away",
+        4.0
+       ],
+       [
+        "Porco Rosso (1992)",
+        "porco-rosso",
+        4.0
+       ],
+       [
+        "Grave of the Fireflies (1988)",
+        "grave-of-the-fireflies",
+        4.0
+       ],
+       [
+        "Kiki's Delivery Service (1989)",
+        "kikis-delivery-service",
+        3.0
+       ],
+       [
+        "The Cat Returns (2002)",
+        "the-cat-returns",
+        2.5
+       ],
+       [
+        "Ponyo (2008)",
+        "ponyo",
+        2.5
+       ],
+       [
+        "Princess Mononoke (1997)",
+        "princess-mononoke",
+        2.5
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/film-poster/4/7/7/5/6/47756-my-neighbor-totoro-0-230-0-345-crop.jpg?v=749abe71ad",
+       "https://a.ltrbxd.com/resized/film-poster/5/1/9/2/1/51921-spirited-away-0-230-0-345-crop.jpg?v=a3ad463c55",
+       "https://a.ltrbxd.com/resized/sm/upload/pf/lk/cj/4e/nCx0EESDNxwXGn7rkCU6cvXTpIB-0-230-0-345-crop.jpg?v=67361260f7"
+      ]
+     },
+     {
+      "label": "DreamWorks",
+      "url": "https://letterboxd.com/yarnstore/list/dreamworks-ranked/",
+      "title": "Dreamworks Ranked",
+      "completed": false,
+      "inProgress": false,
+      "avg": 2.48,
+      "n": 26,
+      "films": [
+       [
+        "The Prince of Egypt (1998)",
+        "the-prince-of-egypt",
+        4.0
+       ],
+       [
+        "Shrek 2 (2004)",
+        "shrek-2",
+        3.5
+       ],
+       [
+        "Megamind (2010)",
+        "megamind",
+        3.5
+       ],
+       [
+        "Captain Underpants: The First Epic Movie (2017)",
+        "captain-underpants-the-first-epic-movie",
+        3.5
+       ],
+       [
+        "Shrek (2001)",
+        "shrek",
+        3.5
+       ],
+       [
+        "Puss in Boots: The Last Wish (2022)",
+        "puss-in-boots-the-last-wish",
+        3.5
+       ],
+       [
+        "The Croods (2013)",
+        "the-croods",
+        3.5
+       ],
+       [
+        "Mr. Peabody & Sherman (2014)",
+        "mr-peabody-sherman",
+        3.5
+       ],
+       [
+        "Madagascar 3: Europe's Most Wanted (2012)",
+        "madagascar-3-europes-most-wanted",
+        3.5
+       ],
+       [
+        "Bee Movie (2007)",
+        "bee-movie",
+        3.0
+       ],
+       [
+        "Madagascar (2005)",
+        "madagascar",
+        3.0
+       ],
+       [
+        "Shark Tale (2004)",
+        "shark-tale",
+        3.0
+       ],
+       [
+        "Flushed Away (2006)",
+        "flushed-away",
+        3.0
+       ],
+       [
+        "Madagascar: Escape 2 Africa (2008)",
+        "madagascar-escape-2-africa",
+        3.0
+       ],
+       [
+        "Monsters vs Aliens (2009)",
+        "monsters-vs-aliens",
+        2.5
+       ],
+       [
+        "Kung Fu Panda (2008)",
+        "kung-fu-panda",
+        2.0
+       ],
+       [
+        "Shrek Forever After (2010)",
+        "shrek-forever-after",
+        2.0
+       ],
+       [
+        "The Bad Guys (2022)",
+        "the-bad-guys-2022",
+        2.0
+       ],
+       [
+        "Home (2015)",
+        "home-2015",
+        1.5
+       ],
+       [
+        "Shrek the Third (2007)",
+        "shrek-the-third",
+        1.5
+       ],
+       [
+        "Kung Fu Panda 2 (2011)",
+        "kung-fu-panda-2",
+        1.5
+       ],
+       [
+        "How to Train Your Dragon (2010)",
+        "how-to-train-your-dragon",
+        1.0
+       ],
+       [
+        "How to Train Your Dragon 2 (2014)",
+        "how-to-train-your-dragon-2",
+        1.0
+       ],
+       [
+        "Turbo (2013)",
+        "turbo",
+        1.0
+       ],
+       [
+        "The Boss Baby (2017)",
+        "the-boss-baby",
+        1.0
+       ],
+       [
+        "Rise of the Guardians (2012)",
+        "rise-of-the-guardians",
+        0.5
+       ]
+      ],
+      "top": [
+       "https://a.ltrbxd.com/resized/film-poster/4/6/7/7/8/46778-the-prince-of-egypt-0-230-0-345-crop.jpg?v=b29fc0a633",
+       "https://a.ltrbxd.com/resized/sm/upload/g4/4m/0c/6s/rD8SvOTCCJ2VIpIV7GUwUKD1Kzc-0-230-0-345-crop.jpg?v=e780d1b7d3",
+       "https://a.ltrbxd.com/resized/film-poster/2/6/4/7/6/26476-megamind-0-230-0-345-crop.jpg?v=d1296fb9f9"
+      ]
+     }
+    ]
+   },
+   {
     "name": "Award Rankings",
     "order": "rank",
     "lists": [
@@ -19526,606 +20126,6 @@
        "https://a.ltrbxd.com/resized/film-poster/1/0/7/1/3/1/3/1071313-the-curse-0-230-0-345-crop.jpg?v=dce563f62a",
        "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-230-0-345-crop.jpg?v=84f6724d74",
        "https://a.ltrbxd.com/resized/film-poster/4/0/4/2/6/6/404266-uncut-gems-0-230-0-345-crop.jpg?v=670cb7034d"
-      ]
-     }
-    ]
-   },
-   {
-    "name": "Top 10 of Each Decade",
-    "order": "chron",
-    "lists": [
-     {
-      "label": "1940s",
-      "url": "https://letterboxd.com/yarnstore/list/top-10-1940s/",
-      "title": "Top 10 - 1940s",
-      "completed": false,
-      "inProgress": false,
-      "avg": 3.8,
-      "n": 10,
-      "films": [
-       [
-        "The Great Dictator (1940)",
-        "the-great-dictator",
-        4.5
-       ],
-       [
-        "It's a Wonderful Life (1946)",
-        "its-a-wonderful-life",
-        4.5
-       ],
-       [
-        "Citizen Kane (1941)",
-        "citizen-kane",
-        4.0
-       ],
-       [
-        "Rope (1948)",
-        "rope",
-        4.0
-       ],
-       [
-        "Double Indemnity (1944)",
-        "double-indemnity",
-        4.0
-       ],
-       [
-        "Fantasia (1940)",
-        "fantasia",
-        3.5
-       ],
-       [
-        "Pinocchio (1940)",
-        "pinocchio",
-        3.5
-       ],
-       [
-        "Rebecca (1940)",
-        "rebecca",
-        3.5
-       ],
-       [
-        "Casablanca (1942)",
-        "casablanca",
-        3.5
-       ],
-       [
-        "The Adventures of Ichabod and Mr. Toad (1949)",
-        "the-adventures-of-ichabod-and-mr-toad",
-        3.0
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/film-poster/5/1/2/3/8/51238-the-great-dictator-0-230-0-345-crop.jpg?v=77c9151f10",
-       "https://a.ltrbxd.com/resized/film-poster/5/0/9/4/9/50949-it-s-a-wonderful-life-0-230-0-345-crop.jpg?v=64b72dd083",
-       "https://a.ltrbxd.com/resized/film-poster/2/7/0/2/2702-citizen-kane-0-230-0-345-crop.jpg?v=56bbc53dfd"
-      ]
-     },
-     {
-      "label": "1950s",
-      "url": "https://letterboxd.com/yarnstore/list/top-10-1950s/",
-      "title": "Top 10 - 1950s",
-      "completed": false,
-      "inProgress": false,
-      "avg": 4.25,
-      "n": 10,
-      "films": [
-       [
-        "Alice in Wonderland (1951)",
-        "alice-in-wonderland-1951",
-        5.0
-       ],
-       [
-        "12 Angry Men (1957)",
-        "12-angry-men",
-        5.0
-       ],
-       [
-        "Paths of Glory (1957)",
-        "paths-of-glory",
-        4.5
-       ],
-       [
-        "The Killing (1956)",
-        "the-killing",
-        4.5
-       ],
-       [
-        "Some Like It Hot (1959)",
-        "some-like-it-hot",
-        4.0
-       ],
-       [
-        "Rear Window (1954)",
-        "rear-window",
-        4.0
-       ],
-       [
-        "Singin' in the Rain (1952)",
-        "singin-in-the-rain",
-        4.0
-       ],
-       [
-        "Vertigo (1958)",
-        "vertigo",
-        4.0
-       ],
-       [
-        "It's Always Fair Weather (1955)",
-        "its-always-fair-weather",
-        4.0
-       ],
-       [
-        "Ace in the Hole (1951)",
-        "ace-in-the-hole",
-        3.5
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/sm/upload/p5/63/wj/c3/AdwfqyNiH8UqeYKFYoiKhwTtjAb-0-230-0-345-crop.jpg?v=f9c56785d4",
-       "https://a.ltrbxd.com/resized/film-poster/5/1/7/0/0/51700-12-angry-men-0-230-0-345-crop.jpg?v=b8aaf291a9",
-       "https://a.ltrbxd.com/resized/film-poster/5/1/1/9/4/51194-paths-of-glory-0-230-0-345-crop.jpg?v=fc010f50d8"
-      ]
-     },
-     {
-      "label": "1960s",
-      "url": "https://letterboxd.com/yarnstore/list/top-10-1960s/",
-      "title": "Top 10 - 1960s",
-      "completed": false,
-      "inProgress": false,
-      "avg": 4.35,
-      "n": 10,
-      "films": [
-       [
-        "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb (1964)",
-        "dr-strangelove-or-how-i-learned-to-stop-worrying-and-love-the-bomb",
-        5.0
-       ],
-       [
-        "The Good, the Bad and the Ugly (1966)",
-        "the-good-the-bad-and-the-ugly",
-        5.0
-       ],
-       [
-        "The Jungle Book (1967)",
-        "the-jungle-book",
-        4.5
-       ],
-       [
-        "The Apartment (1960)",
-        "the-apartment",
-        4.5
-       ],
-       [
-        "The Graduate (1967)",
-        "the-graduate",
-        4.5
-       ],
-       [
-        "2001: A Space Odyssey (1968)",
-        "2001-a-space-odyssey",
-        4.0
-       ],
-       [
-        "The Birds (1963)",
-        "the-birds",
-        4.0
-       ],
-       [
-        "Lolita (1962)",
-        "lolita",
-        4.0
-       ],
-       [
-        "Psycho (1960)",
-        "psycho",
-        4.0
-       ],
-       [
-        "Spartacus (1960)",
-        "spartacus",
-        4.0
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/film-poster/5/1/2/1/8/51218-dr-strangelove-or-how-i-learned-to-stop-worrying-and-love--0-230-0-345-crop.jpg?v=c814dfbae0",
-       "https://a.ltrbxd.com/resized/film-poster/5/1/6/6/6/51666-the-good-the-bad-and-the-ugly-0-230-0-345-crop.jpg?v=9474a84e63",
-       "https://a.ltrbxd.com/resized/film-poster/4/7/2/6/9/47269-the-jungle-book-0-230-0-345-crop.jpg?v=c3ac83a81f"
-      ]
-     },
-     {
-      "label": "1970s",
-      "url": "https://letterboxd.com/yarnstore/list/top-10-1970s/",
-      "title": "Top 10 - 1970s",
-      "completed": false,
-      "inProgress": false,
-      "avg": 4.65,
-      "n": 10,
-      "films": [
-       [
-        "Nashville (1975)",
-        "nashville",
-        5.0
-       ],
-       [
-        "Brewster McCloud (1970)",
-        "brewster-mccloud",
-        5.0
-       ],
-       [
-        "What's Up, Doc? (1972)",
-        "whats-up-doc-1972",
-        5.0
-       ],
-       [
-        "One Flew Over the Cuckoo's Nest (1975)",
-        "one-flew-over-the-cuckoos-nest",
-        4.5
-       ],
-       [
-        "Dog Day Afternoon (1975)",
-        "dog-day-afternoon",
-        4.5
-       ],
-       [
-        "Paper Moon (1973)",
-        "paper-moon",
-        4.5
-       ],
-       [
-        "The Long Goodbye (1973)",
-        "the-long-goodbye",
-        4.5
-       ],
-       [
-        "Serpico (1973)",
-        "serpico",
-        4.5
-       ],
-       [
-        "A Clockwork Orange (1971)",
-        "a-clockwork-orange",
-        4.5
-       ],
-       [
-        "Carrie (1976)",
-        "carrie-1976",
-        4.5
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/film-poster/4/9/8/5/2/49852-nashville-0-230-0-345-crop.jpg?v=339e3726c5",
-       "https://a.ltrbxd.com/resized/film-poster/3/5/2/5/5/35255-brewster-mccloud-0-230-0-345-crop.jpg?v=d0d0febfce",
-       "https://a.ltrbxd.com/resized/film-poster/4/8/1/6/5/48165-what-s-up-doc--0-230-0-345-crop.jpg?v=9db118f9d8"
-      ]
-     },
-     {
-      "label": "1980s",
-      "url": "https://letterboxd.com/yarnstore/list/top-10-1980s/",
-      "title": "Top 10 - 1980s",
-      "completed": false,
-      "inProgress": false,
-      "avg": 4.8,
-      "n": 10,
-      "films": [
-       [
-        "Planes, Trains and Automobiles (1987)",
-        "planes-trains-and-automobiles",
-        5.0
-       ],
-       [
-        "Do the Right Thing (1989)",
-        "do-the-right-thing",
-        5.0
-       ],
-       [
-        "When Harry Met Sally... (1989)",
-        "when-harry-met-sally",
-        5.0
-       ],
-       [
-        "After Hours (1985)",
-        "after-hours",
-        5.0
-       ],
-       [
-        "The Naked Gun: From the Files of Police Squad! (1988)",
-        "the-naked-gun-from-the-files-of-police-squad",
-        5.0
-       ],
-       [
-        "Clue (1985)",
-        "clue",
-        5.0
-       ],
-       [
-        "Paris, Texas (1984)",
-        "paris-texas",
-        4.5
-       ],
-       [
-        "Stop Making Sense (1984)",
-        "stop-making-sense",
-        4.5
-       ],
-       [
-        "Cinema Paradiso (1988)",
-        "cinema-paradiso",
-        4.5
-       ],
-       [
-        "Brazil (1985)",
-        "brazil",
-        4.5
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/film-poster/5/0/1/9/3/50193-planes-trains-and-automobiles-0-230-0-345-crop.jpg?v=f36141cb58",
-       "https://a.ltrbxd.com/resized/sm/upload/zm/fz/vn/ie/obNQLtdeJy3IiKnExWoWBJH8V67-0-230-0-345-crop.jpg?v=b4926532f8",
-       "https://a.ltrbxd.com/resized/film-poster/5/1/4/8/5/51485-when-harry-met-sally--0-230-0-345-crop.jpg?v=2f277e2fe7"
-      ]
-     },
-     {
-      "label": "1990s",
-      "url": "https://letterboxd.com/yarnstore/list/top-10-1990s/",
-      "title": "Top 10 - 1990s",
-      "completed": false,
-      "inProgress": false,
-      "avg": 4.65,
-      "n": 10,
-      "films": [
-       [
-        "Eyes Wide Shut (1999)",
-        "eyes-wide-shut",
-        5.0
-       ],
-       [
-        "Fargo (1996)",
-        "fargo",
-        5.0
-       ],
-       [
-        "The Shawshank Redemption (1994)",
-        "the-shawshank-redemption",
-        5.0
-       ],
-       [
-        "Magnolia (1999)",
-        "magnolia",
-        4.5
-       ],
-       [
-        "The Green Mile (1999)",
-        "the-green-mile",
-        4.5
-       ],
-       [
-        "The Silence of the Lambs (1991)",
-        "the-silence-of-the-lambs",
-        4.5
-       ],
-       [
-        "Before Sunrise (1995)",
-        "before-sunrise",
-        4.5
-       ],
-       [
-        "The Player (1992)",
-        "the-player",
-        4.5
-       ],
-       [
-        "Happiness (1998)",
-        "happiness",
-        4.5
-       ],
-       [
-        "Short Cuts (1993)",
-        "short-cuts",
-        4.5
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/film-poster/5/1/7/1/7/51717-eyes-wide-shut-0-230-0-345-crop.jpg?v=7010402aeb",
-       "https://a.ltrbxd.com/resized/film-poster/5/1/7/8/1/51781-fargo-0-230-0-345-crop.jpg?v=44835e3b35",
-       "https://a.ltrbxd.com/resized/sm/upload/7l/hn/46/uz/zGINvGjdlO6TJRu9wESQvWlOKVT-0-230-0-345-crop.jpg?v=8736d1c395"
-      ]
-     },
-     {
-      "label": "2000s",
-      "url": "https://letterboxd.com/yarnstore/list/top-10-2000s/",
-      "title": "Top 10 - 2000s",
-      "completed": false,
-      "inProgress": false,
-      "avg": 4.75,
-      "n": 10,
-      "films": [
-       [
-        "A Serious Man (2009)",
-        "a-serious-man",
-        5.0
-       ],
-       [
-        "Mulholland Drive (2001)",
-        "mulholland-drive",
-        5.0
-       ],
-       [
-        "Oldboy (2003)",
-        "oldboy",
-        5.0
-       ],
-       [
-        "Dear Zachary: A Letter to a Son About His Father (2008)",
-        "dear-zachary-a-letter-to-a-son-about-his-father",
-        5.0
-       ],
-       [
-        "Amélie (2001)",
-        "amelie",
-        5.0
-       ],
-       [
-        "Inglourious Basterds (2009)",
-        "inglourious-basterds",
-        4.5
-       ],
-       [
-        "Eternal Sunshine of the Spotless Mind (2004)",
-        "eternal-sunshine-of-the-spotless-mind",
-        4.5
-       ],
-       [
-        "Irreversible (2002)",
-        "irreversible",
-        4.5
-       ],
-       [
-        "Punch-Drunk Love (2002)",
-        "punch-drunk-love",
-        4.5
-       ],
-       [
-        "There Will Be Blood (2007)",
-        "there-will-be-blood",
-        4.5
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/sm/upload/2u/48/o1/04/kCl9WXR7LOqDTEU3XUX8ssUETQR-0-230-0-345-crop.jpg?v=c73ded0855",
-       "https://a.ltrbxd.com/resized/sm/upload/kv/7n/p8/tv/fMC8JBWx2VjsJ53JopAcFjqmlYv-0-230-0-345-crop.jpg?v=3d69c00608",
-       "https://a.ltrbxd.com/resized/film-poster/5/1/4/5/4/51454-oldboy-0-230-0-345-crop.jpg?v=294dbcadef"
-      ]
-     },
-     {
-      "label": "2010s",
-      "url": "https://letterboxd.com/yarnstore/list/top-10-2010s/",
-      "title": "Top 10 - 2010s",
-      "completed": false,
-      "inProgress": false,
-      "avg": 4.75,
-      "n": 10,
-      "films": [
-       [
-        "Parasite (2019)",
-        "parasite-2019",
-        5.0
-       ],
-       [
-        "Twin Peaks: The Return (2017)",
-        "twin-peaks-the-return",
-        5.0
-       ],
-       [
-        "A Ghost Story (2017)",
-        "a-ghost-story-2017",
-        5.0
-       ],
-       [
-        "Uncut Gems (2019)",
-        "uncut-gems",
-        5.0
-       ],
-       [
-        "First Reformed (2017)",
-        "first-reformed",
-        5.0
-       ],
-       [
-        "Knives Out (2019)",
-        "knives-out-2019",
-        4.5
-       ],
-       [
-        "Climax (2018)",
-        "climax-2018",
-        4.5
-       ],
-       [
-        "Incendies (2010)",
-        "incendies",
-        4.5
-       ],
-       [
-        "Coco (2017)",
-        "coco-2017",
-        4.5
-       ],
-       [
-        "It's Such a Beautiful Day (2012)",
-        "its-such-a-beautiful-day",
-        4.5
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/film-poster/4/2/6/4/0/6/426406-parasite-0-230-0-345-crop.jpg?v=8f5653f710",
-       "https://a.ltrbxd.com/resized/sm/upload/lw/ov/gp/bp/show_05a97018a0f211322ea43b839a1dce82-0-230-0-345-crop.jpg?v=3e428bc912",
-       "https://a.ltrbxd.com/resized/sm/upload/zx/51/yo/oc/ydENrBUenr4khaP6tj4JZn1CpMs-0-230-0-345-crop.jpg?v=8a56a47391"
-      ]
-     },
-     {
-      "label": "2020s",
-      "url": "https://letterboxd.com/yarnstore/list/top-10-2020s/",
-      "title": "Top 10 - 2020s",
-      "completed": false,
-      "inProgress": false,
-      "avg": 4.7,
-      "n": 10,
-      "films": [
-       [
-        "Kajillionaire (2020)",
-        "kajillionaire",
-        5.0
-       ],
-       [
-        "You Can See Everything (2026)",
-        "you-can-see-everything",
-        5.0
-       ],
-       [
-        "Problemista (2023)",
-        "problemista",
-        5.0
-       ],
-       [
-        "Hamilton (2020)",
-        "hamilton-2020",
-        5.0
-       ],
-       [
-        "Beau Is Afraid (2023)",
-        "beau-is-afraid",
-        4.5
-       ],
-       [
-        "Past Lives (2023)",
-        "past-lives",
-        4.5
-       ],
-       [
-        "Anora (2024)",
-        "anora",
-        4.5
-       ],
-       [
-        "The Fabelmans (2022)",
-        "the-fabelmans",
-        4.5
-       ],
-       [
-        "The Drama (2026)",
-        "the-drama",
-        4.5
-       ],
-       [
-        "May December (2023)",
-        "may-december",
-        4.5
-       ]
-      ],
-      "top": [
-       "https://a.ltrbxd.com/resized/film-poster/4/7/0/3/6/9/470369-kajillionaire-0-230-0-345-crop.jpg?v=25d122300c",
-       "https://a.ltrbxd.com/resized/film-poster/1/6/2/9/4/4/3/1629443-you-can-see-everything-0-230-0-345-crop.jpg?v=84f6724d74",
-       "https://a.ltrbxd.com/resized/film-poster/7/6/6/7/5/9/766759-problemista-0-230-0-345-crop.jpg?v=b6387840bc"
       ]
      }
     ]
