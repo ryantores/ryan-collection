@@ -953,33 +953,101 @@ def concerts(shows, old):
 
 # ---------- BoardGameGeek: XML API ----------
 def bgg(user, old):
-    token = os.environ.get("BGG_TOKEN")
-    auth = {"Authorization": f"Bearer {token}"} if token else {}
+    """BoardGameGeek's XML API (needs the BGG_TOKEN secret): every game played or owned, and the full play log.
+    The Top 10 still comes from the public widget, since the API has no personal top-10 list.
+    Only game names, counts and dates are kept: never the names of the people played with."""
+    old = old or {}
+    auth = {"Authorization": f"Bearer {os.environ['BGG_TOKEN']}"}
     base = "https://boardgamegeek.com/xmlapi2"
-    root = ET.fromstring(http(f"{base}/collection?username={urllib.parse.quote(user)}&own=1&stats=1"
-                              f"&excludesubtype=boardgameexpansion", headers=auth, tries=8))
-    if root.tag == "errors" or root.find("error") is not None:
-        raise RuntimeError("BGG says: " + " ".join(e.text or "" for e in root.iter("message")) or "error")
+    q = urllib.parse.quote(user)
 
-    games = []
-    for it in root.iter("item"):
-        rating = it.find("stats/rating")
-        games.append({"id": it.get("objectid"), "n": it.findtext("name") or "",
-                      "y": num(it.findtext("yearpublished"), int), "plays": num(it.findtext("numplays"), int) or 0,
-                      "rating": num(rating.get("value")) if rating is not None else None,
-                      "img": it.findtext("thumbnail") or ""})
+    def xml(url):
+        root = ET.fromstring(http(url, headers=auth, tries=8))
+        if root.tag == "errors" or root.find("error") is not None:
+            raise RuntimeError("BGG says: " + (" ".join(e.text or "" for e in root.iter("message")) or "error"))
+        return root
 
-    weights, ids = {}, [g["id"] for g in games]
-    for i in range(0, len(ids), 20):
-        things = ET.fromstring(http(f"{base}/thing?id={','.join(ids[i:i + 20])}&stats=1", headers=auth))
-        for it in things.iter("item"):
-            w = it.find("statistics/ratings/averageweight")
-            if w is not None and num(w.get("value")):
-                weights[it.get("id")] = round(float(w.get("value")), 1)
-        time.sleep(2)  # be polite: BGG rate-limits
-    for g in games:
-        g["w"] = weights.get(g["id"])
-    return {"list": sorted(games, key=lambda g: -g["plays"])}
+    # 1. collection: played games and owned games (expansions left out)
+    old_img = {g["id"]: g.get("img") for g in (old.get("collection") or []) + (old.get("top10") or []) if g.get("img")}
+    games = {}
+    for flt in ("played=1", "own=1"):
+        for it in xml(f"{base}/collection?username={q}&{flt}&stats=1&excludesubtype=boardgameexpansion").iter("item"):
+            gid = it.get("objectid"); st = it.find("status"); r = it.find("stats/rating")
+            g = games.setdefault(gid, {"id": gid, "n": html.unescape(it.findtext("name") or ""),
+                                       "url": f"https://boardgamegeek.com/boardgame/{gid}",
+                                       "img": old_img.get(gid) or it.findtext("thumbnail") or "",
+                                       "plays": num(it.findtext("numplays"), int) or 0,
+                                       "rating": num(r.get("value")) if r is not None else None, "own": False})
+            if st is not None and st.get("own") == "1":
+                g["own"] = True
+            if flt == "played=1":
+                g["pl"] = True
+        time.sleep(2)  # BGG rate-limits
+    if not games:
+        raise RuntimeError("BGG returned an empty collection")
+
+    # 2. play log, 100 plays a page, newest first
+    plays = []
+    try:
+        page = 1
+        while True:
+            root = xml(f"{base}/plays?username={q}&subtype=boardgame&page={page}")
+            batch = root.findall("play")
+            for pl in batch:
+                it = pl.find("item")
+                if it is None:
+                    continue
+                plays.append({"d": pl.get("date") or "", "q": num(pl.get("quantity"), int) or 1,
+                              "id": it.get("objectid"), "n": html.unescape(it.get("name") or "")})
+            total = num(root.get("total"), int) or 0
+            if not batch or page * 100 >= total or page >= 50:
+                break
+            page += 1; time.sleep(2)
+    except Exception as e:
+        print("BGG plays:", e)
+        plays = None
+
+    played = [{k: v for k, v in g.items() if k != "pl"} for g in games.values() if g.get("pl")]
+    out = {"source": "api", "top10": [], "played": len(played) or None,
+           "owned": sum(1 for g in games.values() if g["own"]),
+           "collection": sorted(played, key=lambda g: g["n"].lower())}
+    try:
+        out["top10"] = _bgg_widget(user, "top10", 10)
+    except Exception as e:
+        print("BGG top 10 widget:", e); out["top10"] = old.get("top10", [])
+
+    if plays is None:  # keep the last good play stats
+        for k in ("recent", "stats", "mostPlayed"):
+            if k in old: out[k] = old[k]
+        return out
+
+    year = str(dt.date.today().year)
+    counts, first = {}, {}
+    for pl in plays:
+        counts[pl["id"]] = counts.get(pl["id"], 0) + pl["q"]
+        if pl["d"] and (pl["id"] not in first or pl["d"] < first[pl["id"]]):
+            first[pl["id"]] = pl["d"]
+    names = {pl["id"]: pl["n"] for pl in plays}
+    card = lambda gid: {"id": gid, "n": games.get(gid, {}).get("n") or names.get(gid, ""),
+                        "url": f"https://boardgamegeek.com/boardgame/{gid}",
+                        "img": games.get(gid, {}).get("img") or old_img.get(gid, "")}
+    this = [pl for pl in plays if pl["d"].startswith(year)]
+    months = [0] * 12
+    for pl in this:
+        months[int(pl["d"][5:7]) - 1] += pl["q"]
+    ranked = sorted(counts.values(), reverse=True)
+    h = max([k for k in range(1, len(ranked) + 1) if ranked[k - 1] >= k] or [0])
+    seen, recent = set(), []
+    for pl in sorted(plays, key=lambda p: p["d"], reverse=True):
+        if pl["id"] not in seen:
+            seen.add(pl["id"]); recent.append(card(pl["id"]))
+        if len(recent) == 3:
+            break
+    out["recent"] = recent
+    out["mostPlayed"] = [{**card(gid), "plays": c} for gid, c in sorted(counts.items(), key=lambda kv: (-kv[1], names.get(kv[0], "")))[:10]]
+    out["stats"] = {"plays": sum(counts.values()), "year": year, "playsYear": sum(pl["q"] for pl in this),
+                    "newYear": sum(1 for d in first.values() if d.startswith(year)), "h": h, "months": months}
+    return out
 
 
 # ---------- LoopLog: the public views behind your rider passport page ----------
