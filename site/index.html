@@ -84,7 +84,8 @@ nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 .navbar{position:relative;display:flex;align-items:center;justify-content:center;max-width:1240px;margin:0 auto;padding:0 max(5vw,16px)}
 nav .scroll{display:flex;justify-content:center;gap:4px;min-width:0}
 nav a{flex:none;text-decoration:none;padding:12px;min-height:44px;font-weight:600;font-size:15px}
-@media(max-width:759px){nav .scroll{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;overflow:visible;gap:0 4px;padding:4px 0}nav a{padding:8px 9px;min-height:36px;font-size:14px;text-align:center}}
+@media(max-width:759px){nav a{padding:8px 9px;min-height:36px;font-size:14px;text-align:center}}
+nav .scroll.rows{display:grid;grid-template-columns:repeat(4,auto);justify-content:center;overflow:visible;gap:0 4px;padding:4px 0}
 nav a:hover,nav a:focus-visible{background:var(--coral);color:#22142e;outline:none}
 nav a[aria-current]{box-shadow:inset 0 -3px var(--butter);color:var(--butter)}
 nav a[aria-current]:hover{color:#22142e}
@@ -812,6 +813,12 @@ function render(M, A) {
     $("navlinks").innerHTML = [["activity","Activity"],["travel","Travel"],["music","Music"],["media","Media"],["coasters","Coasters"],["books","Literature"],["games","Games"]]
       .map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
     $("navlinks").insertAdjacentHTML("afterbegin", `<a href="#home">Home</a>`);
+    // one row when everything fits; otherwise two even rows of four
+    const fitNav = () => { const nl = $("navlinks"), bar = nl.parentElement, tg = $("freaktoggle");
+      nl.classList.remove("rows");
+      const pad = parseFloat(getComputedStyle(bar).paddingLeft) * 2, tgW = getComputedStyle(tg).position === "absolute" ? tg.offsetWidth + 16 : 0;
+      if (nl.scrollWidth + tgW * 2 > bar.clientWidth - pad) nl.classList.add("rows"); };
+    fitNav(); addEventListener("resize", fitNav); document.fonts?.ready.then(fitNav);
   } catch (e) { console.error("nav section:", e); }
 
   try {
