@@ -50,7 +50,7 @@ nav a:hover,nav a:focus-visible{background:var(--coral);color:#22142e;outline:no
 nav a[aria-current]{box-shadow:inset 0 -3px var(--butter);color:var(--butter)}
 nav a[aria-current]:hover{color:#22142e}
 [data-page][hidden]{display:none!important}
-section[data-page]:not([data-page=home]){min-height:calc(100vh - 160px)}
+section.lastsec{min-height:calc(100vh - 160px)}
 
 #stats{background:var(--plum);color:#fff;padding-top:28px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -208,7 +208,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .crates span.small{display:block}
 .more{margin-top:24px;background:none;border:2px solid var(--line);color:inherit;border-radius:999px;padding:10px 20px;font:700 14px/1 "Instrument Sans",system-ui,sans-serif;cursor:pointer;min-height:44px}
 .more:hover{border-color:var(--coral)}
-.vgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px}
+.vgames{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:16px;align-items:start}
 .vgame{background:var(--soft);border-radius:16px;padding:18px;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
 .vtop{display:flex;align-items:center;gap:14px}
 .vtop img{width:52px;height:52px;border-radius:13px;flex:none}
@@ -219,6 +219,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .vgame .src.app{padding:5px 12px;margin-top:auto}
 .vminis{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:14px}
 #videogames{padding-bottom:0}
+#games{padding-bottom:0}
 .vmini{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:12.5px;font-weight:600}
 .vmini img{width:64px;height:64px;border-radius:15px}
 .teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:52px}
@@ -438,7 +439,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="lived" class="band" data-page="lived">
   <div class="wrap">
-    <div class="head"><div><h2>Where I’ve lived</h2><p class="mute" id="weeksdesc">Every month of my life, coloured by where I was living.</p></div></div>
+    <div class="head"><div><h2>Where I’ve Lived</h2></div></div>
     <div class="legend" id="homelegend"></div>
     <div class="weeks" id="homes" role="img"></div>
   </div>
@@ -446,7 +447,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="games" class="band" data-page="games">
   <div class="wrap">
-    <div class="head"><div><h2>Board Games</h2><p class="mute">My BoardGameGeek collection, sorted by plays. Bars show the BGG weight, from light to heavy.</p></div><a class="src app" id="bgg-link" href="#"><img src="img/apps/bgg.png" alt="" width="22" height="22">BGG collection<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Board Games</h2><p class="mute">My BoardGameGeek collection, sorted by plays. Bars show the BGG weight, from light to heavy.</p></div><a class="src app" id="bgg-link" href="#"><img src="img/apps/bgg.png" alt="" width="22" height="22">BoardGameGeek<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="games" id="gamebox"></div>
   </div>
 </section>
@@ -505,8 +506,8 @@ footer{background:var(--coral);color:#22142e}
     <div class="crates" id="crates"></div>
     <button type="button" class="more" id="recmore" hidden>Show all records</button>
     <div class="cols" id="recstats" style="margin-top:40px">
-      <div><h3 style="margin:0 0 12px">Most collected artists</h3><div class="bars" id="recartists"></div></div>
-      <div><h3 style="margin:0 0 12px">By decade</h3><div class="bars" id="recdecades"></div></div>
+      <div><h3 style="margin:0 0 12px">Most Collected Artists</h3><div class="bars" id="recartists"></div></div>
+      <div><h3 style="margin:0 0 12px">By Decade</h3><div class="bars" id="recdecades"></div></div>
     </div>
   </div>
 </section>
@@ -666,7 +667,7 @@ function render(M, A) {
   try {
     // links
     const lb = acc.letterboxd && `https://letterboxd.com/${encodeURIComponent(acc.letterboxd)}/`;
-    const bg = acc.bgg && `https://boardgamegeek.com/collection/user/${encodeURIComponent(acc.bgg)}`;
+    const bg = acc.bgg_profile || (acc.bgg && `https://boardgamegeek.com/user/${encodeURIComponent(acc.bgg)}`);
     link("lb-link", lb); link("discogs-link", acc.discogs ? `https://www.discogs.com/user/${encodeURIComponent(acc.discogs)}/collection` : ""); link("beli-link", acc.beli_profile); link("gr-link", acc.goodreads_profile); link("bgg-link", bg); link("strava-link", acc.strava_profile); link("sp-link", acc.spotify_profile);
   } catch (e) { console.error("links section:", e); }
 
@@ -835,7 +836,7 @@ function render(M, A) {
       }
       $("homes").innerHTML = html;
       $("homes").setAttribute("aria-label", `${fmt(months)} months: ` + Object.entries(counts).map(([p, n]) => `${p} ${n} months`).join(", "));
-      $("weeksdesc").textContent = `Every month of my life so far (${fmt(months)} of them), one row per year, coloured by where I was living.`;
+      if ($("weeksdesc")) $("weeksdesc").textContent = `Every month of my life so far (${fmt(months)} of them), one row per year, coloured by where I was living.`;
       $("homelegend").innerHTML = Object.keys(colours).filter(p => counts[p]).map(p => {
         const n = counts[p], yrs = Math.floor(n / 12), mo = n % 12;
         const span = [yrs && `${yrs} year${yrs > 1 ? "s" : ""}`, mo && `${mo} month${mo > 1 ? "s" : ""}`].filter(Boolean).join(", ");
@@ -1011,7 +1012,9 @@ function showPage() {
   const pages = [...document.querySelectorAll("[data-page]")];
   const want = location.hash.slice(1);
   const page = pages.some(el => el.dataset.page === want) ? want : "home";
-  pages.forEach(el => el.hidden = el.dataset.page !== page);
+  pages.forEach(el => { el.hidden = el.dataset.page !== page; el.classList.remove("lastsec"); });
+  const shown = pages.filter(el => !el.hidden && el.tagName === "SECTION");
+  if (page !== "home" && shown.length) shown[shown.length - 1].classList.add("lastsec");
   document.querySelectorAll("#navlinks a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + page));
   document.querySelector("#navlinks a[aria-current]")?.scrollIntoView({block: "nearest", inline: "nearest"});
   document.title = page === "home" ? "My logbook" : `${document.querySelector(`#navlinks a[href="#${page}"]`)?.textContent || ""} · My logbook`;
