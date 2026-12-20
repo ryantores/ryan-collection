@@ -478,6 +478,53 @@ def videogames(games, old):
     return out
 
 
+# ---------- Sports: team records from ESPN's public scoreboard data ----------
+def sports(teams, old):
+    out, year = {}, dt.datetime.now(dt.timezone.utc).year
+    for t in teams:
+        try:
+            team = getjson(f"https://site.api.espn.com/apis/site/v2/sports/{t['espn']}/teams/{t['id']}")["team"]
+            items = (team.get("record") or {}).get("items") or []
+            rec = next((i.get("summary") for i in items if i.get("type") == "total"), None)
+            note = team.get("standingSummary") or ""
+            if not rec:  # off-season: fall back to the last regular season's final record
+                sport, league = t["espn"].split("/")
+                for y in (year, year - 1):
+                    try:
+                        d = getjson(f"https://sports.core.api.espn.com/v2/sports/{sport}/leagues/{league}/seasons/{y}/types/2/teams/{team['id']}/record")
+                        rec = next((i.get("summary") for i in d.get("items", []) if i.get("type") == "total"), None)
+                        if rec:
+                            note = f"{y} final record"
+                            break
+                    except Exception:
+                        pass
+            if rec:
+                out[t["name"]] = {"record": rec, "note": note}
+            elif t["name"] in old:
+                out[t["name"]] = old[t["name"]]
+        except Exception as e:
+            print(f"::warning::sports: {t.get('name')}: {e} (keeping previous data)")
+            if t.get("name") in old:
+                out[t["name"]] = old[t["name"]]
+    return out
+
+
+# ---------- Concerts: artist photos from Spotify's public link previews ----------
+def concerts(shows, old):
+    out = {}
+    for c in shows:
+        url = c.get("spotify", "")
+        if url in old:
+            out[url] = old[url]
+            continue
+        try:
+            d = getjson("https://open.spotify.com/oembed?url=" + urllib.parse.quote(url, safe=""))
+            out[url] = {"img": d.get("thumbnail_url", "")}
+        except Exception as e:
+            print(f"::warning::concerts: {c.get('artist')}: {e}")
+    return out
+
+
 # ---------- BoardGameGeek: XML API ----------
 def bgg(user, old):
     token = os.environ.get("BGG_TOKEN")
@@ -566,6 +613,8 @@ def main():
         "spotify": (env("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"), spotify),
         "tv": (manual.get("tv"), lambda old: tv(manual["tv"], old)),
         "records": (acc.get("discogs") and env("DISCOGS_TOKEN"), lambda old: discogs(acc["discogs"].strip(), old, (manual.get("records") or {}).get("hideFolders") or [])),
+        "sports": (manual.get("sports", {}).get("teams"), lambda old: sports(manual["sports"]["teams"], old)),
+        "concerts": (manual.get("concerts"), lambda old: concerts(manual["concerts"], old)),
         "videogames": (manual.get("videogames"), lambda old: videogames(manual["videogames"], old)),
         "games": (acc.get("bgg"), lambda old: bgg(acc["bgg"].strip(), old)),
         "coasters": (acc.get("looplog"), lambda old: looplog(acc["looplog"].strip(), old)),

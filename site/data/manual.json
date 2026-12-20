@@ -1,7 +1,6 @@
 {
   "sample": true,
   "updated": "December 2026",
-
   "accounts": {
     "letterboxd": "YarnStore",
     "goodreads_rss": "",
@@ -13,40 +12,207 @@
     "strava_profile": "https://strava.app.link/GyUJzkBu08b",
     "spotify_profile": ""
   },
-
   "films": {
     "favourites": [],
-    "directors": ["Robert Altman", "Joel & Ethan Coen", "David Lynch", "Stanley Kubrick"],
-    "wikipedia": {"Joel & Ethan Coen": "Coen brothers"},
-    "photos": {
-      "Joel & Ethan Coen": {"img": "https://upload.wikimedia.org/wikipedia/commons/b/be/COEN_Brothers_%28cannesPH%29.jpg", "focus": "38% 35%"},
-      "David Lynch": {"focus": "52% 44%", "zoom": 1.35},
-      "Stanley Kubrick": {"focus": "48% 44%", "zoom": 1.3}
+    "directors": [
+      "Robert Altman",
+      "Joel & Ethan Coen",
+      "David Lynch",
+      "Stanley Kubrick"
+    ],
+    "wikipedia": {
+      "Joel & Ethan Coen": "Coen brothers"
     },
-    "top10": ["Nashville", "A Serious Man", "Brewster McCloud", "Eyes Wide Shut", "Parasite", "Mulholland Drive", "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb", "Do the Right Thing", "When Harry Met Sally...", "Planes, Trains and Automobiles"]
+    "photos": {
+      "Joel & Ethan Coen": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/b/be/COEN_Brothers_%28cannesPH%29.jpg",
+        "focus": "38% 35%"
+      },
+      "David Lynch": {
+        "focus": "52% 44%",
+        "zoom": 1.35
+      },
+      "Stanley Kubrick": {
+        "focus": "48% 44%",
+        "zoom": 1.3
+      }
+    },
+    "top10": [
+      "Nashville",
+      "A Serious Man",
+      "Brewster McCloud",
+      "Eyes Wide Shut",
+      "Parasite",
+      "Mulholland Drive",
+      "Dr. Strangelove or: How I Learned to Stop Worrying and Love the Bomb",
+      "Do the Right Thing",
+      "When Harry Met Sally...",
+      "Planes, Trains and Automobiles"
+    ]
   },
-
   "running": {
     "prs": []
   },
-
-  "books": { "goal": 40 },
-
-  "spotify": { "minutes": 48210, "minutesNote": "from Spotify Wrapped" },
-
+  "books": {
+    "goal": 40
+  },
+  "spotify": {
+    "minutes": 48210,
+    "minutesNote": "from Spotify Wrapped"
+  },
   "videogames": [
-    {"type": "Mobile", "name": "Brawl Stars", "icon": "brawlstars", "tag": ""},
-    {"type": "Mobile", "name": "Clash Royale", "icon": "clashroyale", "tag": ""},
-    {"type": "Mobile", "name": "Pokémon GO", "icon": "pokemongo", "url": "", "stats": []},
-    {"type": "Computer", "name": "Poptropica", "icon": "poptropica", "url": "", "stats": [["Islands beaten", ""]]},
-    {"type": "Xbox", "name": "Fortnite", "icon": "fortnite", "epic": ""}
+    {
+      "type": "Mobile",
+      "name": "Brawl Stars",
+      "icon": "brawlstars",
+      "tag": ""
+    },
+    {
+      "type": "Mobile",
+      "name": "Clash Royale",
+      "icon": "clashroyale",
+      "tag": ""
+    },
+    {
+      "type": "Mobile",
+      "name": "Pokémon GO",
+      "icon": "pokemongo",
+      "url": "",
+      "stats": []
+    },
+    {
+      "type": "Computer",
+      "name": "Poptropica",
+      "icon": "poptropica",
+      "url": "",
+      "stats": [
+        [
+          "Islands beaten",
+          ""
+        ]
+      ]
+    },
+    {
+      "type": "Xbox",
+      "name": "Fortnite",
+      "icon": "fortnite",
+      "epic": ""
+    },
+    {
+      "type": "Xbox",
+      "name": "RollerCoaster Tycoon 3",
+      "icon": "rct3"
+    },
+    {
+      "type": "Mac",
+      "name": "The Jackbox Party Pack",
+      "short": "Party Pack 1",
+      "icon": "jackbox1",
+      "mini": true
+    },
+    {
+      "type": "Mac",
+      "name": "The Jackbox Party Pack 2",
+      "short": "Party Pack 2",
+      "icon": "jackbox2",
+      "mini": true
+    },
+    {
+      "type": "Mac",
+      "name": "The Jackbox Party Pack 3",
+      "short": "Party Pack 3",
+      "icon": "jackbox3",
+      "mini": true
+    },
+    {
+      "type": "Mac",
+      "name": "The Jackbox Party Pack 4",
+      "short": "Party Pack 4",
+      "icon": "jackbox4",
+      "mini": true
+    },
+    {
+      "type": "Mac",
+      "name": "The Jackbox Party Pack 5",
+      "short": "Party Pack 5",
+      "icon": "jackbox5",
+      "mini": true
+    },
+    {
+      "type": "Mac",
+      "name": "The Jackbox Party Pack 6",
+      "short": "Party Pack 6",
+      "icon": "jackbox6",
+      "mini": true
+    },
+    {
+      "type": "Mac",
+      "name": "The Jackbox Party Pack 7",
+      "short": "Party Pack 7",
+      "icon": "jackbox7",
+      "mini": true
+    },
+    {
+      "type": "Mac",
+      "name": "The Jackbox Party Pack 8",
+      "short": "Party Pack 8",
+      "icon": "jackbox8",
+      "mini": true
+    },
+    {
+      "type": "Mac",
+      "name": "The Jackbox Party Pack 9",
+      "short": "Party Pack 9",
+      "icon": "jackbox9",
+      "mini": true
+    },
+    {
+      "type": "Mac",
+      "name": "The Jackbox Party Pack 10",
+      "short": "Party Pack 10",
+      "icon": "jackbox10",
+      "mini": true
+    },
+    {
+      "type": "Mac",
+      "name": "The Jackbox Party Pack 11",
+      "short": "Party Pack 11",
+      "icon": "jackbox11",
+      "mini": true
+    },
+    {
+      "type": "Mac",
+      "name": "The Jackbox Party Pack 12",
+      "short": "Party Pack 12",
+      "icon": "jackbox12",
+      "mini": true
+    }
   ],
-
-  "records": {"hideFolders": ["Mia"]},
-
+  "records": {
+    "hideFolders": [
+      "Mia"
+    ]
+  },
   "tv": {
-    "scripted": ["BoJack Horseman", "Twin Peaks", "A Series of Unfortunate Events", "Better Call Saul", "Arrested Development", "Breaking Bad", "Game of Thrones", "Long Story Short", "Freaks and Geeks", "Phineas and Ferb"],
-    "unscripted": ["The Rehearsal", "Jeopardy!", "Nathan For You", "Big Brother", "Impractical Jokers"]
+    "scripted": [
+      "BoJack Horseman",
+      "Twin Peaks",
+      "A Series of Unfortunate Events",
+      "Better Call Saul",
+      "Arrested Development",
+      "Breaking Bad",
+      "Game of Thrones",
+      "Long Story Short",
+      "Freaks and Geeks",
+      "Phineas and Ferb"
+    ],
+    "unscripted": [
+      "The Rehearsal",
+      "Jeopardy!",
+      "Nathan For You",
+      "Big Brother",
+      "Impractical Jokers"
+    ]
   },
   "coasters": {
     "profile": "https://app.looplog.club/u/ryan",
@@ -55,102 +221,659 @@
     "badge": "Thrill Seeker",
     "top": [],
     "parks": {
-      "United States": ["Disney California Adventure", "Disney's Animal Kingdom", "Disney's Hollywood Studios", "Disney's Magic Kingdom", "Disneyland Park", "Dorney Park", "EPCOT", "Hersheypark", "Knott's Berry Farm", "Legoland California", "SeaWorld San Diego", "Six Flags Great Adventure", "Six Flags Magic Mountain", "Six Flags New England", "Six Flags Over Georgia", "Universal Islands of Adventure", "Universal Studios Florida", "Universal Studios Hollywood"],
-      "France": ["Disney Adventure World", "Disneyland Paris"]
+      "United States": [
+        "Disney California Adventure",
+        "Disney's Animal Kingdom",
+        "Disney's Hollywood Studios",
+        "Disney's Magic Kingdom",
+        "Disneyland Park",
+        "Dorney Park",
+        "EPCOT",
+        "Hersheypark",
+        "Knott's Berry Farm",
+        "Legoland California",
+        "SeaWorld San Diego",
+        "Six Flags Great Adventure",
+        "Six Flags Magic Mountain",
+        "Six Flags New England",
+        "Six Flags Over Georgia",
+        "Universal Islands of Adventure",
+        "Universal Studios Florida",
+        "Universal Studios Hollywood"
+      ],
+      "France": [
+        "Disney Adventure World",
+        "Disneyland Paris"
+      ]
     }
   },
-
   "been": {
     "home": "CT",
-    "next": [["Japan", "Asia", "May 2027"]],
-    "frequent": [
-      ["Thousand Oaks", "CA", "The Melting Pot", "https://beliapp.co/4FENRyvtcRb"],
-      ["Syracuse", "NY", "Dinosaur Bar-B-Que", "https://beliapp.co/GhiKJjVDNEb"],
-      ["Stamford", "CT", "Kawa Ni", "https://beliapp.co/4K1SMzE3vKb"],
-      ["Irvine", "CA", "Stonefire Grill", "https://beliapp.co/H35Z1xbroTb"],
-      ["Tucson", "AZ", "Sweet Tomatoes", "https://beliapp.co/G4CRHDJQLPb"],
-      ["New York City", "NY", "Ruby’s Cafe", "https://beliapp.co/LJOhwaCngDb"]
+    "next": [
+      [
+        "Japan",
+        "Asia",
+        "May 2027"
+      ]
     ],
-    "states": ["AZ","CA","CT","DE","FL","GA","HI","IL","MD","MA","MO","NV","NH","NJ","NY","NC","OR","PA","RI","SC","TN","TX","UT","VT","VA","WA","WI","DC","PR","VI"],
+    "frequent": [
+      [
+        "Thousand Oaks",
+        "CA",
+        "The Melting Pot",
+        "https://beliapp.co/4FENRyvtcRb"
+      ],
+      [
+        "Syracuse",
+        "NY",
+        "Dinosaur Bar-B-Que",
+        "https://beliapp.co/GhiKJjVDNEb"
+      ],
+      [
+        "Stamford",
+        "CT",
+        "Kawa Ni",
+        "https://beliapp.co/4K1SMzE3vKb"
+      ],
+      [
+        "Irvine",
+        "CA",
+        "Stonefire Grill",
+        "https://beliapp.co/H35Z1xbroTb"
+      ],
+      [
+        "Tucson",
+        "AZ",
+        "Sweet Tomatoes",
+        "https://beliapp.co/G4CRHDJQLPb"
+      ],
+      [
+        "New York City",
+        "NY",
+        "Ruby’s Cafe",
+        "https://beliapp.co/LJOhwaCngDb"
+      ]
+    ],
+    "states": [
+      "AZ",
+      "CA",
+      "CT",
+      "DE",
+      "FL",
+      "GA",
+      "HI",
+      "IL",
+      "MD",
+      "MA",
+      "MO",
+      "NV",
+      "NH",
+      "NJ",
+      "NY",
+      "NC",
+      "OR",
+      "PA",
+      "RI",
+      "SC",
+      "TN",
+      "TX",
+      "UT",
+      "VT",
+      "VA",
+      "WA",
+      "WI",
+      "DC",
+      "PR",
+      "VI"
+    ],
     "countries": {
-      "North America": ["United States", "Canada", "Mexico"],
-      "Caribbean": ["Bahamas", "Dominican Republic", "Puerto Rico"],
-      "Europe": ["Belgium", "England", "France", "Iceland", "Italy", "Netherlands", "Norway", "Spain", "Switzerland", "United Kingdom", "Vatican City"],
-      "Asia": ["Israel"],
-      "Oceania": ["Australia"]
+      "North America": [
+        "United States",
+        "Canada",
+        "Mexico"
+      ],
+      "Caribbean": [
+        "Bahamas",
+        "Dominican Republic",
+        "Puerto Rico"
+      ],
+      "Europe": [
+        "Belgium",
+        "England",
+        "France",
+        "Iceland",
+        "Italy",
+        "Netherlands",
+        "Norway",
+        "Spain",
+        "Switzerland",
+        "United Kingdom",
+        "Vatican City"
+      ],
+      "Asia": [
+        "Israel"
+      ],
+      "Oceania": [
+        "Australia"
+      ]
     }
   },
-
   "homes": {
     "born": "2003-02",
-    "colours": {"Thousand Oaks, CA": "#ff6b4a", "Syracuse, NY": "#7a4fd0", "Florence, Italy": "#2f9e8f", "Stamford, CT": "#e0a800"},
+    "colours": {
+      "Thousand Oaks, CA": "#ff6b4a",
+      "Syracuse, NY": "#7a4fd0",
+      "Florence, Italy": "#2f9e8f",
+      "Stamford, CT": "#e0a800"
+    },
     "periods": [
-      ["2003-02", "2021-08", "Thousand Oaks, CA"],
-      ["2021-08", "2022-06", "Syracuse, NY"],
-      ["2022-06", "2022-08", "Thousand Oaks, CA"],
-      ["2022-08", "2023-06", "Syracuse, NY"],
-      ["2023-06", "2023-09", "Florence, Italy"],
-      ["2023-09", "2024-06", "Syracuse, NY"],
-      ["2024-06", "2024-08", "Thousand Oaks, CA"],
-      ["2024-08", "2025-06", "Syracuse, NY"],
-      ["2025-06", "2025-07", "Thousand Oaks, CA"],
-      ["2025-07", "", "Stamford, CT"]
+      [
+        "2003-02",
+        "2021-08",
+        "Thousand Oaks, CA"
+      ],
+      [
+        "2021-08",
+        "2022-06",
+        "Syracuse, NY"
+      ],
+      [
+        "2022-06",
+        "2022-08",
+        "Thousand Oaks, CA"
+      ],
+      [
+        "2022-08",
+        "2023-06",
+        "Syracuse, NY"
+      ],
+      [
+        "2023-06",
+        "2023-09",
+        "Florence, Italy"
+      ],
+      [
+        "2023-09",
+        "2024-06",
+        "Syracuse, NY"
+      ],
+      [
+        "2024-06",
+        "2024-08",
+        "Stamford, CT"
+      ],
+      [
+        "2024-08",
+        "2025-06",
+        "Syracuse, NY"
+      ],
+      [
+        "2025-06",
+        "2025-07",
+        "Thousand Oaks, CA"
+      ],
+      [
+        "2025-07",
+        "",
+        "Stamford, CT"
+      ]
     ]
   },
-
   "plays": [
-    ["Hamilton", "Hollywood Pantages Theatre", "Los Angeles"],
-    ["Waitress", "Landmark Theatre", "Syracuse"],
-    ["Death Becomes Her", "Lunt-Fontanne Theatre", "Broadway"],
-    ["Operation Mincemeat", "John Golden Theatre", "Broadway"],
-    ["Oh, Mary!", "Ahmanson Theatre", "Los Angeles"]
+    [
+      "Hamilton",
+      "Hollywood Pantages Theatre",
+      "Los Angeles"
+    ],
+    [
+      "Waitress",
+      "Landmark Theatre",
+      "Syracuse"
+    ],
+    [
+      "Death Becomes Her",
+      "Lunt-Fontanne Theatre",
+      "Broadway"
+    ],
+    [
+      "Operation Mincemeat",
+      "John Golden Theatre",
+      "Broadway"
+    ],
+    [
+      "Oh, Mary!",
+      "Ahmanson Theatre",
+      "Los Angeles"
+    ]
   ],
-
   "samples": {
-    "films": { "history": [
-      {"t": "Perfect Days", "y": 2023, "d": "2026-12-14", "r": 5},
-      {"t": "Challengers", "y": 2024, "d": "2026-12-10", "r": 4},
-      {"t": "The Holdovers", "y": 2023, "d": "2026-12-06", "r": 4.5},
-      {"t": "Anora", "y": 2024, "d": "2026-11-29", "r": 4},
-      {"t": "Dune: Part Two", "y": 2024, "d": "2026-11-22", "r": 4.5},
-      {"t": "Past Lives", "y": 2023, "d": "2026-11-15", "r": 5}
-    ]},
+    "films": {
+      "history": [
+        {
+          "t": "Perfect Days",
+          "y": 2023,
+          "d": "2026-12-14",
+          "r": 5
+        },
+        {
+          "t": "Challengers",
+          "y": 2024,
+          "d": "2026-12-10",
+          "r": 4
+        },
+        {
+          "t": "The Holdovers",
+          "y": 2023,
+          "d": "2026-12-06",
+          "r": 4.5
+        },
+        {
+          "t": "Anora",
+          "y": 2024,
+          "d": "2026-11-29",
+          "r": 4
+        },
+        {
+          "t": "Dune: Part Two",
+          "y": 2024,
+          "d": "2026-11-22",
+          "r": 4.5
+        },
+        {
+          "t": "Past Lives",
+          "y": 2023,
+          "d": "2026-11-15",
+          "r": 5
+        }
+      ]
+    },
     "activity": {
-      "months": [14.5, 12.0, 16.2, 18.4, 21.0, 19.5, 22.3, 20.1, 17.8, 18.6, 13.2, 9.4],
-      "count": 186, "hours": 203, "ytdKm": 2140, "allTimeKm": 9850,
-      "sports": [["Ride", 52, 88.5, 1460], ["Run", 61, 54.0, 612], ["Weight training", 44, 33.0, 0], ["Hike", 12, 21.5, 68], ["Swim", 17, 6.0, 0]],
+      "months": [
+        14.5,
+        12.0,
+        16.2,
+        18.4,
+        21.0,
+        19.5,
+        22.3,
+        20.1,
+        17.8,
+        18.6,
+        13.2,
+        9.4
+      ],
+      "count": 186,
+      "hours": 203,
+      "ytdKm": 2140,
+      "allTimeKm": 9850,
+      "sports": [
+        [
+          "Ride",
+          52,
+          88.5,
+          1460
+        ],
+        [
+          "Run",
+          61,
+          54.0,
+          612
+        ],
+        [
+          "Weight training",
+          44,
+          33.0,
+          0
+        ],
+        [
+          "Hike",
+          12,
+          21.5,
+          68
+        ],
+        [
+          "Swim",
+          17,
+          6.0,
+          0
+        ]
+      ],
       "recent": [
-        {"name": "Morning ride", "type": "Ride", "d": "2026-12-18", "km": 32.4, "time": "1h 12m", "pace": ""},
-        {"name": "Lunch run", "type": "Run", "d": "2026-12-17", "km": 6.1, "time": "33 min", "pace": "5:25/km"},
-        {"name": "Leg day", "type": "Weight training", "d": "2026-12-16", "km": 0, "time": "52 min", "pace": ""}
+        {
+          "name": "Morning ride",
+          "type": "Ride",
+          "d": "2026-12-18",
+          "km": 32.4,
+          "time": "1h 12m",
+          "pace": ""
+        },
+        {
+          "name": "Lunch run",
+          "type": "Run",
+          "d": "2026-12-17",
+          "km": 6.1,
+          "time": "33 min",
+          "pace": "5:25/km"
+        },
+        {
+          "name": "Leg day",
+          "type": "Weight training",
+          "d": "2026-12-16",
+          "km": 0,
+          "time": "52 min",
+          "pace": ""
+        }
       ]
     },
     "books": {
-      "current": [{"t": "Intermezzo", "a": "Sally Rooney"}],
+      "current": [
+        {
+          "t": "Intermezzo",
+          "a": "Sally Rooney"
+        }
+      ],
       "history": [
-        {"t": "Tomorrow, and Tomorrow, and Tomorrow", "a": "Gabrielle Zevin", "r": 5, "d": "2026-11-30"},
-        {"t": "Project Hail Mary", "a": "Andy Weir", "r": 5, "d": "2026-11-12"},
-        {"t": "James", "a": "Percival Everett", "r": 4, "d": "2026-10-20"},
-        {"t": "The Covenant of Water", "a": "Abraham Verghese", "r": 4, "d": "2026-09-28"},
-        {"t": "Demon Copperhead", "a": "Barbara Kingsolver", "r": 4, "d": "2026-08-15"},
-        {"t": "Piranesi", "a": "Susanna Clarke", "r": 5, "d": "2026-07-02"},
-        {"t": "Lessons in Chemistry", "a": "Bonnie Garmus", "r": 3, "d": "2026-05-19"},
-        {"t": "Educated", "a": "Tara Westover", "r": 4, "d": "2026-03-08"}
+        {
+          "t": "Tomorrow, and Tomorrow, and Tomorrow",
+          "a": "Gabrielle Zevin",
+          "r": 5,
+          "d": "2026-11-30"
+        },
+        {
+          "t": "Project Hail Mary",
+          "a": "Andy Weir",
+          "r": 5,
+          "d": "2026-11-12"
+        },
+        {
+          "t": "James",
+          "a": "Percival Everett",
+          "r": 4,
+          "d": "2026-10-20"
+        },
+        {
+          "t": "The Covenant of Water",
+          "a": "Abraham Verghese",
+          "r": 4,
+          "d": "2026-09-28"
+        },
+        {
+          "t": "Demon Copperhead",
+          "a": "Barbara Kingsolver",
+          "r": 4,
+          "d": "2026-08-15"
+        },
+        {
+          "t": "Piranesi",
+          "a": "Susanna Clarke",
+          "r": 5,
+          "d": "2026-07-02"
+        },
+        {
+          "t": "Lessons in Chemistry",
+          "a": "Bonnie Garmus",
+          "r": 3,
+          "d": "2026-05-19"
+        },
+        {
+          "t": "Educated",
+          "a": "Tara Westover",
+          "r": 4,
+          "d": "2026-03-08"
+        }
       ]
     },
     "spotify": {
-      "artists": [{"n": "Phoebe Bridgers"}, {"n": "Bon Iver"}, {"n": "Kendrick Lamar"}, {"n": "Fleetwood Mac"}, {"n": "Mitski"}, {"n": "Vampire Weekend"}],
-      "genres": [["indie folk", 9], ["indie rock", 7], ["hip hop", 4], ["soft rock", 3], ["art pop", 3]],
+      "artists": [
+        {
+          "n": "Phoebe Bridgers"
+        },
+        {
+          "n": "Bon Iver"
+        },
+        {
+          "n": "Kendrick Lamar"
+        },
+        {
+          "n": "Fleetwood Mac"
+        },
+        {
+          "n": "Mitski"
+        },
+        {
+          "n": "Vampire Weekend"
+        }
+      ],
+      "genres": [
+        [
+          "indie folk",
+          9
+        ],
+        [
+          "indie rock",
+          7
+        ],
+        [
+          "hip hop",
+          4
+        ],
+        [
+          "soft rock",
+          3
+        ],
+        [
+          "art pop",
+          3
+        ]
+      ],
       "tracks": [
-        {"n": "Motion Sickness", "a": "Phoebe Bridgers"}, {"n": "Holocene", "a": "Bon Iver"}, {"n": "Not Like Us", "a": "Kendrick Lamar"},
-        {"n": "Dreams", "a": "Fleetwood Mac"}, {"n": "Harmlessness", "a": "Vampire Weekend"}
+        {
+          "n": "Motion Sickness",
+          "a": "Phoebe Bridgers"
+        },
+        {
+          "n": "Holocene",
+          "a": "Bon Iver"
+        },
+        {
+          "n": "Not Like Us",
+          "a": "Kendrick Lamar"
+        },
+        {
+          "n": "Dreams",
+          "a": "Fleetwood Mac"
+        },
+        {
+          "n": "Harmlessness",
+          "a": "Vampire Weekend"
+        }
       ]
     },
-    "games": { "list": [
-      {"n": "Wingspan", "y": 2019, "w": 2.5, "plays": 41}, {"n": "Cascadia", "y": 2021, "w": 1.9, "plays": 36},
-      {"n": "Terraforming Mars", "y": 2016, "w": 3.3, "plays": 28}, {"n": "Codenames", "y": 2015, "w": 1.3, "plays": 25},
-      {"n": "Ark Nova", "y": 2021, "w": 3.7, "plays": 19}, {"n": "Azul", "y": 2017, "w": 1.8, "plays": 17},
-      {"n": "Spirit Island", "y": 2017, "w": 4.1, "plays": 12}, {"n": "Sushi Go!", "y": 2013, "w": 1.2, "plays": 10}
-    ]}
-  }
+    "games": {
+      "list": [
+        {
+          "n": "Wingspan",
+          "y": 2019,
+          "w": 2.5,
+          "plays": 41
+        },
+        {
+          "n": "Cascadia",
+          "y": 2021,
+          "w": 1.9,
+          "plays": 36
+        },
+        {
+          "n": "Terraforming Mars",
+          "y": 2016,
+          "w": 3.3,
+          "plays": 28
+        },
+        {
+          "n": "Codenames",
+          "y": 2015,
+          "w": 1.3,
+          "plays": 25
+        },
+        {
+          "n": "Ark Nova",
+          "y": 2021,
+          "w": 3.7,
+          "plays": 19
+        },
+        {
+          "n": "Azul",
+          "y": 2017,
+          "w": 1.8,
+          "plays": 17
+        },
+        {
+          "n": "Spirit Island",
+          "y": 2017,
+          "w": 4.1,
+          "plays": 12
+        },
+        {
+          "n": "Sushi Go!",
+          "y": 2013,
+          "w": 1.2,
+          "plays": 10
+        }
+      ]
+    }
+  },
+  "sports": {
+    "teams": [
+      {
+        "name": "Boston Red Sox",
+        "league": "MLB",
+        "espn": "baseball/mlb",
+        "id": "bos",
+        "logo": "redsox"
+      },
+      {
+        "name": "Boston Celtics",
+        "league": "NBA",
+        "espn": "basketball/nba",
+        "id": "bos",
+        "logo": "celtics"
+      },
+      {
+        "name": "New England Patriots",
+        "league": "NFL",
+        "espn": "football/nfl",
+        "id": "ne",
+        "logo": "patriots"
+      },
+      {
+        "name": "Syracuse Football",
+        "league": "NCAA Football",
+        "espn": "football/college-football",
+        "id": "183",
+        "logo": "syracuse"
+      },
+      {
+        "name": "Syracuse Basketball",
+        "league": "NCAA Men's Basketball",
+        "espn": "basketball/mens-college-basketball",
+        "id": "183",
+        "logo": "syracuse"
+      }
+    ],
+    "ballparksTotal": 30,
+    "ballparks": [
+      [
+        "Athletics",
+        "Sutter Health Park",
+        "ath"
+      ],
+      [
+        "Baltimore Orioles",
+        "Oriole Park at Camden Yards",
+        "bal"
+      ],
+      [
+        "Boston Red Sox",
+        "Fenway Park",
+        "bos"
+      ],
+      [
+        "Los Angeles Angels",
+        "Angel Stadium",
+        "laa"
+      ],
+      [
+        "Los Angeles Dodgers",
+        "Dodger Stadium",
+        "lad"
+      ],
+      [
+        "New York Mets",
+        "Citi Field",
+        "nym"
+      ],
+      [
+        "New York Yankees",
+        "Yankee Stadium",
+        "nyy"
+      ],
+      [
+        "San Diego Padres",
+        "Petco Park",
+        "sd"
+      ],
+      [
+        "San Francisco Giants",
+        "Oracle Park",
+        "sf"
+      ],
+      [
+        "Seattle Mariners",
+        "T-Mobile Park",
+        "sea"
+      ],
+      [
+        "St. Louis Cardinals",
+        "Busch Stadium",
+        "stl"
+      ],
+      [
+        "Texas Rangers",
+        "Globe Life Field",
+        "tex"
+      ],
+      [
+        "Washington Nationals",
+        "Nationals Park",
+        "wsh"
+      ]
+    ]
+  },
+  "concerts": [
+    {
+      "artist": "Billy Joel",
+      "times": 5,
+      "spotify": "https://open.spotify.com/artist/6zFYqv1mOsgBRQbae3JJ9e"
+    },
+    {
+      "artist": "Elton John",
+      "spotify": "https://open.spotify.com/artist/3PhoLpVuITZKcymswpck5b"
+    },
+    {
+      "artist": "Bruce Springsteen",
+      "spotify": "https://open.spotify.com/artist/3eqjTLE0HfPfh78zjh6TqT"
+    },
+    {
+      "artist": "David Byrne",
+      "spotify": "https://open.spotify.com/artist/20vuBdFblWUo2FCOvUzusB"
+    },
+    {
+      "artist": "They Might Be Giants",
+      "spotify": "https://open.spotify.com/artist/6zB02lwP6L6ZH32nggQiJT"
+    },
+    {
+      "artist": "Willi Carlisle",
+      "spotify": "https://open.spotify.com/artist/3JXh5RaaZipkV08RQK9L3L"
+    }
+  ]
 }
