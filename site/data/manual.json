@@ -1342,5 +1342,8 @@
         ]
       }
     ]
+  },
+  "books": {
+    "challenge": "https://www.goodreads.com/user_challenges/75429912"
   }
 }

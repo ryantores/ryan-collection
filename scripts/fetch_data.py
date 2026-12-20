@@ -452,6 +452,19 @@ def _gr_shelf(uid, shelf, order, wid, n=200):
     return out
 
 
+def goodreads_challenge(url):
+    """This year's Reading Challenge from its public page: books read, goal, and the books counted."""
+    page = http(url, headers={"User-Agent": "Mozilla/5.0", "Accept": "*/*"}).decode("utf-8", "replace")  # plain Accept gets the full page
+    m = re.search(r"read\s+(\d+)\s+of\s+(\d+)\s+books?", page)
+    if not m:
+        raise RuntimeError("Goodreads challenge page had no progress line")
+    year = re.search(r"(\d{4}) reading challenge", page, re.I)
+    books = []
+    for b in re.finditer(r'<a[^>]*href="(/book/show/[^"]+)"[^>]*>\s*<img alt="([^"]+) by ([^"]+)" title="[^"]*" class="bookCover" src="([^"]+)"', page):
+        books.append({"t": html.unescape(b.group(2)), "a": html.unescape(b.group(3)), "url": "https://www.goodreads.com" + b.group(1), "cover": b.group(4)})
+    return {"year": int(year.group(1)) if year else dt.date.today().year, "read": int(m.group(1)), "goal": int(m.group(2)), "url": url, "books": books}
+
+
 def goodreads_widgets(uid, old):
     """Read the public Goodreads widgets (the embed codes on Goodreads → Widgets): no login or key."""
     uid = re.sub(r"\D", "", str(uid))
@@ -1017,6 +1030,7 @@ def main():
 
     jobs = {
         "films": (acc.get("letterboxd"), lambda old: letterboxd(acc["letterboxd"].strip(), old, (manual.get("films") or {}).get("top10") or [], (manual.get("films") or {}).get("directors") or [], (manual.get("films") or {}).get("wikipedia") or {}, (manual.get("films") or {}).get("lists") or [])),
+        "bookchallenge": ((manual.get("books") or {}).get("challenge"), lambda old: goodreads_challenge(manual["books"]["challenge"])),
         "books": (acc.get("goodreads_profile"), lambda old: goodreads_widgets(re.search(r"/user/show/(\d+)", acc["goodreads_profile"]).group(1), old)),
         "activity": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),
         "spotify": (env("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"), lambda old: spotify(old, manual.get("spotify", {}).get("playlists"))),

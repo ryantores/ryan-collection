@@ -412,6 +412,14 @@ a.concert:hover,a.concert:focus-visible{background:var(--soft);outline:none}
 a.pl:hover .cov,a.pl:focus-visible .cov{transform:translateY(-3px);outline:2px solid var(--coral)}
 .pl.empty{opacity:.35}
 @media(max-width:599px){#diary{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
+.challenge{display:flex;align-items:center;gap:22px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:18px 20px;color:inherit;text-decoration:none;flex-wrap:wrap}
+.challenge:hover{border-color:var(--coral)}
+.challenge .cbody{flex:1;min-width:200px}
+.challenge .cbody b{display:block;font:800 22px/1.2 Fraunces,Georgia,serif}
+.challenge .cbody small{color:var(--mute);font-size:13.5px}
+.ccovers{display:flex;gap:8px;flex-wrap:wrap}
+.ccovers img{width:44px;height:66px;object-fit:cover;border-radius:3px;box-shadow:0 2px 6px rgba(0,0,0,.35)}
+.ccovers span{width:44px;height:66px;border-radius:3px;border:1.5px dashed var(--line)}
 .lists{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:16px}
 .listcard{display:flex;align-items:center;gap:18px;background:var(--soft);border-radius:18px;padding:18px 20px;color:inherit;text-decoration:none}
 a.listcard:hover,a.listcard:focus-visible{outline:2px solid var(--coral)}
@@ -653,6 +661,8 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   <div class="wrap">
     <div class="head"><div><h2>Books</h2></div><a class="src app" id="gr-link" href="#"><img src="img/apps/goodreads.png" alt="" width="22" height="22">Goodreads<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="bookfigs" style="margin:0 0 36px"></div>
+    <div id="challengeblock" hidden style="margin:0 0 44px"><h3 style="margin:0 0 16px" id="challengehead">Reading Challenge</h3>
+      <a class="challenge" id="challenge"></a></div>
     <div id="readingblock"><h3 style="margin:0 0 16px">Currently Reading</h3><div class="nowreading" id="reading"></div></div>
     <div id="recentblock" style="margin-top:48px"><h3 style="margin:0 0 16px">Recently Read</h3><ol class="top10 small books" id="recentbooks"></ol></div>
   </div>
@@ -1146,6 +1156,19 @@ function render(M, A) {
     booksRead = K.total ?? K.totalAtLeast ?? 0;
     $("bookfigs").innerHTML = [[fmt(booksRead) + (K.total == null && K.totalAtLeast ? "+" : ""), "books read"], [fmt((K.current || []).length), "currently reading"], ...(K.avg ? [[K.avg.toFixed(1) + '<span class="bigstar">★</span>', "average rating"]] : [])]
       .map(([v, l]) => `<div><span class="big">${v}</span><br><span class="small mute">${l}</span></div>`).join("");
+    // this year's Goodreads Reading Challenge
+    const CH = A.bookchallenge;
+    if (CH && CH.goal) {
+      $("bookfigs").insertAdjacentHTML("beforeend", `<div><span class="big">${fmt(CH.read)}</span><br><span class="small mute">books read in ${CH.year}</span></div>`);
+      const pct = Math.min(1, CH.read / CH.goal), R = 46, L = 2 * Math.PI * R;
+      $("challengehead").textContent = `${CH.year} Reading Challenge`;
+      if (safeUrl(CH.url)) $("challenge").href = safeUrl(CH.url);
+      const left = Math.max(0, CH.goal - (CH.books || []).length);
+      $("challenge").innerHTML = `<span class="lring"><svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R}" class="trk"/><circle cx="55" cy="55" r="${R}" class="fill" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 55 55)"/><text x="55" y="56" text-anchor="middle" dominant-baseline="central" class="n">${Math.round(pct * 100)}%</text></svg></span>
+        <span class="cbody"><b>${fmt(CH.read)} of ${fmt(CH.goal)} books</b><small>${CH.read >= CH.goal ? "Goal reached" : `${fmt(CH.goal - CH.read)} to go this year`}</small>
+        <span class="ccovers" style="margin-top:12px">${(CH.books || []).map(b => safeUrl(b.cover) ? `<img src="${safeUrl(b.cover)}" alt="${esc(b.t)} by ${esc(b.a)}" title="${esc(b.t)} · ${esc(b.a)}" loading="lazy">` : "").join("")}${"<span></span>".repeat(Math.min(left, 20))}</span></span>`;
+      $("challengeblock").hidden = false;
+    }
     const cur = K.current || [];
     if (cur.length) $("reading").innerHTML = cur.map(b => { const inner = `${safeUrl(b.cover) ? `<img src="${safeUrl(b.cover)}" alt="" loading="lazy">` : ""}<span><b>${esc(short(b.t))}</b><span class="small mute">${esc(b.a || "")}</span></span>`;
       return safeUrl(b.url) ? `<a class="nowbook" href="${safeUrl(b.url)}">${inner}</a>` : `<div class="nowbook">${inner}</div>`; }).join("");
