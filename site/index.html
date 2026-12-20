@@ -1282,8 +1282,8 @@ function render(M, A) {
         const draw = () => { const how = $("ranksort").value;
           $("rankgroups").innerHTML = RK.filter(g => (g.lists || []).length).map(g => {
             const ls = [...g.lists].sort(g.order === "chron" && how === "default" ? () => 0 : sorters[how] || sorters.default);
-            const done = ls.filter(l => l.completed).length, lk = safeUrl(links[g.name]);
-            return `<details class="rgrp"><summary><b>${esc(g.name)}</b><span class="mute">${ls.length} list${ls.length === 1 ? "" : "s"}${done ? ` · ${done} completed` : ""}</span></summary>
+            const lk = safeUrl(links[g.name]);
+            return `<details class="rgrp"><summary><b>${esc(g.name)}</b><span class="mute">${ls.length} list${ls.length === 1 ? "" : "s"}</span></summary>
               <div class="rlists">${ls.map(l => card(l, g)).join("")}</div>${lk ? `<p class="small" style="margin:-10px 0 20px"><a href="${lk}">View on Letterboxd ↗</a></p>` : ""}</details>`; }).join("");
         };
         const openNow = () => [...document.querySelectorAll("#rankgroups .rgrp")].map(d => d.open);
