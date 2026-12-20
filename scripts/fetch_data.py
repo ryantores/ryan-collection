@@ -174,7 +174,7 @@ def lb_film(uri):
     """Letterboxd average rating and poster from a film's page (for the random film picker)."""
     page = http(uri).decode("utf-8", "replace")
     avg = re.search(r'"ratingValue":\s*([0-9.]+)', page)
-    img = re.search(r'"image":"(https://a\.ltrbxd\.com/resized/film-poster/[^"]+)"', page)
+    img = re.search(r'"image":"(https://a\.ltrbxd\.com/resized/[^"]+)"', page)
     return {"avg": round(float(avg.group(1)), 2) if avg else None,
             "img": img.group(1).replace("-0-600-0-900-", "-0-230-0-345-") if img else ""}
 
@@ -563,7 +563,7 @@ def strava(old):
     out["climbs"] = [{"name": a.get("name", "Climbing"), "d": a["start_date_local"][:10],
                       "time": duration(a.get("moving_time", 0))} for a in climbs]
     try:
-        out.update(strava_effort(acts, auth, api, old))
+        out.update(strava_effort(acts, auth, api, old, batch=0))  # zones chart removed: no heart-rate stream reads
     except Exception as e:  # effort, fitness and zones are extras; never break the rest
         warn(f"strava effort/zones: {e}")
         for k in ("weeks", "zones", "zonesCover"):

@@ -41,7 +41,8 @@ img{max-width:100%}
 @media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#hero .note{margin-bottom:8px}}
 
 nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
-.recbox{margin-top:56px;padding-top:28px;border-top:1px solid var(--line);max-width:760px}
+.recbox{margin-top:56px;padding:26px 28px 28px;background:var(--soft);border:1px solid var(--line);border-radius:14px;max-width:760px}
+@media(max-width:600px){.recbox{padding:20px 18px 22px}}
 #been{padding-bottom:clamp(20px,2.5vw,36px)}
 #been + #lived{padding-top:clamp(24px,3vw,40px)}
 .recbox h3{font-size:24px;margin:0}
@@ -103,11 +104,6 @@ section.alt{background:var(--soft)}
 .src.app{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;padding:5px 12px 5px 5px;color:var(--ink);font-weight:600;white-space:nowrap;transition:border-color .15s,background .15s}
 .src.app img{width:22px;height:22px;border-radius:6px;flex:none}
 .vlinks{display:flex;flex-wrap:wrap;gap:8px}
-.zonepie{display:flex;align-items:center;gap:28px;flex-wrap:wrap}
-#zonesvg{width:150px;height:150px;flex:none}
-.zonelegend li{display:flex;align-items:center;gap:10px;padding:4px 0;font-size:14.5px}
-.zonelegend i{width:12px;height:12px;border-radius:3px;flex:none}
-.zonelegend em{font-style:normal;color:var(--mute);margin-left:6px}
 .effortkey{display:flex;gap:22px;flex-wrap:wrap;margin:0 0 10px;color:var(--mute)}
 .effortkey span{display:flex;align-items:center;gap:8px}
 .effortkey i{width:12px;height:12px;border-radius:2px;display:inline-block}
@@ -115,6 +111,7 @@ section.alt{background:var(--soft)}
 .effortchart svg{width:100%;height:auto;display:block;overflow:visible}
 .effortchart text{fill:var(--mute);font:12px "Instrument Sans",system-ui,sans-serif}
 .socials{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.socials.balanced{display:grid;grid-template-columns:repeat(var(--cols),max-content);justify-content:start}
 #mysocials + .socials.apps{margin-top:0;padding-top:18px}
 #mysocials:not(:empty){padding-bottom:18px;margin-bottom:0;border-bottom:1px solid var(--line)}
 .socials:empty{display:none}
@@ -435,6 +432,7 @@ a.nowbook:hover{transform:translateY(-3px)}
 .nowbook .small{display:block;margin-top:4px}
 .top10.books .poster{aspect-ratio:2/3}
 .top10.filmtop{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 12px}
+@media(min-width:980px){.top10.filmtop{grid-template-columns:repeat(10,minmax(0,1fr));gap:20px 10px}.top10.filmtop b{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.top10.filmtop .small{font-size:11px}.top10.filmtop .rankbadge{width:24px;height:24px;font-size:12px;top:-7px;left:-7px}}
 @media(max-width:759px){.top10.filmtop b{font-size:12px}.top10.filmtop .small{font-size:11px}.top10.filmtop .rankbadge{width:24px;height:24px;font-size:12px;top:-7px;left:-7px}}
 @media(max-width:759px){.top10.filmtop b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}}
 @media(max-width:420px){.top10.filmtop{gap:18px 8px}.top10.filmtop b{font-size:10.5px}.top10.filmtop .small{display:none}}
@@ -524,15 +522,14 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   <div class="wrap">
     <div class="head"><div><h2>Activity</h2></div><a class="src app" id="strava-link" href="#"><img src="img/apps/strava.png" alt="" width="22" height="22">Strava<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="cols">
-      <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month</p><div class="figs" id="runfigs"></div>
-        <div id="zoneblock" hidden><h3 style="margin:34px 0 14px">Time in Heart-Rate Zones 2–5</h3><div class="zonepie"><svg id="zonesvg" viewBox="0 0 120 120" role="img" aria-label="Time in heart-rate zones 2 to 5"></svg><ul class="plain zonelegend" id="zonelegend"></ul></div><p class="small mute" id="zonenote"></p></div></div>
+      <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month</p><div class="figs" id="runfigs"></div></div>
       <div><h3 style="margin-bottom:4px">Latest Activities:</h3><ul class="plain" id="recentruns"></ul>
         <div id="prblock"><h3 style="margin:28px 0 4px">Running Personal Bests</h3><ul class="plain" id="prs"></ul></div></div>
     </div>
     <h3 style="margin:44px 0 14px">This Year, by Sport</h3><div class="sports" id="sports"></div>
     <div id="effortblock" hidden><h3 style="margin:48px 0 6px">Relative Effort, Week by Week</h3>
       <div class="effortkey small"><span><i class="line" style="background:var(--coral)"></i>Weekly Relative Effort</span></div>
-      <div class="effortchart" id="effortchart"></div><p class="small mute" id="effortnote"></p></div>
+      <div class="effortchart" id="effortchart"></div></div>
   </div>
 </section>
 
@@ -548,7 +545,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 
 <section id="been" class="band" data-page="travel">
   <div class="wrap">
-    <div class="head"><div><h2>Places I’ve Been</h2></div><a class="src app" href="files/CompareStats.been" download="CompareStats.been" title="Download my Been stats to compare in the Been app"><img src="img/apps/been.png" alt="" width="22" height="22">Compare on Been<span class="ext" aria-hidden="true">↓</span></a></div>
+    <div class="head"><div><h2>Places I’ve Been</h2></div><a class="src app" href="files/CompareStats.been" download="CompareStats.been" title="Download my Been stats to compare in the Been app"><img src="img/apps/been.png" alt="" width="22" height="22">Been<span class="ext" aria-hidden="true">↓</span></a></div>
     <div class="travelrow">
       <div><h3 class="travelh">US States</h3><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><div class="maplegend" id="maplegend"></div></div>
     </div>
@@ -634,7 +631,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 
 <section id="filmlists" class="band" data-page="media">
   <div class="wrap">
-    <div class="head"><div><h2>List Progress</h2></div></div>
+    <div class="head"><div><h2>Famous Lists</h2></div></div>
     <div class="lists" id="listrings"></div>
   </div>
 </section>
@@ -897,22 +894,6 @@ function render(M, A) {
     $("runfigs").innerHTML = [[fmt(R.count), "activities this year"], [fmt(R.hours), "hours this year"], [fmt(mi(R.ytdKm || 0)), "miles this year"], R.allTimeKm ? [fmt(mi(R.allTimeKm)), "miles all time"] : null]
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     const sports = R.sports || [];
-    // heart-rate zones donut
-    { const Z = (R.zones || []).slice(1), tot = Z.reduce((a, b) => a + b, 0);
-      if (R.synced && tot > 0) {
-        const cols = ["#6aaa64", "#e9c46a", "#f08a5d", "#d1495b"], names = ["Endurance", "Tempo", "Threshold", "Anaerobic"];
-        let a0 = -Math.PI / 2, arcs = "";
-        Z.forEach((v, i) => { if (!v) return; const a1 = a0 + v / tot * Math.PI * 2, big = a1 - a0 > Math.PI ? 1 : 0,
-          p = (a, r) => `${(60 + r * Math.cos(a)).toFixed(2)} ${(60 + r * Math.sin(a)).toFixed(2)}`;
-          arcs += v === tot ? `<circle cx="60" cy="60" r="44" fill="none" stroke="${cols[i]}" stroke-width="28"/>`
-            : `<path d="M${p(a0, 58)} A58 58 0 ${big} 1 ${p(a1, 58)} L${p(a1, 30)} A30 30 0 ${big} 0 ${p(a0, 30)} Z" fill="${cols[i]}"><title>Zone ${i + 2}: ${v} hours</title></path>`;
-          a0 = a1; });
-        $("zonesvg").innerHTML = arcs;
-        $("zonelegend").innerHTML = Z.map((v, i) => `<li><i style="background:${cols[i]}"></i>Zone ${i + 2} · ${names[i]}<em>${Math.round(v / tot * 100)}% · ${v < 1 ? Math.round(v * 60) + "m" : Math.round(v) + "h"}</em></li>`).join("");
-        const [c, n] = R.zonesCover || [0, 0];
-        $("zonenote").textContent = c < n ? `This year so far, from ${fmt(c)} of ${fmt(n)} workouts with heart rate (the rest fill in over the next day).` : "All workouts this year with heart rate.";
-        $("zoneblock").hidden = false;
-      } }
     // weekly relative effort line, with a readout on hover or tap
     { const W = R.weeks || [];
       if (R.synced && W.length > 2 && W.some(w => w[1] > 0)) {
@@ -937,7 +918,6 @@ function render(M, A) {
           $("ereadout").setAttribute("visibility", "visible"); };
         $("effortchart").querySelectorAll(".ehit").forEach(r => { r.addEventListener("mouseenter", () => show(+r.dataset.i)); r.addEventListener("click", () => show(+r.dataset.i)); });
         $("effortchart").querySelector("svg").addEventListener("mouseleave", () => $("ereadout").setAttribute("visibility", "hidden"));
-        $("effortnote").textContent = "Hover or tap a week to see its Relative Effort from Strava.";
         $("effortblock").hidden = false;
       } }
     $("sports").innerHTML = sports.slice(0, 10).map(([name, n, h, km]) => `
@@ -1354,9 +1334,17 @@ const gatherSocials = () => { const seen = new Set(), out = [];
     if (!a.querySelector("img") || h === "#" || !h || seen.has(a.href)) return; seen.add(a.href);
     const c = a.cloneNode(true); c.removeAttribute("id"); out.push(c.outerHTML); });
   $("socials").innerHTML = out.join(""); };
+// spread a row of buttons into evenly filled lines (9 -> 5 + 4), whatever the count and width
+const balanceRow = el => { if (!el || !el.children.length) return; el.style.removeProperty("--cols"); el.classList.remove("balanced");
+  const kids = [...el.children], n = kids.length, gap = 10, W = el.clientWidth;
+  let per = 0, used = 0; for (const k of kids) { used += k.offsetWidth + (per ? gap : 0); if (used > W) break; per++; }
+  if (per >= n || per < 1) return; const rows = Math.ceil(n / per), cols = Math.ceil(n / rows);
+  el.style.setProperty("--cols", cols); el.classList.add("balanced"); };
+const balanceSocials = () => document.querySelectorAll(".socials").forEach(balanceRow);
+addEventListener("resize", () => { clearTimeout(balanceSocials.t); balanceSocials.t = setTimeout(balanceSocials, 120); });
 const drawMySocials = M => { $("mysocials").innerHTML = (M.socials || []).filter(x => safeUrl(x[1])).map(([n, u, ic]) =>
   `<a class="src app" href="${safeUrl(u)}">${ic ? `<img src="img/apps/${encodeURIComponent(ic)}" alt="" width="22" height="22">` : ""}${esc(n)}<span class="ext" aria-hidden="true">↗</span></a>`).join(""); };
-Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => { render(M, A); try { drawMySocials(M); gatherSocials(); } catch (e) { console.error("socials:", e); } showPage(); }).catch(e => {
+Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => { render(M, A); try { drawMySocials(M); gatherSocials(); setTimeout(balanceSocials, 0); document.fonts?.ready.then(balanceSocials); } catch (e) { console.error("socials:", e); } showPage(); }).catch(e => {
   console.error(e);
   document.querySelector("#hero h1").insertAdjacentHTML("afterend", '<p>Something went wrong loading my logs. Try refreshing.</p>');
 });
