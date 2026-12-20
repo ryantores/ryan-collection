@@ -926,7 +926,7 @@ function render(M, A) {
     per = {[YEAR]: seenThisYear};
     const lbU = encodeURIComponent((M.accounts || {}).letterboxd || "yarnstore"), lbBase = `https://letterboxd.com/${lbU}`;
     $("filmfigs").innerHTML = [[fmt(total), "movies seen", `${lbBase}/films/`], [fmt(seenThisYear), `movies seen in ${YEAR}`, `${lbBase}/diary/`],
-        ...(F.hours ? [[fmt(F.hours), "hours of movies"]] : []),
+        ...(F.hours ? [[fmt(F.hours), "hours watched"]] : []),
         ...(F.fiveStars ? [[fmt(F.fiveStars), "five-star films", `${lbBase}/films/rated/5/`]] : [])]
       .map(([n, l, u]) => u ? `<a class="figlink" href="${u}"><b>${n}</b><span class="mute small">${l} ↗</span></a>` : `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     if (F.synced && !F.export) $("lbnote").textContent = "Counting my recent diary for now; my full Letterboxd history is on its way.";
