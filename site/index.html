@@ -649,35 +649,11 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   </div>
 </section>
 
-<section id="coasters" class="band" data-page="themeparks">
+<section id="restaurants" class="band" data-page="recreation">
   <div class="wrap">
-    <div class="head"><div><h2>Rollercoasters &amp; Rides</h2></div><a class="src app" id="ll-link" href="#"><img src="img/apps/looplog.png" alt="" width="22" height="22">LoopLog<span class="ext" aria-hidden="true">↗</span></a></div>
-    <div class="figs" id="coasterfigs" style="margin-top:0"></div>
-    <div id="toprides" style="margin-top:36px"><h3 style="margin:0 0 16px">Five Favorite Coasters</h3><ol class="ridecards" id="coasterlist"></ol></div>
-    <div id="randride" hidden style="margin-top:44px"><h3 style="margin:0 0 14px">Randomize a Ride I’ve Been On</h3>
-      <div class="randride"><div><b id="rrname"></b><span id="rrwhere" class="mute"></span></div><button type="button" class="more" id="rrshuffle">Shuffle</button></div></div>
-  </div>
-</section>
-
-<section id="parkstamps" class="band" data-page="themeparks">
-  <div class="wrap">
-    <div class="head"><div><h2>Park Stamps</h2></div></div>
-    <div id="parks"></div>
-    <div id="upcomingparks" hidden><h3 style="margin:44px 0 16px">Upcoming Visits</h3><div class="stamps" id="upcoming"></div></div>
-  </div>
-</section>
-
-<section id="been" class="band" data-page="travel">
-  <div class="wrap">
-    <div class="head"><div><h2>Places I’ve Been</h2></div><a class="src app" href="files/CompareStats.been" download="CompareStats.been" title="Download my Been stats to compare in the Been app"><img src="img/apps/been.png" alt="" width="22" height="22">Been<span class="ext" aria-hidden="true">↓</span></a></div>
-    <div class="travelrow">
-      <div><h3 class="travelh"><span class="big" id="statecount"></span> US States<span class="lring worldring" id="statering"></span></h3><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><div class="maplegend" id="maplegend"></div></div>
-    </div>
-    <h3 class="travelh" id="countries" style="margin-top:56px"><span class="big" id="countrycount"></span> Countries<span class="lring worldring" id="worldring"></span></h3>
-    <div id="worldblock" hidden><div class="worldmap" id="worldmap" role="img" aria-label="World map of countries I have been to"></div><div class="maplegend" id="worldlegend"></div><div class="cbubbles" id="cbubbles"></div></div>
-    <div id="continents"></div>
     <div id="frequentblock">
-      <div class="head" style="margin:48px 0 20px;align-items:center"><h3 style="margin:0;font-size:28px">Go-To Restaurants</h3><a class="src app" id="beli-link" href="#"><img src="img/apps/beli.png" alt="" width="22" height="22">Beli<span class="ext" aria-hidden="true">↗</span></a></div>
+      <div class="head"><div><h2>Restaurants</h2></div><a class="src app" id="beli-link" href="#"><img src="img/apps/beli.png" alt="" width="22" height="22">Beli<span class="ext" aria-hidden="true">↗</span></a></div>
+      <h3 style="margin:0 0 16px">Go-To Restaurants</h3>
       <div class="spots" id="spots"></div>
     </div>
     <div id="recommendblock" class="recbox">
@@ -692,6 +668,31 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
       </form>
       <div id="recthanks" class="recthanks" hidden role="status"><b>Thanks! Got it.</b><button type="button" class="more" id="recagain">Send Another</button></div>
     </div>
+  </div>
+</section>
+
+<section id="coasters" class="band" data-page="recreation">
+  <div class="wrap">
+    <div class="head"><div><h2>Theme Parks</h2></div><a class="src app" id="ll-link" href="#"><img src="img/apps/looplog.png" alt="" width="22" height="22">LoopLog<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="figs" id="coasterfigs" style="margin-top:0"></div>
+    <div id="toprides" style="margin-top:36px"><h3 style="margin:0 0 16px">Five Favorite Coasters</h3><ol class="ridecards" id="coasterlist"></ol></div>
+    <div id="randride" hidden style="margin-top:44px"><h3 style="margin:0 0 14px">Randomize a Ride I’ve Been On</h3>
+      <div class="randride"><div><b id="rrname"></b><span id="rrwhere" class="mute"></span></div><button type="button" class="more" id="rrshuffle">Shuffle</button></div></div>
+    <h3 id="parkstamps" style="margin:44px 0 4px">Park Stamps</h3>
+    <div id="parks"></div>
+    <div id="upcomingparks" hidden><h3 style="margin:44px 0 16px">Upcoming Visits</h3><div class="stamps" id="upcoming"></div></div>
+  </div>
+</section>
+
+<section id="been" class="band" data-page="travel">
+  <div class="wrap">
+    <div class="head"><div><h2>Places I’ve Been</h2></div><a class="src app" href="files/CompareStats.been" download="CompareStats.been" title="Download my Been stats to compare in the Been app"><img src="img/apps/been.png" alt="" width="22" height="22">Been<span class="ext" aria-hidden="true">↓</span></a></div>
+    <div class="travelrow">
+      <div><h3 class="travelh"><span class="big" id="statecount"></span> US States<span class="lring worldring" id="statering"></span></h3><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><div class="maplegend" id="maplegend"></div></div>
+    </div>
+    <h3 class="travelh" id="countries" style="margin-top:56px"><span class="big" id="countrycount"></span> Countries<span class="lring worldring" id="worldring"></span></h3>
+    <div id="worldblock" hidden><div class="worldmap" id="worldmap" role="img" aria-label="World map of countries I have been to"></div><div class="maplegend" id="worldlegend"></div><div class="cbubbles" id="cbubbles"></div></div>
+    <div id="continents"></div>
   </div>
 </section>
 
@@ -935,7 +936,7 @@ function render(M, A) {
 
   try {
     // nav
-    $("navlinks").innerHTML = [["activity","Activity"],["travel","Travel"],["music","Music"],["media","Media"],["themeparks","Theme Parks"],["books","Literature"],["games","Games"]]
+    $("navlinks").innerHTML = [["activity","Activity"],["travel","Travel"],["music","Music"],["media","Media"],["recreation","Recreation"],["books","Literature"],["games","Games"]]
       .map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
     $("navlinks").insertAdjacentHTML("afterbegin", `<a href="#home">Home</a>`);
     // one row when everything fits; otherwise two even rows of four
@@ -1506,12 +1507,12 @@ function render(M, A) {
       ["travel", "Travel", '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>', [`${n(countries)} countries`, `${n(states)} states`]],
       ["music", "Music", '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5"/>', [recs ? `${n(recs)} records` : "", (A.spotify?.playlists || []).length ? `${n(A.spotify.playlists.length)} monthly playlists` : ""]],
       ["media", "Media", '<rect x="2" y="6" width="20" height="14" rx="2.5"/><path d="m8 2 4 4 4-4"/>', [`${n(per[YEAR])} films this year`, `${n((M.plays || []).length)} shows seen`]],
-      ["themeparks", "Theme Parks", '<path d="M2 20c4 0 5-13 9.5-13S15 14 18 14c2 0 3-3 4-5"/><path d="M7.5 20v-6M12 20V8M17.5 20v-6"/>', [`${n(C.count)} coaster credits`, C.rides ? `${n(C.rides)} rides ridden` : ""]],
+      ["recreation", "Recreation", '<path d="M2 20c4 0 5-13 9.5-13S15 14 18 14c2 0 3-3 4-5"/><path d="M7.5 20v-6M12 20V8M17.5 20v-6"/>', [`${n(C.count)} coaster credits`, C.rides ? `${n(C.rides)} rides ridden` : ""]],
       ["books", "Literature", '<path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/>', [`${n(booksRead)} books read`]],
       ["games", "Games", '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>', [gamesN ? `${n(gamesN)} board games` : ""]],
     ];
     PAGES.unshift(["home", "Home", "", [`${PAGES.length + 1} pages`]]);
-    const SUBS = {home: "Everything", activity: "Strava", travel: "Been &amp; Beli", music: "Discogs &amp; Spotify", media: "Letterboxd", themeparks: "LoopLog", books: "Goodreads", games: "BGG &amp; Supercell"};
+    const SUBS = {home: "Everything", activity: "Strava", travel: "Been", music: "Discogs &amp; Spotify", media: "Letterboxd", recreation: "Beli &amp; LoopLog", books: "Goodreads", games: "BGG &amp; Supercell"};
     $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines], i) => `<a href="#${id}"><span class="pgnum" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="pgname">${name}</span></a>`).join("");
   } catch (e) { console.error("headline section:", e); }
 
@@ -1528,7 +1529,7 @@ function render(M, A) {
 // One page at a time: Home (banner + headline numbers) or a single section, picked from the menu.
 function showPage() {
   const pages = [...document.querySelectorAll("[data-page]")];
-  const OLD = {running: "activity", been: "travel", lived: "travel", films: "media", homes: "travel", coasters: "themeparks"};
+  const OLD = {running: "activity", been: "travel", lived: "travel", films: "media", homes: "travel", coasters: "recreation", themeparks: "recreation"};
   const want = OLD[location.hash.slice(1)] || location.hash.slice(1);
   const page = pages.some(el => el.dataset.page === want) ? want : "home";
   pages.forEach(el => { el.hidden = el.dataset.page !== page; el.classList.remove("lastsec"); });
@@ -1540,19 +1541,19 @@ function showPage() {
   const CREDITS = {
     home: "Data from Strava, Been, Beli, Discogs, Spotify, Letterboxd, TVmaze, LoopLog, Goodreads, BoardGameGeek, Supercell and ESPN.",
     activity: "Workouts, heart rate and calories from Strava (synced from Garmin).",
-    travel: "Places from the Been app, restaurants from Beli, flags from flagcdn.com, world map from Natural Earth.",
+    travel: "Places from the Been app, flags from flagcdn.com, world map from Natural Earth.",
     music: "Record sleeves from Discogs; listening, playlists and artist photos from Spotify.",
     media: "Movies and posters from Letterboxd, TV posters from TVmaze.",
-    themeparks: "Credits, rides and park stamps from LoopLog; ride logos from Coasterpedia and Wikipedia.",
+    recreation: "Restaurants from Beli; credits, rides and park stamps from LoopLog; ride logos from Coasterpedia and Wikipedia.",
     books: "Books, covers and ratings from Goodreads.",
     games: "Board games from BoardGameGeek, player stats from Supercell via RoyaleAPI, team logos and records from ESPN, game icons from the App Store and Steam."};
   if ($("credits")) $("credits").textContent = CREDITS[page] || CREDITS.home;
   document.title = page === "home" ? "Ryan’s Collection" : `${document.querySelector(`#navlinks a[href="#${page}"]`)?.textContent || ""} · Ryan’s Collection`;
   const SUB = {
-    travel: [["been", "States & Countries"], ["frequentblock", "Restaurants"], ["lived", "Lived"]],
+    travel: [["been", "States & Countries"], ["lived", "Lived"]],
     music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
     media: [["films", "Movies"], ["rankings", "Personal Lists"], ["tv", "TV"]],
-    themeparks: [["coasters", "Rollercoasters & Rides"], ["parkstamps", "Park Stamps"]],
+    recreation: [["restaurants", "Restaurants"], ["coasters", "Theme Parks"]],
     books: [["books", "Books"], ["plays", "Plays"]],
     games: [["games", "Board Games"], ["reality", "Reality Games"], ["videogames", "Video Games"], ["teamsports", "Sports"]],
   };
