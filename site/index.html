@@ -1321,7 +1321,13 @@ function render(M, A) {
       const sleeve = r => `<a href="${safeUrl(r.url) || "#"}"><div class="sleeve">${safeUrl(r.img) ? `<img src="${safeUrl(r.img)}" alt="" loading="lazy">` : `<span class="nosleeve">${esc(r.t)}</span>`}</div><b>${esc(r.t)}</b><span class="small mute">${esc(r.a)}${r.y ? ` · ${r.y}` : ""}</span></a>`;
       const draw = all => $("crates").innerHTML = (all ? recs : recs.slice(0, shown)).map(sleeve).join("");
       draw(false);
-      if (recs.length > shown) { $("recmore").hidden = false; $("recmore").textContent = `Show All ${fmt(recs.length)} Records`; $("recmore").onclick = () => { draw(true); $("recmore").hidden = true; }; }
+      if (recs.length > shown) {
+        let open = false;
+        const label = () => $("recmore").textContent = open ? "Show Fewer Records" : `Show All ${fmt(recs.length)} Records`;
+        $("recmore").hidden = false; label();
+        $("recmore").onclick = () => { open = !open; draw(open); label();
+          if (!open) $("crates").scrollIntoView({block: "nearest", behavior: "smooth"}); };
+      }
       const vinyl = (REC.formats || []).find(([f]) => /vinyl/i.test(f));
       $("recfigs").innerHTML = [[REC.count, "records"], [new Set(recs.flatMap(r => r.a.split(", "))).size, "artists"], ...(vinyl && vinyl[1] !== REC.count ? [[vinyl[1], "on vinyl"]] : []), ...((REC.genres || []).length ? [[REC.genres.length, "genres"]] : [])]
         .map(([n, l]) => `<div><b>${fmt(n)}</b><span class="mute">${l}</span></div>`).join("");
