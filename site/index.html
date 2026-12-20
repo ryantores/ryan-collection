@@ -324,6 +324,15 @@ a.listcard:hover,a.listcard:focus-visible{outline:2px solid var(--coral)}
 
 .progress{height:22px;background:var(--line);border-radius:11px;overflow:hidden;margin:14px 0 6px}
 .progress i{display:block;height:100%;background:var(--coral)}
+.nowreading{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.nowbook{display:flex;gap:14px;align-items:center;background:var(--soft);border-radius:14px;padding:12px;color:inherit;text-decoration:none;transition:transform .2s}
+a.nowbook:hover{transform:translateY(-3px)}
+.nowbook img{width:56px;height:84px;object-fit:cover;border-radius:4px;flex:none;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.nowbook b{display:block;font:800 17px/1.2 Fraunces,Georgia,serif}
+.nowbook .small{display:block;margin-top:4px}
+.top10.books .poster{aspect-ratio:2/3}
+.bigstar{font-size:.55em;vertical-align:.45em;margin-left:3px;color:var(--yellow)}
+.top10.books .bstars{color:var(--yellow);font-size:12px;letter-spacing:1px}
 .covers{display:grid;grid-template-columns:repeat(auto-fill,minmax(84px,1fr));gap:10px}
 .covers .poster{padding:8px;box-shadow:0 4px 0 rgba(0,0,0,.12)}
 .covers .poster b{font-size:13px}
@@ -491,12 +500,24 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="books" class="band" data-page="books">
   <div class="wrap">
-    <div class="head"><div><h2>Books</h2><p class="mute">From my Goodreads library: this year’s reading challenge and the shelf so far.</p></div><a class="src app" id="gr-link" href="#"><img src="img/apps/goodreads.png" alt="" width="22" height="22">Goodreads<span class="ext" aria-hidden="true">↗</span></a></div>
-    <div class="cols">
-      <div><p><span class="big" id="bookdone"></span> <span class="mute" id="booksof"></span></p><div class="progress"><i id="bookbar"></i></div><p class="small mute" id="bookpace"></p>
-        <h3 style="margin:24px 0 4px">Currently Reading</h3><ul class="plain" id="reading"></ul></div>
-      <div><h3 style="margin-bottom:12px" id="covershead">Read This Year</h3><div class="covers" id="covers"></div><ul class="plain" id="booklist" style="margin-top:12px"></ul></div>
-    </div>
+    <div class="head"><div><h2>Books</h2></div><a class="src app" id="gr-link" href="#"><img src="img/apps/goodreads.png" alt="" width="22" height="22">Goodreads<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="figs" id="bookfigs" style="margin:0 0 36px"></div>
+    <div id="readingblock"><h3 style="margin:0 0 16px">Currently Reading</h3><div class="nowreading" id="reading"></div></div>
+    <div id="recentblock" style="margin-top:48px"><h3 style="margin:0 0 16px">Recently Read</h3><ol class="top10 small books" id="recentbooks"></ol></div>
+  </div>
+</section>
+
+<section id="favbooks" class="band" data-page="books">
+  <div class="wrap">
+    <div class="head"><div><h2>Favorite Books</h2></div></div>
+    <ol class="top10 small books" id="favoritebooks"></ol>
+  </div>
+</section>
+
+<section id="plays" class="band" data-page="books">
+  <div class="wrap">
+    <div class="head"><div><h2>Plays</h2></div></div>
+    <div class="bills" id="bills"></div>
   </div>
 </section>
 
@@ -511,12 +532,6 @@ footer{background:var(--coral);color:#22142e}
     <div class="head"><div><h2>TV</h2></div></div>
     <div id="tvscriptedblock"><h3 style="margin:0 0 16px">Scripted: Top 10</h3><ol class="top10 small" id="tvscripted"></ol></div>
     <div id="tvunscriptedblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Unscripted: Top 5</h3><ol class="top10 small" id="tvunscripted"></ol></div>
-  </div>
-</section>
-<section id="plays" class="band" data-page="media">
-  <div class="wrap">
-    <div class="head"><div><h2>Plays</h2></div></div>
-    <div class="bills" id="bills"></div>
   </div>
 </section>
 
@@ -676,7 +691,7 @@ function render(M, A) {
   };
   const acc = M.accounts || {};
   // Shared with the headline numbers; each section below runs on its own so one problem can't blank the rest.
-  let per = {}, R = {}, C = {}, V = {}, states = 0, countries = 0, thisYear = [], gamesN = 0;
+  let per = {}, R = {}, C = {}, V = {}, states = 0, countries = 0, booksRead = 0, gamesN = 0;
 
   try {
     // nav
@@ -879,20 +894,24 @@ function render(M, A) {
 
 
   try {
-    // books
-    const K = pick("books", "books"), kh = K.history || [];
-    thisYear = kh.filter(e => String(e.d).startsWith(String(YEAR)));
-    const goal = M.books?.goal || 0, pct = goal ? Math.min(100, thisYear.length / goal * 100) : 0;
-    $("bookdone").textContent = thisYear.length;
-    $("booksof").textContent = goal ? `of ${goal} books this year` : "books this year";
-    $("bookbar").style.width = pct + "%";
-    $("bookpace").textContent = goal ? `${Math.round(pct)}% of the reading challenge` : "";
-    const bookRow = e => `<li>${safeUrl(e.cover) ? `<img class="thumb" src="${safeUrl(e.cover)}" alt="" loading="lazy">` : "<span></span>"}<span><b>${esc(e.t)}</b><br><span class="small mute">${esc(e.a)}</span></span><span class="stars">${stars(e.r)}</span></li>`;
-    $("reading").innerHTML = (K.current || []).map(bookRow).join("") || `<li><span></span><span class="mute">Between books</span><span></span></li>`;
-    const shelf = thisYear.length ? thisYear : kh.slice(0, 12);
-    if (!thisYear.length) $("covershead").textContent = "Recently read";
-    $("covers").innerHTML = shelf.slice(0, 12).map(e => poster(e.t, "", e.cover)).join("");
-    $("booklist").innerHTML = shelf.slice(0, 5).map(bookRow).join("");
+    // books: synced from the public Goodreads widgets
+    const K = pick("books", "books");
+    const half = r => r ? stars(Math.round(r * 2) / 2) : "";
+    const short = t => String(t || "").replace(/\s*\([^)]*#\d+(\.\d+)?\)$/, "").replace(/:\s.*$/, "");
+    const cover = (t, img) => poster(short(t), "", img);
+    booksRead = K.total ?? K.totalAtLeast ?? 0;
+    $("bookfigs").innerHTML = [[fmt(booksRead) + (K.total == null && K.totalAtLeast ? "+" : ""), "books read"], [fmt((K.current || []).length), "currently reading"], ...(K.avg ? [[K.avg.toFixed(1) + '<span class="bigstar">★</span>', "average rating"]] : [])]
+      .map(([v, l]) => `<div><span class="big">${v}</span><br><span class="small mute">${l}</span></div>`).join("");
+    const cur = K.current || [];
+    if (cur.length) $("reading").innerHTML = cur.map(b => { const inner = `${safeUrl(b.cover) ? `<img src="${safeUrl(b.cover)}" alt="" loading="lazy">` : ""}<span><b>${esc(short(b.t))}</b><span class="small mute">${esc(b.a || "")}</span></span>`;
+      return safeUrl(b.url) ? `<a class="nowbook" href="${safeUrl(b.url)}">${inner}</a>` : `<div class="nowbook">${inner}</div>`; }).join("");
+    else $("readingblock").remove();
+    const item = b => { const inner = `${cover(b.t, b.cover)}<b>${esc(short(b.t))}</b>${b.a ? `<span class="small mute">${esc(b.a)}</span>` : ""}${b.r ? `<span class="bstars" aria-label="${b.r} stars">${half(b.r)}</span>` : ""}`;
+      return `<li>${safeUrl(b.url) ? `<a href="${safeUrl(b.url)}">${inner}</a>` : inner}</li>`; };
+    const rec = (K.recent || []).slice(0, 10);
+    if (rec.length) $("recentbooks").innerHTML = rec.map(item).join(""); else $("recentblock").remove();
+    const fav = K.favorites || [];
+    if (fav.length) $("favoritebooks").innerHTML = fav.map(item).join(""); else $("favbooks").remove();
   } catch (e) { console.error("books section:", e); }
 
   try {
@@ -1014,11 +1033,11 @@ function render(M, A) {
       ["music", "Music", '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5"/>', [recs ? `${n(recs)} records` : "", (A.spotify?.artists?.[0]?.n) ? `on repeat: ${A.spotify.artists[0].n}` : ""]],
       ["media", "Media", '<rect x="2" y="6" width="20" height="14" rx="2.5"/><path d="m8 2 4 4 4-4"/>', [`${n(per[YEAR])} films this year`, `${n((M.plays || []).length)} shows seen`]],
       ["coasters", "Coasters", '<path d="M2 20c4 0 5-13 9.5-13S15 14 18 14c2 0 3-3 4-5"/><path d="M7.5 20v-6M12 20V8M17.5 20v-6"/>', [`${n(C.count)} coasters ridden`]],
-      ["books", "Books", '<path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/>', [`${n(thisYear.length)} books this year`]],
+      ["books", "Books", '<path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/>', [`${n(booksRead)} books read`]],
       ["games", "Games", '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>', [gamesN ? `${n(gamesN)} board games` : "", (M.sports?.ballparks || []).length ? `${(M.sports.ballparks).length}/${M.sports.ballparksTotal || 30} ballparks` : ""]],
     ];
     const SUBS = {activity: "Workouts & Rock Climbing", travel: "States, Countries, Go-To Restaurants, & Places Lived", music: "Record Collection, Monthly Playlists, Recent Listening, & Concerts",
-      media: "Movies, TV, & Plays", coasters: "Five Favorite Coasters & Park Stamps", books: "This Year's Reading & Shelf", games: "Board Games, Video Games, & Sports"};
+      media: "Movies & TV", coasters: "Five Favorite Coasters & Park Stamps", books: "Currently Reading, Recently Read, Favorites, & Plays", games: "Board Games, Video Games, & Sports"};
     $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines], i) => `<a href="#${id}"><span class="pgnum" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="pgname">${name}</span><span class="pgsub">${SUBS[id] || ""}</span><span class="pgstat">${lines.filter(Boolean).join(" · ")}</span></a>`).join("");
   } catch (e) { console.error("headline section:", e); }
 
@@ -1047,7 +1066,8 @@ function showPage() {
   const SUB = {
     travel: [["been", "US States"], ["countries", "Countries"], ["frequentblock", "Go-To Restaurants"], ["lived", "Lived"]],
     music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
-    media: [["films", "Movies"], ["tv", "TV"], ["plays", "Plays"]],
+    media: [["films", "Movies"], ["tv", "TV"]],
+    books: [["books", "Reading"], ["favbooks", "Favorites"], ["plays", "Plays"]],
     games: [["games", "Board Games"], ["videogames", "Video Games"], ["teamsports", "Sports"]],
   };
   const items = (SUB[page] || []).filter(([id]) => document.getElementById(id));

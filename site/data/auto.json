@@ -2494,5 +2494,258 @@
    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67616100005174fe9486c9ef6d86b4f39805c8"
   },
   "synced": "2026-12-20T02:18:25+00:00"
+ },
+ "books": {
+  "source": "widgets",
+  "total": 197,
+  "totalAtLeast": 197,
+  "avg": 3.79,
+  "recent": [
+   {
+    "id": "9073493060",
+    "t": "How Not to Be Wrong: The Power of Mathematical Thinking",
+    "a": "Jordan Ellenberg",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1387726285l/18693884._SY400_.jpg",
+    "r": 3.5,
+    "url": "https://www.goodreads.com/review/show/9073493060"
+   },
+   {
+    "id": "9073492532",
+    "t": "Fictional Selves",
+    "a": "Kyle MacLachlan",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1771608831l/248269245._SY400_.jpg",
+    "r": 3.75,
+    "url": "https://www.goodreads.com/review/show/9073492532"
+   },
+   {
+    "id": "8748193489",
+    "t": "Freakonomics: A Rogue Economist Explores the Hidden Side of Everything",
+    "a": "Steven D. Levitt",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1550917827l/1202._SY400_.jpg",
+    "r": 3.5,
+    "url": "https://www.goodreads.com/review/show/8748193489"
+   },
+   {
+    "id": "8710738450",
+    "t": "Zero to Lazy Eight: The Romance Numbers",
+    "a": "Alexander Humez",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347789728l/2404069._SY400_.jpg",
+    "r": 4.5,
+    "url": "https://www.goodreads.com/review/show/8710738450"
+   },
+   {
+    "id": "8545258496",
+    "t": "Planet Money: A Guide to the Economic Forces That Shape Your Life",
+    "a": "Alex Mayyasi",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1759535568l/233411702._SY400_.jpg",
+    "r": 4.0,
+    "url": "https://www.goodreads.com/review/show/8545258496"
+   },
+   {
+    "id": "8458547790",
+    "t": "Behind the Mirror: Inside the World of Big Brother",
+    "a": "Taran Armstrong",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1746036538l/219542936._SY400_.jpg",
+    "r": 4.25,
+    "url": "https://www.goodreads.com/review/show/8458547790"
+   },
+   {
+    "id": "7950766967",
+    "t": "Algospeak: How Social Media Is Transforming the Future of Language",
+    "a": "Adam Aleksic",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1733256099l/220458608._SY400_.jpg",
+    "r": 3.75,
+    "url": "https://www.goodreads.com/review/show/7950766967"
+   },
+   {
+    "id": "7617413201",
+    "t": "The Money School: 12 Simple Lessons to Master Financial Markets and Investing",
+    "a": "Nicole Lapin",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1743619895l/61349400._SY400_.jpg",
+    "r": null,
+    "url": "https://www.goodreads.com/review/show/7617413201"
+   },
+   {
+    "id": "7474263609",
+    "t": "Catching the Big Fish: Meditation, Consciousness, and Creativity",
+    "a": "David  Lynch",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1442184320l/58169._SY400_.jpg",
+    "r": 4.0,
+    "url": "https://www.goodreads.com/review/show/7474263609"
+   },
+   {
+    "id": "5112826392",
+    "t": "The Road",
+    "a": "Cormac McCarthy",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1600241424l/6288._SY400_.jpg",
+    "r": null,
+    "url": "https://www.goodreads.com/review/show/5112826392"
+   },
+   {
+    "id": "5106479533",
+    "t": "The Incomplete History of Secret Organizations: An Utterly Unreliable Account of Netflix's A Series of Unfortunate Events",
+    "a": "Joe Tracz",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1531797007l/39857671._SY400_.jpg",
+    "r": null,
+    "url": "https://www.goodreads.com/review/show/5106479533"
+   },
+   {
+    "id": "5106478644",
+    "t": "Lemony Snicket: The Unauthorized Autobiography",
+    "a": "Lemony Snicket",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1390625414l/78408._SY400_.jpg",
+    "r": null,
+    "url": "https://www.goodreads.com/review/show/5106478644"
+   }
+  ],
+  "current": [
+   {
+    "id": "9083133232",
+    "t": "Shape: The Hidden Geometry of Information, Biology, Strategy, Democracy, and EverythingElse",
+    "a": "Jordan Ellenberg",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1609041608l/56430139._SY400_.jpg",
+    "r": null,
+    "url": "https://www.goodreads.com/review/show/9083133232"
+   },
+   {
+    "id": "9073495818",
+    "t": "Sapiens: A Brief History of Humankind",
+    "a": "Yuval Noah Harari",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1703329310l/23692271._SY400_.jpg",
+    "r": null,
+    "url": "https://www.goodreads.com/review/show/9073495818"
+   },
+   {
+    "id": "8904914084",
+    "t": "Moral Economics: What Controversial Transactions Reveal About How Markets Work",
+    "a": "Alvin E. Roth",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1761998268l/235850446._SY400_.jpg",
+    "r": null,
+    "url": "https://www.goodreads.com/review/show/8904914084"
+   }
+  ],
+  "favorites": [
+   {
+    "t": "The Penultimate Peril",
+    "full": "The Penultimate Peril (A Series of Unfortunate Events, #12)",
+    "url": "https://www.goodreads.com/review/show/5105970471",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1524161970l/65110._SY400_.jpg"
+   },
+   {
+    "t": "When Breath Becomes Air",
+    "full": "When Breath Becomes Air",
+    "url": "https://www.goodreads.com/review/show/5104922426",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1492677644l/25899336._SY400_.jpg"
+   },
+   {
+    "t": "The Hostile Hospital",
+    "full": "The Hostile Hospital (A Series of Unfortunate Events, #8)",
+    "url": "https://www.goodreads.com/review/show/5105969189",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1442446120l/65118._SY400_.jpg"
+   },
+   {
+    "t": "The Miraculous Journey of Edward Tulane",
+    "full": "The Miraculous Journey of Edward Tulane",
+    "url": "https://www.goodreads.com/review/show/5104938662",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1361121815l/37186._SY400_.jpg"
+   },
+   {
+    "t": "The Reptile Room",
+    "full": "The Reptile Room (A Series of Unfortunate Events, #2)",
+    "url": "https://www.goodreads.com/review/show/5104935174",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1352146294l/78418._SY400_.jpg"
+   },
+   {
+    "t": "The Phantom Tollbooth",
+    "full": "The Phantom Tollbooth",
+    "url": "https://www.goodreads.com/review/show/5104904934",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1558858485l/378._SY400_.jpg"
+   },
+   {
+    "t": "The Stranger",
+    "full": "The Stranger",
+    "url": "https://www.goodreads.com/review/show/5104909103",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1738704267l/49552._SY400_.jpg"
+   },
+   {
+    "t": "Walk Two Moons",
+    "full": "Walk Two Moons",
+    "url": "https://www.goodreads.com/review/show/5104922776",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1389035862l/53496._SY400_.jpg"
+   },
+   {
+    "t": "Sideways Stories from Wayside School",
+    "full": "Sideways Stories from Wayside School (Wayside School, #1)",
+    "url": "https://www.goodreads.com/review/show/5104932106",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347614755l/15779._SY400_.jpg"
+   },
+   {
+    "t": "The Slippery Slope",
+    "full": "The Slippery Slope (A Series of Unfortunate Events, #10)",
+    "url": "https://www.goodreads.com/review/show/5105969989",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1518835363l/297792._SY400_.jpg"
+   },
+   {
+    "t": "Macbeth",
+    "full": "Macbeth",
+    "url": "https://www.goodreads.com/review/show/5104899794",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1459795224l/8852._SY400_.jpg"
+   },
+   {
+    "t": "The Grim Grotto",
+    "full": "The Grim Grotto (A Series of Unfortunate Events, #11)",
+    "url": "https://www.goodreads.com/review/show/5105970337",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1519247467l/65111._SY400_.jpg"
+   },
+   {
+    "t": "Zero to Lazy Eight: The Romance Numbers",
+    "full": "Zero to Lazy Eight: The Romance Numbers",
+    "url": "https://www.goodreads.com/review/show/8710738450",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347789728l/2404069._SY400_.jpg"
+   },
+   {
+    "t": "Someone Who Will Love You in All Your Damaged Glory",
+    "full": "Someone Who Will Love You in All Your Damaged Glory",
+    "url": "https://www.goodreads.com/review/show/5104916502",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1550524422l/41949311._SY400_.jpg"
+   },
+   {
+    "t": "Out of My Mind",
+    "full": "Out of My Mind (Out of My Mind, #1)",
+    "url": "https://www.goodreads.com/review/show/5104929526",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1347602096l/6609765._SY400_.jpg"
+   },
+   {
+    "t": "The End",
+    "full": "The End (A Series of Unfortunate Events, #13)",
+    "url": "https://www.goodreads.com/review/show/5105970853",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1524761836l/65112._SY400_.jpg"
+   },
+   {
+    "t": "Tuck Everlasting",
+    "full": "Tuck Everlasting",
+    "url": "https://www.goodreads.com/review/show/5104936612",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1661030663l/84981._SY400_.jpg"
+   },
+   {
+    "t": "The Bad Beginning",
+    "full": "The Bad Beginning (A Series of Unfortunate Events, #1)",
+    "url": "https://www.goodreads.com/review/show/5104904131",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1436737029l/78411._SY400_.jpg"
+   },
+   {
+    "t": "The Ersatz Elevator",
+    "full": "The Ersatz Elevator (A Series of Unfortunate Events, #6)",
+    "url": "https://www.goodreads.com/review/show/5104938939",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1514267383l/172327._SY400_.jpg"
+   },
+   {
+    "t": "Behind the Mirror: Inside the World of Big Brother",
+    "full": "Behind the Mirror: Inside the World of Big Brother",
+    "url": "https://www.goodreads.com/review/show/8458547790",
+    "cover": "https://i.gr-assets.com/images/S/compressed.photo.goodreads.com/books/1746036538l/219542936._SY400_.jpg"
+   }
+  ],
+  "synced": "2026-12-20T04:10+00:00"
  }
 }

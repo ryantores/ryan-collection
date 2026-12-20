@@ -328,6 +328,65 @@ def goodreads(feed, old):
 GOODREADS_CSV = IMPORTS / "goodreads" / "goodreads_library_export.csv"
 
 
+GR_STAR = {"active": 1, "75pct": .75, "50pct": .5, "25pct": .25, "inactive": 0}
+
+
+def _gr_widget(path, params):
+    url = "https://www.goodreads.com/review/" + path + "?" + urllib.parse.urlencode(params)
+    js = http(url, headers={"User-Agent": "Mozilla/5.0"}).decode("utf-8", "replace")
+    # The widget is a JavaScript string; undo its escaping to get the HTML back.
+    m = re.search(r"var widget_code = '(.*?)';\s*var widget_div", js, re.S) or re.search(r"var widget_code = '(.*)'", js, re.S)
+    body = m.group(1) if m else js
+    body = body.replace("\\/", "/").replace('\\"', '"').replace("\\n", "\n").replace("\\'", "'")
+    return body
+
+
+def _gr_cover(src):
+    # Ask Goodreads for a bigger cover than the widget's thumbnail.
+    return re.sub(r"\._S[XY]\d+_", "._SY400_", src or "")
+
+
+def _gr_shelf(uid, shelf, order, wid, n=200):
+    body = _gr_widget(f"custom_widget/{uid}.shelf", {
+        "cover_position": "left", "cover_size": "medium", "num_books": n, "order": order, "shelf": shelf,
+        "show_author": 1, "show_cover": 1, "show_rating": 1, "show_review": 0, "show_tags": 0, "show_title": 1,
+        "sort": "date_added", "widget_id": wid})
+    out = []
+    for blk in body.split('gr_custom_each_container')[1:]:
+        rid = re.search(r"review/show/(\d+)", blk)
+        title = re.search(r'<a title="([^"]*)"', blk)
+        if not (rid and title):
+            continue
+        img = re.search(r'<img alt="[^"]*" border="0" src="([^"]+)"', blk)
+        author = re.search(r'author/show/[^"]*">([^<]*)</a>', blk)
+        stars = [GR_STAR.get(x, 0) for x in re.findall(r"gr_flat_red_star_(\w+)\.png", blk)]
+        out.append({"id": rid.group(1), "t": html.unescape(title.group(1)), "a": html.unescape(author.group(1)) if author else "",
+                    "cover": _gr_cover(img.group(1) if img else ""), "r": round(sum(stars) * 4) / 4 or None,
+                    "url": f"https://www.goodreads.com/review/show/{rid.group(1)}"})
+    return out
+
+
+def goodreads_widgets(uid, old):
+    """Read the public Goodreads widgets (the embed codes on Goodreads → Widgets): no login or key."""
+    uid = re.sub(r"\D", "", str(uid))
+    newest = _gr_shelf(uid, "read", "d", 11)
+    if not newest:
+        raise RuntimeError("Goodreads widget returned no books")
+    oldest = _gr_shelf(uid, "read", "a", 12)
+    ids = {b["id"] for b in newest} | {b["id"] for b in oldest}
+    # Each widget call returns at most 100 books: newest-first plus oldest-first covers up to 200.
+    total = len(ids) if (len(newest) < 100 or {b["id"] for b in newest} & {b["id"] for b in oldest}) else None
+    current = _gr_shelf(uid, "currently-reading", "d", 13, 20)
+    body = _gr_widget(f"grid_widget/{uid}.favorites", {"cover_size": "medium", "num_books": 20, "order": "d", "shelf": "read", "sort": "rating", "widget_id": 14})
+    favs = []
+    for title, kind, ref, img in re.findall(r'<a title="([^"]*)" rel="nofollow" href="https://www.goodreads.com/(review|book)/show/([^"?]+)[^"]*"><img alt="[^"]*" border="0" src="([^"]+)"', body):
+        name = re.sub(r"\s*\([^)]*#\d+(\.\d+)?\)$", "", html.unescape(title))  # drop "(Series, #12)"
+        favs.append({"t": name, "full": html.unescape(title), "url": f"https://www.goodreads.com/{kind}/show/{ref}", "cover": _gr_cover(img)})
+    rated = [b["r"] for b in newest + [b for b in oldest if b["id"] not in {x["id"] for x in newest}] if b["r"]]
+    return {"source": "widgets", "total": total, "totalAtLeast": len(ids), "avg": round(sum(rated) / len(rated), 2) if rated else None,
+            "recent": newest[:12], "current": current, "favorites": favs}
+
+
 def goodreads_csv(old):
     """Read the file from Goodreads → My Books → Import and export → Export library."""
     clean = lambda s: re.sub(r'^="?|"$', "", (s or "").strip())  # ISBNs come as ="978..."
@@ -710,8 +769,7 @@ def main():
 
     jobs = {
         "films": (acc.get("letterboxd"), lambda old: letterboxd(acc["letterboxd"].strip(), old, (manual.get("films") or {}).get("top10") or [], (manual.get("films") or {}).get("directors") or [], (manual.get("films") or {}).get("wikipedia") or {}, (manual.get("films") or {}).get("lists") or [])),
-        "books": (acc.get("goodreads_rss") or GOODREADS_CSV.exists(),
-                  lambda old: goodreads(acc["goodreads_rss"].strip(), old) if acc.get("goodreads_rss") else goodreads_csv(old)),
+        "books": (acc.get("goodreads_profile"), lambda old: goodreads_widgets(re.search(r"/user/show/(\d+)", acc["goodreads_profile"]).group(1), old)),
         "activity": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),
         "spotify": (env("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"), lambda old: spotify(old, manual.get("spotify", {}).get("playlists"))),
         "tv": (manual.get("tv"), lambda old: tv(manual["tv"], old)),

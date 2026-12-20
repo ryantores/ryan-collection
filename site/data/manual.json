@@ -3,7 +3,6 @@
   "updated": "December 2026",
   "accounts": {
     "letterboxd": "YarnStore",
-    "goodreads_rss": "",
     "goodreads_profile": "https://www.goodreads.com/user/show/158336804",
     "bgg": "Ryno224",
     "looplog": "ryan",
@@ -69,9 +68,6 @@
   },
   "running": {
     "prs": []
-  },
-  "books": {
-    "goal": 40
   },
   "spotify": {
     "minutesNote": "in the last 365 days",
