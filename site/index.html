@@ -439,7 +439,8 @@ a.team:hover{border-color:var(--coral)}
 .parks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
 .park{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .park img{width:42px;height:42px;object-fit:contain;flex:none;background:#fff;border-radius:50%;padding:6px}
-.concerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:22px 10px}
+.concerts{display:grid;grid-template-columns:repeat(var(--c,auto-fit),minmax(118px,1fr));gap:22px 10px}
+.concerts[style*="--c"]{grid-template-columns:repeat(var(--c),minmax(0,1fr))}
 .concert{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;color:inherit;text-decoration:none;border-radius:16px;padding:12px 6px}
 a.concert:hover,a.concert:focus-visible{background:var(--soft);outline:none}
 .cimg{position:relative;width:108px;height:108px;margin-bottom:8px}
@@ -1370,6 +1371,13 @@ function render(M, A) {
       else {
         const shows = CO.reduce((t, c) => t + (c.times || 1), 0);
         $("concertlist").innerHTML = CO.map(c => { const img = safeUrl((CA[c.spotify] || {}).img), url = safeUrl(c.spotify);
+        // even rows: the most columns that fit (cells at least 118px) and leave the fewest empty slots in the last row
+        const cl = $("concertlist"), evenRows = () => { const n = cl.children.length, w = cl.clientWidth; if (!w || !n) return;
+          const gap = parseFloat(getComputedStyle(cl).columnGap) || 10, maxFit = Math.max(1, Math.min(n, Math.floor((w + gap) / (118 + gap))));
+          let best = 1, bestEmpty = Infinity;
+          for (let c = maxFit; c >= 1; c--) { const empty = n % c ? c - n % c : 0; if (empty < bestEmpty) { best = c; bestEmpty = empty; } }
+          cl.style.setProperty("--c", best); };
+        evenRows(); new ResizeObserver(evenRows).observe(cl);
           const inner = `<span class="cimg">${img ? `<img src="${img}" alt="" loading="lazy">` : `<span>${esc(c.artist[0])}</span>`}${c.times > 1 ? `<em>×${c.times}</em>` : ""}</span><b>${esc(c.artist)}</b>`;
           return url ? `<a class="concert" href="${url}" aria-label="${esc(c.artist)} on Spotify">${inner}<span class="splay"><img src="img/apps/spotify.png" alt="" width="16" height="16">Spotify ↗</span></a>` : `<div class="concert">${inner}</div>`; }).join("");
       }
