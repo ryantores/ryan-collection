@@ -1233,7 +1233,38 @@
       },
       {
         "name": "Year Rankings",
-        "lists": []
+        "lists": [
+          [
+            "2020",
+            "https://letterboxd.com/yarnstore/list/2020-ranked/"
+          ],
+          [
+            "2021",
+            "https://letterboxd.com/yarnstore/list/2021-ranked-1/"
+          ],
+          [
+            "2022",
+            "https://letterboxd.com/yarnstore/list/2022-ranked/"
+          ],
+          [
+            "2023",
+            "https://letterboxd.com/yarnstore/list/2023-ranked/"
+          ],
+          [
+            "2024",
+            "https://letterboxd.com/yarnstore/list/2024-ranked/"
+          ],
+          [
+            "2025",
+            "https://letterboxd.com/yarnstore/list/2025-ranked/"
+          ],
+          [
+            "2026",
+            "https://letterboxd.com/yarnstore/list/2026-ranked/"
+          ]
+        ],
+        "link": "https://letterboxd.com/yarnstore/tag/ranked-year/lists/",
+        "order": "chron"
       },
       {
         "name": "Award Rankings",
