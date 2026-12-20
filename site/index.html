@@ -507,6 +507,11 @@ a.nowbook:hover{transform:translateY(-3px)}
 .nowbook b{display:block;font:800 17px/1.2 Fraunces,Georgia,serif}
 .nowbook .small{display:block;margin-top:4px}
 .top10.books .poster{aspect-ratio:2/3}
+.top10.small.favbooks{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px 8px}
+.top10.small.favbooks b{font-size:12px}
+@media(min-width:960px){.top10.small.favbooks{grid-template-columns:repeat(12,minmax(0,1fr))}}
+@media(min-width:700px) and (max-width:959px){.top10.small.favbooks{grid-template-columns:repeat(7,minmax(0,1fr))}}
+@media(max-width:599px){.top10.small.favbooks{gap:14px 6px}.top10.small.favbooks b{font-size:9.5px;line-height:1.25;overflow-wrap:normal;word-break:normal;hyphens:manual;letter-spacing:-.01em}}
 .top10.filmtop{grid-template-columns:repeat(5,minmax(0,1fr));gap:22px 12px}
 @media(min-width:980px){.top10.filmtop{grid-template-columns:repeat(10,minmax(0,1fr));gap:20px 10px}.top10.filmtop b{font-size:12.5px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.top10.filmtop .small{font-size:11px}.top10.filmtop .rankbadge{width:24px;height:24px;font-size:12px;top:-7px;left:-7px}}
 @media(max-width:759px){.top10.filmtop b{font-size:12px}.top10.filmtop .small{font-size:11px}.top10.filmtop .rankbadge{width:24px;height:24px;font-size:12px;top:-7px;left:-7px}}
@@ -705,7 +710,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="figs" id="bookfigs" style="margin:0 0 36px"></div>
     <div id="readingblock"><h3 style="margin:0 0 16px">Currently Reading</h3><div class="nowreading" id="reading"></div></div>
     <div id="recentblock" style="margin-top:48px"><h3 style="margin:0 0 16px">Recently Read</h3><ol class="top10 small books" id="recentbooks"></ol></div>
-    <div id="favbookblock" style="margin-top:48px"><h3 style="margin:0 0 16px">All-Time Favorite Books</h3><ol class="top10 small books" id="favoritebooks"></ol></div>
+    <div id="favbookblock" style="margin-top:48px"><h3 style="margin:0 0 16px">All-Time Favorite Books</h3><ol class="top10 small books favbooks" id="favoritebooks"></ol></div>
   </div>
 </section>
 
