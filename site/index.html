@@ -44,6 +44,13 @@ img{max-width:100%}
 @media(max-width:760px){#hero .wrap{grid-template-columns:minmax(0,1fr)}#hero .note{margin-bottom:8px}}
 
 nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
+@media(min-width:900px){
+  .travelrow{display:flex;justify-content:center}
+  .travelrow>div{flex:0 1 620px}
+  #countries{justify-content:center}
+  #worldlegend,#cbubbles{justify-content:center}
+  .recbox{margin-inline:auto}
+}
 .recbox{margin-top:56px;padding:26px 28px 28px;background:var(--soft);border:1px solid var(--line);border-radius:14px;max-width:760px}
 @media(max-width:600px){.recbox{padding:20px 18px 22px}}
 #been{padding-bottom:clamp(20px,2.5vw,36px)}
