@@ -705,6 +705,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="figs" id="bookfigs" style="margin:0 0 36px"></div>
     <div id="readingblock"><h3 style="margin:0 0 16px">Currently Reading</h3><div class="nowreading" id="reading"></div></div>
     <div id="recentblock" style="margin-top:48px"><h3 style="margin:0 0 16px">Recently Read</h3><ol class="top10 small books" id="recentbooks"></ol></div>
+    <div id="favbookblock" style="margin-top:48px"><h3 style="margin:0 0 16px">All-Time Favorite Books</h3><ol class="top10 small books" id="favoritebooks"></ol></div>
   </div>
 </section>
 
@@ -1240,6 +1241,7 @@ function render(M, A) {
       return `<li>${safeUrl(b.url) ? `<a href="${safeUrl(b.url)}">${inner}</a>` : inner}</li>`; };
     const rec = (K.recent || []).slice(0, 10);
     if (rec.length) $("recentbooks").innerHTML = rec.map(item).join(""); else $("recentblock").remove();
+    { const fav = K.favorites || []; if (fav.length) $("favoritebooks").innerHTML = fav.map(item).join(""); else $("favbookblock").remove(); }
   } catch (e) { console.error("books section:", e); }
 
   try {
