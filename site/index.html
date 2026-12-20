@@ -768,7 +768,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 
 <section id="concerts" class="band" data-page="music">
   <div class="wrap">
-    <div class="head"><div><h2>Artists I’ve Seen in Concert</h2></div></div>
+    <div class="head"><div><h2>Artists I’ve Seen Live</h2></div></div>
     <div class="concerts" id="concertlist"></div>
   </div>
 </section>
@@ -1278,7 +1278,7 @@ function render(M, A) {
             ${u ? `<a href="${u}">View on Letterboxd ↗</a>` : ""}</details>`; };
         const draw = () => { const how = $("ranksort").value;
           $("rankgroups").innerHTML = RK.filter(g => (g.lists || []).length).map(g => {
-            const ls = [...g.lists].sort(g.order === "chron" && how === "default" ? () => 0 : sorters[how] || sorters.default);
+            const ls = [...g.lists].sort(g.order === "chron" && how === "default" ? (a, b) => parseInt(b.label) - parseInt(a.label) : sorters[how] || sorters.default);
             const lk = safeUrl(links[g.name]);
             return `<details class="rgrp"><summary><b>${esc(g.name)}</b><span class="mute">${ls.length} list${ls.length === 1 ? "" : "s"}</span></summary>
               <div class="rlists">${ls.map(l => card(l, g)).join("")}</div>${lk ? `<p class="small" style="margin:-10px 0 20px"><a href="${lk}">View on Letterboxd ↗</a></p>` : ""}</details>`; }).join("");
