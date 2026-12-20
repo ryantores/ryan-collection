@@ -55,7 +55,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 }
 .recbox{margin-top:56px;padding:26px 28px 28px;background:var(--soft);border:1px solid var(--line);border-radius:14px;max-width:760px}
 @media(max-width:600px){.recbox{padding:20px 18px 22px}}
-#been{padding-bottom:clamp(20px,2.5vw,36px)}
+#been,#beencountries{padding-bottom:clamp(20px,2.5vw,36px)}
 #been + #lived{padding-top:clamp(24px,3vw,40px)}
 .recbox h3{font-size:24px;margin:0}
 #recform{display:grid;grid-template-columns:1fr 1fr;gap:14px 16px;margin-top:18px}
@@ -723,7 +723,12 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="travelrow">
       <div><h3 class="travelh"><span class="big" id="statecount"></span> US States<span class="lring worldring" id="statering"></span></h3><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><div class="maplegend" id="maplegend"></div></div>
     </div>
-    <h3 class="travelh" id="countries" style="margin-top:56px"><span class="big" id="countrycount"></span> Countries<span class="lring worldring" id="worldring"></span></h3>
+  </div>
+</section>
+
+<section id="beencountries" class="band" data-page="travel">
+  <div class="wrap">
+    <h3 class="travelh" id="countries"><span class="big" id="countrycount"></span> Countries<span class="lring worldring" id="worldring"></span></h3>
     <div id="worldblock" hidden><div class="worldmap" id="worldmap" role="img" aria-label="World map of countries I have been to"></div><div class="maplegend" id="worldlegend"></div><div class="cbubbles" id="cbubbles"></div></div>
     <div id="continents"></div>
   </div>
@@ -1620,7 +1625,7 @@ function showPage() {
   if ($("credits")) $("credits").textContent = CREDITS[page] || CREDITS.home;
   document.title = page === "home" ? "Ryan’s Collection" : `${document.querySelector(`#navlinks a[href="#${page}"]`)?.textContent || ""} · Ryan’s Collection`;
   const SUB = {
-    travel: [["been", "States & Countries"], ["trips", "Upcoming Trips"], ["lived", "Lived"]],
+    travel: [["been", "States"], ["beencountries", "Countries"], ["trips", "Upcoming Trips"], ["lived", "Lived"]],
     music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
     media: [["films", "Movies"], ["rankings", "Personal Lists"], ["tv", "TV"]],
     recreation: [["restaurants", "Restaurants"], ["coasters", "Theme Parks"], ["natparks", "National Parks"], ["stadiums", "Stadiums"]],
