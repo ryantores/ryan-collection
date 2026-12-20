@@ -136,6 +136,20 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .tiles div{position:relative}
 .maplegend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px;padding-top:12px;border-top:1px solid var(--line);font-size:13px;color:var(--mute);max-width:620px}
 .maplegend span{display:inline-flex;align-items:center;gap:7px}
+#worldblock{--w-been:#3fae6a;--w-lived:#4f8fd6;--w-soon:var(--butter)}
+.worldpct{margin:-4px 0 18px;color:var(--mute);font-size:15px}.worldpct b{color:var(--coral);font:800 22px/1 Fraunces,Georgia,serif;margin-right:4px}
+.worldmap svg{display:block;width:100%;height:auto}
+.worldmap path{fill:color-mix(in srgb,var(--mute) 38%,var(--bg));stroke:var(--bg);stroke-width:.35;transition:opacity .15s}
+.worldmap path.w-been{fill:var(--w-been)}.worldmap path.w-lived{fill:var(--w-lived)}.worldmap path.w-soon{fill:var(--w-soon)}
+.worldmap path[class]:hover{opacity:.75}
+#worldlegend{max-width:none}
+#worldlegend .wl-been{background:var(--w-been)}#worldlegend .wl-lived{background:var(--w-lived)}#worldlegend .wl-soon{background:var(--w-soon)}#worldlegend .wl-off{background:color-mix(in srgb,var(--mute) 38%,var(--bg))}
+.cbubbles{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.cb{display:inline-flex;align-items:center;gap:7px;padding:6px 12px 6px 6px;border-radius:999px;font-size:14px;font-weight:600;background:color-mix(in srgb,var(--w-been) 16%,transparent);border:1.5px solid color-mix(in srgb,var(--w-been) 55%,transparent)}
+.cb img{width:22px;height:22px;border-radius:50%;object-fit:cover}
+.cb em{font-style:normal;font:800 12px/1 Fraunces,Georgia,serif;background:var(--butter);color:#2a1a10;padding:3px 6px;border-radius:999px}
+.cb-lived{background:color-mix(in srgb,var(--w-lived) 18%,transparent);border-color:color-mix(in srgb,var(--w-lived) 60%,transparent)}
+.cb-soon{background:transparent;border:1.5px dashed var(--w-soon)}.cb small{font-size:12px;font-weight:700;color:var(--butter)}
 .maplegend i{width:14px;height:14px;border-radius:3px;display:inline-block;position:relative;flex:none}
 .maplegend .lg-on{background:var(--coral)}.maplegend .lg-off{background:var(--line)}
 .maplegend .lg-home{background:var(--plum)}
@@ -479,6 +493,7 @@ footer{background:var(--coral);color:#22142e}
       <div><h3 class="travelh">US States</h3><div class="tiles" id="usmap" aria-label="Map of US states visited"></div><div class="maplegend" id="maplegend"></div></div>
     </div>
     <h3 class="travelh" id="countries" style="margin-top:56px"><span class="big" id="countrycount"></span> Countries</h3>
+    <div id="worldblock" hidden><p class="worldpct" id="worldpct"></p><div class="worldmap" id="worldmap" role="img" aria-label="World map of countries I have been to"></div><div class="maplegend" id="worldlegend"></div><div class="cbubbles" id="cbubbles"></div></div>
     <div id="continents"></div>
     <div id="frequentblock">
       <div class="head" style="margin:48px 0 20px;align-items:center"><h3 style="margin:0;font-size:28px">Go-To Restaurants at Frequent Cities</h3><a class="src app" id="beli-link" href="#"><img src="img/apps/beli.png" alt="" width="22" height="22">Beli<span class="ext" aria-hidden="true">↗</span></a></div>
@@ -881,6 +896,30 @@ function render(M, A) {
       return `<h4 class="continent">${esc(k)}${v.length ? ` <span class="mute">${v.length}</span>` : ""}</h4><div class="flags">${soon.map(([c, , when]) => `<div class="next">${flag(c)}<span class="namerow"><b>${esc(c)}</b><span class="when">✈ ${esc(when)}</span></span></div>`).join("")}${v.map(c => { const x = +(V.visits || {})[c] || 0; return `<div>${flag(c)}${x > 1 ? `<em class="times" aria-label="visited ${x} times">×${x}</em>` : ""}<b>${esc(c)}</b></div>`; }).join("")}</div>`;
     }).join("");
     // Trips coming up sit at the front of their continent, dashed, and aren't counted.
+    // Map view (manual.json been.countryView = "map"); "flags" keeps the continent cards above.
+    if (V.countryView === "map") {
+      $("continents").hidden = true; $("worldblock").hidden = false;
+      const all = Object.values(V.countries || {}).flat(), terr = new Set(V.territories || []), lived = new Set(V.lived || []);
+      const sovereign = all.filter(c => !terr.has(c)).length, WORLD = 195;
+      countries = sovereign; $("countrycount").textContent = sovereign;
+      $("worldpct").innerHTML = `<b>${Math.round(sovereign / WORLD * 100)}%</b> of the world’s ${WORLD} countries${terr.size ? `, plus ${[...terr].filter(t => all.includes(t)).map(esc).join(" and ")}` : ""}`;
+      const MAPNAME = {"United States": "United States of America", "Dominican Republic": "Dominican Rep.", "Bosnia and Herzegovina": "Bosnia and Herz.", "Czech Republic": "Czechia", "Central African Republic": "Central African Rep.", "North Macedonia": "Macedonia", "South Sudan": "S. Sudan"};
+      const status = {};
+      all.forEach(c => status[MAPNAME[c] || c] = lived.has(c) ? "lived" : "been");
+      upcoming.forEach(([c]) => { const k = MAPNAME[c] || c; if (!status[k]) status[k] = "soon"; });
+      fetch("img/world.svg").then(r => r.text()).then(svg => {
+        const box = $("worldmap"); box.innerHTML = svg;
+        box.querySelectorAll("path[data-name]").forEach(p => { const n = p.dataset.name, st = status[n];
+          if (st) { p.classList.add("w-" + st); const t = document.createElementNS("http://www.w3.org/2000/svg", "title"); t.textContent = n.replace("United States of America", "United States").replace("Dominican Rep.", "Dominican Republic"); p.append(t); } });
+      }).catch(e => console.error("world map:", e));
+      $("worldlegend").innerHTML = [["been", "Been there"], lived.size ? ["lived", "Lived there"] : null, upcoming.length ? ["soon", "Coming soon"] : null, ["off", "Not yet"]]
+        .filter(Boolean).map(([k, l]) => `<span><i class="wl-${k}" aria-hidden="true"></i>${l}</span>`).join("");
+      const mini = c => { const code = FLAG_CODES[String(c).toLowerCase()]; return code ? `<img src="https://flagcdn.com/w80/${code}.png" alt="" loading="lazy">` : ""; };
+      const items = [...all.map(c => [c, lived.has(c) ? "lived" : "been"]), ...upcoming.filter(([c]) => !all.includes(c)).map(([c, , when]) => [c, "soon", when])]
+        .sort((a, b) => a[0].localeCompare(b[0]));
+      $("cbubbles").innerHTML = items.map(([c, st, when]) => { const x = +(V.visits || {})[c] || 0;
+        return `<span class="cb cb-${st}">${mini(c)}${esc(c)}${x > 1 ? `<em>×${x}</em>` : ""}${st === "soon" ? `<small>✈ ${esc(when || "")}</small>` : ""}</span>`; }).join("");
+    }
   } catch (e) { console.error("been section:", e); }
 
   try {
@@ -1111,7 +1150,7 @@ function showPage() {
   const CREDITS = {
     home: "Data from Strava, Been, Beli, Discogs, Spotify, Letterboxd, TVmaze, LoopLog, Goodreads, BoardGameGeek, Supercell and ESPN.",
     activity: "Workouts, heart rate and calories from Strava (synced from Garmin).",
-    travel: "Places from the Been app, restaurants from Beli, flags from flagcdn.com.",
+    travel: "Places from the Been app, restaurants from Beli, flags from flagcdn.com, world map from Natural Earth.",
     music: "Record sleeves from Discogs; listening, playlists and artist photos from Spotify.",
     media: "Movies and posters from Letterboxd, TV posters from TVmaze, director photos from Wikipedia and Wikimedia Commons.",
     coasters: "Credits, rides and park stamps from LoopLog; ride logos from Coasterpedia and Wikipedia.",

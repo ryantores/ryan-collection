@@ -381,7 +381,9 @@
         "United Kingdom",
         "Vatican City"
       ],
-      "Asia": [],
+      "Asia": [
+        "Israel"
+      ],
       "Oceania": [
         "Australia"
       ]
@@ -391,7 +393,15 @@
       "Mexico": 5,
       "United Kingdom": 2,
       "Spain": 2
-    }
+    },
+    "lived": [
+      "United States",
+      "Italy"
+    ],
+    "territories": [
+      "Puerto Rico"
+    ],
+    "countryView": "map"
   },
   "homes": {
     "born": "2003-02",
