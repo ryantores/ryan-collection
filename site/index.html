@@ -456,7 +456,7 @@ footer{background:var(--coral);color:#22142e}
 <section id="teamsports" class="band" data-page="games">
   <div class="wrap">
     <div class="head"><div><h2>Sports</h2></div></div>
-    <h3 style="margin:0 0 16px">Teams I root for</h3>
+    <h3 style="margin:0 0 16px">Teams I Follow</h3>
     <div class="teams" id="teams"></div>
     <div class="parkhead"><div class="parkring" id="parkring"></div><h3 style="margin:0">MLB ballparks</h3></div>
     <div class="parks" id="mlbparks"></div>
@@ -510,7 +510,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="playlists" class="band" data-page="music">
   <div class="wrap">
-    <div class="head"><div><h2 id="pltitle">Monthly playlists</h2><p class="mute" id="plline"></p></div></div>
+    <div class="head"><div><h2 id="pltitle">Monthly Playlists</h2></div></div>
     <div class="plgrid" id="plgrid"></div>
   </div>
 </section>
@@ -878,7 +878,7 @@ function render(M, A) {
       const types = [...new Set(VG.map(g => g.type || "Other"))];
       const mini = g => `<div class="vmini" title="${esc(g.name)}"><img src="img/apps/${esc(g.icon)}.png" alt="" width="64" height="64" loading="lazy"><span>${esc(g.short || g.name)}</span></div>`;
       $("vgroups").innerHTML = types.map(t => { const list = VG.filter(g => (g.type || "Other") === t), minis = list.filter(g => g.mini), full = list.filter(g => !g.mini);
-        return `<h4 class="continent">${esc(t)}${minis.length && /jackbox/i.test(minis[0].name) ? ` <span class="mute">· The Jackbox Party Packs, all ${minis.length}</span>` : ""}</h4>${minis.length ? `<div class="vminis">${minis.map(mini).join("")}</div>` : ""}${full.length ? `<div class="vgames">${full.map(g => {
+        return `<h4 class="continent">${esc(t)}</h4>${minis.length ? `<div class="vminis">${minis.map(mini).join("")}</div>` : ""}${full.length ? `<div class="vgames">${full.map(g => {
         const live = VGA[g.name] || {}, stats = (live.stats || g.stats || []).filter(([, v]) => v !== "" && v != null);
         const url = safeUrl(g.url) || safeUrl((PROFILE[g.name] || (() => ""))(g));
         return `<div class="vgame"><div class="vtop">${g.icon ? `<img src="img/apps/${esc(g.icon)}.png" alt="" width="52" height="52">` : ""}<span><b>${esc(g.name)}</b>${live.player ? `<span class="small mute">${esc(live.player)}</span>` : ""}</span></div>
@@ -928,8 +928,7 @@ function render(M, A) {
         const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
         const years = [...new Set(PL.map(p => p.y))].sort((a, b) => b - a);
         if (cfg.title) $("pltitle").textContent = cfg.title;
-        $("plline").textContent = `A playlist for every month since ${MON[0]} ${years[years.length - 1]}: ${PL.length} so far.`;
-        $("plgrid").innerHTML = years.map(y => `<div class="plyear"><h3>${y}</h3><div class="plrow">${MON.map((mn, i) => {
+        $("plgrid").innerHTML = years.map(y => `<div class="plyear"><h3>${y}</h3><div class="plrow">${MON.map((mn, i) => [mn, i]).reverse().map(([mn, i]) => {
           const p = PL.find(x => x.y === y && x.m === i + 1);
           if (!p) return `<span class="pl empty"><span class="cov"></span><span class="mo">${mn}</span></span>`;
           const img = safeUrl(p.img);
@@ -943,7 +942,7 @@ function render(M, A) {
       else {
         const shows = CO.reduce((t, c) => t + (c.times || 1), 0);
         $("concertlist").innerHTML = CO.map(c => { const img = safeUrl((CA[c.spotify] || {}).img), url = safeUrl(c.spotify);
-          const inner = `<span class="cimg">${img ? `<img src="${img}" alt="" loading="lazy">` : `<span>${esc(c.artist[0])}</span>`}${c.times > 1 ? `<em>×${c.times}</em>` : ""}</span><b>${esc(c.artist)}</b><span class="small mute">${c.times > 1 ? `Seen ${c.times} times` : "Seen once"}</span>`;
+          const inner = `<span class="cimg">${img ? `<img src="${img}" alt="" loading="lazy">` : `<span>${esc(c.artist[0])}</span>`}${c.times > 1 ? `<em>×${c.times}</em>` : ""}</span><b>${esc(c.artist)}</b>`;
           return url ? `<a class="concert" href="${url}" aria-label="${esc(c.artist)} on Spotify">${inner}<span class="splay"><img src="img/apps/spotify.png" alt="" width="16" height="16">Spotify ↗</span></a>` : `<div class="concert">${inner}</div>`; }).join("");
       }
     }
