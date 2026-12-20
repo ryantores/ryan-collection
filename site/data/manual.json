@@ -1494,6 +1494,14 @@
         "url": "https://www.patriots.com"
       },
       {
+        "name": "Boston Bruins",
+        "league": "NHL",
+        "espn": "hockey/nhl",
+        "id": "bos",
+        "logo": "bruins",
+        "url": "https://www.nhl.com/bruins"
+      },
+      {
         "name": "Syracuse Football",
         "league": "NCAA Football",
         "espn": "football/college-football",
@@ -1598,6 +1606,60 @@
         "JMA Wireless Dome",
         "Syracuse, NY",
         "syracuse"
+      ]
+    ],
+    "championships": [
+      [
+        "2003",
+        "Syracuse Basketball · NCAA"
+      ],
+      [
+        "2004",
+        "Patriots · Super Bowl XXXVIII"
+      ],
+      [
+        "2004",
+        "Red Sox · World Series"
+      ],
+      [
+        "2005",
+        "Patriots · Super Bowl XXXIX"
+      ],
+      [
+        "2007",
+        "Red Sox · World Series"
+      ],
+      [
+        "2008",
+        "Celtics · NBA Finals"
+      ],
+      [
+        "2011",
+        "Bruins · Stanley Cup"
+      ],
+      [
+        "2013",
+        "Red Sox · World Series"
+      ],
+      [
+        "2015",
+        "Patriots · Super Bowl XLIX"
+      ],
+      [
+        "2017",
+        "Patriots · Super Bowl LI"
+      ],
+      [
+        "2018",
+        "Red Sox · World Series"
+      ],
+      [
+        "2019",
+        "Patriots · Super Bowl LIII"
+      ],
+      [
+        "2024",
+        "Celtics · NBA Finals"
       ]
     ]
   },

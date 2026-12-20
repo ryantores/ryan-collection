@@ -86,7 +86,7 @@ nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 @media(prefers-reduced-motion:reduce){.nowbox .eq i{animation:none;height:70%}}
 .nowbox b{font:700 18px/1.2 Fraunces,Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nowbox span.ar{color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.subnav{position:sticky;top:var(--navh,44px);z-index:4;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.subnav{position:sticky;top:var(--navh,44px);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
 .subbar{display:flex;flex-wrap:wrap;justify-content:center;gap:4px 22px;max-width:1240px;margin:0 auto;padding:10px max(5vw,16px)}
 @media(max-width:600px){.subbar.four{display:grid;grid-template-columns:repeat(2,auto);justify-content:center;column-gap:32px}.subbar.four button{text-align:center}}
 .subbar button{all:unset;cursor:pointer;font-size:14px;font-weight:600;color:var(--mute);padding:4px 0;border-bottom:2px solid transparent}
@@ -441,6 +441,15 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .vmini{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:12.5px;font-weight:600}
 .vmini img{width:64px;height:64px;border-radius:15px}
 .teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:52px}
+.champs{display:flex;flex-direction:column;align-items:center;gap:14px;margin:-12px auto 52px;padding:22px 26px 26px;background:#141016;border:1px solid #2c2530;border-radius:14px;max-width:420px}
+.champlabel{font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#d9c98f}
+.flaps{display:flex;gap:6px}
+.flap{position:relative;width:58px;height:80px;border-radius:6px;background:#232025;box-shadow:inset 0 0 0 1px #000,0 3px 0 #000;overflow:hidden;font:700 60px/80px "SF Mono",ui-monospace,Menlo,monospace;color:#f2ead2;text-align:center}
+.flap::after{content:"";position:absolute;left:0;right:0;top:50%;height:2px;margin-top:-1px;background:#0b090c;box-shadow:0 1px 0 rgba(255,255,255,.05)}
+.flap span{display:block}
+.flap.tick span{animation:flapdrop .09s ease-in}
+@keyframes flapdrop{from{transform:scaleY(.15) translateY(-40%);opacity:.4}to{transform:none;opacity:1}}
+@media(max-width:599px){.flap{width:48px;height:66px;font-size:48px;line-height:66px}}
 .team{display:grid;grid-template-columns:56px 1fr auto;align-items:center;gap:14px;background:var(--soft);border-radius:16px;padding:14px 18px}
 .team img{width:56px;height:56px;object-fit:contain}
 a.team{color:inherit;text-decoration:none;border:1px solid transparent;transition:border-color .15s}
@@ -461,7 +470,7 @@ a.team:hover{border-color:var(--coral)}
 .patches{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 14px;justify-items:center;max-width:780px;margin-inline:auto}
 @media(min-width:640px){.patches{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .patch{width:100%;max-width:170px;text-align:center}
-.patch svg{width:100%;height:auto;display:block;filter:drop-shadow(0 3px 0 rgba(0,0,0,.35))}
+.patch svg{width:100%;height:auto;display:block;border-radius:50%;box-shadow:0 3px 0 rgba(0,0,0,.35)}
 .patch text{font-family:"Instrument Sans",system-ui,sans-serif;font-weight:800;letter-spacing:.08em;text-transform:uppercase}
 #nparkring .fill{stroke:var(--w-been)}
 .concerts{display:grid;grid-template-columns:repeat(var(--c,auto-fit),minmax(118px,1fr));gap:22px 10px}
@@ -649,7 +658,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="posters" id="fav4" style="margin:14px 0 0"></div>
     <h3 style="margin:40px 0 14px">Recently Watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(var(--dn,8),minmax(0,1fr))"></div>
     <div id="filmtopblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Top 10 Movies</h3><ol class="top10 filmtop" id="filmtop"></ol></div>
-    <div id="randfilmblock" hidden><h3 style="margin:44px 0 14px">Randomize a Movie I’ve Seen</h3>
+    <div id="randfilmblock" hidden><h3 style="margin:44px 0 14px">Random Movie I’ve Seen</h3>
       <div class="randfilm"><a id="rfposter" class="rfposter"></a><div class="rfbody"><b id="rftitle"></b><span id="rfyear" class="mute"></span>
         <div class="rfscores"><div><small>Letterboxd Average</small><span id="rfavg"></span></div><div><small>My Rating</small><span id="rfmine"></span></div></div>
         <button type="button" class="more" id="rfshuffle">Shuffle</button></div></div></div>
@@ -681,34 +690,12 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   </div>
 </section>
 
-<section id="restaurants" class="band" data-page="recreation">
-  <div class="wrap">
-    <div id="frequentblock">
-      <div class="head"><div><h2>Restaurants</h2></div><a class="src app" id="beli-link" href="#"><img src="img/apps/beli.png" alt="" width="22" height="22">Beli<span class="ext" aria-hidden="true">↗</span></a></div>
-      <h3 style="margin:0 0 16px">Go-Tos</h3>
-      <div class="spots" id="spots"></div>
-    </div>
-    <div id="recommendblock" class="recbox">
-      <h3>Recommend a Restaurant</h3>
-      <form id="recform" novalidate>
-        <label><span>Restaurant</span><input name="restaurant" required maxlength="120" autocomplete="off"></label>
-        <label><span>Dish</span><input name="dish" maxlength="120" autocomplete="off"></label>
-        <label><span>City</span><input name="city" required maxlength="80" autocomplete="off"></label>
-        <label><span>Your Name</span><input name="name" maxlength="80" autocomplete="name"></label>
-        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
-        <div class="recfoot"><button type="submit">Send Recommendation</button><span id="recstatus" class="small" role="status"></span></div>
-      </form>
-      <div id="recthanks" class="recthanks" hidden role="status"><b>Thanks! Got it.</b><button type="button" class="more" id="recagain">Send Another</button></div>
-    </div>
-  </div>
-</section>
-
-<section id="coasters" class="band" data-page="recreation">
+<section id="coasters" class="band" data-page="parks">
   <div class="wrap">
     <div class="head"><div><h2>Theme Parks</h2></div><a class="src app" id="ll-link" href="#"><img src="img/apps/looplog.png" alt="" width="22" height="22">LoopLog<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="coasterfigs" style="margin-top:0"></div>
     <div id="toprides" style="margin-top:36px"><h3 style="margin:0 0 16px">Five Favorite Coasters</h3><ol class="ridecards" id="coasterlist"></ol></div>
-    <div id="randride" hidden style="margin-top:44px"><h3 style="margin:0 0 14px">Randomize a Ride I’ve Been On</h3>
+    <div id="randride" hidden style="margin-top:44px"><h3 style="margin:0 0 14px">Random Ride I’ve Been On</h3>
       <div class="randride"><div><b id="rrname"></b><span id="rrwhere" class="mute"></span></div><button type="button" class="more" id="rrshuffle">Shuffle</button></div></div>
     <h3 id="parkstamps" style="margin:44px 0 4px">Park Stamps</h3>
     <div id="parks"></div>
@@ -716,7 +703,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   </div>
 </section>
 
-<section id="natparks" class="band" data-page="recreation">
+<section id="natparks" class="band" data-page="parks">
   <div class="wrap">
     <div class="head"><div><h2>National Parks</h2></div></div>
     <div class="parkhead"><div class="parkring" id="nparkring"></div><h3 style="margin:0">National Parks Visited</h3></div>
@@ -724,10 +711,10 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   </div>
 </section>
 
-<section id="stadiums" class="band" data-page="recreation">
+<section id="stadiums" class="band" data-page="parks">
   <div class="wrap">
-    <div class="head"><div><h2>Stadiums</h2></div></div>
-    <div class="parkhead"><div class="parkring" id="parkring"></div><h3 style="margin:0">MLB Ballparks</h3></div>
+    <div class="head"><div><h2>Ballparks</h2></div></div>
+    <div class="parkhead"><div class="parkring" id="parkring"></div><h3 style="margin:0">MLB Stadiums</h3></div>
     <div class="parks" id="mlbparks"></div>
     <div id="otherstadiumsblock"><h3 style="margin:40px 0 16px">Other Stadiums</h3><div class="parks" id="otherstadiums"></div></div>
   </div>
@@ -750,6 +737,28 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   </div>
 </section>
 
+<section id="restaurants" class="band" data-page="travel">
+  <div class="wrap">
+    <div id="frequentblock">
+      <div class="head"><div><h2>Restaurants</h2></div><a class="src app" id="beli-link" href="#"><img src="img/apps/beli.png" alt="" width="22" height="22">Beli<span class="ext" aria-hidden="true">↗</span></a></div>
+      <h3 style="margin:0 0 16px">Go-Tos</h3>
+      <div class="spots" id="spots"></div>
+    </div>
+    <div id="recommendblock" class="recbox">
+      <h3>Recommend a Restaurant</h3>
+      <form id="recform" novalidate>
+        <label><span>Restaurant</span><input name="restaurant" required maxlength="120" autocomplete="off"></label>
+        <label><span>Dish</span><input name="dish" maxlength="120" autocomplete="off"></label>
+        <label><span>City</span><input name="city" required maxlength="80" autocomplete="off"></label>
+        <label><span>Your Name</span><input name="name" maxlength="80" autocomplete="name"></label>
+        <input type="text" name="_honey" tabindex="-1" autocomplete="off" class="hp" aria-hidden="true">
+        <div class="recfoot"><button type="submit">Send Recommendation</button><span id="recstatus" class="small" role="status"></span></div>
+      </form>
+      <div id="recthanks" class="recthanks" hidden role="status"><b>Thanks! Got it.</b><button type="button" class="more" id="recagain">Send Another</button></div>
+    </div>
+  </div>
+</section>
+
 <section id="lived" class="band" data-page="travel">
   <div class="wrap">
     <div class="head"><div><h2>Lived</h2></div></div>
@@ -765,7 +774,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="figs" id="gamefigs" style="margin:0 0 32px"></div>
     <div id="bggtopblock"><h3 style="margin:0 0 16px">Top 10 Board Games &ndash; All Time</h3><ol class="top10 small bgames" id="bggtop"></ol></div>
     <div id="bggrecentblock" style="margin:44px 0 48px"><h3 style="margin:0 0 16px">Recently Played</h3><ol class="top10 small bgames recentplays" id="bggrecent"></ol></div>
-    <div id="bggrandblock" style="margin-top:48px"><div class="head" style="margin:0 0 16px;align-items:center"><h3 style="margin:0">Randomize a Game I&rsquo;ve Played</h3><button type="button" class="shuffle" id="bggshuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div><div class="randfilm randgame"><a id="rgart" class="rfposter"></a><div class="rfbody"><a id="rglink" class="rgname"><b id="rgname"></b></a>
+    <div id="bggrandblock" style="margin-top:48px"><div class="head" style="margin:0 0 16px;align-items:center"><h3 style="margin:0">Random Game I&rsquo;ve Played</h3><button type="button" class="shuffle" id="bggshuffle"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M4 20 21 3M21 16v5h-5M15 15l6 6M4 4l5 5"/></svg>Shuffle</button></div><div class="randfilm randgame"><a id="rgart" class="rfposter"></a><div class="rfbody"><a id="rglink" class="rgname"><b id="rgname"></b></a>
       <div class="rfscores"><div><small>Avg. Rating</small><span id="rgavg"></span></div><div><small>My Rating</small><span id="rgmine"></span></div></div></div></div></div>
     <div class="games" id="gamebox"></div>
   </div>
@@ -788,6 +797,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="head"><div><h2>Sports</h2></div></div>
     <h3 style="margin:0 0 16px">Teams I Follow</h3>
     <div class="teams" id="teams"></div>
+    <div class="champs" id="champs" hidden><span class="champlabel">Total Championships in My Lifetime</span><div class="flaps" id="flaps" role="img"></div></div>
   </div>
 </section>
 
@@ -996,7 +1006,7 @@ function render(M, A) {
 
   try {
     // nav
-    $("navlinks").innerHTML = [["activity","Activity"],["travel","Travel"],["music","Music"],["media","Media"],["recreation","Recreation"],["books","Literature"],["games","Games"]]
+    $("navlinks").innerHTML = [["activity","Activity"],["travel","Travel"],["music","Music"],["media","Media"],["parks","Parks"],["books","Literature"],["games","Games"]]
       .map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
     $("navlinks").insertAdjacentHTML("afterbegin", `<a href="#home">Home</a>`);
     // one row when everything fits; otherwise two even rows of four
@@ -1435,6 +1445,15 @@ function render(M, A) {
         return `<div class="rgame${e.upcoming ? " soon" : ""}"><span><b>${esc(/westlake/i.test(e.show) ? e.show : /^syrvivor/i.test(e.org) ? e.org : `${e.org} ${e.show}`)}${e.season ? ` <em>S${esc(e.season)}</em>` : ""}</b>${e.theme ? `<i>“${esc(e.theme)}”</i>` : ""}<small>${e.upcoming ? `Coming ${esc(e.term)}` : esc(e.term)}${e.cast ? ` · ${e.cast} players` : ""}</small></span></div>`; }).join("")}</div></details>`).join("");
     }
     // sports
+    // championship ticker: split-flap digits count up to the total when it scrolls into view
+    { const CH = (M.sports || {}).championships || [], total = CH.length;
+      if (total) { $("champs").hidden = false; const digits = String(total).length, flaps = $("flaps");
+        flaps.setAttribute("aria-label", `${total} championships`); flaps.title = CH.map(c => `${c[0]} ${c[1]}`).join("\n");
+        flaps.innerHTML = Array.from({length: digits}, () => '<div class="flap"><span>0</span></div>').join("");
+        const show = v => { const str = String(v).padStart(digits, "0"); [...flaps.children].forEach((f, i) => { if (f.firstChild.textContent !== str[i]) { f.firstChild.textContent = str[i]; f.classList.remove("tick"); void f.offsetWidth; f.classList.add("tick"); } }); };
+        let ran = false; new IntersectionObserver((es, ob) => { if (ran || !es.some(e => e.isIntersecting)) return; ran = true; ob.disconnect();
+          if (matchMedia("(prefers-reduced-motion: reduce)").matches) return show(total);
+          let v = 0; const step = () => { show(v); if (v++ < total) setTimeout(step, 70 + v * 9); }; step(); }, {threshold: .6}).observe(flaps); } }
     { const SP = M.sports || {}, SA = A.sports || {}, teams = SP.teams || [], parks = SP.ballparks || [], total = SP.ballparksTotal || 30;
       if (!teams.length) $("teamsports").remove();
       if (!parks.length) $("stadiums").remove();
@@ -1607,12 +1626,12 @@ function render(M, A) {
       ["travel", "Travel", '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>', [`${n(countries)} countries`, `${n(states)} states`]],
       ["music", "Music", '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5"/>', [recs ? `${n(recs)} records` : "", (A.spotify?.playlists || []).length ? `${n(A.spotify.playlists.length)} monthly playlists` : ""]],
       ["media", "Media", '<rect x="2" y="6" width="20" height="14" rx="2.5"/><path d="m8 2 4 4 4-4"/>', [`${n(per[YEAR])} films this year`, `${n((M.plays || []).length)} shows seen`]],
-      ["recreation", "Recreation", '<path d="M2 20c4 0 5-13 9.5-13S15 14 18 14c2 0 3-3 4-5"/><path d="M7.5 20v-6M12 20V8M17.5 20v-6"/>', [`${n(C.count)} coaster credits`, C.rides ? `${n(C.rides)} rides ridden` : ""]],
+      ["parks", "Parks", '<path d="M2 20c4 0 5-13 9.5-13S15 14 18 14c2 0 3-3 4-5"/><path d="M7.5 20v-6M12 20V8M17.5 20v-6"/>', [`${n(C.count)} coaster credits`, C.rides ? `${n(C.rides)} rides ridden` : ""]],
       ["books", "Literature", '<path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/>', [`${n(booksRead)} books read`]],
       ["games", "Games", '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>', [gamesN ? `${n(gamesN)} board games` : ""]],
     ];
     PAGES.unshift(["home", "Home", "", [`${PAGES.length + 1} pages`]]);
-    const SUBS = {home: "Everything", activity: "Strava", travel: "Been", music: "Discogs &amp; Spotify", media: "Letterboxd", recreation: "Beli &amp; LoopLog", books: "Goodreads", games: "BGG &amp; Supercell"};
+    const SUBS = {home: "Everything", activity: "Strava", travel: "Been &amp; Beli", music: "Discogs &amp; Spotify", media: "Letterboxd", parks: "LoopLog", books: "Goodreads", games: "BGG &amp; Supercell"};
     $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines], i) => `<a href="#${id}"><span class="pgnum" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="pgname">${name}</span></a>`).join("");
   } catch (e) { console.error("headline section:", e); }
 
@@ -1629,7 +1648,7 @@ function render(M, A) {
 // One page at a time: Home (banner + headline numbers) or a single section, picked from the menu.
 function showPage() {
   const pages = [...document.querySelectorAll("[data-page]")];
-  const OLD = {running: "activity", been: "travel", lived: "travel", films: "media", homes: "travel", coasters: "recreation", themeparks: "recreation"};
+  const OLD = {running: "activity", been: "travel", lived: "travel", films: "media", homes: "travel", coasters: "parks", themeparks: "parks", recreation: "parks"};
   const want = OLD[location.hash.slice(1)] || location.hash.slice(1);
   const page = pages.some(el => el.dataset.page === want) ? want : "home";
   pages.forEach(el => { el.hidden = el.dataset.page !== page; el.classList.remove("lastsec"); });
@@ -1641,20 +1660,20 @@ function showPage() {
   const CREDITS = {
     home: "Data from Strava, Been, Beli, Discogs, Spotify, Letterboxd, TVmaze, LoopLog, Goodreads, BoardGameGeek, Supercell and ESPN.",
     activity: "Workouts, heart rate and calories from Strava (synced from Garmin).",
-    travel: "Places from the Been app, flags from flagcdn.com, world map from Natural Earth.",
+    travel: "Places from the Been app, restaurants from Beli, flags from flagcdn.com, world map from Natural Earth.",
     music: "Record sleeves from Discogs; listening, playlists and artist photos from Spotify.",
     media: "Movies and posters from Letterboxd, TV posters from TVmaze, podcast covers from Spotify.",
-    recreation: "Restaurants from Beli; credits, rides and park stamps from LoopLog; ride logos from Coasterpedia and Wikipedia.",
+    parks: "Credits, rides and park stamps from LoopLog; ride logos from Coasterpedia and Wikipedia; team logos from ESPN.",
     books: "Books, covers and ratings from Goodreads.",
     games: "Board games from BoardGameGeek, player stats from Supercell via RoyaleAPI, team logos and records from ESPN, game icons from the App Store and Steam."};
   if ($("credits")) $("credits").textContent = CREDITS[page] || CREDITS.home;
   document.title = page === "home" ? "Ryan’s Collection" : `${document.querySelector(`#navlinks a[href="#${page}"]`)?.textContent || ""} · Ryan’s Collection`;
   const SUB = {
     activity: [["running", "Workouts"], ["prs", "Records"]],
-    travel: [["been", "States"], ["beencountries", "Countries"], ["lived", "Lived"]],
+    travel: [["been", "States"], ["beencountries", "Countries"], ["restaurants", "Restaurants"], ["lived", "Lived"]],
     music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
     media: [["films", "Movies"], ["rankings", "Personal Lists"], ["tv", "TV"], ["podcasts", "Podcasts"]],
-    recreation: [["restaurants", "Restaurants"], ["coasters", "Theme Parks"], ["natparks", "National Parks"], ["stadiums", "Stadiums"]],
+    parks: [["coasters", "Theme Parks"], ["natparks", "National Parks"], ["stadiums", "Ballparks"]],
     books: [["books", "Books"], ["plays", "Plays"]],
     games: [["games", "Board Games"], ["reality", "Reality Games"], ["videogames", "Video Games"], ["teamsports", "Sports"]],
   };
