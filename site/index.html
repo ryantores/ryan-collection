@@ -137,11 +137,6 @@ section.alt{background:var(--soft)}
 .rfilms li span{color:var(--mute);margin-left:6px;font-size:12px}
 .rfilms + a{display:block;padding:0 14px 12px;font-size:13px;font-weight:700}
 .calbox{margin-top:30px;background:var(--soft);border:1px solid var(--line);border-radius:18px;padding:20px 22px}
-.bowls{display:flex;flex-wrap:wrap;gap:3px;margin-top:14px}
-.bowls svg{width:15px;height:11px;flex:none}
-.bowls.go svg{animation:bowlpop .35s backwards}
-@keyframes bowlpop{from{opacity:0;transform:translateY(-6px) scale(.4)}}
-@media(prefers-reduced-motion:reduce){.bowls.go svg{animation:none}}
 .calbox b.big{font:800 40px/1 Fraunces,Georgia,serif;color:var(--coral)}
 .calline{margin:0;color:var(--mute);font-size:15px}
 .calline .big{margin-right:4px}
@@ -570,9 +565,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="head"><div><h2>Activity</h2></div><a class="src app" id="strava-link" href="#"><img src="img/apps/strava.png" alt="" width="22" height="22">Strava<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="cols">
       <div><div class="vbars" id="runmonths"></div><p class="small mute">Hours per month</p><div class="figs" id="runfigs"></div>
-        <div class="calbox" id="calbox" hidden><p class="calline"><b class="big" id="caltotal"></b> calories burnt from activities this year</p><p class="calline cereal">which is <b id="calbowls"></b> bowls of cereal</p>
-          <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="bowl" viewBox="0 0 30 22"><circle cx="9" cy="8" r="2.6" fill="#e9b949"/><circle cx="15" cy="6.5" r="2.6" fill="#ef7b5a"/><circle cx="21" cy="8" r="2.6" fill="#e9b949"/><circle cx="12" cy="9" r="2.2" fill="#b86bd6"/><circle cx="18" cy="9" r="2.2" fill="#6aaa64"/><path d="M2 10h26a13 11 0 0 1-26 0z" fill="#f4efe6"/><path d="M10 21h10" stroke="#f4efe6" stroke-width="2" stroke-linecap="round"/></symbol></svg>
-          <div class="bowls" id="bowls" aria-hidden="true"></div></div></div>
+        <div class="calbox" id="calbox" hidden><p class="calline"><b class="big" id="caltotal"></b> calories burnt from activities this year</p><p class="calline cereal">which is <b id="calbowls"></b> bowls of cereal</p></div></div>
       <div><h3 style="margin-bottom:4px">Latest Activities:</h3><ul class="plain" id="recentruns"></ul>
         <div id="prblock"><h3 style="margin:28px 0 4px">Running Personal Bests</h3><ul class="plain" id="prs"></ul></div></div>
     </div>
@@ -952,9 +945,6 @@ function render(M, A) {
       $("caltotal").textContent = fmt(R.calories);
       const nb = Math.round(R.calories / 250);
       $("calbowls").textContent = fmt(nb);
-      $("bowls").innerHTML = Array.from({length: Math.min(nb, 2000)}, (_, i) => `<svg style="animation-delay:${Math.min(i * 4, 1600)}ms"><use href="#bowl"/></svg>`).join("");
-      const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { $("bowls").classList.add("go"); io.disconnect(); } });
-      io.observe($("bowls"));
       $("calbox").hidden = false;
     }
     // weekly relative effort line, with a readout on hover or tap
@@ -1375,6 +1365,7 @@ function showPage() {
   const want = OLD[location.hash.slice(1)] || location.hash.slice(1);
   const page = pages.some(el => el.dataset.page === want) ? want : "home";
   pages.forEach(el => { el.hidden = el.dataset.page !== page; el.classList.remove("lastsec"); });
+  if (page === "home") requestAnimationFrame(() => { try { balanceSocials(); } catch (e) {} });
   const shown = pages.filter(el => !el.hidden && el.tagName === "SECTION");
   if (page !== "home" && shown.length) shown[shown.length - 1].classList.add("lastsec");
   document.querySelectorAll("#navlinks a").forEach(a => a.toggleAttribute("aria-current", a.hash === "#" + page));
@@ -1435,7 +1426,7 @@ const gatherSocials = () => { const seen = new Set(), out = [];
     const c = a.cloneNode(true); c.removeAttribute("id"); out.push(c.outerHTML); });
   $("socials").innerHTML = out.join(""); };
 // spread a row of buttons into evenly filled lines (9 -> 5 + 4), whatever the count and width
-const balanceRow = el => { if (!el || !el.children.length) return; el.style.removeProperty("--cols"); el.classList.remove("balanced");
+const balanceRow = el => { if (!el || !el.children.length || !el.offsetParent) return; el.style.removeProperty("--cols"); el.classList.remove("balanced");
   const kids = [...el.children], n = kids.length, gap = 10, W = el.clientWidth;
   let per = 0, used = 0; for (const k of kids) { used += k.offsetWidth + (per ? gap : 0); if (used > W) break; per++; }
   if (per >= n && el.id === "socials") { el.style.setProperty("--cols", n); el.classList.add("balanced"); return; }
