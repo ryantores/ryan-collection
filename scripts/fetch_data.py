@@ -94,6 +94,7 @@ LB = {"lb": "https://letterboxd.com"}
 
 LB_DIR = IMPORTS / "letterboxd"
 LB_CACHE = ROOT / "cache" / "letterboxd.json"   # diary entries seen in the feed, kept between runs
+STRAVA_CACHE = ROOT / "cache" / "strava.json"   # per-activity heart-rate zones and effort, kept between runs
 
 
 def wiki_picture(name, hint="", must=""):
@@ -497,7 +498,8 @@ def strava(old):
     auth = {"Authorization": f"Bearer {tok['access_token']}"}
     api = "https://www.strava.com/api/v3"
 
-    after = int(dt.datetime(YEAR, 1, 1, tzinfo=dt.timezone.utc).timestamp()) - 14 * 3600
+    # 100 days before New Year, so the Fitness line is warmed up by January.
+    after = int(dt.datetime(YEAR, 1, 1, tzinfo=dt.timezone.utc).timestamp()) - 100 * 86400
     acts, page = [], 1
     while True:
         batch = getjson(f"{api}/athlete/activities?after={after}&per_page=200&page={page}", headers=auth)
@@ -561,6 +563,13 @@ def strava(old):
     out["climbs"] = [{"name": a.get("name", "Climbing"), "d": a["start_date_local"][:10],
                       "time": duration(a.get("moving_time", 0))} for a in climbs]
     try:
+        out.update(strava_effort(acts, auth, api, old))
+    except Exception as e:  # effort, fitness and zones are extras; never break the rest
+        warn(f"strava effort/zones: {e}")
+        for k in ("weeks", "zones", "zonesCover"):
+            if k in old:
+                out[k] = old[k]
+    try:
         me = getjson(f"{api}/athlete", headers=auth)
         stats = getjson(f"{api}/athletes/{me['id']}/stats", headers=auth)
         out["allTimeKm"] = round(sum(stats.get(k, {}).get("distance", 0) for k in ("all_run_totals", "all_ride_totals", "all_swim_totals")) / 1000)
@@ -569,6 +578,86 @@ def strava(old):
         if "allTimeKm" in old:
             out["allTimeKm"] = old["allTimeKm"]
     return out
+
+
+def strava_effort(acts, auth, api, old, batch=40):
+    """Weekly Relative Effort, an estimated Fitness line, and time in heart-rate zones.
+
+    Strava's API has no Fitness number, so it is rebuilt the way Strava describes it: a 42-day
+    weighted average of daily Relative Effort. Relative Effort comes from each activity's
+    suffer_score when Strava provides it, otherwise from time in zones (minutes x zone number).
+    Zones come from each activity's heart-rate stream, a few dozen activities per run, kept in a cache.
+    """
+    cache = json.loads(STRAVA_CACHE.read_text(encoding="utf-8")) if STRAVA_CACHE.exists() else {}
+    bounds = None
+    try:  # the athlete's own zones, if the token allows it
+        z = getjson(f"{api}/athlete/zones", headers=auth).get("heart_rate", {}).get("zones", [])
+        if len(z) == 5:
+            bounds = [b["min"] for b in z[1:]]
+    except Exception:
+        pass
+    if not bounds:  # otherwise standard percentages of the highest heart rate seen
+        hrmax = max([a.get("max_heartrate") or 0 for a in acts] + [0]) or 190
+        bounds = [round(hrmax * f) for f in (0.6, 0.7, 0.8, 0.9)]
+    zone_of = lambda hr: sum(hr >= b for b in bounds)
+
+    todo = [a for a in sorted(acts, key=lambda a: a["start_date_local"], reverse=True)
+            if a.get("has_heartrate") and str(a["id"]) not in cache][:batch]
+    for a in todo:
+        try:
+            st = getjson(f"{api}/activities/{a['id']}/streams?keys=heartrate,time&key_by_type=true", headers=auth)
+        except Exception as e:
+            warn(f"strava zones: stopped ({e}); will continue next run")
+            break
+        hr, t = st.get("heartrate", {}).get("data", []), st.get("time", {}).get("data", [])
+        secs = [0] * 5
+        for i in range(1, min(len(hr), len(t))):
+            secs[zone_of(hr[i])] += min(t[i] - t[i - 1], 30)
+        cache[str(a["id"])] = secs
+    if not DRY:
+        STRAVA_CACHE.parent.mkdir(exist_ok=True)
+        STRAVA_CACHE.write_text(json.dumps(cache, separators=(",", ":")) + "\n", encoding="utf-8")
+
+    def effort(a):
+        if a.get("suffer_score"):
+            return float(a["suffer_score"])
+        z = cache.get(str(a["id"]))
+        return sum(s / 60 * (i + 1) for i, s in enumerate(z)) / 2 if z else None
+
+    daily, known, total = {}, 0, 0
+    for a in acts:
+        day = a["start_date_local"][:10]
+        e = effort(a)
+        total += 1
+        if e is not None:
+            known += 1
+            daily[day] = daily.get(day, 0) + e
+    start = dt.date(YEAR, 1, 1) - dt.timedelta(days=100)
+    today = dt.date.today()
+    fit, weeks, wk = 0.0, [], None
+    d = start
+    while d <= today:
+        fit += (daily.get(d.isoformat(), 0) - fit) / 42
+        if d.year == YEAR or (d.year == YEAR - 1 and d.isocalendar()[1] == dt.date(YEAR, 1, 1).isocalendar()[1]):
+            monday = d - dt.timedelta(days=d.weekday())
+            if wk is None or wk[0] != monday.isoformat():
+                wk = [monday.isoformat(), 0.0, 0.0]
+                weeks.append(wk)
+            wk[1] += daily.get(d.isoformat(), 0)
+            wk[2] = fit
+        d += dt.timedelta(days=1)
+    weeks = [[w[0], round(w[1]), round(w[2], 1)] for w in weeks if w[0][:4] == str(YEAR) or w is weeks[0]]
+
+    zones = [0] * 5
+    year_ids = [str(a["id"]) for a in acts if a.get("start_date_local", "").startswith(str(YEAR))]
+    covered = 0
+    for i in year_ids:
+        if i in cache:
+            covered += 1
+            zones = [x + y for x, y in zip(zones, cache[i])]
+    return {"weeks": weeks, "zones": [round(z / 3600, 1) for z in zones],
+            "zonesCover": [covered, len([a for a in acts if a.get("start_date_local", "").startswith(str(YEAR)) and a.get("has_heartrate")])],
+            "effortCover": [known, total]}
 
 
 # ---------- Spotify: official API ----------
