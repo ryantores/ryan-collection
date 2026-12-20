@@ -544,7 +544,7 @@ footer{background:var(--coral);color:#22142e}
 
 <section id="books" class="band" data-page="books">
   <div class="wrap">
-    <div class="head"><div><h2>Books</h2></div><a class="src app" id="gr-link" href="#"><img src="img/apps/goodreads.png" alt="" width="22" height="22">Goodreads<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="head"><div><h2>Literature</h2></div><a class="src app" id="gr-link" href="#"><img src="img/apps/goodreads.png" alt="" width="22" height="22">Goodreads<span class="ext" aria-hidden="true">↗</span></a></div>
     <div class="figs" id="bookfigs" style="margin:0 0 36px"></div>
     <div id="readingblock"><h3 style="margin:0 0 16px">Currently Reading</h3><div class="nowreading" id="reading"></div></div>
     <div id="recentblock" style="margin-top:48px"><h3 style="margin:0 0 16px">Recently Read</h3><ol class="top10 small books" id="recentbooks"></ol></div>
@@ -739,7 +739,7 @@ function render(M, A) {
 
   try {
     // nav
-    $("navlinks").innerHTML = [["activity","Activity"],["travel","Travel"],["music","Music"],["media","Media"],["coasters","Coasters"],["books","Books"],["games","Games"]]
+    $("navlinks").innerHTML = [["activity","Activity"],["travel","Travel"],["music","Music"],["media","Media"],["coasters","Coasters"],["books","Literature"],["games","Games"]]
       .map(([id,l]) => `<a href="#${id}">${l}</a>`).join("");
     $("navlinks").insertAdjacentHTML("afterbegin", `<a href="#home">Home</a>`);
   } catch (e) { console.error("nav section:", e); }
@@ -1116,11 +1116,11 @@ function render(M, A) {
     const PAGES = [
       ["activity", "Activity", '<path d="M2 12h4l3-8 5 16 3-8h5"/>', [`${n(R.count)} workouts this year`]],
       ["travel", "Travel", '<path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4z"/>', [`${n(countries)} countries`, `${n(states)} states`, places ? `${places} places lived` : ""]],
-      ["music", "Music", '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5"/>', [recs ? `${n(recs)} records` : "", (A.spotify?.artists?.[0]?.n) ? `on repeat: ${A.spotify.artists[0].n}` : ""]],
+      ["music", "Music", '<circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="3"/><path d="M12 5.5a6.5 6.5 0 0 1 6.5 6.5"/>', [recs ? `${n(recs)} records` : "", (A.spotify?.playlists || []).length ? `${n(A.spotify.playlists.length)} monthly playlists` : ""]],
       ["media", "Media", '<rect x="2" y="6" width="20" height="14" rx="2.5"/><path d="m8 2 4 4 4-4"/>', [`${n(per[YEAR])} films this year`, `${n((M.plays || []).length)} shows seen`]],
-      ["coasters", "Coasters", '<path d="M2 20c4 0 5-13 9.5-13S15 14 18 14c2 0 3-3 4-5"/><path d="M7.5 20v-6M12 20V8M17.5 20v-6"/>', [`${n(C.count)} coasters ridden`]],
-      ["books", "Books", '<path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/>', [`${n(booksRead)} books read`]],
-      ["games", "Games", '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>', [gamesN ? `${n(gamesN)} board games` : "", (M.reality?.seasons || []).filter(e => !e.upcoming).length ? `${(M.reality.seasons).filter(e => !e.upcoming).length} reality seasons` : "", (M.sports?.ballparks || []).length ? `${(M.sports.ballparks).length}/${M.sports.ballparksTotal || 30} ballparks` : ""]],
+      ["coasters", "Coasters", '<path d="M2 20c4 0 5-13 9.5-13S15 14 18 14c2 0 3-3 4-5"/><path d="M7.5 20v-6M12 20V8M17.5 20v-6"/>', [`${n(C.count)} coaster credits`, C.rides ? `${n(C.rides)} rides ridden` : ""]],
+      ["books", "Literature", '<path d="M2 4.5h6a4 4 0 0 1 4 4V20a3 3 0 0 0-3-3H2z"/><path d="M22 4.5h-6a4 4 0 0 0-4 4V20a3 3 0 0 1 3-3h7z"/>', [`${n(booksRead)} books read`]],
+      ["games", "Games", '<rect x="3" y="3" width="18" height="18" rx="4"/><circle cx="8.5" cy="8.5" r="1.3" fill="currentColor"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.3" fill="currentColor"/>', [gamesN ? `${n(gamesN)} board games` : ""]],
     ];
     const SUBS = {activity: "Strava", travel: "Been &amp; Beli", music: "Discogs &amp; Spotify", media: "Letterboxd", coasters: "LoopLog", books: "Goodreads", games: "BGG &amp; Supercell"};
     $("statgrid").innerHTML = PAGES.map(([id, name, icon, lines], i) => `<a href="#${id}"><span class="pgnum" aria-hidden="true">${String(i + 1).padStart(2, "0")}</span><span class="pgname">${name}</span><span class="pgsub">${SUBS[id] || ""}</span><span class="pgstat">${lines.filter(Boolean).join(" · ")}</span></a>`).join("");
