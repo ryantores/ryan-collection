@@ -130,14 +130,13 @@ section.alt{background:var(--soft)}
 #runmonths .mb:hover .stack span,#runmonths .mb:focus .stack span{background:var(--seg,var(--coral))}
 #runmonths .mb:hover small,#runmonths .mb:focus small{color:var(--ink);font-weight:700}
 #runmonths .mtip{display:block;flex:none;height:auto;text-align:left}
-.mtip{position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);z-index:3;min-width:170px;background:var(--plum);color:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .15s}
+.mtip{position:absolute;bottom:22px;left:calc(100% + 6px);transform:none;z-index:3;min-width:170px;background:var(--plum);color:#fff;border-radius:12px;padding:10px 12px;font-size:12.5px;line-height:1.5;box-shadow:0 8px 24px rgba(0,0,0,.35);opacity:0;pointer-events:none;transition:opacity .15s}
 .mtip b{display:block;font-size:13.5px;margin-bottom:4px;white-space:nowrap}
 .mtip span{display:flex;align-items:center;gap:7px;margin:0;white-space:nowrap}
 .mtip span i{width:9px;height:9px;border-radius:2px;flex:none}
 .mtip em{font-style:normal;margin-left:auto;padding-left:12px;opacity:.8}
 #runmonths .mb:hover .mtip,#runmonths .mb:focus .mtip{opacity:1}
-#runmonths .mb:first-child .mtip,#runmonths .mb:nth-child(2) .mtip{left:0;transform:none}
-#runmonths .mb:last-child .mtip,#runmonths .mb:nth-last-child(2) .mtip{left:auto;right:0;transform:none}
+#runmonths .mb:nth-child(n+7) .mtip{left:auto;right:calc(100% + 6px)}
 
 ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .rank li,.plain li{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line)}
@@ -386,7 +385,8 @@ a.listcard:hover,a.listcard:focus-visible{outline:2px solid var(--coral)}
 
 .legend{display:flex;flex-wrap:wrap;gap:14px 28px;margin:0 0 26px}
 #lived .head{justify-content:center;text-align:center}
-#lived .legend{justify-content:center;max-width:620px;margin-inline:auto}
+#lived .legend{justify-content:space-evenly;gap:14px 40px;max-width:900px;margin-inline:auto}
+@media(max-width:600px){#lived .legend{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 20px;padding:0 4px}}
 #lived .weeks{margin-inline:auto}
 .legend>div{display:flex;align-items:center;gap:10px}
 .legend i{width:22px;height:22px;border-radius:5px;flex:none}
@@ -875,6 +875,11 @@ function render(M, A) {
         const tip = v ? `<div class="mtip" role="tooltip"><b>${mon[i]} · ${fmt(Math.round(v))} hours</b>${parts.slice(0, 6).map(([sp, h]) => `<span><i style="background:${sportColour(sp)}"></i>${esc(sp)}<em>${h < 1 ? `${Math.round(h * 60)}m` : `${h.toFixed(1)}h`}</em></span>`).join("")}</div>` : "";
         return `<div class="mb"${v ? ' tabindex="0"' : ""} aria-label="${mon[i]}: ${fmt(Math.round(v))} hours"><small>${v ? fmt(Math.round(v)) : ""}</small><div class="stack" style="height:${v / top * 72}%">${segs}</div><span class="ml">${mon[i]}</span>${tip}</div>`; }).join("");
     }
+    // keep the hover box clear of the sticky menu: nudge it down if it would sit under it
+    const fitTip = e => { const t = e.currentTarget.querySelector(".mtip"); if (!t) return; t.style.bottom = "";
+      const navB = document.querySelector("nav").getBoundingClientRect().bottom, top = t.getBoundingClientRect().top;
+      if (top < navB + 8) t.style.bottom = `${22 - (navB + 8 - top)}px`; };
+    $("runmonths").querySelectorAll(".mb").forEach(b => { b.addEventListener("mouseenter", fitTip); b.addEventListener("focus", fitTip); });
     $("runfigs").innerHTML = [[fmt(R.count), "activities this year"], [fmt(R.hours), "hours this year"], [fmt(mi(R.ytdKm || 0)), "miles this year"], R.allTimeKm ? [fmt(mi(R.allTimeKm)), "miles all time"] : null]
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     const sports = R.sports || [];
