@@ -1571,6 +1571,28 @@
         "Nationals Park",
         "wsh"
       ]
+    ],
+    "stadiums": [
+      [
+        "Bank of America Stadium",
+        "Charlotte, NC",
+        "charlottefc"
+      ],
+      [
+        "Crypto.com Arena",
+        "Los Angeles, CA",
+        ""
+      ],
+      [
+        "Rose Bowl",
+        "Pasadena, CA",
+        "ucla"
+      ],
+      [
+        "JMA Wireless Dome",
+        "Syracuse, NY",
+        "syracuse"
+      ]
     ]
   },
   "concerts": [
@@ -2073,5 +2095,294 @@
   },
   "books": {
     "challenge": "https://www.goodreads.com/user_challenges/75429912"
-  }
+  },
+  "nationalParks": {
+    "all": [
+      [
+        "Acadia",
+        "ME"
+      ],
+      [
+        "American Samoa",
+        "AS"
+      ],
+      [
+        "Arches",
+        "UT"
+      ],
+      [
+        "Badlands",
+        "SD"
+      ],
+      [
+        "Big Bend",
+        "TX"
+      ],
+      [
+        "Biscayne",
+        "FL"
+      ],
+      [
+        "Black Canyon of the Gunnison",
+        "CO"
+      ],
+      [
+        "Bryce Canyon",
+        "UT"
+      ],
+      [
+        "Canyonlands",
+        "UT"
+      ],
+      [
+        "Capitol Reef",
+        "UT"
+      ],
+      [
+        "Carlsbad Caverns",
+        "NM"
+      ],
+      [
+        "Channel Islands",
+        "CA"
+      ],
+      [
+        "Congaree",
+        "SC"
+      ],
+      [
+        "Crater Lake",
+        "OR"
+      ],
+      [
+        "Cuyahoga Valley",
+        "OH"
+      ],
+      [
+        "Death Valley",
+        "CA"
+      ],
+      [
+        "Denali",
+        "AK"
+      ],
+      [
+        "Dry Tortugas",
+        "FL"
+      ],
+      [
+        "Everglades",
+        "FL"
+      ],
+      [
+        "Gates of the Arctic",
+        "AK"
+      ],
+      [
+        "Gateway Arch",
+        "MO"
+      ],
+      [
+        "Glacier",
+        "MT"
+      ],
+      [
+        "Glacier Bay",
+        "AK"
+      ],
+      [
+        "Grand Canyon",
+        "AZ"
+      ],
+      [
+        "Grand Teton",
+        "WY"
+      ],
+      [
+        "Great Basin",
+        "NV"
+      ],
+      [
+        "Great Sand Dunes",
+        "CO"
+      ],
+      [
+        "Great Smoky Mountains",
+        "TN"
+      ],
+      [
+        "Guadalupe Mountains",
+        "TX"
+      ],
+      [
+        "Haleakalā",
+        "HI"
+      ],
+      [
+        "Hawaiʻi Volcanoes",
+        "HI"
+      ],
+      [
+        "Hot Springs",
+        "AR"
+      ],
+      [
+        "Indiana Dunes",
+        "IN"
+      ],
+      [
+        "Isle Royale",
+        "MI"
+      ],
+      [
+        "Joshua Tree",
+        "CA"
+      ],
+      [
+        "Katmai",
+        "AK"
+      ],
+      [
+        "Kenai Fjords",
+        "AK"
+      ],
+      [
+        "Kings Canyon",
+        "CA"
+      ],
+      [
+        "Kobuk Valley",
+        "AK"
+      ],
+      [
+        "Lake Clark",
+        "AK"
+      ],
+      [
+        "Lassen Volcanic",
+        "CA"
+      ],
+      [
+        "Mammoth Cave",
+        "KY"
+      ],
+      [
+        "Mesa Verde",
+        "CO"
+      ],
+      [
+        "Mount Rainier",
+        "WA"
+      ],
+      [
+        "New River Gorge",
+        "WV"
+      ],
+      [
+        "North Cascades",
+        "WA"
+      ],
+      [
+        "Olympic",
+        "WA"
+      ],
+      [
+        "Petrified Forest",
+        "AZ"
+      ],
+      [
+        "Pinnacles",
+        "CA"
+      ],
+      [
+        "Redwood",
+        "CA"
+      ],
+      [
+        "Rocky Mountain",
+        "CO"
+      ],
+      [
+        "Saguaro",
+        "AZ"
+      ],
+      [
+        "Sequoia",
+        "CA"
+      ],
+      [
+        "Shenandoah",
+        "VA"
+      ],
+      [
+        "Theodore Roosevelt",
+        "ND"
+      ],
+      [
+        "Virgin Islands",
+        "VI"
+      ],
+      [
+        "Voyageurs",
+        "MN"
+      ],
+      [
+        "White Sands",
+        "NM"
+      ],
+      [
+        "Wind Cave",
+        "SD"
+      ],
+      [
+        "Wrangell–St. Elias",
+        "AK"
+      ],
+      [
+        "Yellowstone",
+        "WY"
+      ],
+      [
+        "Yosemite",
+        "CA"
+      ],
+      [
+        "Zion",
+        "UT"
+      ]
+    ],
+    "visited": []
+  },
+  "trips": [
+    [
+      "Tucson",
+      "Arizona",
+      "2026-12"
+    ],
+    [
+      "Seattle",
+      "Washington",
+      "2027-01"
+    ],
+    [
+      "",
+      "New Hampshire",
+      "2027-01"
+    ],
+    [
+      "",
+      "Japan",
+      "2027-05"
+    ],
+    [
+      "Newport",
+      "California",
+      "2027-07"
+    ],
+    [
+      "",
+      "Colorado",
+      "2027-12"
+    ]
+  ]
 }
