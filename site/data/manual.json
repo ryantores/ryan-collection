@@ -10,7 +10,7 @@
     "discogs": "ryno224",
     "beli_profile": "https://beliapp.co/app/ryan10",
     "strava_profile": "https://strava.app.link/GyUJzkBu08b",
-    "spotify_profile": ""
+    "spotify_profile": "https://open.spotify.com/user/22kwhhqdtkxd4mdiow4ldbkka"
   },
   "films": {
     "favourites": [],
@@ -58,27 +58,24 @@
   },
   "spotify": {
     "minutes": 48210,
-    "minutesNote": "from Spotify Wrapped"
+    "minutesNote": "from Spotify Wrapped",
+    "playlists": {
+      "title": "Monthly playlists",
+      "baseYear": 2020
+    }
   },
   "videogames": [
     {
       "type": "Mobile",
       "name": "Brawl Stars",
       "icon": "brawlstars",
-      "tag": ""
+      "tag": "28UCG029"
     },
     {
       "type": "Mobile",
       "name": "Clash Royale",
       "icon": "clashroyale",
-      "tag": ""
-    },
-    {
-      "type": "Mobile",
-      "name": "Pokémon GO",
-      "icon": "pokemongo",
-      "url": "",
-      "stats": []
+      "tag": "8YJU0RG2"
     },
     {
       "type": "Computer",

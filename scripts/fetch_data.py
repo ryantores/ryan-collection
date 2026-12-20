@@ -372,7 +372,34 @@ def strava(old):
 
 
 # ---------- Spotify: official API ----------
-def spotify(old):
+MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
+
+
+def monthly_playlists(get, base_year, old):
+    """Playlists named JAN..DEC (first year), then JAN1..DEC1 (next year), and so on."""
+    try:
+        found, url = [], "me/playlists?limit=50"
+        while url:
+            d = get(url)
+            found += d.get("items", [])
+            url = (d.get("next") or "").replace("https://api.spotify.com/v1/", "")
+        out = []
+        for pl in found:
+            m = re.fullmatch(r"([A-Za-z]{3})(\d*)", (pl.get("name") or "").strip())
+            if not m or m.group(1).upper() not in MONTHS or not pl.get("public", True):
+                continue
+            imgs = pl.get("images") or []
+            out.append({"y": base_year + int(m.group(2) or 0), "m": MONTHS.index(m.group(1).upper()) + 1, "n": pl["name"],
+                        "id": pl.get("id", ""), "img": (imgs[0] or {}).get("url", "") if imgs else ""})
+        if out:
+            return sorted(out, key=lambda x: (-x["y"], x["m"]))
+        print("::warning::spotify playlists: none found (keeping previous list)")
+    except Exception as e:
+        print(f"::warning::spotify playlists: {e} (keeping previous list)")
+    return old
+
+
+def spotify(old, playlist_cfg=None):
     cid, secret, refresh = (os.environ.get(k) for k in ("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"))
     basic = base64.b64encode(f"{cid}:{secret}".encode()).decode()
     tok = getjson("https://accounts.spotify.com/api/token",
@@ -389,7 +416,11 @@ def spotify(old):
     for a in artists:
         for g in a.get("genres", []):
             genres[g] = genres.get(g, 0) + 1
+    playlists = old.get("playlists", [])
+    if playlist_cfg:
+        playlists = monthly_playlists(get, playlist_cfg.get("baseYear", 2020), playlists)
     return {
+        "playlists": playlists,
         "artists": [{"n": a["name"], "img": pic(a.get("images", [])), "url": a.get("external_urls", {}).get("spotify", "")}
                     for a in artists[:14]],
         "genres": sorted(genres.items(), key=lambda kv: -kv[1])[:6],
@@ -610,7 +641,7 @@ def main():
         "books": (acc.get("goodreads_rss") or GOODREADS_CSV.exists(),
                   lambda old: goodreads(acc["goodreads_rss"].strip(), old) if acc.get("goodreads_rss") else goodreads_csv(old)),
         "activity": (env("STRAVA_CLIENT_ID", "STRAVA_CLIENT_SECRET", "STRAVA_REFRESH_TOKEN"), strava),
-        "spotify": (env("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"), spotify),
+        "spotify": (env("SPOTIFY_CLIENT_ID", "SPOTIFY_CLIENT_SECRET", "SPOTIFY_REFRESH_TOKEN"), lambda old: spotify(old, manual.get("spotify", {}).get("playlists"))),
         "tv": (manual.get("tv"), lambda old: tv(manual["tv"], old)),
         "records": (acc.get("discogs") and env("DISCOGS_TOKEN"), lambda old: discogs(acc["discogs"].strip(), old, (manual.get("records") or {}).get("hideFolders") or [])),
         "sports": (manual.get("sports", {}).get("teams"), lambda old: sports(manual["sports"]["teams"], old)),

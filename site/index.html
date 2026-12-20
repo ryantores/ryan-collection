@@ -235,6 +235,15 @@ a.concert:hover,a.concert:focus-visible{background:var(--soft);outline:none}
 .concert b{font-size:16px}
 .splay{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mute);margin-top:4px}
 .splay img{width:16px;height:16px;border-radius:4px}
+.plyear{margin-bottom:22px}
+.plyear h3{margin:0 0 10px;font-size:22px}
+.plrow{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+@media(min-width:760px){.plrow{grid-template-columns:repeat(12,minmax(0,1fr))}}
+.pl{display:flex;flex-direction:column;gap:5px;color:inherit;text-decoration:none;font-size:12px;font-weight:600;text-align:center}
+.pl .cov{aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--soft);display:block;transition:transform .15s}
+.pl .cov img{width:100%;height:100%;object-fit:cover;display:block}
+a.pl:hover .cov,a.pl:focus-visible .cov{transform:translateY(-3px);outline:2px solid var(--coral)}
+.pl.empty{opacity:.35}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips span{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:14px}
 
@@ -472,6 +481,12 @@ footer{background:var(--coral);color:#22142e}
 </section>
 
 
+<section id="playlists" class="band" data-page="music">
+  <div class="wrap">
+    <div class="head"><div><h2 id="pltitle">Monthly playlists</h2><p class="mute" id="plline"></p></div></div>
+    <div class="plgrid" id="plgrid"></div>
+  </div>
+</section>
 <section id="concerts" class="band" data-page="music">
   <div class="wrap">
     <div class="head"><div><h2>Concerts</h2><p class="mute" id="concertline"></p></div></div>
@@ -857,6 +872,22 @@ function render(M, A) {
         $("parkring").innerHTML = `<svg viewBox="0 0 80 80" role="img" aria-label="${parks.length} of ${total} ballparks"><circle cx="40" cy="40" r="${R}" class="trk"/><circle cx="40" cy="40" r="${R}" class="fill" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="38" text-anchor="middle" class="n">${parks.length}</text><text x="40" y="53" text-anchor="middle" class="d">of ${total}</text></svg>`;
         $("parkline").textContent = `${parks.length} of ${total} parks visited, ${total - parks.length} to go`;
         $("mlbparks").innerHTML = parks.map(([team, park, abbr]) => `<div class="park"><img src="img/teams/mlb-${esc(abbr)}.png" alt="" width="40" height="40" loading="lazy"><div><b>${esc(park)}</b><span class="small mute">${esc(team)}</span></div></div>`).join("");
+      }
+    }
+    // monthly playlists
+    { const PL = A.spotify?.playlists || [], cfg = M.spotify?.playlists || {};
+      if (!PL.length) $("playlists").remove();
+      else {
+        const MON = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+        const years = [...new Set(PL.map(p => p.y))].sort((a, b) => b - a);
+        if (cfg.title) $("pltitle").textContent = cfg.title;
+        $("plline").textContent = `A playlist for every month since ${MON[0]} ${years[years.length - 1]}: ${PL.length} so far.`;
+        $("plgrid").innerHTML = years.map(y => `<div class="plyear"><h3>${y}</h3><div class="plrow">${MON.map((mn, i) => {
+          const p = PL.find(x => x.y === y && x.m === i + 1);
+          if (!p) return `<span class="pl empty"><span class="cov"></span><span class="mo">${mn}</span></span>`;
+          const img = safeUrl(p.img);
+          return `<a class="pl" href="https://open.spotify.com/playlist/${encodeURIComponent(p.id)}" title="${esc(mn)} ${y}"><span class="cov">${img ? `<img src="${img}" alt="" loading="lazy">` : ""}</span><span class="mo">${mn}</span></a>`;
+        }).join("")}</div></div>`).join("");
       }
     }
     // concerts
