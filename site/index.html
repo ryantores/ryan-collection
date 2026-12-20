@@ -43,9 +43,10 @@ img{max-width:100%}
 
 nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 @media(min-width:900px){
-  .travelrow{display:flex;justify-content:center}
-  .travelrow>div{flex:0 1 620px}
-  #countries{justify-content:center}
+  .travelrow>div{width:100%}
+  .travelrow .tiles,.travelrow .maplegend{max-width:840px;margin-inline:auto}
+  .travelrow .tiles{gap:6px}
+  .travelrow .tiles div{font-size:clamp(12px,1.3vw,17px);border-radius:6px}
   #worldlegend,#cbubbles{justify-content:center}
   .recbox{margin-inline:auto}
 }
