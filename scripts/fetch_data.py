@@ -169,6 +169,15 @@ def lb_runtime(uri):
     return int(m.group(1)) if m else 0
 
 
+def lb_film(uri):
+    """Letterboxd average rating and poster from a film's page (for the random film picker)."""
+    page = http(uri).decode("utf-8", "replace")
+    avg = re.search(r'"ratingValue":\s*([0-9.]+)', page)
+    img = re.search(r'"image":"(https://a\.ltrbxd\.com/resized/film-poster/[^"]+)"', page)
+    return {"avg": round(float(avg.group(1)), 2) if avg else None,
+            "img": img.group(1).replace("-0-600-0-900-", "-0-230-0-345-") if img else ""}
+
+
 def lb_csv(name):
     f = LB_DIR / name
     if not f.exists():
@@ -177,7 +186,7 @@ def lb_csv(name):
         return [r for r in csv.DictReader(fh) if r.get("Name")]
 
 
-def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None, lists=(), runtime_batch=200):
+def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None, lists=(), runtime_batch=200, info_batch=350):
     fkey = lambda t, y: f"{t}|{y or ''}"
     cache = json.loads(LB_CACHE.read_text(encoding="utf-8")) if LB_CACHE.exists() else {}
     diary = cache.get("diary") or {f'{fkey(e["t"], e.get("y"))}|{e.get("d")}': e for e in old.get("history", [])}
@@ -273,13 +282,29 @@ def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None, lis
             warn(f"films: runtime lookup stopped ({e}); will continue next run")
             break
         time.sleep(2)
+    # Random film picker: Letterboxd average and poster for every watched film, looked up in batches and kept.
+    info = cache.get("info", {})
+    todo = [f["uri"] for f in films.values() if f["uri"].startswith("https://") and f["uri"] not in info][:info_batch]
+    for uri in todo:
+        try:
+            info[uri] = lb_film(uri)
+        except Exception as e:
+            warn(f"films: average-rating lookup stopped ({e}); will continue next run")
+            break
+        time.sleep(1.5)
+    pool = []
+    for k, f in films.items():
+        i = info.get(f["uri"])
+        if i:
+            r = ratings.get(k, (None,))[0]
+            pool.append([f["t"], f["y"], r or None, i.get("avg"), i.get("img", ""), f["uri"]])
     timed = [runtimes[f["uri"]] for f in films.values() if runtimes.get(f["uri"])]
     untimed = sum(1 for f in films.values() if f["uri"] not in runtimes)
     minutes = sum(timed) + (round(sum(timed) / len(timed)) * untimed if timed else 0)
 
     if not DRY:
         LB_CACHE.parent.mkdir(exist_ok=True)
-        LB_CACHE.write_text(json.dumps({"diary": diary, "posters": posters, "people": people, "runtimes": runtimes},
+        LB_CACHE.write_text(json.dumps({"diary": diary, "posters": posters, "people": people, "runtimes": runtimes, "info": info},
                                        ensure_ascii=False, indent=0, sort_keys=True) + "\n", encoding="utf-8")
     return {
         "export": bool(lb_csv("watched.csv")),
@@ -292,6 +317,7 @@ def letterboxd(user, old, pinned_top=(), fav_directors=(), wiki_titles=None, lis
         "hours": round(minutes / 60) if timed else None,
         "hoursEstimated": bool(untimed),
         "lists": list_out,
+        "pool": pool,
         "top": [{**film_out(k), "r": ratings.get(k, (None,))[0], "poster": posters.get(films[k]["uri"], "")} for k in top_keys],
         "directors": [{"n": n, **people.get(n, {})} for n in fav_directors],
         "recent": [{"t": e["t"], "y": e.get("y"), "d": e.get("d"), "r": e.get("r"), "poster": e.get("poster", "")} for e in entries[:8]],
