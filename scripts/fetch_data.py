@@ -360,6 +360,10 @@ def strava(old):
                     "d": a["start_date_local"][:10], "km": round(a.get("distance", 0) / 1000, 1),
                     "time": duration(a.get("moving_time", 0)), "pace": pace(a)} for a in latest],
     }
+    climbs = sorted((a for a in acts if (a.get("sport_type") or a.get("type")) in ("RockClimbing",)),
+                    key=lambda a: a["start_date_local"], reverse=True)[:6]
+    out["climbs"] = [{"name": a.get("name", "Climbing"), "d": a["start_date_local"][:10],
+                      "time": duration(a.get("moving_time", 0))} for a in climbs]
     try:
         me = getjson(f"{api}/athlete", headers=auth)
         stats = getjson(f"{api}/athletes/{me['id']}/stats", headers=auth)

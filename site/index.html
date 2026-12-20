@@ -207,8 +207,8 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .vgame dt{font-size:12.5px;color:var(--mute)}
 .vgame dd{margin:0;font:800 20px/1.2 Fraunces,Georgia,serif;color:var(--coral)}
 .vgame .src.app{padding:5px 12px;margin-top:auto}
-.vminis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:18px;max-width:720px}
-@media(min-width:700px){.vminis{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.vminis{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:14px}
+#videogames{padding-bottom:0}
 .vmini{display:flex;flex-direction:column;align-items:center;gap:7px;text-align:center;font-size:12.5px;font-weight:600}
 .vmini img{width:64px;height:64px;border-radius:15px}
 .teams{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px;margin-bottom:52px}
@@ -226,11 +226,11 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .parks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px}
 .park{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:12px;padding:10px 12px}
 .park img{width:42px;height:42px;object-fit:contain;flex:none;background:#fff;border-radius:50%;padding:6px}
-.concerts{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:22px 16px}
+.concerts{display:grid;grid-template-columns:repeat(auto-fit,minmax(118px,1fr));gap:22px 10px}
 .concert{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;color:inherit;text-decoration:none;border-radius:16px;padding:12px 6px}
 a.concert:hover,a.concert:focus-visible{background:var(--soft);outline:none}
-.cimg{position:relative;width:120px;height:120px;margin-bottom:8px}
-.cimg img,.cimg>span{width:120px;height:120px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--soft);font:800 40px Fraunces,Georgia,serif}
+.cimg{position:relative;width:108px;height:108px;margin-bottom:8px}
+.cimg img,.cimg>span{width:108px;height:108px;border-radius:50%;object-fit:cover;display:grid;place-items:center;background:var(--soft);font:800 40px Fraunces,Georgia,serif}
 .cimg em{position:absolute;right:-4px;top:-2px;background:var(--butter);color:#2a1a10;font:800 15px/1 Fraunces,Georgia,serif;font-style:normal;padding:7px 9px;border-radius:999px}
 .concert b{font-size:16px}
 .splay{display:inline-flex;align-items:center;gap:5px;font-size:12px;color:var(--mute);margin-top:4px}
@@ -244,6 +244,14 @@ a.concert:hover,a.concert:focus-visible{background:var(--soft);outline:none}
 .pl .cov img{width:100%;height:100%;object-fit:cover;display:block}
 a.pl:hover .cov,a.pl:focus-visible .cov{transform:translateY(-3px);outline:2px solid var(--coral)}
 .pl.empty{opacity:.35}
+.climbtop{display:grid;gap:36px}
+@media(min-width:820px){.climbtop{grid-template-columns:1fr 1fr;gap:60px}}
+.climbprs{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.climbpr{background:var(--soft);border-radius:16px;padding:18px 20px;display:flex;flex-direction:column;gap:4px}
+#climbfigs>div{display:flex;flex-direction:column}
+.climbpr strong{font:800 44px/1 Fraunces,Georgia,serif;color:var(--coral)}
+.routes .grade{color:var(--coral);margin-right:6px}
+@media(max-width:599px){#diary{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
 .chips span{background:var(--bg);border:1px solid var(--line);padding:4px 10px;border-radius:999px;font-size:14px}
 
@@ -282,7 +290,8 @@ a.pl:hover .cov,a.pl:focus-visible .cov{transform:translateY(-3px);outline:2px s
 
 .bills{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:16px}
 .bill{background:#fff;color:#22142e;border:1px solid #d9d2c6;border-radius:4px;overflow:hidden}
-.bill .top{background:#f4c20d;color:#111;font-weight:800;font-size:14px;padding:6px 10px}
+.bill .top{background:#f4c20d;color:#111;font-weight:800;font-size:14px;padding:6px 10px;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.bill .bway{font-size:11px;font-weight:700;letter-spacing:.02em}
 .bill .body{padding:12px 10px 14px}
 .bill b{display:block;font:800 19px/1.1 Fraunces,Georgia,serif}
 
@@ -305,6 +314,7 @@ footer{background:var(--coral);color:#22142e}
 </head>
 <body>
 
+<nav aria-label="Sections"><div class="navbar"><div class="scroll" id="navlinks"></div></div></nav>
 <header id="hero" class="band" data-page="home">
   <div class="wrap">
     <div>
@@ -345,7 +355,6 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </header>
 
-<nav aria-label="Sections"><div class="navbar"><div class="scroll" id="navlinks"></div></div></nav>
 
 <section id="stats" class="band" data-page="home"><div class="wrap"><h2 class="sr">Pages</h2><div class="pagegrid" id="statgrid"></div></div></section>
 
@@ -358,7 +367,7 @@ footer{background:var(--coral);color:#22142e}
     <div class="posters" id="fav4" style="margin:14px 0 0"></div>
     <div id="filmtopblock" style="margin-top:40px"><h3 style="margin:0 0 16px">Top 10 movies</h3><ol class="top10" id="filmtop"></ol></div>
     <div id="dirblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Favourite directors</h3><div class="directors" id="directors"></div></div>
-    <h3 style="margin:44px 0 14px">Recently watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(4,minmax(0,1fr));max-width:560px"></div>
+    <h3 style="margin:44px 0 14px">Recently watched</h3><div class="covers" id="diary" style="grid-template-columns:repeat(var(--dn,8),minmax(0,1fr))"></div>
   </div>
 </section>
 
@@ -374,11 +383,22 @@ footer{background:var(--coral);color:#22142e}
   </div>
 </section>
 
+<section id="climbing" class="band" data-page="running">
+  <div class="wrap">
+    <div class="head"><div><h2>Rock climbing</h2></div></div>
+    <div class="climbtop">
+      <div><h3 style="margin:0 0 14px">Personal records</h3><div class="climbprs" id="climbprs"></div><div class="figs" id="climbfigs" style="margin-top:22px"></div></div>
+      <div id="climbrecentblock"><h3 style="margin:0 0 4px">Recent sessions</h3><ul class="plain" id="climbrecent"></ul></div>
+    </div>
+    <div id="routeblock"><h3 style="margin:40px 0 4px">Recent top rope climbs</h3><ul class="plain routes" id="routes"></ul></div>
+  </div>
+</section>
+
 <section id="coasters" class="band" data-page="coasters">
   <div class="wrap">
     <div class="head"><div><h2>Rollercoasters</h2><p class="mute">Synced from my LoopLog rider passport: every credit, my top 5 and every park I’ve stamped.</p></div><a class="src app" id="ll-link" href="#"><img src="img/apps/looplog.png" alt="" width="22" height="22">LoopLog passport<span class="ext" aria-hidden="true">↗</span></a></div>
-    <div class="figs" id="coasterfigs" style="margin-top:0"></div><p id="coasterbadge" style="margin:18px 0 0"></p>
-    <div id="toprides" style="margin-top:36px"><h3 style="margin:0 0 16px">Top 5 Rides</h3><ol class="ridecards" id="coasterlist"></ol></div>
+    <div class="figs" id="coasterfigs" style="margin-top:0"></div>
+    <div id="toprides" style="margin-top:36px"><h3 style="margin:0 0 16px">Favorite Five Rides</h3><ol class="ridecards" id="coasterlist"></ol></div>
     <h3 style="margin:44px 0 4px">Park stamps</h3><p class="mute" style="margin:0 0 8px">Grouped by who runs the park.</p>
     <div id="parks"></div>
   </div>
@@ -424,7 +444,7 @@ footer{background:var(--coral);color:#22142e}
     <div class="head"><div><h2>Sports</h2></div></div>
     <h3 style="margin:0 0 16px">Teams I root for</h3>
     <div class="teams" id="teams"></div>
-    <div class="parkhead"><div class="parkring" id="parkring"></div><div><h3 style="margin:0">MLB ballparks</h3><p class="mute" style="margin:4px 0 0" id="parkline"></p></div></div>
+    <div class="parkhead"><div class="parkring" id="parkring"></div><h3 style="margin:0">MLB ballparks</h3></div>
     <div class="parks" id="mlbparks"></div>
   </div>
 </section>
@@ -444,8 +464,8 @@ footer{background:var(--coral);color:#22142e}
 <section id="tv" class="band" data-page="films">
   <div class="wrap">
     <div class="head"><div><h2>TV</h2></div></div>
-    <div id="tvscriptedblock"><h3 style="margin:0 0 16px">Top 10 Scripted</h3><ol class="top10 small" id="tvscripted"></ol></div>
-    <div id="tvunscriptedblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Top 5 Unscripted</h3><ol class="top10 small" id="tvunscripted"></ol></div>
+    <div id="tvscriptedblock"><h3 style="margin:0 0 16px">Scripted: Top 10</h3><ol class="top10 small" id="tvscripted"></ol></div>
+    <div id="tvunscriptedblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Unscripted: Top 5</h3><ol class="top10 small" id="tvunscripted"></ol></div>
   </div>
 </section>
 <section id="plays" class="band" data-page="films">
@@ -489,7 +509,7 @@ footer{background:var(--coral);color:#22142e}
 </section>
 <section id="concerts" class="band" data-page="music">
   <div class="wrap">
-    <div class="head"><div><h2>Concerts</h2><p class="mute" id="concertline"></p></div></div>
+    <div class="head"><div><h2>Artists I’ve Seen Live</h2></div></div>
     <div class="concerts" id="concertlist"></div>
   </div>
 </section>
@@ -685,8 +705,8 @@ function render(M, A) {
     const dirs = M.films?.directors || [];
     if (dirs.length) $("directors").innerHTML = dirs.map(d => {
       const info = {...(dirInfo[d] || {}), ...(M.films?.photos?.[d] || {})}, initials = d.split(" ").filter(w => /^[A-Z]/.test(w)).map(w => w[0]).join("").slice(0, 3);
-      const face = safeUrl(info.img) ? `<img src="${safeUrl(info.img)}" alt="" style="${info.focus ? `object-position:${esc(info.focus)};transform-origin:${esc(info.focus)};` : ""}${info.zoom ? `transform:scale(${+info.zoom || 1});` : ""}">` : `<span aria-hidden="true">${esc(initials)}</span>`;
-      const body = `<div class="face" style="--c:${col(d)}">${face}</div><b>${esc(d)}</b>`;
+      const face = safeUrl(info.img) ? `<img src="${safeUrl(info.img)}" alt="" style="${info.focus ? `object-position:${esc(info.focus)};transform-origin:${esc(info.focus)};` : ""}${info.zoom ? `transform:scale(${+info.zoom || 1});` : ""}${info.fit === "contain" ? "object-fit:contain;" : ""}">` : `<span aria-hidden="true">${esc(initials)}</span>`;
+      const body = `<div class="face" style="--c:${/^#[0-9a-f]{3,8}$/i.test(info.bg || "") ? info.bg : col(d)}">${face}</div><b>${esc(d)}</b>`;
       return safeUrl(info.url) ? `<a href="${safeUrl(info.url)}">${body}</a>` : `<div>${body}</div>`;
     }).join("");
     else $("dirblock").remove();
@@ -720,7 +740,6 @@ function render(M, A) {
     const parkList = Array.isArray(C.parks) ? C.parks : Object.values(C.parks || {}).flat();
     $("coasterfigs").innerHTML = [[fmt(C.count), "coaster credits"], C.rides ? [fmt(C.rides), "total rides"] : null, [parkList.length, "parks"]]
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
-    if (C.badge) $("coasterbadge").innerHTML = `<span class="tag" style="margin:0">${esc(C.badge)}</span> <span class="mute small">LoopLog rider rank</span>`; else $("coasterbadge").remove();
     const tops = (C.top || []).slice(0, 5);
     // A stylised track outline per ride (drawn from its name, so it never changes); links go to Wikipedia when the sync found the ride there.
     if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p],i) => {
@@ -763,9 +782,10 @@ function render(M, A) {
     const freq = V.frequent || [], freqStates = new Set(freq.map(f => f[1]));
     document.querySelectorAll("#usmap div").forEach(t => { if (freqStates.has(t.title)) t.classList.add("spot-dot"); });
     const pin = `<svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 41C17 41 32 25 32 15A15 15 0 0 0 2 15C2 25 17 41 17 41Z" fill="var(--coral)"/><circle cx="17" cy="15" r="6" fill="var(--butter)"/></svg>`;
+    const STATE = {AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington, D.C.",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",PR:"Puerto Rico"};
     if (freq.length) $("spots").innerHTML = freq.map(([city, st, food, beli]) => {
       const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)} <span aria-hidden="true">↗</span></a>` : esc(food);
-      return `<div class="spot">${pin}<b>${esc(city)}</b><span class="st">${esc(st)}</span><div class="eat"><strong>${name}</strong></div></div>`;
+      return `<div class="spot">${pin}<b>${esc(city)}</b><span class="st">${esc(STATE[st] || st)}</span><div class="eat"><strong>${name}</strong></div></div>`;
     }).join("");
     else $("frequentblock").remove();
     const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
@@ -780,7 +800,7 @@ function render(M, A) {
     upcoming.forEach(([, cont]) => { if (cont && !groups[cont]) groups[cont] = []; });
     $("continents").innerHTML = Object.entries(groups).map(([k,v]) => {
       const soon = upcoming.filter(([, cont]) => cont === k);
-      return `<h4 class="continent">${esc(k)} <span class="mute">${v.length}</span></h4><div class="flags">${soon.map(([c, , when]) => `<div class="next">${flag(c)}<span class="namerow"><b>${esc(c)}</b><span class="when">✈ ${esc(when)}</span></span></div>`).join("")}${v.map(c => `<div>${flag(c)}<b>${esc(c)}</b></div>`).join("")}</div>`;
+      return `<h4 class="continent">${esc(k)}${v.length ? ` <span class="mute">${v.length}</span>` : ""}</h4><div class="flags">${soon.map(([c, , when]) => `<div class="next">${flag(c)}<span class="namerow"><b>${esc(c)}</b><span class="when">✈ ${esc(when)}</span></span></div>`).join("")}${v.map(c => `<div>${flag(c)}<b>${esc(c)}</b></div>`).join("")}</div>`;
     }).join("");
     // Trips coming up sit at the front of their continent, dashed, and aren't counted.
   } catch (e) { console.error("been section:", e); }
@@ -870,8 +890,23 @@ function render(M, A) {
           return `<div class="team"><img src="img/teams/${esc(t.logo)}.png" alt="" width="56" height="56"><div><b>${esc(t.name)}</b><span class="small mute">${esc(t.league)}</span></div><div class="rec"><strong>${esc(r.record || "–")}</strong><span class="small mute">${esc(r.note || (r.record ? "this season" : ""))}</span></div></div>`; }).join("");
         const pct = parks.length / total, R = 34, L = 2 * Math.PI * R;
         $("parkring").innerHTML = `<svg viewBox="0 0 80 80" role="img" aria-label="${parks.length} of ${total} ballparks"><circle cx="40" cy="40" r="${R}" class="trk"/><circle cx="40" cy="40" r="${R}" class="fill" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="38" text-anchor="middle" class="n">${parks.length}</text><text x="40" y="53" text-anchor="middle" class="d">of ${total}</text></svg>`;
-        $("parkline").textContent = `${parks.length} of ${total} parks visited, ${total - parks.length} to go`;
         $("mlbparks").innerHTML = parks.map(([team, park, abbr]) => `<div class="park"><img src="img/teams/mlb-${esc(abbr)}.png" alt="" width="40" height="40" loading="lazy"><div><b>${esc(park)}</b><span class="small mute">${esc(team)}</span></div></div>`).join("");
+      }
+    }
+    // rock climbing
+    { const CL = M.climbing || {}, act = A.activity || {};
+      const prs = CL.prs || [], row = (act.sports || []).find(r => /climb/i.test(r[0]));
+      let recent = act.climbs || (act.recent || []).filter(r => /climb/i.test(r.type));
+      if (!prs.length && !row && !recent.length) $("climbing").remove();
+      else {
+        $("climbprs").innerHTML = prs.map(([k, g]) => `<div class="climbpr"><span class="small mute">${esc(k)}</span><strong>${esc(g)}</strong></div>`).join("");
+        $("climbfigs").innerHTML = row ? `<div><span class="big">${fmt(row[1])}</span><span class="small mute">sessions this year</span></div><div><span class="big">${fmt(Math.round(row[2]))}</span><span class="small mute">hours on the wall</span></div>` : "";
+        const md = d => new Date(d + "T12:00").toLocaleDateString("en-US", {month: "short", day: "numeric"});
+        if (recent.length) $("climbrecent").innerHTML = recent.slice(0, 6).map(r => `<li><span>${esc(r.name)}<span class="small mute" style="display:block">${md(r.d)}</span></span><span class="mute">${esc(r.time)}</span></li>`).join("");
+        else $("climbrecentblock").remove();
+        const routes = CL.routes || [];
+        if (routes.length) $("routes").innerHTML = routes.slice(0, 10).map(r => `<li><span><b class="grade">${esc(r.grade)}</b> ${esc(r.name || "")}<span class="small mute" style="display:block">${md(r.d)}${r.gym ? " · " + esc(r.gym) : ""}</span></span><span class="mute">${esc(r.result || "")}</span></li>`).join("");
+        else $("routeblock").remove();
       }
     }
     // monthly playlists
@@ -895,7 +930,6 @@ function render(M, A) {
       if (!CO.length) $("concerts").remove();
       else {
         const shows = CO.reduce((t, c) => t + (c.times || 1), 0);
-        $("concertline").textContent = `${shows} shows, ${CO.length} artists.`;
         $("concertlist").innerHTML = CO.map(c => { const img = safeUrl((CA[c.spotify] || {}).img), url = safeUrl(c.spotify);
           const inner = `<span class="cimg">${img ? `<img src="${img}" alt="" loading="lazy">` : `<span>${esc(c.artist[0])}</span>`}${c.times > 1 ? `<em>×${c.times}</em>` : ""}</span><b>${esc(c.artist)}</b><span class="small mute">${c.times > 1 ? `Seen ${c.times} times` : "Seen once"}</span>`;
           return url ? `<a class="concert" href="${url}" aria-label="${esc(c.artist)} on Spotify">${inner}<span class="splay"><img src="img/apps/spotify.png" alt="" width="16" height="16">Spotify ↗</span></a>` : `<div class="concert">${inner}</div>`; }).join("");
@@ -918,7 +952,7 @@ function render(M, A) {
       if (!$("recartists") && !$("recdecades")) $("recstats").remove();
     }
     // plays
-    $("bills").innerHTML = (M.plays || []).map(([t,v,d = ""]) => `<div class="bill"><div class="top">PLAYBILL</div><div class="body"><b>${esc(t)}</b><span style="font-size:14px">${esc(v)}</span><br><span style="font-size:14px;color:#6d5d78">${esc(d)}</span></div></div>`).join("");
+    $("bills").innerHTML = (M.plays || []).map(([t,v,d = "",tag = ""]) => `<div class="bill"><div class="top">PLAYBILL${tag === "broadway" ? `<span class="bway" title="Broadway">★ Broadway</span>` : ""}</div><div class="body"><b>${esc(t)}</b><span style="font-size:14px">${esc(v)}</span><br><span style="font-size:14px;color:#6d5d78">${esc(d)}</span></div></div>`).join("");
   } catch (e) { console.error("plays section:", e); }
 
   try {

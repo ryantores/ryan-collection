@@ -24,17 +24,21 @@
       "Joel & Ethan Coen": "Coen brothers"
     },
     "photos": {
+      "Robert Altman": {
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Robert_Altman_01.jpg/500px-Robert_Altman_01.jpg",
+        "focus": "74% 30%"
+      },
       "Joel & Ethan Coen": {
         "img": "https://upload.wikimedia.org/wikipedia/commons/b/be/COEN_Brothers_%28cannesPH%29.jpg",
-        "focus": "38% 35%"
+        "fit": "contain",
+        "bg": "#dfe8ef"
       },
       "David Lynch": {
-        "focus": "52% 44%",
-        "zoom": 1.35
+        "focus": "50% 22%"
       },
       "Stanley Kubrick": {
-        "focus": "48% 44%",
-        "zoom": 1.3
+        "img": "https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Stanley_Kubrick_in_Dr._Strangelove_Trailer_%284%29.jpg/500px-Stanley_Kubrick_in_Dr._Strangelove_Trailer_%284%29.jpg",
+        "focus": "54% 40%"
       }
     },
     "top10": [
@@ -57,8 +61,7 @@
     "goal": 40
   },
   "spotify": {
-    "minutes": 48210,
-    "minutesNote": "from Spotify Wrapped",
+    "minutesNote": "in the last 365 days",
     "playlists": {
       "title": "Monthly playlists",
       "baseYear": 2020
@@ -99,6 +102,16 @@
       "type": "Xbox",
       "name": "RollerCoaster Tycoon 3",
       "icon": "rct3"
+    },
+    {
+      "type": "Xbox",
+      "name": "Lovers in a Dangerous Spacetime",
+      "icon": "lovers"
+    },
+    {
+      "type": "Xbox",
+      "name": "Overcooked! 2",
+      "icon": "overcooked2"
     },
     {
       "type": "Mac",
@@ -215,7 +228,6 @@
     "profile": "https://app.looplog.club/u/ryan",
     "count": 70,
     "rides": 169,
-    "badge": "Thrill Seeker",
     "top": [],
     "parks": {
       "United States": [
@@ -347,9 +359,7 @@
         "United Kingdom",
         "Vatican City"
       ],
-      "Asia": [
-        "Israel"
-      ],
+      "Asia": [],
       "Oceania": [
         "Australia"
       ]
@@ -396,11 +406,11 @@
       ],
       [
         "2024-06",
-        "2024-08",
+        "2024-09",
         "Stamford, CT"
       ],
       [
-        "2024-08",
+        "2024-09",
         "2025-06",
         "Syracuse, NY"
       ],
@@ -430,12 +440,14 @@
     [
       "Death Becomes Her",
       "Lunt-Fontanne Theatre",
-      "Broadway"
+      "New York",
+      "broadway"
     ],
     [
       "Operation Mincemeat",
       "John Golden Theatre",
-      "Broadway"
+      "New York",
+      "broadway"
     ],
     [
       "Oh, Mary!",
@@ -871,6 +883,23 @@
     {
       "artist": "Willi Carlisle",
       "spotify": "https://open.spotify.com/artist/3JXh5RaaZipkV08RQK9L3L"
+    },
+    {
+      "artist": "Role Model",
+      "spotify": "https://open.spotify.com/artist/1dy5WNgIKQU6ezkpZs4y8z"
     }
-  ]
+  ],
+  "climbing": {
+    "prs": [
+      [
+        "Top rope",
+        "5.11b"
+      ],
+      [
+        "Bouldering",
+        "V5"
+      ]
+    ],
+    "routes": []
+  }
 }
