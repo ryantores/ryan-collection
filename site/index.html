@@ -245,6 +245,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .ridepic{background:var(--soft);display:grid;place-items:center;padding:10px}
 .ridepic img{position:absolute;inset:10px;width:calc(100% - 20px);height:calc(100% - 20px);object-fit:contain;transition:transform .2s}
 .ridecards a:hover .ridepic img{transform:scale(1.04)}
+.ridepic img.big{inset:3px;width:calc(100% - 6px);height:calc(100% - 6px)}
 @media(prefers-color-scheme:light){.ridepic img.inv{filter:invert(1)}}
 @media(prefers-color-scheme:dark){.ridepic img.glow{filter:drop-shadow(0 0 1px rgba(255,255,255,.75))}}
 .ridepic .ridename{font:800 18px/1.15 Fraunces,Georgia,serif;text-align:center}
@@ -881,7 +882,7 @@ function render(M, A) {
       .filter(Boolean).map(([n,l]) => `<div><b>${n}</b><span class="mute small">${l}</span></div>`).join("");
     const tops = (C.top || []).slice(0, 5);
     // Each ride's official logo (saved with the site); links go to Wikipedia when the sync found the ride there.
-    const RIDE_LOGOS = [[/hollywood drift/i, "drift", "inv"], [/twisted colossus/i, "colossus"], [/cosmic rewind/i, "cosmic"], [/^hydra/i, "hydra", "glow"], [/^x2$/i, "x2"]];
+    const RIDE_LOGOS = [[/hollywood drift/i, "drift", "inv"], [/twisted colossus/i, "colossus", "big"], [/cosmic rewind/i, "cosmic"], [/^hydra/i, "hydra", "glow"], [/^x2$/i, "x2"]];
     if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p],i) => {
       const pic = (C.pics || {})[n] || {};
       const logo = RIDE_LOGOS.find(([re]) => re.test(n));
@@ -906,11 +907,12 @@ function render(M, A) {
       if (!groups.has(op)) groups.set(op, []);
       groups.get(op).push(park);
     }
+    const STAMP_TILT = false;  // set true to bring back the slightly tilted stamps
     const tilt = [-3, 2, -1.5, 3, -2.5, 1.5, 0, -2];
     let k = 0;
     $("parks").innerHTML = [...groups].sort((a, b) => (a[0] === OTHER) - (b[0] === OTHER) || b[1].length - a[1].length).map(([[name, , colour], parks]) => `
       <div class="stampgroup" style="--c:${colour}"><h4>${esc(name)} <span>${parks.length}</span></h4><div class="stamps">${
-        parks.sort().map(p => `<div class="stamp${p.length > 22 ? " long" : ""}" style="--r:${tilt[k++ % tilt.length]}deg"><div><b>${esc(p)}</b><small>${esc(name === "Other" ? ownerOf(p) : name)}</small></div></div>`).join("")
+        parks.sort().map(p => `<div class="stamp${p.length > 22 ? " long" : ""}" style="--r:${STAMP_TILT ? tilt[k++ % tilt.length] : 0}deg"><div><b>${esc(p)}</b><small>${esc(name === "Other" ? ownerOf(p) : name)}</small></div></div>`).join("")
       }</div></div>`).join("");
   } catch (e) { console.error("coasters section:", e); }
 
