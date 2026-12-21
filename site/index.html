@@ -245,7 +245,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 @media(min-width:900px){.spots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .spot{background:var(--soft);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px}
 .spot svg{grid-row:1;width:30px;height:38px;align-self:center}
-.spot .spotlogo{grid-row:1;width:46px;height:46px;border-radius:10px;object-fit:cover;align-self:center;display:block;background:#fff}
+.spot .spotlogo{grid-row:1;width:46px;height:46px;border-radius:10px;object-fit:cover;align-self:center;display:block;background:none;clip-path:inset(0 round 10px)}
 .spot.noicon{grid-template-columns:minmax(0,1fr)}
 .spot .spotlogo.mono{display:grid;place-items:center;background:var(--butter);color:var(--plum);font:800 18px/1 Fraunces,Georgia,serif;letter-spacing:.02em}
 @media(min-width:560px){.tripspots{grid-template-columns:repeat(3,minmax(0,1fr))}}
