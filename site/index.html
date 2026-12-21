@@ -322,9 +322,9 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .trips .tn{font:600 19px/1.2 Fraunces,Georgia,serif}
 .trips .tc{display:flex;gap:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
 .trips .tc span{display:inline-flex;align-items:baseline;gap:2px}
-.trips .tc b{font:700 20px/1 "Instrument Sans",system-ui,sans-serif;color:var(--butter);min-width:1.25em;text-align:right}
-.trips .tc i{font-style:normal;font-size:12px;font-weight:600;color:var(--mute)}
-@media(max-width:600px){.trips li{flex-direction:column;align-items:flex-start}.trips .tc{width:100%;justify-content:space-between;gap:6px}.trips .tc b{font-size:19px}}
+.trips .tc b{font:700 20px/1 "Instrument Sans",system-ui,sans-serif;color:var(--butter)}
+.trips .tc span{gap:5px}.trips .tc i{font-style:normal;font-size:14px;font-weight:600;color:var(--mute)}
+@media(max-width:600px){.trips .tc{gap:12px}.trips .tc b{font-size:19px}.trips .tn{font-size:18px}}
 .flags div.next{border:2px dashed var(--butter);background:color-mix(in srgb,var(--butter) 8%,transparent)}
 .flags .namerow{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
 .flags .when{font-size:12.5px;font-weight:700;color:var(--butter);white-space:nowrap}
@@ -1282,19 +1282,22 @@ function render(M, A) {
       const soon = upcoming.filter(([, cont]) => cont === k);
       return `<h4 class="continent">${esc(k)}${v.length ? ` <span class="mute">${v.length}</span>` : ""}</h4><div class="flags">${soon.map(([c, , when]) => `<div class="next">${flag(c)}<span class="namerow"><b>${esc(c)}</b><span class="when">✈ ${esc(when)}</span></span></div>`).join("")}${v.map(c => { const x = +(V.visits || {})[c] || 0; return `<div>${flag(c)}${x > 1 ? `<em class="times" aria-label="visited ${x} times">×${x}</em>` : ""}<b>${esc(c)}</b></div>`; }).join("")}</div>`;
     }).join("");
-    // Trip Countdowns (manual.json been.trips: [place, "YYYY-MM-DD"]): live to the second; past trips drop off.
+    // Trip Countdowns (manual.json been.trips: [place, "YYYY-MM-DD"]): years, months, weeks, days; a trip drops off the day after.
     { const trips = (V.trips || []).map(([place, d]) => { const [y, mo, dd] = String(d).split("-").map(Number); return [place, new Date(y, mo - 1, dd)]; })
         .filter(([, dt]) => !isNaN(dt)).sort((a, b) => a[1] - b[1]);
-      const left = (from, to) => { let mo = 0; const step = n => { const x = new Date(from); x.setMonth(x.getMonth() + n); return x; };
-        while (step(mo + 1) <= to) mo++;
-        let r = Math.floor((to - step(mo)) / 1000); const d = Math.floor(r / 86400); r %= 86400;
-        return [mo, d, Math.floor(r / 3600), Math.floor(r / 60) % 60, r % 60]; };
-      const tick = () => { const now = new Date(), live = trips.filter(([, dt]) => dt - now > -864e5);
+      const left = (from, to) => { let y = 0, mo = 0; const at = (yy, mm) => { const x = new Date(from); x.setFullYear(x.getFullYear() + yy, x.getMonth() + mm); return x; };
+        while (at(y + 1, 0) <= to) y++;
+        while (at(y, mo + 1) <= to) mo++;
+        const d = Math.round((to - at(y, mo)) / 864e5);
+        return [y, mo, Math.floor(d / 7), d % 7]; };
+      const UNITS = [["Year", "Years"], ["Month", "Months"], ["Week", "Weeks"], ["Day", "Days"]];
+      const tick = () => { const today = new Date(); today.setHours(0, 0, 0, 0);
+        const live = trips.filter(([, dt]) => dt >= today);
         $("countdowns").classList.toggle("nodata", !live.length);
-        $("trips").innerHTML = live.map(([place, dt]) => { const here = dt <= now;
-          const parts = here ? "" : left(now, dt).map((n, k) => `<span><b>${k > 1 ? String(n).padStart(2, "0") : n}</b><i>${["mo", "d", "h", "m", "s"][k]}</i></span>`).join("");
-          return `<li><span class="tn">${esc(place)}</span><span class="tc">${here ? "<b>Today!</b>" : parts}</span></li>`; }).join(""); };
-      tick(); setInterval(tick, 1000); }
+        $("trips").innerHTML = live.map(([place, dt]) => { const parts = left(today, dt);
+          const shown = +dt === +today ? "<span><b>Today!</b></span>" : parts.map((n, k) => n ? `<span><b>${n}</b><i>${UNITS[k][n === 1 ? 0 : 1]}</i></span>` : "").join("");
+          return `<li><span class="tn">${esc(place)}</span><span class="tc">${shown}</span></li>`; }).join(""); };
+      tick(); setInterval(tick, 60000); }
     // Trips coming up sit at the front of their continent, dashed, and aren't counted.
     // Map view (manual.json been.countryView = "map"); "flags" keeps the continent cards above.
     if (V.countryView === "map") {
