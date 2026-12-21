@@ -27,7 +27,7 @@
    {
     "name": "Letterboxd Top 500",
     "url": "https://letterboxd.com/official/list/letterboxds-top-500-films/",
-    "total": 500,
+    "total": 497,
     "seen": 171
    },
    {
@@ -11386,7 +11386,7 @@
     "url": "https://letterboxd.com/yarnstore/film/the-hunger-games/1/"
    }
   ],
-  "synced": "2026-12-21T15:15:22+00:00"
+  "synced": "2026-12-21T19:23:13+00:00"
  },
  "spotify": {
   "playlists": [
@@ -11395,7 +11395,7 @@
     "m": 1,
     "n": "JAN6",
     "id": "3MndyT3SNKy1JQF4K9WicI",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8473d11eda0be088f4bdf65fa6"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8473d11eda0be088f4bdf65fa6"
    },
    {
     "y": 2026,
@@ -11430,7 +11430,7 @@
     "m": 6,
     "n": "JUN6",
     "id": "4JyjTaIZSJumB9eeDIHYFQ",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84f94a4a1a167eb6031177ce0c"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f94a4a1a167eb6031177ce0c"
    },
    {
     "y": 2026,
@@ -11444,21 +11444,21 @@
     "m": 8,
     "n": "AUG6",
     "id": "1YjAQGDsjZvst3mlC8DMW7",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84c32cfb97be0d0ea436feeeae"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84c32cfb97be0d0ea436feeeae"
    },
    {
     "y": 2026,
     "m": 9,
     "n": "SEP6",
     "id": "52J1zytR2PMJkjbvNiUAWc",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da846d7e5b28095c5439af83d8d8"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da846d7e5b28095c5439af83d8d8"
    },
    {
     "y": 2026,
     "m": 10,
     "n": "OCT6",
     "id": "2AyvFlpa9VCVlQbUSoEWUX",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da846a8ec7f239a277665c4396d4"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da846a8ec7f239a277665c4396d4"
    },
    {
     "y": 2026,
@@ -11493,14 +11493,14 @@
     "m": 3,
     "n": "MAR5",
     "id": "2H2d9uj10HFQBAVgzYMDhd",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84f90e1fda52da00e9e7fa8688"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84f90e1fda52da00e9e7fa8688"
    },
    {
     "y": 2025,
     "m": 4,
     "n": "APR5",
     "id": "62dXZAW6jphKLlp8TYBN94",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84ae828b05390537ab942c1910"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84ae828b05390537ab942c1910"
    },
    {
     "y": 2025,
@@ -11514,7 +11514,7 @@
     "m": 6,
     "n": "JUN5",
     "id": "7K3fc7zmYvkhHbzy98mfPy",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da845b98352bda74a4c284695c61"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da845b98352bda74a4c284695c61"
    },
    {
     "y": 2025,
@@ -11528,7 +11528,7 @@
     "m": 8,
     "n": "AUG5",
     "id": "5puWACiYmXXIVGxPr76UV0",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843c5ae284e8a3adf714abb710"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843c5ae284e8a3adf714abb710"
    },
    {
     "y": 2025,
@@ -11549,7 +11549,7 @@
     "m": 11,
     "n": "NOV5",
     "id": "7IqSJscUQuyyMmZNZtRRFi",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da840ab4e6feb685c7f5df47c6d2"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840ab4e6feb685c7f5df47c6d2"
    },
    {
     "y": 2025,
@@ -11570,14 +11570,14 @@
     "m": 2,
     "n": "FEB4",
     "id": "0fzn7WcBxVVQ5qFP8lyab0",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da843a809f9908998b9b85f63191"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da843a809f9908998b9b85f63191"
    },
    {
     "y": 2024,
     "m": 3,
     "n": "MAR4",
     "id": "63wVsKGxNKNhGwDz6CXmhs",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8427a398fad4f1352cbbad90f6"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8427a398fad4f1352cbbad90f6"
    },
    {
     "y": 2024,
@@ -11598,14 +11598,14 @@
     "m": 6,
     "n": "JUN4",
     "id": "2rG5Z3z0fovzQENL81cXYh",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84dda0627223f7e72093ee00d4"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84dda0627223f7e72093ee00d4"
    },
    {
     "y": 2024,
     "m": 7,
     "n": "JUL4",
     "id": "4MBGWdhHZ4KZgxVi85dA0G",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da845c56c83e3bf1057f386f77d7"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da845c56c83e3bf1057f386f77d7"
    },
    {
     "y": 2024,
@@ -11626,7 +11626,7 @@
     "m": 10,
     "n": "OCT4",
     "id": "2MNQgyECerjnqjIh5pZnMB",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8423d682956d0eb5faa484d971"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8423d682956d0eb5faa484d971"
    },
    {
     "y": 2024,
@@ -11654,14 +11654,14 @@
     "m": 2,
     "n": "FEB3",
     "id": "7BDiOQy1xIb5g1x625bVWv",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840a8b3fb97da5481f705801ea"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da840a8b3fb97da5481f705801ea"
    },
    {
     "y": 2023,
     "m": 3,
     "n": "MAR3",
     "id": "4xKs44yLXu9Q5sgR3a09wO",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da840c6317c6ffb6a02ef0d724fd"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da840c6317c6ffb6a02ef0d724fd"
    },
    {
     "y": 2023,
@@ -11682,7 +11682,7 @@
     "m": 6,
     "n": "JUN3",
     "id": "3cNcD5AYMV2CvdtAIM2hoH",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da844096ed55cc2205d50a2154fe"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da844096ed55cc2205d50a2154fe"
    },
    {
     "y": 2023,
@@ -11696,7 +11696,7 @@
     "m": 8,
     "n": "AUG3",
     "id": "59ELZdg54Vr4jY3RUI30rb",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8474ae4b041098f30492093116"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8474ae4b041098f30492093116"
    },
    {
     "y": 2023,
@@ -11710,7 +11710,7 @@
     "m": 10,
     "n": "OCT3",
     "id": "3AdOh2B02cn6elYKJwP2x9",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84528d88b7b82abb844e5671f6"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84528d88b7b82abb844e5671f6"
    },
    {
     "y": 2023,
@@ -11731,7 +11731,7 @@
     "m": 1,
     "n": "JAN2",
     "id": "5RkMAtgUtAJXYOR82M7IpW",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da848da9a4784318883fb2738e28"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da848da9a4784318883fb2738e28"
    },
    {
     "y": 2022,
@@ -11745,14 +11745,14 @@
     "m": 3,
     "n": "MAR2",
     "id": "21VqpjBaFlE1j4A9jQJbPr",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da848b0cfc32ef36c65ea6b5fb2a"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da848b0cfc32ef36c65ea6b5fb2a"
    },
    {
     "y": 2022,
     "m": 4,
     "n": "APR2",
     "id": "5M2tclo7FqJlPhq5HQhsgg",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da844b1127ea7de3ee749aed1452"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da844b1127ea7de3ee749aed1452"
    },
    {
     "y": 2022,
@@ -11773,14 +11773,14 @@
     "m": 7,
     "n": "JUL2",
     "id": "3fJW5mUFUopKfs7kDLf4S3",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8438b6fe7dd497b168b4f1983d"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8438b6fe7dd497b168b4f1983d"
    },
    {
     "y": 2022,
     "m": 8,
     "n": "AUG2",
     "id": "1iXnFxW09GPGeflVkAqPEo",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84230df255d449aa8af26674f0"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84230df255d449aa8af26674f0"
    },
    {
     "y": 2022,
@@ -11836,7 +11836,7 @@
     "m": 4,
     "n": "APR1",
     "id": "3NpibSsla72re7kAdRaGkx",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84ca45f2683cc0f02012826e64"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84ca45f2683cc0f02012826e64"
    },
    {
     "y": 2021,
@@ -11850,7 +11850,7 @@
     "m": 6,
     "n": "JUN1",
     "id": "3QAtFhHisQRMPeJperZjGu",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84e1b33ac039cdc60958ef71c8"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84e1b33ac039cdc60958ef71c8"
    },
    {
     "y": 2021,
@@ -11864,21 +11864,21 @@
     "m": 8,
     "n": "AUG1",
     "id": "47WGR7oFvHPA1juXwnehLz",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84cd7ad0ff90e83f6ef8069d25"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84cd7ad0ff90e83f6ef8069d25"
    },
    {
     "y": 2021,
     "m": 9,
     "n": "SEP1",
     "id": "48iNeu3fhW1vJMExsyEzfV",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84940ac2a2922c8ffc070a1ead"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84940ac2a2922c8ffc070a1ead"
    },
    {
     "y": 2021,
     "m": 10,
     "n": "OCT1",
     "id": "4QFhK7maL1ORvGUtuwIpx4",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da848ed983dabff9db5201c03ac5"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da848ed983dabff9db5201c03ac5"
    },
    {
     "y": 2021,
@@ -11906,14 +11906,14 @@
     "m": 2,
     "n": "FEB",
     "id": "19Lk4CKCzoOWQbyQ8sq9Dw",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84b3c629f63f91a5d4d435e025"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84b3c629f63f91a5d4d435e025"
    },
    {
     "y": 2020,
     "m": 3,
     "n": "MAR",
     "id": "68CyVWfNHhFNHLLKGPVTrv",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84e274cc6adaa2ddb184b0bcd8"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84e274cc6adaa2ddb184b0bcd8"
    },
    {
     "y": 2020,
@@ -11927,14 +11927,14 @@
     "m": 5,
     "n": "MAY",
     "id": "4BJnraLO18dpG8cMUB0zcE",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84fd2c500705ea969df778c6b5"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84fd2c500705ea969df778c6b5"
    },
    {
     "y": 2020,
     "m": 6,
     "n": "JUN",
     "id": "7tOwJgn8G663m4ntJUaUri",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da848d734c3aa92b5be7686127c4"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da848d734c3aa92b5be7686127c4"
    },
    {
     "y": 2020,
@@ -11955,7 +11955,7 @@
     "m": 9,
     "n": "SEP",
     "id": "4udqYoR0Q2Rh5Ot6ARhzVp",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84ab33c0444017e36c55753e19"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84ab33c0444017e36c55753e19"
    },
    {
     "y": 2020,
@@ -11969,14 +11969,14 @@
     "m": 11,
     "n": "NOV",
     "id": "6N3I2gUTNW8LJKnlMBt5we",
-    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da84c9db3a4285af36ce62c3ea4c"
+    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da84c9db3a4285af36ce62c3ea4c"
    },
    {
     "y": 2020,
     "m": 12,
     "n": "DEC",
     "id": "2YlULy89ukGW7omWOMKfrW",
-    "img": "https://image-cdn-ak.spotifycdn.com/image/ab67706c0000da8490c85f0b7c59a906b1b239e7"
+    "img": "https://image-cdn-fa.spotifycdn.com/image/ab67706c0000da8490c85f0b7c59a906b1b239e7"
    }
   ],
   "now": {
@@ -12122,7 +12122,7 @@
     "url": "https://open.spotify.com/track/3Hi4KlRtdgJbyIUpeFBckY"
    }
   ],
-  "synced": "2026-12-21T19:05:13+00:00"
+  "synced": "2026-12-21T19:23:13+00:00"
  },
  "activity": {
   "year": 2026,
@@ -14285,7 +14285,7 @@
     1
    ]
   ],
-  "synced": "2026-12-21T19:05:13+00:00"
+  "synced": "2026-12-21T19:23:13+00:00"
  },
  "videogames": {
   "Brawl Stars": {
