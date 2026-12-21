@@ -249,7 +249,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 @media(min-width:560px){.tripspots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(min-width:560px) and (max-width:899px){.tripspots .spot{padding:14px}.tripspots .spot b{font-size:17px}.tripspots .spot .spotlogo{width:38px;height:38px}}
 .spot b{font:800 22px/1.15 Fraunces,Georgia,serif;color:var(--coral);min-height:2.3em;display:flex;align-items:center}
-.spot b a{color:inherit;text-decoration:none}.spot b a:hover{text-decoration:underline}
+.spot b a{color:inherit;text-decoration:none}.spot .spotext{font-family:"Instrument Sans",system-ui,sans-serif;font-size:.62em;font-weight:600;margin-left:.3em;opacity:.7;vertical-align:.25em;white-space:nowrap}.spot b a:hover{text-decoration:underline}
 .spot .st{grid-column:1/-1;align-self:end;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
 .spot .eat{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-size:15px}
 .spot .eat strong{display:block;font:700 19px/1.2 Fraunces,Georgia,serif;color:var(--coral)}
@@ -1236,12 +1236,12 @@ function render(M, A) {
     const TF = V.tripFavorites || [];
     if (!TF.length) $("tripfavsblock").remove();
     else $("tripfavs").innerHTML = TF.map(([food, where, beli, img]) => {
-      const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)}</a>` : esc(food);
+      const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)}<span class="spotext" aria-hidden="true">↗</span></a>` : esc(food);
       return `<div class="spot"><span class="spotlogo mono" aria-hidden="true">${esc(mono(food))}</span><b>${name}</b><span class="st">${esc(where)}</span></div>`;
     }).join("");
     if (freq.length) $("spots").innerHTML = freq.map(([city, st, food, beli, img]) => {
-      const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)}</a>` : esc(food);
-      return `<div class="spot"><span class="spotlogo mono" aria-hidden="true">${esc(mono(food))}</span><b>${name}</b><span class="st">${esc(city)}, ${esc(STATE[st] || st)}</span></div>`;
+      const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)}<span class="spotext" aria-hidden="true">↗</span></a>` : esc(food);
+      return `<div class="spot">${img ? `<img class="spotlogo" src="${esc(img)}" alt="" loading="lazy">` : pin}<b>${name}</b><span class="st">${esc(city)}, ${esc(STATE[st] || st)}</span></div>`;
     }).join("");
     else $("frequentblock").remove();
     const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
