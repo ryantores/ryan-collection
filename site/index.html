@@ -315,13 +315,16 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .flags b{font:600 14.5px/1.2 "Instrument Sans",system-ui,sans-serif}
 .flags div{position:relative}
 .flags .times{position:absolute;right:-6px;top:-8px;background:var(--butter);color:#2a1a10;font:800 14px/1 Fraunces,Georgia,serif;font-style:normal;padding:6px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
-#tripsblock{margin-top:44px;max-width:520px}
-.trips{list-style:none;margin:0;padding:0}
-.trips li{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.pltitle{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin:0 0 14px}.pltitle a{color:var(--mute)}.pltitle a:hover{color:var(--coral)}
+.trips{list-style:none;margin:0;padding:0;width:100%}
+.trips li{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 16px;padding:14px 0;border-bottom:1px solid var(--line)}
 .trips li:last-child{border-bottom:0}
-.trips .tn{font-weight:600;flex:1}
-.trips .td{color:var(--mute);font-size:14px;white-space:nowrap}
-.trips .tc{font:700 15px/1 "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--butter);white-space:nowrap;min-width:5.5em;text-align:right}
+.trips .tn{font:600 19px/1.2 Fraunces,Georgia,serif}
+.trips .tc{display:flex;gap:12px;font-variant-numeric:tabular-nums;white-space:nowrap}
+.trips .tc span{display:inline-flex;align-items:baseline;gap:2px}
+.trips .tc b{font:700 20px/1 "Instrument Sans",system-ui,sans-serif;color:var(--butter);min-width:1.25em;text-align:right}
+.trips .tc i{font-style:normal;font-size:12px;font-weight:600;color:var(--mute)}
+@media(max-width:600px){.trips li{flex-direction:column;align-items:flex-start}.trips .tc{width:100%;justify-content:space-between;gap:6px}.trips .tc b{font-size:19px}}
 .flags div.next{border:2px dashed var(--butter);background:color-mix(in srgb,var(--butter) 8%,transparent)}
 .flags .namerow{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
 .flags .when{font-size:12.5px;font-weight:700;color:var(--butter);white-space:nowrap}
@@ -748,7 +751,13 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <h3 class="travelh" id="countries"><span class="big" id="countrycount"></span> Countries<span class="lring worldring" id="worldring"></span></h3>
     <div id="worldblock" hidden><div class="worldmap" id="worldmap" role="img" aria-label="World map of countries I have been to"></div><div class="maplegend" id="worldlegend"></div><div class="cbubbles" id="cbubbles"></div></div>
     <div id="continents"></div>
-    <div id="tripsblock" hidden><h3 style="margin:0 0 14px">Trip Countdown</h3><ol class="trips" id="trips"></ol></div>
+  </div>
+</section>
+
+<section id="countdowns" class="band nodata" data-page="travel">
+  <div class="wrap">
+    <div class="head"><div><h2>Trip Countdowns</h2></div></div>
+    <ol class="trips" id="trips"></ol>
   </div>
 </section>
 
@@ -836,9 +845,9 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
 </section>
 
 
-<section id="rankings" class="band nodata" data-page="media" style="padding-top:8px">
+<section id="rankings" class="band nodata" data-page="media" style="padding-top:0">
   <div class="wrap">
-    <div class="head"><div><h2>Personal Lists</h2></div><a class="src app" id="rankprofile" href="#"><img src="img/apps/letterboxd.png" alt="" width="22" height="22">Letterboxd<span class="ext" aria-hidden="true">↗</span></a></div>
+    <div class="pltitle"><h3>Personal Lists</h3><a class="small" id="rankprofile" href="#">View on Letterboxd<span class="ext" aria-hidden="true"> ↗</span></a></div>
     <div class="ranksort small"><label for="ranksort">Sort lists by</label>
       <select id="ranksort"><option value="default">Completed first, then my average</option><option value="avg">My average rating</option><option value="n">Number of films</option><option value="az">Name (A–Z)</option></select></div>
     <div id="rankgroups"></div>
@@ -1273,12 +1282,19 @@ function render(M, A) {
       const soon = upcoming.filter(([, cont]) => cont === k);
       return `<h4 class="continent">${esc(k)}${v.length ? ` <span class="mute">${v.length}</span>` : ""}</h4><div class="flags">${soon.map(([c, , when]) => `<div class="next">${flag(c)}<span class="namerow"><b>${esc(c)}</b><span class="when">✈ ${esc(when)}</span></span></div>`).join("")}${v.map(c => { const x = +(V.visits || {})[c] || 0; return `<div>${flag(c)}${x > 1 ? `<em class="times" aria-label="visited ${x} times">×${x}</em>` : ""}<b>${esc(c)}</b></div>`; }).join("")}</div>`;
     }).join("");
-    // Trip countdown (manual.json been.trips: [place, "YYYY-MM-DD"]); past trips drop off on their own.
-    { const day = 864e5, t0 = new Date(); t0.setHours(0, 0, 0, 0);
-      const trips = (V.trips || []).map(([place, d]) => { const [y, mo, dd] = String(d).split("-").map(Number); const dt = new Date(y, mo - 1, dd); return [place, dt, Math.round((dt - t0) / day)]; })
-        .filter(t => t[2] >= 0 && !isNaN(t[2])).sort((a, b) => a[2] - b[2]);
-      if (trips.length) { $("tripsblock").hidden = false;
-        $("trips").innerHTML = trips.map(([place, dt, n]) => `<li><span class="tn">${esc(place)}</span><span class="td">${dt.toLocaleDateString("en-US", {month: "short", day: "numeric"})}</span><span class="tc">${n === 0 ? "Today!" : n === 1 ? "Tomorrow" : `${n} days`}</span></li>`).join(""); } }
+    // Trip Countdowns (manual.json been.trips: [place, "YYYY-MM-DD"]): live to the second; past trips drop off.
+    { const trips = (V.trips || []).map(([place, d]) => { const [y, mo, dd] = String(d).split("-").map(Number); return [place, new Date(y, mo - 1, dd)]; })
+        .filter(([, dt]) => !isNaN(dt)).sort((a, b) => a[1] - b[1]);
+      const left = (from, to) => { let mo = 0; const step = n => { const x = new Date(from); x.setMonth(x.getMonth() + n); return x; };
+        while (step(mo + 1) <= to) mo++;
+        let r = Math.floor((to - step(mo)) / 1000); const d = Math.floor(r / 86400); r %= 86400;
+        return [mo, d, Math.floor(r / 3600), Math.floor(r / 60) % 60, r % 60]; };
+      const tick = () => { const now = new Date(), live = trips.filter(([, dt]) => dt - now > -864e5);
+        $("countdowns").classList.toggle("nodata", !live.length);
+        $("trips").innerHTML = live.map(([place, dt]) => { const here = dt <= now;
+          const parts = here ? "" : left(now, dt).map((n, k) => `<span><b>${k > 1 ? String(n).padStart(2, "0") : n}</b><i>${["mo", "d", "h", "m", "s"][k]}</i></span>`).join("");
+          return `<li><span class="tn">${esc(place)}</span><span class="tc">${here ? "<b>Today!</b>" : parts}</span></li>`; }).join(""); };
+      tick(); setInterval(tick, 1000); }
     // Trips coming up sit at the front of their continent, dashed, and aren't counted.
     // Map view (manual.json been.countryView = "map"); "flags" keeps the continent cards above.
     if (V.countryView === "map") {
@@ -1699,9 +1715,9 @@ function showPage() {
   document.title = page === "home" ? "Ryan’s Collection" : `${document.querySelector(`#navlinks a[href="#${page}"]`)?.textContent || ""} · Ryan’s Collection`;
   const SUB = {
     activity: [["running", "Workouts"], ["prs", "Records"]],
-    travel: [["been", "States"], ["beencountries", "Countries"], ["restaurants", "Restaurants"], ["lived", "Lived"]],
+    travel: [["been", "Maps"], ["countdowns", "Countdowns"], ["restaurants", "Restaurants"], ["lived", "Lived"]],
     music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
-    media: [["films", "Movies"], ["rankings", "Personal Lists"], ["tv", "TV"], ["podcasts", "Podcasts"]],
+    media: [["films", "Movies"], ["tv", "TV"], ["podcasts", "Podcasts"]],
     parks: [["coasters", "Theme Parks"], ["natparks", "National Parks"], ["stadiums", "Ballparks"]],
     books: [["books", "Books"], ["plays", "Plays"]],
     games: [["games", "Board Games"], ["reality", "Reality Games"], ["videogames", "Video Games"], ["teamsports", "Sports"]],
