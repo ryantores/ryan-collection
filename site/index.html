@@ -239,6 +239,7 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .tiles div[title="PR"],.tiles div[title="VI"]{transform:translateX(45%)}
 .tiles div.home{background:var(--butter);color:var(--plum)}
 .spots{display:grid;grid-template-columns:1fr;gap:16px}
+@media(max-width:559px){.spots{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}.spots .spot{width:calc(50% - 5px);box-sizing:border-box;padding:12px;gap:0 10px}.spots .spot b{font-size:15px;min-height:2.4em}.spots .spot .spotlogo{width:32px;height:32px;border-radius:8px}.spots .spot .spotlogo.mono{font-size:13px}.spots .spot .st{font-size:10.5px;letter-spacing:.04em;margin-top:10px;padding-top:8px}}
 @media(min-width:560px){.spots{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(min-width:900px){.spots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .spot{background:var(--soft);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px}
@@ -1236,11 +1237,11 @@ function render(M, A) {
     if (!TF.length) $("tripfavsblock").remove();
     else $("tripfavs").innerHTML = TF.map(([food, where, beli, img]) => {
       const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)}</a>` : esc(food);
-      return `<div class="spot">${img ? `<img class="spotlogo" src="${esc(img)}" alt="" loading="lazy">` : `<span class="spotlogo mono" aria-hidden="true">${esc(mono(food))}</span>`}<b>${name}</b><span class="st">${esc(where)}</span></div>`;
+      return `<div class="spot"><span class="spotlogo mono" aria-hidden="true">${esc(mono(food))}</span><b>${name}</b><span class="st">${esc(where)}</span></div>`;
     }).join("");
     if (freq.length) $("spots").innerHTML = freq.map(([city, st, food, beli, img]) => {
       const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)}</a>` : esc(food);
-      return `<div class="spot">${img ? `<img class="spotlogo" src="${esc(img)}" alt="" loading="lazy">` : pin}<b>${name}</b><span class="st">${esc(city)}, ${esc(STATE[st] || st)}</span></div>`;
+      return `<div class="spot"><span class="spotlogo mono" aria-hidden="true">${esc(mono(food))}</span><b>${name}</b><span class="st">${esc(city)}, ${esc(STATE[st] || st)}</span></div>`;
     }).join("");
     else $("frequentblock").remove();
     const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
