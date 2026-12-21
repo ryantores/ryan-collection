@@ -17,6 +17,7 @@ html,body{overscroll-behavior-y:none}
 --bg:light-dark(#ffffff,#1a1024);--ink:light-dark(#22142e,#f6eefa);--mute:light-dark(#6d5d78,#b9a8c6);
 --soft:light-dark(#fff0e8,#261734);--line:light-dark(#efdcd2,#3a2748);
 --coral:#ff6b4a;--plum:#2a1838;--butter:#ffd23f}
+@media(max-width:600px){:root{--bg:light-dark(#ffffff,#221332);--soft:light-dark(#fff0e8,#2e1b40);--line:light-dark(#efdcd2,#452d58)}}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 a.figlink{color:inherit;text-decoration:none;display:flex;flex-direction:column}
@@ -314,6 +315,13 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 .flags b{font:600 14.5px/1.2 "Instrument Sans",system-ui,sans-serif}
 .flags div{position:relative}
 .flags .times{position:absolute;right:-6px;top:-8px;background:var(--butter);color:#2a1a10;font:800 14px/1 Fraunces,Georgia,serif;font-style:normal;padding:6px 8px;border-radius:999px;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#tripsblock{margin-top:44px;max-width:520px}
+.trips{list-style:none;margin:0;padding:0}
+.trips li{display:flex;align-items:baseline;gap:10px;padding:9px 0;border-bottom:1px solid var(--line)}
+.trips li:last-child{border-bottom:0}
+.trips .tn{font-weight:600;flex:1}
+.trips .td{color:var(--mute);font-size:14px;white-space:nowrap}
+.trips .tc{font:700 15px/1 "Instrument Sans",system-ui,sans-serif;font-variant-numeric:tabular-nums;color:var(--butter);white-space:nowrap;min-width:5.5em;text-align:right}
 .flags div.next{border:2px dashed var(--butter);background:color-mix(in srgb,var(--butter) 8%,transparent)}
 .flags .namerow{display:flex;justify-content:space-between;align-items:baseline;gap:6px;flex-wrap:wrap}
 .flags .when{font-size:12.5px;font-weight:700;color:var(--butter);white-space:nowrap}
@@ -740,6 +748,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <h3 class="travelh" id="countries"><span class="big" id="countrycount"></span> Countries<span class="lring worldring" id="worldring"></span></h3>
     <div id="worldblock" hidden><div class="worldmap" id="worldmap" role="img" aria-label="World map of countries I have been to"></div><div class="maplegend" id="worldlegend"></div><div class="cbubbles" id="cbubbles"></div></div>
     <div id="continents"></div>
+    <div id="tripsblock" hidden><h3 style="margin:0 0 14px">Trip Countdown</h3><ol class="trips" id="trips"></ol></div>
   </div>
 </section>
 
@@ -1264,6 +1273,12 @@ function render(M, A) {
       const soon = upcoming.filter(([, cont]) => cont === k);
       return `<h4 class="continent">${esc(k)}${v.length ? ` <span class="mute">${v.length}</span>` : ""}</h4><div class="flags">${soon.map(([c, , when]) => `<div class="next">${flag(c)}<span class="namerow"><b>${esc(c)}</b><span class="when">✈ ${esc(when)}</span></span></div>`).join("")}${v.map(c => { const x = +(V.visits || {})[c] || 0; return `<div>${flag(c)}${x > 1 ? `<em class="times" aria-label="visited ${x} times">×${x}</em>` : ""}<b>${esc(c)}</b></div>`; }).join("")}</div>`;
     }).join("");
+    // Trip countdown (manual.json been.trips: [place, "YYYY-MM-DD"]); past trips drop off on their own.
+    { const day = 864e5, t0 = new Date(); t0.setHours(0, 0, 0, 0);
+      const trips = (V.trips || []).map(([place, d]) => { const [y, mo, dd] = String(d).split("-").map(Number); const dt = new Date(y, mo - 1, dd); return [place, dt, Math.round((dt - t0) / day)]; })
+        .filter(t => t[2] >= 0 && !isNaN(t[2])).sort((a, b) => a[2] - b[2]);
+      if (trips.length) { $("tripsblock").hidden = false;
+        $("trips").innerHTML = trips.map(([place, dt, n]) => `<li><span class="tn">${esc(place)}</span><span class="td">${dt.toLocaleDateString("en-US", {month: "short", day: "numeric"})}</span><span class="tc">${n === 0 ? "Today!" : n === 1 ? "Tomorrow" : `${n} days`}</span></li>`).join(""); } }
     // Trips coming up sit at the front of their continent, dashed, and aren't counted.
     // Map view (manual.json been.countryView = "map"); "flags" keeps the continent cards above.
     if (V.countryView === "map") {

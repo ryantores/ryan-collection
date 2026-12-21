@@ -959,6 +959,11 @@
     "home": "CT",
     "next": [
       [
+        "Ireland",
+        "Europe",
+        "Feb 2027"
+      ],
+      [
         "Japan",
         "Asia",
         "May 2027"
@@ -1139,6 +1144,28 @@
         "Provincetown, Massachusetts",
         "https://beliapp.co/7vjfkw3IyLb",
         "img/restaurants/lobsterpot.png"
+      ]
+    ],
+    "trips": [
+      [
+        "Seattle, WA",
+        "2027-01-01"
+      ],
+      [
+        "Dublin, Ireland",
+        "2027-02-09"
+      ],
+      [
+        "Lake Sunapee, NH",
+        "2027-01-28"
+      ],
+      [
+        "Tokyo, Japan",
+        "2027-05-14"
+      ],
+      [
+        "Newport, CA",
+        "2027-07-17"
       ]
     ]
   },
