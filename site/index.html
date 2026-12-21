@@ -243,7 +243,10 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 @media(min-width:900px){.spots{grid-template-columns:repeat(3,minmax(0,1fr))}}
 .spot{background:var(--soft);border-radius:14px;padding:18px 20px;display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto 1fr;gap:0 14px}
 .spot svg{grid-row:1;width:30px;height:38px;align-self:center}
-.spot .spotlogo{grid-row:1;width:46px;height:46px;border-radius:10px;object-fit:cover;align-self:center;display:block}
+.spot .spotlogo{grid-row:1;width:46px;height:46px;border-radius:10px;object-fit:cover;align-self:center;display:block;background:#fff}
+.spot .spotlogo.mono{display:grid;place-items:center;background:var(--butter);color:var(--plum);font:800 18px/1 Fraunces,Georgia,serif;letter-spacing:.02em}
+@media(min-width:560px){.tripspots{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:560px) and (max-width:899px){.tripspots .spot{padding:14px}.tripspots .spot b{font-size:17px}.tripspots .spot .spotlogo{width:38px;height:38px}}
 .spot b{font:800 22px/1.15 Fraunces,Georgia,serif;color:var(--coral);min-height:2.3em;display:flex;align-items:center}
 .spot b a{color:inherit;text-decoration:none}.spot b a:hover{text-decoration:underline}
 .spot .st{grid-column:1/-1;align-self:end;margin-top:14px;padding-top:10px;border-top:1px solid var(--line);font-size:13px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--mute)}
@@ -741,9 +744,10 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
   <div class="wrap">
     <div id="frequentblock">
       <div class="head"><div><h2>Restaurants</h2></div><a class="src app" id="beli-link" href="#"><img src="img/apps/beli.png" alt="" width="22" height="22">Beli<span class="ext" aria-hidden="true">↗</span></a></div>
-      <h3 style="margin:0 0 16px">Go-Tos</h3>
+      <h3 style="margin:0 0 16px">Go-Tos in Frequent Cities</h3>
       <div class="spots" id="spots"></div>
     </div>
+    <div id="tripfavsblock" style="margin-top:44px"><h3 style="margin:0 0 16px">Favorites From Trips</h3><div class="spots tripspots" id="tripfavs"></div></div>
     <div id="recommendblock" class="recbox">
       <h3>Recommend a Restaurant</h3>
       <form id="recform" novalidate>
@@ -1227,6 +1231,13 @@ function render(M, A) {
     document.querySelectorAll("#usmap div").forEach(t => { if (freqStates.has(t.title)) t.classList.add("spot-dot"); });
     const pin = `<svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 41C17 41 32 25 32 15A15 15 0 0 0 2 15C2 25 17 41 17 41Z" fill="var(--coral)"/><circle cx="17" cy="15" r="6" fill="var(--butter)"/></svg>`;
     const STATE = {AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington, D.C.",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",PR:"Puerto Rico"};
+    const mono = n => n.replace(/^The\s+/i, "").split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
+    const TF = V.tripFavorites || [];
+    if (!TF.length) $("tripfavsblock").remove();
+    else $("tripfavs").innerHTML = TF.map(([food, where, beli, img]) => {
+      const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)}</a>` : esc(food);
+      return `<div class="spot">${img ? `<img class="spotlogo" src="${esc(img)}" alt="" loading="lazy">` : `<span class="spotlogo mono" aria-hidden="true">${esc(mono(food))}</span>`}<b>${name}</b><span class="st">${esc(where)}</span></div>`;
+    }).join("");
     if (freq.length) $("spots").innerHTML = freq.map(([city, st, food, beli, img]) => {
       const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)}</a>` : esc(food);
       return `<div class="spot">${img ? `<img class="spotlogo" src="${esc(img)}" alt="" loading="lazy">` : pin}<b>${name}</b><span class="st">${esc(city)}, ${esc(STATE[st] || st)}</span></div>`;

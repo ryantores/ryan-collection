@@ -1084,7 +1084,63 @@
       "Puerto Rico"
     ],
     "countryView": "map",
-    "worldTotal": 197
+    "worldTotal": 197,
+    "tripFavorites": [
+      [
+        "The Nitro Bar",
+        "Providence, Rhode Island",
+        "https://beliapp.co/ltZiYwC6DLb",
+        "img/restaurants/nitrobar.png"
+      ],
+      [
+        "Hattie B’s",
+        "Nashville, Tennessee",
+        "https://beliapp.co/gxV974OSjFb",
+        "img/restaurants/hattieb.png"
+      ],
+      [
+        "Fujiyama",
+        "Paris, France",
+        "",
+        ""
+      ],
+      [
+        "Roscoe Diner",
+        "Roscoe, New York",
+        "https://beliapp.co/21zEJBYj28b",
+        "img/restaurants/roscoe.jpg"
+      ],
+      [
+        "Cafetería Mallorca",
+        "San Juan, Puerto Rico",
+        "https://beliapp.co/5Ky3dZEixPb",
+        ""
+      ],
+      [
+        "The Skinny Pancake Quechee",
+        "White River Junction, Vermont",
+        "https://beliapp.co/GzJgG3RpoTb",
+        "img/restaurants/skinnypancake.png"
+      ],
+      [
+        "Pino’s Sandwiches",
+        "Florence, Italy",
+        "https://beliapp.co/OdnqabMAjEb",
+        "img/restaurants/pinos.png"
+      ],
+      [
+        "Sanctuary Dairy Farm Ice Cream",
+        "Sunapee, New Hampshire",
+        "https://beliapp.co/0LtzFKR6s7b",
+        ""
+      ],
+      [
+        "The Lobster Pot",
+        "Provincetown, Massachusetts",
+        "https://beliapp.co/7vjfkw3IyLb",
+        "img/restaurants/lobsterpot.png"
+      ]
+    ]
   },
   "homes": {
     "born": "2003-02",
