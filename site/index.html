@@ -1235,7 +1235,7 @@ function render(M, A) {
     const pin = `<svg viewBox="0 0 34 42" aria-hidden="true"><path d="M17 41C17 41 32 25 32 15A15 15 0 0 0 2 15C2 25 17 41 17 41Z" fill="var(--coral)"/><circle cx="17" cy="15" r="6" fill="var(--butter)"/></svg>`;
     const STATE = {AL:"Alabama",AK:"Alaska",AZ:"Arizona",AR:"Arkansas",CA:"California",CO:"Colorado",CT:"Connecticut",DE:"Delaware",DC:"Washington, D.C.",FL:"Florida",GA:"Georgia",HI:"Hawaii",ID:"Idaho",IL:"Illinois",IN:"Indiana",IA:"Iowa",KS:"Kansas",KY:"Kentucky",LA:"Louisiana",ME:"Maine",MD:"Maryland",MA:"Massachusetts",MI:"Michigan",MN:"Minnesota",MS:"Mississippi",MO:"Missouri",MT:"Montana",NE:"Nebraska",NV:"Nevada",NH:"New Hampshire",NJ:"New Jersey",NM:"New Mexico",NY:"New York",NC:"North Carolina",ND:"North Dakota",OH:"Ohio",OK:"Oklahoma",OR:"Oregon",PA:"Pennsylvania",RI:"Rhode Island",SC:"South Carolina",SD:"South Dakota",TN:"Tennessee",TX:"Texas",UT:"Utah",VT:"Vermont",VA:"Virginia",WA:"Washington",WV:"West Virginia",WI:"Wisconsin",WY:"Wyoming",PR:"Puerto Rico"};
     const mono = n => n.replace(/^The\s+/i, "").split(/\s+/).slice(0, 2).map(w => w[0]).join("").toUpperCase();
-    const TF = V.tripFavorites || [];
+    const sortKey = n => n.replace(/^The\s+/i, ""), TF = [...(V.tripFavorites || [])].sort((a, b) => sortKey(a[0]).localeCompare(sortKey(b[0]), "en", {sensitivity: "base"}));
     if (!TF.length) $("tripfavsblock").remove();
     else $("tripfavs").innerHTML = TF.map(([food, where, beli, img]) => {
       const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)}<span class="spotext" aria-hidden="true">↗</span></a>` : esc(food);
