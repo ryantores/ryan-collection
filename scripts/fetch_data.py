@@ -612,7 +612,7 @@ def strava(old):
 
     def duration(sec):
         h, m = divmod(round(sec / 60), 60)
-        return f"{h}h {m:02d}m" if h else f"{m} min"
+        return (f"{h}h {m:02d}m" if m else f"{h}h") if h else f"{m} min"
 
     def pace(a):
         miles = a.get("distance", 0) / 1609.344
