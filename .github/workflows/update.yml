@@ -21,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: github-pages
-      url: ${{ steps.deploy.outputs.page_url }}
+      url: ${{ steps.deploy.outputs.page_url || steps.deploy_retry.outputs.page_url }}
     env:
       HAS_PAT: ${{ secrets.GH_PAT != '' }}
     steps:
@@ -73,5 +73,22 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
+      # GitHub's publish step fails now and then for no reason of ours, so try twice before giving up.
+      # The second try uploads under a new name, in case the first upload is what went missing.
       - id: deploy
+        continue-on-error: true
         uses: actions/deploy-pages@v4
+      - name: Wait before trying again
+        if: steps.deploy.outcome == 'failure'
+        run: sleep 45
+      - name: Upload the site again
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/upload-pages-artifact@v3
+        with:
+          name: github-pages-retry
+          path: site
+      - id: deploy_retry
+        if: steps.deploy.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+        with:
+          artifact_name: github-pages-retry

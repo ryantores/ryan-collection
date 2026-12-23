@@ -82,10 +82,10 @@ nav{position:sticky;top:0;z-index:5;background:var(--plum);color:#fff}
 .nowbox .lbl{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);display:flex;align-items:center;gap:7px}
 .nowbox.live .lbl{color:#3fae6a}
 .nowbox .eq{display:inline-flex;gap:2px;align-items:flex-end;height:11px}
-.nowbox .eq i{width:3px;background:currentColor;height:40%;animation:eq 1s ease-in-out infinite}
+.nowbox .eq i{width:3px;background:currentColor;height:100%;transform:scaleY(.4);transform-origin:bottom;animation:eq 1s steps(4) infinite}
 .nowbox .eq i:nth-child(2){animation-delay:-.4s}.nowbox .eq i:nth-child(3){animation-delay:-.7s}
-@keyframes eq{50%{height:100%}}
-@media(prefers-reduced-motion:reduce){.nowbox .eq i{animation:none;height:70%}}
+@keyframes eq{50%{transform:none}}
+@media(prefers-reduced-motion:reduce){.nowbox .eq i{animation:none;transform:scaleY(.7)}}
 .nowbox b{font:700 18px/1.2 Fraunces,Georgia,serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nowbox span.ar{color:var(--mute);font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .subnav{position:sticky;top:var(--navh,44px);z-index:4;background:var(--bg);border-bottom:1px solid var(--line)}
@@ -400,8 +400,8 @@ ol.rank,ul.plain{list-style:none;margin:0;padding:0}
 @media(min-width:1000px){.crates{grid-template-columns:repeat(8,minmax(0,1fr))}}
 .crates a{text-decoration:none;color:inherit;display:block}
 .crates .sleeve{position:relative;aspect-ratio:1;margin-right:14px}
-.crates .sleeve::before{content:"";position:absolute;inset:4%;left:auto;width:92%;right:-14px;border-radius:50%;background:repeating-radial-gradient(circle,transparent 0 3px,rgba(255,255,255,.07) 3px 4px),radial-gradient(circle,var(--coral) 0 15%,#0d0d0d 16% 18%,#222 19% 100%);box-shadow:0 0 0 1px rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.4);transition:right .25s}
-.crates a:hover .sleeve::before{right:-30px}
+.crates .sleeve::before{content:"";position:absolute;inset:4%;left:auto;width:92%;right:-14px;border-radius:50%;background:url(img/vinyl.svg) center/100% 100%;box-shadow:0 0 0 1px rgba(255,255,255,.18),0 4px 10px rgba(0,0,0,.4);transition:transform .25s}
+.crates a:hover .sleeve::before{transform:translateX(16px)}
 .crates img,.crates .nosleeve{position:relative;width:100%;height:100%;object-fit:cover;border-radius:3px;box-shadow:0 6px 14px rgba(0,0,0,.35);display:grid;place-items:center;text-align:center;padding:0;background:var(--soft);font:700 13px/1.2 Fraunces,Georgia,serif}
 .crates .nosleeve{padding:10px}
 .crates b{display:block;font-size:14px;line-height:1.25;margin-top:10px}
@@ -540,9 +540,7 @@ a.listcard:hover,a.listcard:focus-visible{outline:2px solid var(--coral)}
 .weeks i.blank{visibility:hidden}
 .weeks i{aspect-ratio:2/1;border-radius:3px;display:block}
 .weeks i.future{background:none;outline:1px dashed var(--line);outline-offset:-1px;opacity:.6}
-.weeks i.now{outline:2px solid var(--ink);outline-offset:1px;animation:nowpulse 1.6s ease-in-out infinite}
-@keyframes nowpulse{50%{opacity:.35}}
-@media(prefers-reduced-motion:reduce){.weeks i.now{animation:none}}
+.weeks i.now{outline:2px solid var(--ink);outline-offset:1px}
 .weeks .age{font-size:11px;color:var(--mute);line-height:1;align-self:center}
 @media(max-width:600px){.weeks{gap:3px}}
 .timeline{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
@@ -608,11 +606,11 @@ a.nowbook:hover{transform:translateY(-3px)}
 .bill .body{padding:12px 10px 14px}
 .bill b{display:block;font:800 19px/1.1 Fraunces,Georgia,serif}
 
-#music{background:var(--plum);color:#fff}
-#music .mute,#music .src{color:#cbb9d8}
-#music .src.app{color:inherit}
-#music .bar i{background:var(--butter)}
-#music .bar em{color:#cbb9d8}
+#listening{background:var(--plum);color:#fff}
+#listening .mute,#listening .src{color:#cbb9d8}
+#listening .src.app{color:inherit}
+#listening .bar i{background:var(--butter)}
+#listening .bar em{color:#cbb9d8}
 .barbtn{width:100%;background:none;border:0;padding:5px 6px;margin:0 -6px;box-sizing:content-box;color:inherit;font:inherit;text-align:start;cursor:pointer;border-radius:8px;transition:background .15s}
 #recartists .barbtn,#recdecades .bar{height:35px;padding-top:0;padding-bottom:0}
 .barbtn:focus-visible,.barbtn.on{background:rgba(255,255,255,.07);outline:none}
@@ -630,8 +628,8 @@ a.nowbook:hover{transform:translateY(-3px)}
 .recclose:hover{border-color:var(--coral);color:var(--coral)}
 .recpanel .crates{margin-top:16px}
 @media(max-width:500px){.recpanel{padding:16px 14px 18px}}
-#music .plain li,#music .rank li{border-color:#47305a}
-#music .big{color:var(--butter)}
+#listening .plain li,#listening .rank li{border-color:#47305a}
+#listening .big{color:var(--butter)}
 .artists{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 16px}
 .artists .pic{max-width:140px;margin-inline:auto}
 @media(min-width:700px){.artists{grid-template-columns:repeat(7,minmax(0,1fr))}}
@@ -890,7 +888,7 @@ footer{margin-top:24px;background:var(--soft);border-top:2px solid var(--coral);
     <div class="plgrid" id="plgrid"></div>
   </div>
 </section>
-<section id="music" class="band" data-page="music">
+<section id="listening" class="band" data-page="music">
   <div class="wrap">
     <div class="head"><div><h2>Recent Listening</h2></div><a class="src app" id="sp-link" href="#"><img src="img/apps/spotify.png" alt="" width="22" height="22">Spotify<span class="ext" aria-hidden="true">↗</span></a></div>
     <a class="nowbox" id="nowbox" hidden></a>
@@ -931,7 +929,7 @@ const YEAR = new Date().getFullYear();
 
 const bars = (rows, unit = "") => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.map(([l,v]) => `<div class="bar"><span>${esc(l)}</span><i style="width:${v/m*100}%"></i><em>${fmt(v)}${unit}</em></div>`).join(""); };
 const vbars = rows => { const m = Math.max(1, ...rows.map(r => r[1])); return rows.map(([l,v]) => `<div title="${esc(l)}: ${fmt(v)}"><small>${v ? fmt(Math.round(v)) : ""}</small><i style="height:${v/m*72}%"></i><span>${esc(l)}</span></div>`).join(""); };
-const poster = (title, sub, img) => `<div class="poster" style="background:${col(title)}">${safeUrl(img) ? `<img src="${safeUrl(img)}" alt="${esc(title)}" loading="lazy">` : ""}<b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
+const poster = (title, sub, img) => `<div class="poster" style="background:${col(title)}">${safeUrl(img) ? `<img src="${safeUrl(img)}" alt="${esc(title)}" loading="lazy" decoding="async">` : ""}<b>${esc(title)}</b>${sub ? `<small>${esc(sub)}</small>` : ""}</div>`;
 // Sport icons: simple line drawings, matched on the Strava activity name.
 const SPORT_ICONS = [
   [/hiit|interval|treadmill|crossfit/i, '<circle cx="12" cy="14" r="7.5"/><path d="M10 2.5h4M12 2.5v4"/><path d="m18.2 7.6 1.6-1.6"/><path d="M12 14V9.5"/><path d="m12 14 3 2"/><path d="M12 7.5v.01M18.5 14h-.01M12 20.5v.01M5.5 14h.01"/>', "#e4572e"],
@@ -1013,7 +1011,7 @@ const link = (id, url) => { const a = $(id); if (safeUrl(url)) a.href = url; els
 // Hide any cover or picture that fails to load (e.g. a book with no cover on Open Library).
 document.addEventListener("error", e => { if (e.target.tagName === "IMG") e.target.remove(); }, true);
 
-const load = p => fetch(p, {cache: "no-store"}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
+const load = p => fetch(p, {cache: "no-cache"}).then(r => r.ok ? r.json() : {}).catch(() => ({}));
 
 function render(M, A) {
   const S = M.samples || {}, samples = [];
@@ -1091,7 +1089,7 @@ function render(M, A) {
         return `<div class="prtile">${PRICON(what)}<span class="prval">${m ? `${esc(m[1])}<small>${esc(m[2])}</small>` : esc(val)}</span><span class="prname">${esc(what)}</span></div>`; }).join("")}</div></div>`).join("");
     const PODS = M.podcasts || [];
     if (!PODS.length) $("podcasts").remove();
-    else $("podlist").innerHTML = PODS.map(([n, url, img], i) => `<li><a href="${safeUrl(url)}"><span class="rankbadge">${i+1}</span><img src="${esc(img)}" alt="" loading="lazy"><b>${esc(n)}</b><span class="splay"><img src="img/apps/spotify.png" alt="">Spotify</span></a></li>`).join("");
+    else $("podlist").innerHTML = PODS.map(([n, url, img], i) => `<li><a href="${safeUrl(url)}"><span class="rankbadge">${i+1}</span><img src="${esc(img)}" alt="" loading="lazy" decoding="async"><b>${esc(n)}</b><span class="splay"><img src="img/apps/spotify.png" alt="">Spotify</span></a></li>`).join("");
     for (const g of ["scripted", "unscripted"]) {
       const names = TV[g] || [];
       if (!names.length) { $(`tv${g}block`).remove(); continue; }
@@ -1192,7 +1190,7 @@ function render(M, A) {
     if (tops.length) $("coasterlist").innerHTML = tops.map(([n,p],i) => {
       const pic = (C.pics || {})[n] || {};
       const logo = RIDE_LOGOS.find(([re]) => re.test(n));
-      const inner = `<div class="ridepic">${logo ? `<img src="img/rides/${logo[1]}.png" alt="${esc(n)} logo"${logo[2] ? ` class="${logo[2]}"` : ""}>` : `<span class="ridename">${esc(n)}</span>`}<span class="rankbadge">${i+1}</span></div><b>${esc(n)}</b><span class="small mute">${esc(p)}</span>`;
+      const inner = `<div class="ridepic">${logo ? `<img loading="lazy" decoding="async" src="img/rides/${logo[1]}.png" alt="${esc(n)} logo"${logo[2] ? ` class="${logo[2]}"` : ""}>` : `<span class="ridename">${esc(n)}</span>`}<span class="rankbadge">${i+1}</span></div><b>${esc(n)}</b><span class="small mute">${esc(p)}</span>`;
       return `<li style="--c:${TRACK_COLOURS[i % TRACK_COLOURS.length]}">${safeUrl(pic.url) ? `<a href="${safeUrl(pic.url)}">${inner}</a>` : `<div>${inner}</div>`}</li>`;
     }).join("");
     else $("toprides").remove();
@@ -1261,7 +1259,7 @@ function render(M, A) {
     }).join("");
     if (freq.length) $("spots").innerHTML = freq.map(([city, st, food, beli, img]) => {
       const name = safeUrl(beli) ? `<a href="${safeUrl(beli)}">${esc(food)}<span class="spotext" aria-hidden="true">↗</span></a>` : esc(food);
-      return `<div class="spot">${img ? `<img class="spotlogo" src="${esc(img)}" alt="" loading="lazy">` : pin}<b>${name}</b><span class="st">${esc(city)}, ${esc(STATE[st] || st)}</span></div>`;
+      return `<div class="spot">${img ? `<img class="spotlogo" src="${esc(img)}" alt="" loading="lazy" decoding="async">` : pin}<b>${name}</b><span class="st">${esc(city)}, ${esc(STATE[st] || st)}</span></div>`;
     }).join("");
     else $("frequentblock").remove();
     const extraNames = {DC: "DC", PR: "Puerto Rico", VI: "the US Virgin Islands"};
@@ -1275,7 +1273,7 @@ function render(M, A) {
       $("statecount").textContent = states;
       $("statering").setAttribute("aria-label", `${Math.round(sp * 100)}% of the 50 states`); $("statering").setAttribute("title", `${states} of 50 states`);
       $("statering").innerHTML = `<svg viewBox="0 0 110 110" aria-hidden="true"><circle cx="55" cy="55" r="${R2}" class="trk"/><circle cx="55" cy="55" r="${R2}" class="fill" stroke-dasharray="${(L2 * sp).toFixed(1)} ${L2.toFixed(1)}" transform="rotate(-90 55 55)"/><text x="55" y="56" text-anchor="middle" dominant-baseline="central" class="n">${Math.round(sp * 100)}%</text></svg>`; }
-    const flag = c => { const code = FLAG_CODES[String(c).toLowerCase()]; return code ? `<img src="https://flagcdn.com/w160/${code}.png" alt="" loading="lazy">` : `<span class="noflag">🌍</span>`; };
+    const flag = c => { const code = FLAG_CODES[String(c).toLowerCase()]; return code ? `<img src="https://flagcdn.com/w160/${code}.png" alt="" loading="lazy" decoding="async">` : `<span class="noflag">🌍</span>`; };
     const upcoming = V.next || [], groups = {...(V.countries || {})};
     upcoming.forEach(([, cont]) => { if (cont && !groups[cont]) groups[cont] = []; });
     $("continents").innerHTML = Object.entries(groups).map(([k,v]) => {
@@ -1329,7 +1327,7 @@ function render(M, A) {
       }).catch(e => console.error("world map:", e));
       $("worldlegend").innerHTML = [["been", "Been"], lived.size ? ["lived", "Lived"] : null, upcoming.length ? ["soon", "Next"] : null, ["off", "Not Yet"]]
         .filter(Boolean).map(([k, l]) => `<span><i class="wl-${k}" aria-hidden="true"></i>${l}</span>`).join("");
-      const mini = c => { const code = FLAG_CODES[String(c).toLowerCase()]; return code ? `<img src="https://flagcdn.com/w80/${code}.png" alt="" loading="lazy">` : ""; };
+      const mini = c => { const code = FLAG_CODES[String(c).toLowerCase()]; return code ? `<img src="https://flagcdn.com/w80/${code}.png" alt="" loading="lazy" decoding="async">` : ""; };
       const items = [...all.map(c => [c, lived.has(c) ? "lived" : "been"]), ...upcoming.filter(([c]) => !all.includes(c)).map(([c, , when]) => [c, "soon", when])]
         .sort((a, b) => a[0].localeCompare(b[0]));
       $("cbubbles").innerHTML = items.map(([c, st, when]) => { const x = +(V.visits || {})[c] || 0;
@@ -1380,7 +1378,7 @@ function render(M, A) {
       $("gamefigs").innerHTML = [[played, "games played"], [owned ?? coll.length, "currently owned"]].filter(([n]) => n != null)
         .map(([n, l]) => `<div><span class="big">${fmt(n)}</span><br><span class="small mute">${l}</span></div>`).join("");
       const short = t => String(t);
-      const tile = (g, i) => { const inner = `${i != null ? `<span class="rankbadge">${i + 1}</span>` : ""}<span class="boxart">${safeUrl(g.img) ? `<img src="${safeUrl(g.img)}" alt="" loading="lazy">` : `<b>${esc(short(g.n))}</b>`}</span><b>${esc(short(g.n))}</b>`;
+      const tile = (g, i) => { const inner = `${i != null ? `<span class="rankbadge">${i + 1}</span>` : ""}<span class="boxart">${safeUrl(g.img) ? `<img src="${safeUrl(g.img)}" alt="" loading="lazy" decoding="async">` : `<b>${esc(short(g.n))}</b>`}</span><b>${esc(short(g.n))}</b>`;
         return `<li>${safeUrl(g.url) ? `<a href="${safeUrl(g.url)}" title="${esc(g.n)}">${inner}</a>` : inner}</li>`; };
       if (top.length) $("bggtop").innerHTML = top.map(tile).join(""); else $("bggtopblock").remove();
       const rec = G.recent || [];
@@ -1400,7 +1398,7 @@ function render(M, A) {
     } else {
       $("gamefigs").remove(); $("bggtopblock").remove(); $("bggrandblock").remove(); $("bggrecentblock").remove();
       gamesN = (G.list || []).length;
-    $("gamebox").innerHTML = (G.list || []).slice(0, 24).map(g => `<div class="box"><b style="font:700 19px/1.15 Fraunces,Georgia,serif">${esc(g.n)}</b><span class="small mute">${esc(g.y || "")}${g.w ? ` · weight ${esc(g.w)}` : ""}</span>${g.w ? `<div class="w" aria-label="Weight ${esc(g.w)} of 5">${[1,2,3,4,5].map(k => `<i class="${g.w >= k-.5 ? "on" : ""}"></i>`).join("")}</div>` : ""}<span><b>${fmt(g.plays)}</b> plays</span>${safeUrl(g.img) ? `<img class="thumb" src="${safeUrl(g.img)}" alt="" loading="lazy">` : ""}</div>`).join("");
+    $("gamebox").innerHTML = (G.list || []).slice(0, 24).map(g => `<div class="box"><b style="font:700 19px/1.15 Fraunces,Georgia,serif">${esc(g.n)}</b><span class="small mute">${esc(g.y || "")}${g.w ? ` · weight ${esc(g.w)}` : ""}</span>${g.w ? `<div class="w" aria-label="Weight ${esc(g.w)} of 5">${[1,2,3,4,5].map(k => `<i class="${g.w >= k-.5 ? "on" : ""}"></i>`).join("")}</div>` : ""}<span><b>${fmt(g.plays)}</b> plays</span>${safeUrl(g.img) ? `<img class="thumb" src="${safeUrl(g.img)}" alt="" loading="lazy" decoding="async">` : ""}</div>`).join("");
     }
   } catch (e) { console.error("games section:", e); }
 
@@ -1416,7 +1414,7 @@ function render(M, A) {
     $("bookfigs").innerHTML = [[fmt(booksRead) + (K.total == null && K.totalAtLeast ? "+" : ""), "books read"], ...(CH && CH.goal ? [[fmt(CH.read), `books read in ${CH.year}`]] : []), [fmt((K.current || []).length), "currently reading"], ...(K.avg ? [[K.avg.toFixed(1) + '<span class="bigstar">★</span>', "average rating"]] : [])]
       .map(([v, l]) => `<div><span class="big">${v}</span><br><span class="small mute">${l}</span></div>`).join("");
     const cur = K.current || [];
-    if (cur.length) $("reading").innerHTML = cur.map(b => { const inner = `${safeUrl(b.cover) ? `<img src="${safeUrl(b.cover)}" alt="" loading="lazy">` : ""}<span><b>${esc(short(b.t))}</b><span class="small mute">${esc(b.a || "")}</span></span>`;
+    if (cur.length) $("reading").innerHTML = cur.map(b => { const inner = `${safeUrl(b.cover) ? `<img src="${safeUrl(b.cover)}" alt="" loading="lazy" decoding="async">` : ""}<span><b>${esc(short(b.t))}</b><span class="small mute">${esc(b.a || "")}</span></span>`;
       return safeUrl(b.url) ? `<a class="nowbook" href="${safeUrl(b.url)}">${inner}</a>` : `<div class="nowbook">${inner}</div>`; }).join("");
     else $("readingblock").remove();
     const item = b => { const inner = `${cover(b.t, b.cover)}<b>${esc(short(b.t))}</b>${b.a ? `<span class="small mute">${esc(b.a)}</span>` : ""}${b.r ? `<span class="bstars" aria-label="${b.r} stars">${half(b.r)}</span>` : ""}`;
@@ -1447,12 +1445,12 @@ function render(M, A) {
     if (!VG.length) $("videogames").remove();
     else {
       const types = [...new Set(VG.map(g => g.type || "Other"))];
-      const mini = g => `<div class="vmini" title="${esc(g.name)}"><img src="img/apps/${esc(g.icon)}.png" alt="" width="64" height="64" loading="lazy"><span>${esc(g.short || g.name)}</span></div>`;
+      const mini = g => `<div class="vmini" title="${esc(g.name)}"><img src="img/apps/${esc(g.icon)}.png" alt="" width="64" height="64" loading="lazy" decoding="async"><span>${esc(g.short || g.name)}</span></div>`;
       $("vgroups").innerHTML = types.map(t => { const list = VG.filter(g => (g.type || "Other") === t), minis = list.filter(g => g.mini), full = list.filter(g => !g.mini);
         return `<h4 class="continent">${esc(t)}</h4>${minis.length ? `<div class="vminis">${minis.map(mini).join("")}</div>` : ""}${full.length ? `<div class="vgames${full.every(g => !((VGA[g.name] || {}).stats || g.stats || []).some(([, v]) => v !== "" && v != null)) ? " compact" : ""}">${full.map(g => {
         const live = VGA[g.name] || {}, stats = (live.stats || g.stats || []).filter(([, v]) => v !== "" && v != null);
         const url = safeUrl(g.url) || safeUrl((PROFILE[g.name] || (() => ""))(g));
-        return `<div class="vgame"><div class="vtop">${g.logo ? `<img class="vlogo" src="img/apps/${esc(g.logo)}.png" alt="${esc(g.name)}">` : `${g.icon ? `<img src="img/apps/${esc(g.icon)}.png" alt="" width="52" height="52">` : ""}`}${g.logo && !live.player ? "" : "<span>"}${g.logo ? "" : `<b${g.name.length > 22 ? ' class="long"' : ""}>${esc(g.name)}</b>`}${live.player ? `<span class="small mute">${esc(live.player)}</span>` : ""}${g.logo && !live.player ? "" : "</span>"}</div>
+        return `<div class="vgame"><div class="vtop">${g.logo ? `<img loading="lazy" decoding="async" class="vlogo" src="img/apps/${esc(g.logo)}.png" alt="${esc(g.name)}">` : `${g.icon ? `<img loading="lazy" decoding="async" src="img/apps/${esc(g.icon)}.png" alt="" width="52" height="52">` : ""}`}${g.logo && !live.player ? "" : "<span>"}${g.logo ? "" : `<b${g.name.length > 22 ? ' class="long"' : ""}>${esc(g.name)}</b>`}${live.player ? `<span class="small mute">${esc(live.player)}</span>` : ""}${g.logo && !live.player ? "" : "</span>"}</div>
           ${stats.length ? `<dl>${stats.map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${typeof v === "number" ? fmt(v) : esc(v)}</dd></div>`).join("")}</dl>` : ""}
           ${url || safeUrl(g.friend) ? `<div class="vlinks">${url ? `<a class="src app" href="${url}">Stats<span class="ext" aria-hidden="true">↗</span></a>` : ""}${safeUrl(g.friend) ? `<a class="src app" href="${safeUrl(g.friend)}">Friend<span class="ext" aria-hidden="true">↗</span></a>` : ""}</div>` : ""}</div>`;
       }).join("")}</div>` : ""}`; }).join("");
@@ -1508,12 +1506,12 @@ function render(M, A) {
       else {
         if ($("teams")) $("teams").innerHTML = teams.map(t => { const r = SA[t.name] || {};
           const tag = safeUrl(t.url) ? `a href="${safeUrl(t.url)}"` : "div";
-          return `<${tag} class="team"><img src="img/teams/${esc(t.logo)}.png" alt="" width="56" height="56"><div><b>${esc(t.name)}</b><span class="small mute">${esc(t.league)}</span></div><div class="rec"><strong>${esc(r.record || "–")}</strong><span class="small mute">${esc(r.note || (r.record ? "this season" : ""))}</span></div></${tag.split(" ")[0]}>`; }).join("");
+          return `<${tag} class="team"><img loading="lazy" decoding="async" src="img/teams/${esc(t.logo)}.png" alt="" width="56" height="56"><div><b>${esc(t.name)}</b><span class="small mute">${esc(t.league)}</span></div><div class="rec"><strong>${esc(r.record || "–")}</strong><span class="small mute">${esc(r.note || (r.record ? "this season" : ""))}</span></div></${tag.split(" ")[0]}>`; }).join("");
         const pct = parks.length / total, R = 34, L = 2 * Math.PI * R;
         $("parkring").innerHTML = `<svg viewBox="0 0 80 80" role="img" aria-label="${parks.length} of ${total} ballparks"><circle cx="40" cy="40" r="${R}" class="trk"/><circle cx="40" cy="40" r="${R}" class="fill" stroke-dasharray="${(L * pct).toFixed(1)} ${L.toFixed(1)}" transform="rotate(-90 40 40)"/><text x="40" y="42" text-anchor="middle" class="n">${parks.length}</text><text x="40" y="57" text-anchor="middle" class="d">of ${total}</text></svg>`;
-        $("mlbparks").innerHTML = [...parks].sort((a, b) => a[1].localeCompare(b[1])).map(([team, park, abbr]) => `<div class="park"><img src="img/teams/mlb-${esc(abbr)}.png" alt="" width="40" height="40" loading="lazy"><div><b>${esc(park)}</b><span class="small mute">${esc(team)}</span></div></div>`).join("");
+        $("mlbparks").innerHTML = [...parks].sort((a, b) => a[1].localeCompare(b[1])).map(([team, park, abbr]) => `<div class="park"><img src="img/teams/mlb-${esc(abbr)}.png" alt="" width="40" height="40" loading="lazy" decoding="async"><div><b>${esc(park)}</b><span class="small mute">${esc(team)}</span></div></div>`).join("");
         const ST = SP.stadiums || [], arena = `<svg viewBox="0 0 24 24" fill="none" stroke="#3a2a4a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="9" rx="9" ry="3.5"/><path d="M3 9v6c0 1.9 4 3.5 9 3.5s9-1.6 9-3.5V9"/><path d="M8 18.2v-3.4M16 18.2v-3.4M12 18.5V15"/></svg>`;
-        if (ST.length) $("otherstadiums").innerHTML = [...ST].sort((a, b) => a[0].localeCompare(b[0])).map(([name, city, logo]) => `<div class="park">${logo ? `<img src="img/teams/${esc(logo)}.png" alt="" width="40" height="40" loading="lazy">` : `<span class="parkico">${arena}</span>`}<div><b>${esc(name)}</b><span class="small mute">${esc(city)}</span></div></div>`).join("");
+        if (ST.length) $("otherstadiums").innerHTML = [...ST].sort((a, b) => a[0].localeCompare(b[0])).map(([name, city, logo]) => `<div class="park">${logo ? `<img src="img/teams/${esc(logo)}.png" alt="" width="40" height="40" loading="lazy" decoding="async">` : `<span class="parkico">${arena}</span>`}<div><b>${esc(name)}</b><span class="small mute">${esc(city)}</span></div></div>`).join("");
         else $("otherstadiumsblock").remove();
       }
     }
@@ -1557,7 +1555,7 @@ function render(M, A) {
           const p = PL.find(x => x.y === y && x.m === i + 1);
           if (!p) return `<span class="pl empty"><span class="cov"></span><span class="mo">${mn}</span></span>`;
           const img = safeUrl(p.img);
-          return `<a class="pl" href="https://open.spotify.com/playlist/${encodeURIComponent(p.id)}" title="${esc(mn)} ${y}"><span class="cov">${img ? `<img src="${img}" alt="" loading="lazy">` : ""}</span><span class="mo">${mn}</span></a>`;
+          return `<a class="pl" href="https://open.spotify.com/playlist/${encodeURIComponent(p.id)}" title="${esc(mn)} ${y}"><span class="cov">${img ? `<img src="${img}" alt="" loading="lazy" decoding="async">` : ""}</span><span class="mo">${mn}</span></a>`;
         }).join("")}</div></div>`).join("");
       }
     }
@@ -1567,7 +1565,7 @@ function render(M, A) {
       if (!CO.length) $("concerts").remove();
       else {
         $("concertlist").innerHTML = CO.map(c => { const img = safeUrl((CA[c.spotify] || {}).img), url = safeUrl(c.spotify);
-          const inner = `<span class="cimg">${img ? `<img src="${img}" alt="" loading="lazy">` : `<span>${esc(c.artist[0])}</span>`}${c.times > 1 ? `<em>×${c.times}</em>` : ""}</span><b>${esc(c.artist)}</b>`;
+          const inner = `<span class="cimg">${img ? `<img src="${img}" alt="" loading="lazy" decoding="async">` : `<span>${esc(c.artist[0])}</span>`}${c.times > 1 ? `<em>×${c.times}</em>` : ""}</span><b>${esc(c.artist)}</b>`;
           const card = url ? `<a class="concert" href="${url}" aria-label="${esc(c.artist)} on Spotify">${inner}<span class="splay"><img src="img/apps/spotify.png" alt="" width="16" height="16">Spotify ↗</span></a>` : `<div class="concert">${inner}</div>`;
           const venue = c.venue ? `<div class="cvenue"><b>${esc(c.venue)}</b>${c.city ? `<span class="small mute">${esc(c.city)}</span>` : ""}</div>` : "";
           return `<div class="concertitem">${card}${venue}</div>`; }).join("");
@@ -1585,7 +1583,7 @@ function render(M, A) {
     if (!REC) { $("records").remove(); }
     else {
       const recs = REC.records, shown = 8;
-      const sleeve = r => `<a href="${safeUrl(r.url) || "#"}"><div class="sleeve">${safeUrl(r.img) ? `<img src="${safeUrl(r.img)}" alt="" loading="lazy">` : `<span class="nosleeve">${esc(r.t)}</span>`}</div><b>${esc(r.t)}</b><span class="small mute">${esc(r.a)}${r.y ? ` · ${r.y}` : ""}</span></a>`;
+      const sleeve = r => `<a href="${safeUrl(r.url) || "#"}"><div class="sleeve">${safeUrl(r.img) ? `<img src="${safeUrl(r.img)}" alt="" loading="lazy" decoding="async">` : `<span class="nosleeve">${esc(r.t)}</span>`}</div><b>${esc(r.t)}</b><span class="small mute">${esc(r.a)}${r.y ? ` · ${r.y}` : ""}</span></a>`;
       const draw = all => $("crates").innerHTML = (all ? recs : recs.slice(0, shown)).map(sleeve).join("");
       draw(false);
       if (recs.length > shown) {
@@ -1625,8 +1623,8 @@ function render(M, A) {
 
   try {
     // music
-    const P = pick("spotify", "music");
-    $("artists").innerHTML = (P.artists || []).slice(0, 14).map((a,i) => { const pic = safeUrl(a.img) ? `<img class="pic" src="${safeUrl(a.img)}" alt="" loading="lazy">` : `<span class="pic">${i+1}</span>`; return safeUrl(a.url) ? `<a href="${safeUrl(a.url)}">${pic}${esc(a.n)}</a>` : `<div>${pic}${esc(a.n)}</div>`; }).join("");
+    const P = pick("spotify", "listening");
+    $("artists").innerHTML = (P.artists || []).slice(0, 14).map((a,i) => { const pic = safeUrl(a.img) ? `<img class="pic" src="${safeUrl(a.img)}" alt="" loading="lazy" decoding="async">` : `<span class="pic">${i+1}</span>`; return safeUrl(a.url) ? `<a href="${safeUrl(a.url)}">${pic}${esc(a.n)}</a>` : `<div>${pic}${esc(a.n)}</div>`; }).join("");
     { const nw = (A.spotify || {}).now, box = $("nowbox");
       if (nw && nw.n) {
         const t = Date.parse(nw.at), mins = isNaN(t) ? null : Math.round((Date.now() - t) / 60000);
@@ -1638,7 +1636,7 @@ function render(M, A) {
         box.hidden = false;
       }
     }
-    $("tracks").innerHTML = (P.tracks || []).map((t,i) => `<li><span class="n">${i+1}</span><span><b>${esc(t.n)}</b><br><span class="small mute">${esc(t.a)}</span></span>${safeUrl(t.img) ? `<img class="thumb" src="${safeUrl(t.img)}" alt="" loading="lazy">` : "<span></span>"}</li>`).join("");
+    $("tracks").innerHTML = (P.tracks || []).map((t,i) => `<li><span class="n">${i+1}</span><span><b>${esc(t.n)}</b><br><span class="small mute">${esc(t.a)}</span></span>${safeUrl(t.img) ? `<img class="thumb" src="${safeUrl(t.img)}" alt="" loading="lazy" decoding="async">` : "<span></span>"}</li>`).join("");
     if (M.spotify?.minutes) { $("minutes").textContent = fmt(M.spotify.minutes); $("minuteslabel").textContent = `minutes listened${M.spotify.minutesNote ? `, ${M.spotify.minutesNote}` : ""}`; }
     else $("minutesline").remove();
   } catch (e) { console.error("music section:", e); }
@@ -1719,7 +1717,7 @@ function showPage() {
   const SUB = {
     activity: [["running", "Workouts"], ["prs", "Records"]],
     travel: [["been", "Maps"], ["countdowns", "Countdowns"], ["restaurants", "Restaurants"], ["lived", "Lived"]],
-    music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["music", "Recent Listening"], ["concerts", "Concerts"]],
+    music: [["records", "Record Collection"], ["playlists", "Monthly Playlists"], ["listening", "Recent Listening"], ["concerts", "Concerts"]],
     media: [["films", "Movies"], ["tv", "TV"], ["podcasts", "Podcasts"]],
     parks: [["coasters", "Theme Parks"], ["natparks", "National Parks"], ["stadiums", "Ballparks"]],
     books: [["books", "Books"], ["plays", "Plays"]],
@@ -1739,7 +1737,8 @@ function markSub() {
   if (Date.now() < subLock) return;
   const btns = [...document.querySelectorAll("#subnav button")];
   let cur = btns[0];
-  for (const b of btns) if (document.getElementById(b.dataset.go).getBoundingClientRect().top <= subOffset() + 40) cur = b;
+  const line = subOffset() + 40;
+  for (const b of btns) if (document.getElementById(b.dataset.go).getBoundingClientRect().top <= line) cur = b;
   if (innerHeight + scrollY >= document.documentElement.scrollHeight - 24) cur = btns[btns.length - 1];
   btns.forEach(b => b.toggleAttribute("aria-current", b === cur));
 }
@@ -1749,7 +1748,8 @@ $("subnav").addEventListener("click", e => {
   if (el) { subLock = Date.now() + 900; document.querySelectorAll("#subnav button").forEach(b => b.toggleAttribute("aria-current", b.dataset.go === id)); }
   if (el) scrollTo({top: id === document.querySelector("#subnav button")?.dataset.go ? 0 : el.getBoundingClientRect().top + scrollY - subOffset(), behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth"});
 });
-addEventListener("scroll", () => requestAnimationFrame(markSub), {passive: true});
+let subTick = 0;
+addEventListener("scroll", () => { if (subTick || $("subnav").hidden) return; subTick = requestAnimationFrame(() => { subTick = 0; markSub(); }); }, {passive: true});
 new ResizeObserver(() => document.documentElement.style.setProperty("--navh", document.querySelector("nav").offsetHeight + "px")).observe(document.querySelector("nav"));
 addEventListener("hashchange", showPage);
 // Every link to another site opens in a new tab; page links (#…) and downloads stay put.
@@ -1778,6 +1778,8 @@ const balanceSocials = () => document.querySelectorAll(".socials").forEach(balan
 addEventListener("resize", () => { clearTimeout(balanceSocials.t); balanceSocials.t = setTimeout(balanceSocials, 120); });
 const drawMySocials = M => { $("mysocials").innerHTML = (M.socials || []).filter(x => safeUrl(x[1])).map(([n, u, ic]) =>
   `<a class="src app" href="${safeUrl(u)}">${ic ? `<img src="img/apps/${encodeURIComponent(ic)}" alt="" width="22" height="22">` : ""}${esc(n)}<span class="ext" aria-hidden="true">↗</span></a>`).join(""); };
+// Until the data arrives, lay out only the page being opened, not all eight.
+document.querySelectorAll("[data-page]").forEach(el => { if (el.dataset.page !== (location.hash.slice(1) || "home")) el.hidden = true; });
 Promise.all([load("data/manual.json"), load("data/auto.json")]).then(([M, A]) => { render(M, A); try { drawMySocials(M); gatherSocials(); setTimeout(balanceSocials, 0); document.fonts?.ready.then(balanceSocials); } catch (e) { console.error("socials:", e); } showPage(); }).catch(e => {
   console.error(e);
   document.querySelector("#hero h1").insertAdjacentHTML("afterend", '<p>Something went wrong loading my logs. Try refreshing.</p>');
